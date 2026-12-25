@@ -1,0 +1,15 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Editor & temporary files
+.vscode/
+.idea/
+*.tmp
+*.bak

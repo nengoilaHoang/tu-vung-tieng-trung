@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="wall" x2="1" y2=".8"><stop stop-color="#e9d8dd"/><stop offset=".65" stop-color="#f6eee2"/><stop offset="1" stop-color="#eadce1"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d9c2ad"/><stop offset="1" stop-color="#f3e2cc"/></linearGradient>
+    <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#bd9992"/><stop offset="1" stop-color="#9c7e80"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#afd3cb"/><stop offset="1" stop-color="#e3ebd6"/></linearGradient>
+    <pattern id="tile" width="39" height="28" patternUnits="userSpaceOnUse">
+      <rect width="39" height="28" fill="#f1e9d9"/><path d="M0 28V0h39" fill="none" stroke="#d6c7ba" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="panels" width="13" height="164" patternUnits="userSpaceOnUse">
+      <rect width="13" height="164" fill="#bd99a2"/><path d="M1 0v164" stroke="#a6808e" stroke-width="1.6"/><path d="M4 0v164" stroke="#cda9af" stroke-width="1.4"/>
+    </pattern>
+    <clipPath id="window"><path d="M54 218V111a49 49 0 0 1 98 0v107Z"/></clipPath>
+  </defs>
+
+  <path d="M0 0h960v421H0z" fill="url(#wall)"/>
+  <path d="M0 0h27v392L0 409z" fill="#d4bec7"/>
+  <path d="M933 0h27v408l-27-16z" fill="#d7c3cd"/>
+  <path d="M27 0v393M933 0v393" stroke="#bfabb3" stroke-width="2" opacity=".55"/>
+  <path d="M29 30h902" stroke="#fffaf0" stroke-width="3" opacity=".8"/>
+
+  <path d="M44 230V112a59 59 0 0 1 118 0v118Z" fill="#d6c3ba" stroke="#a99491" stroke-width="1.9"/>
+  <path d="M54 218V111a49 49 0 0 1 98 0v107Z" fill="url(#glass)" stroke="#af9b94" stroke-width="1.7"/>
+  <g clip-path="url(#window)">
+    <path d="M53 175 85 152l25 15 21-18 29 18v54H53Z" fill="#b1cbc0"/>
+    <path d="M51 189l23-11 28 10 24-15 33 12v36H51Z" fill="#a1bfb2"/>
+    <path d="M65 100h69l-32 76H55z" fill="#f7f4d7" opacity=".26"/>
+    <path d="M103 63v155M53 142h102" stroke="#e9ddcd" stroke-width="5"/>
+  </g>
+  <path d="M39 221h128v9H39z" fill="#e9d9c9" stroke="#ab9690" stroke-width="1.5"/>
+
+  <path d="M316 164h184l10 6v10H306v-10Z" fill="#b69389" stroke="#9e7f76" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M309 170h199" stroke="#e4c4ad" stroke-width="2"/>
+  <path d="M331 180h12v16h-7zm144 0h12l-5 16h-7z" fill="#a78980"/>
+  <rect x="47" y="233" width="866" height="107" rx="4" fill="url(#tile)" stroke="#cebdb1" stroke-width="1.7"/>
+  <path d="M48 234h864" stroke="#fff8eb" stroke-width="2" opacity=".6"/>
+
+  <path d="M0 410l27-17h906l27 17v210H0z" fill="url(#floor)"/>
+  <path d="M0 407l27-19h906l27 19v8l-27-16H27L0 415Z" fill="#cbafb1" stroke="#b4999a" stroke-width="1.2"/>
+  <path d="M0 443h960M0 470h960M0 502h960M0 542h960M0 592h960M83 443 31 470m160-27-42 27m178-27-31 27m176-27-4 27m158-27 22 27m131-27 38 27m82-27 51 27M80 470 23 502m239-32-41 32m187-32-13 32m159-32 11 32m157-32 38 32m138-32 55 32M127 502l-66 40m252-40-31 40m200-40-2 40m167-40 27 40m155-40 56 40M77 542 8 592m212-50-59 50m225-50-20 50m184-50 12 50m205-50 53 50m91-50 49 27M91 592l-38 28m207-28-25 28m208-28-5 28m220-28 19 28m215-28 43 28" fill="none" stroke="#ba9e98" stroke-width="1.4" opacity=".55"/>
+  <path d="M68 415l96 2 293 178H294Z" fill="#fff5d5" opacity=".21"/>
+  <path d="M77 476h806l28 11H59z" fill="#8a7279" opacity=".16"/>
+
+  <path d="M55 328h849v135q0 9-9 9H64q-9 0-9-9Z" fill="url(#wood)" stroke="#92747a" stroke-width="2"/>
+  <rect x="62" y="338" width="503" height="118" rx="5" fill="url(#panels)" stroke="#9c7d85" stroke-width="1.7"/>
+  <path d="M578 339h319v111q0 6-6 6H584q-6 0-6-6Z" fill="#a6b4a1" stroke="#82958a" stroke-width="1.7"/>
+  <rect x="592" y="353" width="291" height="89" rx="5" fill="#bdc6af" stroke="#99aa96" stroke-width="1.7"/>
+  <path d="M604 365h267m-267 66h267" stroke="#d6dbc3" stroke-width="1.4" opacity=".78"/>
+  <path d="M62 459h834v8H62Z" fill="#967a7d"/>
+  <path d="M62 309h830l29 15v12H39v-12Z" fill="#d6b7a8" stroke="#a38b83" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M62 310h830l26 14H42Z" fill="#f5ddc4"/>
+  <path d="M45 328h870" stroke="#f9e4ce" stroke-width="2"/>
+
+  <path d="M202 531h413q14 0 24 9l57 42q12 11-6 13H149q-17-2-7-14l48-44q5-6 12-6Z" fill="#c7bdaf" opacity=".7"/>
+  <path d="M204 532h409q13 0 22 8l56 41q9 8-6 8H154q-14 0-5-8l45-43q5-6 10-6Z" fill="#e0c9c8" stroke="#c3a7a9" stroke-width="1.5"/>
+  <path d="M207 540h403q10 0 17 6l47 34H169l35-37q2-3 3-3Z" fill="none" stroke="#f2deda" stroke-width="1.5"/>
+</svg>

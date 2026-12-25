@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 39">
+  <defs>
+    <pattern id="ticks" width="20" height="17" patternUnits="userSpaceOnUse" x="15" y="8">
+      <path d="M0 0v14m5-14v5m5-5v8m5-8v5" stroke="#6d9086" stroke-width="1.15"/>
+    </pattern>
+  </defs>
+  <path d="M12 28h331l8 6-8 3H11Z" fill="#69695c" opacity=".18"/>
+  <path d="M11 5h333q7 0 7 7v16q0 6-7 6H11q-7 0-7-6V12q0-7 7-7Z M335 19a5 5 0 1 0 10 0 5 5 0 1 0-10 0Z" fill="#bcd5c1" fill-opacity=".9" stroke="#73978b" stroke-width="1.7" fill-rule="evenodd"/>
+  <rect x="15" y="8" width="312" height="15" fill="url(#ticks)"/>
+  <path d="M13 28h313" stroke="#e6ebce" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

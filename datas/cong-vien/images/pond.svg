@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 143">
+  <defs>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#94c4bd"/><stop offset="1" stop-color="#69aaa8"/></linearGradient>
+  </defs>
+  <path d="M31 39C64 15 139 1 201 12c52 10 84 30 90 63 8 43-69 66-146 60C70 134 16 122 5 93-4 69 5 56 31 39Z" fill="#82a88a" stroke="#688d75" stroke-width="2"/>
+  <path d="M35 44q51-33 109-30c59-2 130 20 139 56 12 42-64 60-139 58C75 127 23 115 12 90Q-1 64 35 44Z" fill="url(#water)" stroke="#b2caa6" stroke-width="3"/>
+  <path d="M21 76q28-11 67-9m105-6q40 3 69 17m-228 17q34 13 96 13m68-10q31 0 53-9m-102 28q20 2 41-1M67 42q20-8 49-9" fill="none" stroke="#c5e1d1" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+  <path d="M52 77q10-7 24-2m133 3q20 3 31 8m-99 14q17 1 33-1" fill="none" stroke="#579e9c" stroke-width="2" stroke-linecap="round" opacity=".66"/>
+</svg>

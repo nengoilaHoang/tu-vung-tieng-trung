@@ -1,0 +1,41 @@
+{
+    "defaultLesson": "goc-hoc-tap",
+    "lessons": [
+        {
+            "slug": "goc-hoc-tap",
+            "title": "Góc học tập",
+            "titleHanzi": "学习角",
+            "titlePinyin": "xuéxí jiǎo",
+            "count": 20,
+            "preview": "laptop.svg",
+            "path": "datas/goc-hoc-tap"
+        },
+        {
+            "slug": "room",
+            "title": "Phòng trọ sinh viên",
+            "titleHanzi": "学生出租屋",
+            "titlePinyin": "xuéshēng chūzūwū",
+            "count": 17,
+            "preview": "desk.svg",
+            "path": "datas/room"
+        },
+        {
+            "slug": "quan-tra-sua",
+            "title": "Quán trà sữa",
+            "titleHanzi": "奶茶店",
+            "titlePinyin": "nǎichádiàn",
+            "count": 16,
+            "preview": "milk-tea.svg",
+            "path": "datas/quan-tra-sua"
+        },
+        {
+            "slug": "cong-vien",
+            "title": "Công viên",
+            "titleHanzi": "公园",
+            "titlePinyin": "gōngyuán",
+            "count": 15,
+            "preview": "bench.svg",
+            "path": "datas/cong-vien"
+        }
+    ]
+}

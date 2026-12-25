@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 146">
+  <defs>
+    <rect id="key" width="17" height="13" rx="2.5"/>
+    <linearGradient id="case" x2="0" y2="1"><stop stop-color="#aac2b2"/><stop offset="1" stop-color="#87aa9b"/></linearGradient>
+  </defs>
+  <rect x="10" y="10" width="105" height="134" rx="11" fill="#645d52" opacity=".2"/>
+  <rect x="7" y="5" width="103" height="135" rx="11" fill="url(#case)" stroke="#658478" stroke-width="2"/>
+  <rect x="17" y="15" width="83" height="27" rx="5" fill="#657d73" stroke="#567168" stroke-width="1.5"/>
+  <rect x="21" y="19" width="75" height="19" rx="3" fill="#c7d7a9"/>
+  <path d="m65 25 3-2v12m8-12h9v6h-9v6h9" fill="none" stroke="#5d7762" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#e8ead2" stroke="#789589" stroke-width="1.1">
+    <use href="#key" x="16" y="52"/><use href="#key" x="38" y="52"/><use href="#key" x="60" y="52"/>
+    <use href="#key" x="16" y="71"/><use href="#key" x="38" y="71"/><use href="#key" x="60" y="71"/>
+    <use href="#key" x="16" y="90"/><use href="#key" x="38" y="90"/><use href="#key" x="60" y="90"/>
+    <use href="#key" x="16" y="109"/><use href="#key" x="38" y="109"/><use href="#key" x="60" y="109"/>
+  </g>
+  <g stroke="#799488" stroke-width="1.1">
+    <use href="#key" x="82" y="52" fill="#e1ad9d"/><use href="#key" x="82" y="71" fill="#bbd1bc"/>
+    <rect x="82" y="90" width="17" height="32" rx="2.5" fill="#d6bd91"/>
+  </g>
+  <path d="M22 59h5m17 0h5m17 0h5m17 0h5M22 78h5m17 0h5m17 0h5m17 0h5M22 97h5m17 0h5m17 0h5M22 116h5m17 0h5m17 0h5m17-10h5m-5 4h5" stroke="#789488" stroke-width="1.35" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 222">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0"><stop stop-color="#fff2d7"/><stop offset=".49" stop-color="#f0ddbb"/><stop offset=".52" stop-color="#f2e3c4"/><stop offset="1" stop-color="#fff3d8"/></linearGradient>
+  </defs>
+  <path d="M20 16h283q15 0 15 14v169q0 14-14 14H185l-24 6-24-6H20q-14 0-14-14V30q0-14 14-14Z" fill="#5b745f" opacity=".18"/>
+  <path d="M19 12h115q16 0 27 9 11-9 27-9h115q13 0 13 13v170q0 14-13 14H185q-12 0-24 7-12-7-24-7H19Q6 209 6 195V25q0-13 13-13Z" fill="#8f9b82" stroke="#657e70" stroke-width="2.4"/>
+  <path d="M20 17h115q15 0 26 9 11-9 26-9h114q9 0 9 9v163q0 13-10 13H185q-12 0-24 7-12-7-24-7H21q-10 0-10-13V26q0-9 9-9Z" fill="#e6d2a8" stroke="#b19c7a" stroke-width="1.45"/>
+  <path d="M22 16h112q17 0 27 10 11-10 27-10h113q7 0 7 7v158q0 14-10 14H186q-12 0-25 8-12-8-25-8H23q-10 0-10-14V23q0-7 9-7Z" fill="url(#paper)" stroke="#b5a17d" stroke-width="1.45"/>
+  <path d="M161 28v171" stroke="#bcab8c" stroke-width="1.6"/>
+  <path d="M30 47h106m49 0h102M30 63h106m49 0h102M30 79h106m49 0h102M30 95h106m49 0h102m-257 16h106m49 0h102m-257 16h106m49 0h102m-257 16h106m49 0h102m-257 16h106m49 0h102m-257 16h106m49 0h102" fill="none" stroke="#c5b896" stroke-width="1.15" opacity=".75"/>
+  <path d="M38 41v142m155-142v142" stroke="#d7a89a" stroke-width="1.2" opacity=".72"/>
+  <path d="M45 53q8-5 18 0t20-1m-38 16q9-5 16 0m7 0q9-5 17-1t28-1m-68 17q8-4 14-1t18-1m108 3h-4m19-16q8-4 17 0t26-2" fill="none" stroke="#7d9a91" stroke-width="1.65" stroke-linecap="round" opacity=".85"/>
+</svg>

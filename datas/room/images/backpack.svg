@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 105">
+  <defs>
+    <linearGradient id="fabric" x2="0" y2="1"><stop stop-color="#7c9da8"/><stop offset="1" stop-color="#5f818f"/></linearGradient>
+  </defs>
+  <path d="M16 90h54l11 10H6z" fill="#5c634b" opacity=".21"/>
+  <path d="M56 24q17 0 20 19l3 36q1 12-10 12H56" fill="none" stroke="#526974" stroke-width="5.5"/>
+  <path d="M30 21v-9q0-7 7-7h10q7 0 7 7v10" fill="none" stroke="#546c77" stroke-width="5"/>
+  <path d="M18 26q7-10 22-10 17 0 24 12l6 14 1 45q0 10-11 11H18Q7 97 7 87l2-44q1-10 9-17z" fill="url(#fabric)" stroke="#405f6b" stroke-width="1.9"/>
+  <path d="M16 40q6-19 24-19 18 0 23 17" fill="none" stroke="#b2c6c2" stroke-width="1.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+  <path d="M20 58h36q6 0 6 6v19q0 6-6 6H19q-6 0-6-6V65q0-7 7-7z" fill="#8aa7aa" stroke="#456775" stroke-width="1.7"/>
+  <path d="M16 68h43m-10 2h6" stroke="#d3d5bb" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="31" y="38" width="14" height="9" rx="2" fill="#d4b687" stroke="#957b59" stroke-width="1"/>
+  <path d="M15 91h43" stroke="#adc0b8" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
