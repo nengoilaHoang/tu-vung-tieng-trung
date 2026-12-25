@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 104">
+  <defs>
+    <linearGradient id="basin-outer" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".65" stop-color="#eef5f7"/>
+      <stop offset="1" stop-color="#d4e4e9"/>
+    </linearGradient>
+    <linearGradient id="basin-inner" x2="0" y2="1">
+      <stop stop-color="#cde2ea"/>
+      <stop offset="1" stop-color="#eef7fa"/>
+    </linearGradient>
+    <linearGradient id="faucet-chrome" x2="1" y2="0">
+      <stop stop-color="#b4c5ce"/>
+      <stop offset=".45" stop-color="#f2f7f9"/>
+      <stop offset="1" stop-color="#8b9fa9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow on marble vanity counter -->
+  <ellipse cx="84" cy="94" rx="68" ry="6" fill="#7d959d" opacity=".2"/>
+
+  <!-- Tall chrome gooseneck faucet -->
+  <path d="M84 44V20q0-12 10-12t10 12v6" fill="none" stroke="#627883" stroke-width="9" stroke-linecap="round"/>
+  <path d="M84 44V20q0-12 10-12t10 12v6" fill="none" stroke="url(#faucet-chrome)" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M83 41V20q0-9 8-10" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+  <!-- Faucet base escutcheon & mixer lever -->
+  <rect x="75" y="38" width="18" height="8" rx="3" fill="#dce7ec" stroke="#627883" stroke-width="1.6"/>
+  <path d="M90 36l17-4" stroke="#627883" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M90 36l17-4" stroke="#eef5f8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Cute tiny water drop below spout -->
+  <path d="M104 33c-2.5 3.8-3.8 6-3.8 7.8a3.8 3.8 0 0 0 7.6 0c0-1.8-1.3-4-3.8-7.8z" fill="#7ccce8" stroke="#4f9ebd" stroke-width="1.1"/>
+
+  <!-- Outer glossy ceramic vessel basin -->
+  <path d="M14 55h140l-8 25q-5 16-24 16H46q-19 0-24-16z" fill="url(#basin-outer)" stroke="#6c8490" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Curved sheen on ceramic bowl -->
+  <path d="M30 69l4 12q3 8 15 8h64" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity=".85"/>
+
+  <!-- Top rim oval & inner basin recess -->
+  <ellipse cx="84" cy="54" rx="72" ry="13" fill="#ffffff" stroke="#6c8490" stroke-width="2.2"/>
+  <ellipse cx="84" cy="54.5" rx="60" ry="8.5" fill="url(#basin-inner)" stroke="#9ab5c1" stroke-width="1.4"/>
+  <!-- Brushed chrome drain cover -->
+  <ellipse cx="84" cy="57.5" rx="8" ry="2.8" fill="#a2b7c1" stroke="#627883" stroke-width="1.2"/>
+</svg>

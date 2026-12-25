@@ -4,11 +4,44 @@ const STORAGE_KEY = "gocTiengTrung.progress.v1";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const QUIZ_VISIBLE_PAIRS = 5;
 
+const TOPIC_PIGMENTS = {
+    "goc-hoc-tap": "#1E4E68",
+    "room": "#8C5332",
+    "quan-tra-sua": "#B86D29",
+    "cong-vien": "#1F6E58",
+    "nha-bep": "#C73E2B",
+    "sieu-thi": "#2B6B7A",
+    "phong-tam": "#3D5A80",
+    "duong-pho": "#9E4738",
+    "phong-khach": "#7A4E6D",
+};
+
+const FALLBACK_PIGMENTS = [
+    "#1E4E68",
+    "#C73E2B",
+    "#1F6E58",
+    "#B86D29",
+    "#8C5332",
+    "#2B6B7A",
+    "#3D5A80",
+    "#9E4738",
+    "#7A4E6D",
+];
+
+const HANZI_NUMERALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
+
 const dom = {
     overallProgressPill: document.querySelector("#overall-progress-pill"),
+    overallProgressText: document.querySelector("#overall-progress-text"),
     lessonMenuSection: document.querySelector("#lesson-menu-section"),
     lessonMenu: document.querySelector("#lesson-menu"),
     lessonMenuSummary: document.querySelector("#lesson-menu-summary"),
+    ribbonPrevBtn: document.querySelector("#ribbon-prev-btn"),
+    ribbonNextBtn: document.querySelector("#ribbon-next-btn"),
+    openHandbookBtn: document.querySelector("#open-handbook-btn"),
+    openHandbookLabel: document.querySelector("#open-handbook-label"),
+    handbookCountBadge: document.querySelector("#handbook-count-badge"),
+    topicIndexSeal: document.querySelector("#topic-index-seal"),
     modeEyebrow: document.querySelector("#mode-eyebrow"),
     roomTitle: document.querySelector("#room-title"),
     roomTitleReading: document.querySelector("#room-title-reading"),
@@ -33,6 +66,7 @@ const dom = {
     toggleWordlistLabel: document.querySelector("#toggle-wordlist-label"),
     vocabDrawer: document.querySelector("#vocab-drawer"),
     vocabGrid: document.querySelector("#vocab-grid"),
+    wordCardWatermark: document.querySelector("#word-card-watermark"),
     prevWordBtn: document.querySelector("#prev-word-btn"),
     nextWordBtn: document.querySelector("#next-word-btn"),
     wordIndexPill: document.querySelector("#word-index-pill"),
@@ -64,6 +98,8 @@ const dom = {
     quizProgressText: document.querySelector("#quiz-progress-text"),
     quizQueueText: document.querySelector("#quiz-queue-text"),
     quizProgress: document.querySelector("#quiz-progress"),
+    quizStreakPill: document.querySelector("#quiz-streak-pill"),
+    quizStreak: document.querySelector("#quiz-streak"),
     quizAccuracy: document.querySelector("#quiz-accuracy"),
     quizMistakes: document.querySelector("#quiz-mistakes"),
     quizTimer: document.querySelector("#quiz-timer"),
@@ -73,10 +109,15 @@ const dom = {
     quizColLeft: document.querySelector("#quiz-col-left"),
     quizColRight: document.querySelector("#quiz-col-right"),
     quizSummary: document.querySelector("#quiz-summary"),
+    summarySeal: document.querySelector("#summary-seal"),
+    summarySealHanzi: document.querySelector("#summary-seal-hanzi"),
+    summaryRankLabel: document.querySelector("#summary-rank-label"),
     summaryTitle: document.querySelector("#summary-title"),
     summarySubtitle: document.querySelector("#summary-subtitle"),
     summaryAccuracy: document.querySelector("#summary-accuracy"),
     summaryAccuracyDetail: document.querySelector("#summary-accuracy-detail"),
+    summaryStreak: document.querySelector("#summary-streak"),
+    summaryStreakDetail: document.querySelector("#summary-streak-detail"),
     summaryTime: document.querySelector("#summary-time"),
     summaryTimeDetail: document.querySelector("#summary-time-detail"),
     summaryBest: document.querySelector("#summary-best"),
@@ -89,6 +130,16 @@ const dom = {
     summaryBackLearnBtn: document.querySelector("#summary-back-learn-btn"),
     summaryNextLessonBtn: document.querySelector("#summary-next-lesson-btn"),
     summaryNextLessonLabel: document.querySelector("#summary-next-lesson-label"),
+
+    // Topic Handbook Modal
+    topicsModal: document.querySelector("#topics-modal"),
+    handbookBackdrop: document.querySelector("#handbook-backdrop"),
+    closeHandbookBtn: document.querySelector("#close-handbook-btn"),
+    handbookModalTitle: document.querySelector("#handbook-modal-title"),
+    handbookOverviewStats: document.querySelector("#handbook-overview-stats"),
+    handbookTestedStats: document.querySelector("#handbook-tested-stats"),
+    handbookTotalProgress: document.querySelector("#handbook-total-progress"),
+    handbookGrid: document.querySelector("#handbook-grid"),
 };
 
 const appState = {
@@ -102,6 +153,8 @@ const appState = {
     sceneButtons: [],
     vocabChips: [],
     wordlistOpen: false,
+    modalOpen: false,
+    modalReturnFocusEl: null,
     store: loadStore(),
 };
 
@@ -117,6 +170,8 @@ const quizState = {
     selectedRightUid: null,
     matchedCount: 0,
     wrongAttempts: 0,
+    streak: 0,
+    bestStreak: 0,
     mistakesById: new Map(),
     startedAt: null,
     accumulatedMs: 0,
@@ -147,7 +202,6 @@ function loadStore() {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultStore();
         const parsed = JSON.parse(raw);
-        const base = defaultStore();
         return {
             lastLesson: typeof parsed.lastLesson === "string" ? parsed.lastLesson : null,
             lessons: parsed.lessons && typeof parsed.lessons === "object" ? parsed.lessons : {},
@@ -242,6 +296,14 @@ function speakChinese(text, triggerEl = null) {
 }
 
 /* ---------- Helpers ---------- */
+
+function getTopicColor(slug, index = 0) {
+    return TOPIC_PIGMENTS[slug] || FALLBACK_PIGMENTS[index % FALLBACK_PIGMENTS.length];
+}
+
+function getHanziNumeral(index) {
+    return HANZI_NUMERALS[index] || String(index + 1);
+}
 
 function imagePath(fileName, base = appState.currentImageBase) {
     return `${base}/${fileName}`;
@@ -374,25 +436,59 @@ function syncUrl(slug, mode, replace = false) {
     }
 }
 
-/* ---------- Catalog & Lesson Menu ---------- */
+/* ---------- Catalog, Smart Topic Ribbon & Handbook Modal ---------- */
 
-function updateOverallProgress() {
-    if (!appState.catalog?.lessons?.length) {
-        dom.overallProgressPill.textContent = "Danh từ tiếng Trung";
-        return;
-    }
-
+function computeOverallStats() {
+    const lessons = appState.catalog?.lessons || [];
     let totalWords = 0;
     let totalVisited = 0;
-    for (const meta of appState.catalog.lessons) {
+    let testedLessons = 0;
+
+    for (const meta of lessons) {
         const count = Number(meta.count) || 0;
         totalWords += count;
         const progress = getLessonProgress(meta.slug);
         totalVisited += Math.min(count, progress.visited.length);
+        if (typeof progress.quizBestAccuracy === "number") {
+            testedLessons += 1;
+        }
     }
 
-    dom.overallProgressPill.textContent = `Đã xem ${totalVisited} / ${totalWords} từ`;
-    dom.lessonMenuSummary.textContent = `${appState.catalog.lessons.length} chủ đề · ${totalWords} từ vựng`;
+    return {
+        lessonCount: lessons.length,
+        totalWords,
+        totalVisited,
+        testedLessons,
+    };
+}
+
+function updateOverallProgress() {
+    const lessons = appState.catalog?.lessons;
+    if (!lessons?.length) {
+        dom.overallProgressText.textContent = "Danh từ tiếng Trung";
+        dom.lessonMenuSummary.textContent = "";
+        return;
+    }
+
+    const stats = computeOverallStats();
+    dom.overallProgressText.textContent = `Đã xem ${stats.totalVisited} / ${stats.totalWords} từ`;
+    dom.lessonMenuSummary.textContent = `${stats.lessonCount} chủ đề · ${stats.totalWords} từ`;
+    dom.handbookCountBadge.textContent = String(stats.lessonCount);
+    dom.openHandbookLabel.textContent = `Tất cả ${stats.lessonCount} chủ đề`;
+    dom.handbookModalTitle.textContent = `Tất cả ${stats.lessonCount} chủ đề`;
+
+    dom.handbookOverviewStats.textContent = `Đã khám phá ${stats.totalVisited} / ${stats.totalWords} từ vựng`;
+    dom.handbookTestedStats.textContent = `Đã hoàn thành test ${stats.testedLessons} / ${stats.lessonCount} chủ đề`;
+    dom.handbookTotalProgress.max = Math.max(1, stats.totalWords);
+    dom.handbookTotalProgress.value = stats.totalVisited;
+}
+
+function updateRibbonArrowStates() {
+    const el = dom.lessonMenu;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    dom.ribbonPrevBtn.disabled = el.scrollLeft <= 2;
+    dom.ribbonNextBtn.disabled = el.scrollLeft >= maxScroll - 2;
 }
 
 function renderLessonMenu() {
@@ -403,17 +499,24 @@ function renderLessonMenu() {
     }
 
     const fragment = document.createDocumentFragment();
-    for (const meta of lessons) {
+    lessons.forEach((meta, idx) => {
         const progress = getLessonProgress(meta.slug);
         const total = Number(meta.count) || 0;
         const visitedCount = Math.min(total, progress.visited.length);
         const ratio = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
         const isCurrent = meta.slug === appState.currentSlug;
+        const pigment = getTopicColor(meta.slug, idx);
+
+        if (isCurrent) {
+            document.documentElement.style.setProperty("--topic-accent", pigment);
+            dom.topicIndexSeal.textContent = getHanziNumeral(idx);
+        }
 
         const button = document.createElement("button");
         button.type = "button";
         button.className = "lesson-tab";
         button.dataset.slug = meta.slug;
+        button.style.setProperty("--topic-color", pigment);
         if (isCurrent) {
             button.setAttribute("aria-current", "page");
         }
@@ -441,7 +544,7 @@ function renderLessonMenu() {
             const badge = document.createElement("span");
             badge.className = "lesson-tab-quiz-badge";
             badge.title = `Kết quả test tốt nhất: ${progress.quizBestAccuracy}%`;
-            badge.textContent = `✓ ${progress.quizBestAccuracy}%`;
+            badge.textContent = `✓${progress.quizBestAccuracy}%`;
             titleRow.append(badge);
         }
 
@@ -451,18 +554,10 @@ function renderLessonMenu() {
         hanzi.className = "lesson-tab-hanzi";
         hanzi.lang = "zh-CN";
         hanzi.textContent = meta.titleHanzi || "";
-        const pinyin = document.createElement("span");
-        pinyin.lang = "zh-Latn-pinyin";
-        pinyin.textContent = meta.titlePinyin || "";
-        reading.append(hanzi, pinyin);
-
-        const metaRow = document.createElement("span");
-        metaRow.className = "lesson-tab-meta";
-        const countLabel = document.createElement("span");
-        countLabel.textContent = `${total} từ`;
-        const progressLabel = document.createElement("span");
-        progressLabel.textContent = visitedCount > 0 ? `Đã xem ${visitedCount}/${total}` : "Chưa học";
-        metaRow.append(countLabel, progressLabel);
+        const progressMini = document.createElement("span");
+        progressMini.className = "lesson-tab-progress-mini";
+        progressMini.textContent = `${visitedCount}/${total}`;
+        reading.append(hanzi, progressMini);
 
         const bar = document.createElement("span");
         bar.className = "lesson-tab-bar";
@@ -472,8 +567,8 @@ function renderLessonMenu() {
         fill.style.width = `${ratio}%`;
         bar.append(fill);
 
-        body.append(titleRow, reading, metaRow, bar);
-        button.append(thumb, body);
+        body.append(titleRow, reading);
+        button.append(thumb, body, bar);
 
         button.addEventListener("click", () => {
             if (meta.slug !== appState.currentSlug) {
@@ -482,11 +577,152 @@ function renderLessonMenu() {
         });
 
         fragment.append(button);
-    }
+    });
 
     dom.lessonMenu.replaceChildren(fragment);
     dom.lessonMenuSection.hidden = false;
     updateOverallProgress();
+    renderHandbookGrid();
+    requestAnimationFrame(updateRibbonArrowStates);
+}
+
+function renderHandbookGrid() {
+    const lessons = appState.catalog?.lessons;
+    if (!Array.isArray(lessons) || !lessons.length) return;
+
+    const fragment = document.createDocumentFragment();
+    lessons.forEach((meta, idx) => {
+        const progress = getLessonProgress(meta.slug);
+        const total = Number(meta.count) || 0;
+        const visitedCount = Math.min(total, progress.visited.length);
+        const ratio = total > 0 ? Math.round((visitedCount / total) * 100) : 0;
+        const isCurrent = meta.slug === appState.currentSlug;
+        const pigment = getTopicColor(meta.slug, idx);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "handbook-card";
+        card.dataset.slug = meta.slug;
+        card.style.setProperty("--topic-color", pigment);
+        if (isCurrent) {
+            card.setAttribute("aria-current", "page");
+        }
+
+        const top = document.createElement("div");
+        top.className = "handbook-card-top";
+
+        const thumb = document.createElement("span");
+        thumb.className = "handbook-card-thumb";
+        thumb.setAttribute("aria-hidden", "true");
+        const img = document.createElement("img");
+        img.src = `${meta.path}/images/${meta.preview}`;
+        img.alt = "";
+        img.loading = "lazy";
+        thumb.append(img);
+
+        const titles = document.createElement("div");
+        titles.className = "handbook-card-titles";
+
+        const headRow = document.createElement("div");
+        headRow.className = "handbook-card-head-row";
+        const title = document.createElement("span");
+        title.className = "handbook-card-title";
+        title.textContent = meta.title;
+        const num = document.createElement("span");
+        num.className = "handbook-card-num";
+        num.lang = "zh-CN";
+        num.textContent = getHanziNumeral(idx);
+        headRow.append(title, num);
+
+        const reading = document.createElement("div");
+        reading.className = "handbook-card-reading";
+        const hz = document.createElement("span");
+        hz.className = "handbook-card-hanzi";
+        hz.lang = "zh-CN";
+        hz.textContent = meta.titleHanzi || "";
+        const py = document.createElement("span");
+        py.className = "handbook-card-pinyin";
+        py.lang = "zh-Latn-pinyin";
+        py.textContent = meta.titlePinyin || "";
+        reading.append(hz, py);
+
+        titles.append(headRow, reading);
+        top.append(thumb, titles);
+
+        const foot = document.createElement("div");
+        foot.className = "handbook-card-foot";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "handbook-card-meta";
+        const wordsStat = document.createElement("span");
+        wordsStat.textContent =
+            visitedCount > 0
+                ? `Đã xem ${visitedCount} / ${total} từ`
+                : `${total} từ · Chưa học`;
+
+        const badges = document.createElement("span");
+        badges.className = "handbook-card-badges";
+        if (typeof progress.quizBestAccuracy === "number") {
+            const score = document.createElement("span");
+            score.className = "handbook-badge-score";
+            score.textContent = `✓ ${progress.quizBestAccuracy}%`;
+            badges.append(score);
+        }
+        if (isCurrent) {
+            const cur = document.createElement("span");
+            cur.className = "handbook-badge-active";
+            cur.textContent = "Đang mở";
+            badges.append(cur);
+        }
+
+        metaRow.append(wordsStat, badges);
+
+        const bar = document.createElement("span");
+        bar.className = "handbook-card-bar";
+        bar.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "handbook-card-bar-fill";
+        fill.style.width = `${ratio}%`;
+        bar.append(fill);
+
+        foot.append(metaRow, bar);
+        card.append(top, foot);
+
+        card.addEventListener("click", () => {
+            closeHandbookModal({ restoreFocus: false });
+            if (meta.slug !== appState.currentSlug) {
+                selectLesson(meta.slug, appState.currentMode, { updateUrl: true });
+            }
+        });
+
+        fragment.append(card);
+    });
+
+    dom.handbookGrid.replaceChildren(fragment);
+}
+
+function openHandbookModal(triggerEl = null) {
+    if (!appState.catalog?.lessons?.length) return;
+    appState.modalReturnFocusEl = triggerEl || document.activeElement;
+    appState.modalOpen = true;
+    updateOverallProgress();
+    renderHandbookGrid();
+    dom.topicsModal.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => {
+        dom.closeHandbookBtn.focus();
+    });
+}
+
+function closeHandbookModal({ restoreFocus = true } = {}) {
+    if (!appState.modalOpen) return;
+    appState.modalOpen = false;
+    dom.topicsModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (restoreFocus && appState.modalReturnFocusEl instanceof HTMLElement) {
+        appState.modalReturnFocusEl.focus();
+    }
+    appState.modalReturnFocusEl = null;
 }
 
 function updateActiveLessonTabProgress() {
@@ -510,7 +746,7 @@ function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
     if (isQuiz) {
         dom.modeEyebrow.textContent = "Kiểm tra ghép cặp từ";
         dom.introText.textContent =
-            "Ghép đúng 5 cặp từ đang hiển thị (Nghĩa tiếng Việt ↔ Chữ Hán & Pinyin). Ghép đúng sẽ nạp thêm từ mới cho tới hết bài.";
+            "Ghép đúng 5 cặp Nghĩa tiếng Việt ↔ Chữ Hán để nạp thêm từ mới cho tới hết bài.";
         if (resetQuiz || !quizState.pool.length) {
             startQuiz(appState.currentRoom.items, false);
         } else if (!quizState.finished && quizState.accumulatedMs > 0) {
@@ -693,6 +929,11 @@ function selectLearnItem(index, { markVisited = true, scrollToObject = false, pu
     dom.wordPinyin.textContent = phrase.pinyin;
     dom.wordMeaning.textContent = phrase.meaning;
 
+    if (dom.wordCardWatermark) {
+        const firstChar = Array.from(item.hanzi || "")[0] || "词";
+        dom.wordCardWatermark.textContent = firstChar;
+    }
+
     if (hasQuantifier(item)) {
         dom.wordBaseHanzi.textContent = item.hanzi;
         dom.wordBasePinyin.textContent = item.pinyin;
@@ -835,6 +1076,8 @@ function startQuiz(items, isReviewSubset = false) {
     quizState.selectedRightUid = null;
     quizState.matchedCount = 0;
     quizState.wrongAttempts = 0;
+    quizState.streak = 0;
+    quizState.bestStreak = 0;
     quizState.mistakesById = new Map();
     quizState.startedAt = null;
     quizState.accumulatedMs = 0;
@@ -884,7 +1127,7 @@ function setQuizFeedback(tone, textOrNodes) {
     }
 }
 
-function updateQuizStats() {
+function updateQuizStats({ popStreak = false } = {}) {
     const total = quizState.pool.length;
     const matched = quizState.matchedCount;
     const attempts = matched + quizState.wrongAttempts;
@@ -899,6 +1142,14 @@ function updateQuizStats() {
             : matched < total
                 ? "Đợt từ cuối cùng"
                 : "Hoàn thành!";
+
+    dom.quizStreak.textContent = quizState.streak >= 2 ? `${quizState.streak}×` : String(quizState.streak);
+    dom.quizStreakPill.classList.toggle("is-hot", quizState.streak >= 2);
+    if (popStreak && quizState.streak >= 2) {
+        dom.quizStreakPill.classList.remove("is-pop");
+        void dom.quizStreakPill.offsetWidth;
+        dom.quizStreakPill.classList.add("is-pop");
+    }
 
     dom.quizAccuracy.textContent = `${accuracy}%`;
     dom.quizMistakes.textContent = String(quizState.wrongAttempts);
@@ -1116,22 +1367,27 @@ function handleQuizCardClick(side, uid) {
 function handleCorrectPair(leftSlot, rightSlot) {
     const display = getQuizDisplay(leftSlot.item);
     quizState.matchedCount += 1;
+    quizState.streak += 1;
+    if (quizState.streak > quizState.bestStreak) {
+        quizState.bestStreak = quizState.streak;
+    }
     leftSlot.state = "matched";
     rightSlot.state = "matched";
 
+    const comboTag = quizState.streak >= 3 ? ` · Chuỗi ${quizState.streak}×!` : "";
     const okPrefix = document.createTextNode("✓ Chính xác! ");
     const hzSpan = document.createElement("span");
     hzSpan.className = "quiz-feedback-hanzi";
     hzSpan.lang = "zh-CN";
     hzSpan.textContent = display.fullHanzi;
-    const rest = document.createTextNode(` (${display.pinyin}) — ${display.meaning}`);
+    const rest = document.createTextNode(` (${display.pinyin}) — ${display.meaning}${comboTag}`);
     setQuizFeedback("ok", [okPrefix, hzSpan, rest]);
 
     if (speechSupported && appState.store.prefs.autoSpeak) {
         speakChinese(display.fullHanzi);
     }
 
-    updateQuizStats();
+    updateQuizStats({ popStreak: true });
     renderQuizBoard();
 
     const leftUid = leftSlot.uid;
@@ -1148,6 +1404,7 @@ function handleCorrectPair(leftSlot, rightSlot) {
 
 function handleWrongPair(leftSlot, rightSlot) {
     quizState.wrongAttempts += 1;
+    quizState.streak = 0;
     leftSlot.state = "wrong";
     rightSlot.state = "wrong";
 
@@ -1201,7 +1458,7 @@ function resolveClearedSlots() {
         return;
     }
 
-    // Batch refill in pairs of 2 (Duolingo-style cross-refill) to prevent visual-position guessing!
+    // Batch refill in pairs of 2 (cross-refill) to prevent visual-position guessing.
     if (pairCount >= 2) {
         const [l1, l2] = clearedLeftIndices;
         const [r1, r2] = clearedRightIndices;
@@ -1211,7 +1468,7 @@ function resolveClearedSlots() {
             const leftAssigned = shuffle(pair);
             let rightAssigned = shuffle(pair);
 
-            // Prevent trivial identical row mirror when both cleared slots happen to align on same rows.
+            // Prevent trivial identical row mirror when both cleared slots align on same rows.
             if (l1 === r1 && l2 === r2 && leftAssigned[0].id === rightAssigned[0].id && Math.random() < 0.75) {
                 rightAssigned = [rightAssigned[1], rightAssigned[0]];
             }
@@ -1307,17 +1564,16 @@ function finishQuiz() {
         updateActiveLessonTabProgress();
     }
 
-    quizState.lastResult = { total, accuracy, isNewRecord };
+    quizState.lastResult = { total, accuracy, bestStreak: quizState.bestStreak, isNewRecord };
     renderSummaryView();
 }
 
 function renderSummaryView() {
     const result = quizState.lastResult;
     if (!result) return;
-    const { total, accuracy, isNewRecord } = result;
+    const { total, accuracy, bestStreak, isNewRecord } = result;
     const progressRecord = getLessonProgress(appState.currentSlug);
 
-    // Render summary
     dom.quizBoard.hidden = true;
     dom.quizSummary.hidden = false;
 
@@ -1326,16 +1582,36 @@ function renderSummaryView() {
         ? "Đã ôn xong các từ hay nhầm!"
         : `Hoàn thành chủ đề ${room.title}!`;
 
+    // Cinnabar Stamp Evaluation
+    dom.summarySeal.classList.remove("tier-perfect", "tier-good", "tier-keep-going");
+    dom.summaryRankLabel.classList.remove("tier-perfect", "tier-good", "tier-keep-going");
     if (accuracy === 100) {
+        dom.summarySeal.classList.add("tier-perfect");
+        dom.summaryRankLabel.classList.add("tier-perfect");
+        dom.summarySealHanzi.textContent = "精通";
+        dom.summaryRankLabel.textContent = "Xuất sắc";
         dom.summarySubtitle.textContent = "Xuất sắc! Bạn đã ghép chính xác toàn bộ từ vựng ngay trong lần đầu tiên.";
     } else if (accuracy >= 85) {
+        dom.summarySeal.classList.add("tier-good");
+        dom.summaryRankLabel.classList.add("tier-good");
+        dom.summarySealHanzi.textContent = "熟稔";
+        dom.summaryRankLabel.textContent = "Thông thạo";
         dom.summarySubtitle.textContent = "Rất tốt! Chỉ cần ôn nhẹ vài từ bị nhầm bên dưới là bạn sẽ nhớ rất vững.";
     } else {
+        dom.summarySeal.classList.add("tier-keep-going");
+        dom.summaryRankLabel.classList.add("tier-keep-going");
+        dom.summarySealHanzi.textContent = "精进";
+        dom.summaryRankLabel.textContent = "Cố lên";
         dom.summarySubtitle.textContent = "Khởi đầu vững vàng! Hãy nghe lại các từ hay nhầm rồi bấm Ôn lại để khắc sâu trí nhớ nhé.";
     }
 
     dom.summaryAccuracy.textContent = `${accuracy}%`;
     dom.summaryAccuracyDetail.textContent = `${total} cặp đúng · ${quizState.wrongAttempts} lần nhầm`;
+    dom.summaryStreak.textContent = `${bestStreak}×`;
+    dom.summaryStreakDetail.textContent =
+        bestStreak >= total && quizState.wrongAttempts === 0 && total > 0
+            ? "Chuỗi liền mạch trọn bài!"
+            : "Cặp đúng liên tiếp cao nhất";
     dom.summaryTime.textContent = formatDuration(quizState.elapsedMs);
     dom.summaryTimeDetail.textContent = total > 0
         ? `~${Math.max(1, Math.round(quizState.elapsedMs / 1000 / total))} giây / cặp`
@@ -1423,7 +1699,6 @@ function renderSummaryView() {
         dom.summaryReviewMissedBtn.querySelector("span").textContent = `Ôn lại ${missedEntries.length} từ hay nhầm`;
         dom.summaryReviewMissedBtn.onclick = () => {
             const reviewItems = missedEntries.map((e) => e.item);
-            // Guarantee at least 2 distinct items for matching.
             if (reviewItems.length < 2) {
                 const extras = shuffle(room.items.filter((it) => !reviewItems.includes(it)));
                 reviewItems.push(...extras.slice(0, Math.min(2, extras.length)));
@@ -1489,9 +1764,10 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
             syncUrl(meta.slug, appState.currentMode, replaceUrl);
         }
 
-        // Scroll active lesson tab cleanly into view on narrow screens.
+        // Smoothly bring active ribbon pill into view.
         const activeTab = dom.lessonMenu.querySelector(`.lesson-tab[data-slug="${meta.slug}"]`);
-        activeTab?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        activeTab?.scrollIntoView?.({ block: "nearest", inline: "center", behavior: "smooth" });
+        requestAnimationFrame(updateRibbonArrowStates);
     } catch {
         dom.status.textContent = `Chưa tải được chủ đề "${meta.title}". Hãy kiểm tra tệp ${meta.path}/data.json rồi tải lại trang.`;
         dom.status.hidden = false;
@@ -1545,6 +1821,31 @@ async function initApp() {
 
 /* ---------- Event Wiring ---------- */
 
+// Topic Ribbon scrolling & Handbook modal
+dom.ribbonPrevBtn.addEventListener("click", () => {
+    dom.lessonMenu.scrollBy({ left: -280, behavior: "smooth" });
+});
+
+dom.ribbonNextBtn.addEventListener("click", () => {
+    dom.lessonMenu.scrollBy({ left: 280, behavior: "smooth" });
+});
+
+dom.lessonMenu.addEventListener("scroll", updateRibbonArrowStates, { passive: true });
+new ResizeObserver(updateRibbonArrowStates).observe(dom.lessonMenu);
+
+dom.openHandbookBtn.addEventListener("click", () => openHandbookModal(dom.openHandbookBtn));
+dom.overallProgressPill.addEventListener("click", () => openHandbookModal(dom.overallProgressPill));
+dom.closeHandbookBtn.addEventListener("click", () => closeHandbookModal());
+dom.handbookBackdrop.addEventListener("click", () => closeHandbookModal());
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && appState.modalOpen) {
+        event.preventDefault();
+        closeHandbookModal();
+    }
+});
+
+// Mode tabs
 dom.tabLearn.addEventListener("click", () => {
     if (appState.currentMode !== "learn") {
         setMode("learn", { updateUrl: true });
@@ -1561,6 +1862,7 @@ dom.startQuizCta.addEventListener("click", () => {
     setMode("quiz", { updateUrl: true, resetQuiz: true });
 });
 
+// Learn controls
 dom.prevWordBtn.addEventListener("click", () => {
     selectLearnItem(appState.selectedItemIndex - 1, { markVisited: true, scrollToObject: true });
 });

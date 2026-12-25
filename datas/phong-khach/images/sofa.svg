@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 186">
+  <defs>
+    <linearGradient id="sofa-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ca8a2"/>
+      <stop offset="1" stop-color="#5d8983"/>
+    </linearGradient>
+    <linearGradient id="sofa-seat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87b3ad"/>
+      <stop offset="1" stop-color="#66918b"/>
+    </linearGradient>
+    <linearGradient id="sofa-arm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#75a19b"/>
+      <stop offset="1" stop-color="#527b75"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <path d="M22 168h258l14 13H8z" fill="#705239" opacity=".16"/>
+
+  <!-- Four tapered wooden legs -->
+  <path d="M28 152h14l-5 29h-10zm232 0h14l1 29h-10z" fill="#a26d47" stroke="#6c462c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M48 152h10l-3 18h-8zm196 0h10l1 18h-8z" fill="#825638"/>
+
+  <!-- Sofa backrest cushions (3 plump sections) -->
+  <path d="M36 22q0-14 16-14h198q16 0 16 14v76H36z" fill="url(#sofa-back)" stroke="#3e615c" stroke-width="2.2"/>
+  <path d="M113 12v82M189 12v82" stroke="#486e69" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Soft fabric highlights & tufted buttons on backrest -->
+  <path d="M52 17h52M123 17h56M198 17h52" stroke="#a6cec8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <circle cx="75" cy="48" r="3" fill="#466b66"/>
+  <circle cx="151" cy="48" r="3" fill="#466b66"/>
+  <circle cx="227" cy="48" r="3" fill="#466b66"/>
+
+  <!-- Wooden base rail -->
+  <rect x="20" y="139" width="262" height="17" rx="5" fill="#bd875b" stroke="#6e482d" stroke-width="2"/>
+  <path d="M28 144h246" stroke="#e4b687" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Seat cushions (3 plush cushions) -->
+  <path d="M36 96q0-9 10-9h210q10 0 10 9l6 32q2 13-11 13H41q-13 0-11-13z" fill="url(#sofa-seat)" stroke="#3e615c" stroke-width="2.1"/>
+  <path d="M112 88l-2 52M190 88l2 52" stroke="#486e69" stroke-width="1.8"/>
+  <path d="M44 127h214" stroke="#a9d1cb" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Left & right rolled armrests -->
+  <path d="M10 74q0-16 16-16h12q10 0 10 12v71H16q-6 0-6-8z" fill="url(#sofa-arm)" stroke="#3e615c" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M254 70q0-12 10-12h12q16 0 16 16v59q0 8-6 8h-32z" fill="url(#sofa-arm)" stroke="#3e615c" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Armrest top highlights -->
+  <path d="M17 67q8-5 22-3M263 64q14-2 22 3" fill="none" stroke="#a5cdc7" stroke-width="1.9" stroke-linecap="round" opacity=".82"/>
+</svg>

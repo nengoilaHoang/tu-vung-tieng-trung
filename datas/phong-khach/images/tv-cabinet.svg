@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 108">
+  <defs>
+    <linearGradient id="cab-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5b887"/>
+      <stop offset="1" stop-color="#ce9a6a"/>
+    </linearGradient>
+    <linearGradient id="cab-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c38b5c"/>
+      <stop offset="1" stop-color="#a56e46"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <path d="M14 92h194l10 11H4z" fill="#705239" opacity=".16"/>
+
+  <!-- Splayed wooden legs -->
+  <path d="M21 80h13l-6 23h-10zm167 0h13l3 23h-10z" fill="#8f5f3d" stroke="#68432a" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M36 80h9l-3 15h-7zm141 0h9l1 15h-7z" fill="#784f33" opacity=".75"/>
+
+  <!-- Main console cabinet body -->
+  <rect x="8" y="16" width="206" height="67" rx="5" fill="url(#cab-body)" stroke="#6d472d" stroke-width="2.1"/>
+
+  <!-- Perspective top plank -->
+  <path d="M15 4h192l11 12v6H4v-6z" fill="url(#cab-top)" stroke="#6d472d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M9 17h204" stroke="#f5d4aa" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Left cupboard door -->
+  <rect x="16" y="25" width="58" height="50" rx="3" fill="#d5a373" stroke="#855a3b" stroke-width="1.5"/>
+  <path d="M22 30h46" stroke="#e9c297" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="65" cy="50" r="3" fill="#6b462d"/>
+
+  <!-- Center open media bay + drawer -->
+  <rect x="80" y="25" width="62" height="22" rx="2.5" fill="#5e402c" stroke="#7d5539" stroke-width="1.4"/>
+  <!-- Small set-top box inside open shelf -->
+  <rect x="89" y="34" width="44" height="9" rx="2" fill="#3a474f" stroke="#252f36" stroke-width="1.1"/>
+  <circle cx="126" cy="38.5" r="1.6" fill="#63d18d"/>
+  <rect x="80" y="51" width="62" height="24" rx="2.5" fill="#cf9c6c" stroke="#855a3b" stroke-width="1.5"/>
+  <path d="M103 63h16" stroke="#6b462d" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Right cupboard door -->
+  <rect x="148" y="25" width="58" height="50" rx="3" fill="#d5a373" stroke="#855a3b" stroke-width="1.5"/>
+  <path d="M154 30h46" stroke="#e9c297" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="157" cy="50" r="3" fill="#6b462d"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 74">
+  <defs>
+    <linearGradient id="cup" x2="1" y2="0">
+      <stop stop-color="#fbf9f2"/>
+      <stop offset=".6" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4dfd4"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="38" cy="68" rx="27" ry="4.8" fill="#7c6d73" opacity=".22"/>
+  <!-- Tapered yogurt pot -->
+  <path d="M13 21h50l-6 41q-1 6-8 6H27q-7 0-8-6Z" fill="url(#cup)" stroke="#8c7a82" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Berry pink decorative lower band & creamy wave -->
+  <path d="M15 35q11 5 23 0t23 0l-4 27q-1 5-7 5H26q-6 0-7-5Z" fill="#f2bcc6"/>
+  <path d="M16 44q11-5 22 0t22 0l-2 15q-1 5-7 5H25q-6 0-7-5Z" fill="#e08094"/>
+  <!-- Cute strawberry-yogurt medallion -->
+  <circle cx="38" cy="46" r="10.5" fill="#fffaf4" stroke="#c9687c" stroke-width="1.4"/>
+  <path d="M38 53q-5.5-2.5-5.5-7a5.5 5 0 0 1 11 0q0 4.5-5.5 7Z" fill="#e05c74"/>
+  <path d="M34 42l4-3 4 3-4-1Z" fill="#5da656" stroke="#3c7538" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="36.2" cy="46" r=".8" fill="#ffe4ea"/>
+  <circle cx="39.8" cy="46.5" r=".8" fill="#ffe4ea"/>
+  <circle cx="38" cy="49.5" r=".8" fill="#ffe4ea"/>
+  <!-- Flared foil lid with peel tab -->
+  <path d="M7 17q0-6 7-6h48q7 0 7 6v4q0 3-4 3H11q-4 0-4-3Z" fill="#e6899b" stroke="#a65265" stroke-width="1.9"/>
+  <path d="M62 12l8-4 2 5-8 4Z" fill="#f3b1be" stroke="#a65265" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M14 15h46" stroke="#fce0e6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M21 28l3 30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

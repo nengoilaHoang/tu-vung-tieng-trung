@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 288">
+  <ellipse cx="79" cy="281" rx="71" ry="5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Rooftop penthouse & antenna -->
+  <path d="M108 16V4m-5 4h10" stroke="#5b6d75" stroke-width="2" stroke-linecap="round"/>
+  <rect x="44" y="12" width="70" height="18" rx="3" fill="#c2b8a3" stroke="#5d6870" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="52" y="17" width="18" height="7" rx="1.5" fill="#829ba6"/>
+  <rect x="88" y="17" width="18" height="7" rx="1.5" fill="#829ba6"/>
+  <!-- Main building tower -->
+  <rect x="14" y="28" width="130" height="250" rx="5" fill="#e9dfc9" stroke="#5d6870" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Subtle right shaded wing -->
+  <path d="M122 29h21v248h-21Z" fill="#d9ceb6"/>
+  <!-- Roof cornice -->
+  <rect x="10" y="26" width="138" height="10" rx="3" fill="#708996" stroke="#4d616c" stroke-width="2"/>
+  <!-- Horizontal floor accent bands -->
+  <g fill="#d1c4aa">
+    <rect x="16" y="76" width="126" height="4"/>
+    <rect x="16" y="120" width="126" height="4"/>
+    <rect x="16" y="164" width="126" height="4"/>
+    <rect x="16" y="208" width="126" height="4"/>
+  </g>
+  <!-- Rows of windows (5 floors x 3 cols) -->
+  <g fill="#7bb0be" stroke="#4c6b75" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="27" y="45" width="26" height="24" rx="2"/><rect x="66" y="45" width="26" height="24" rx="2"/><rect x="105" y="45" width="26" height="24" rx="2"/>
+    <rect x="27" y="89" width="26" height="24" rx="2"/><rect x="66" y="89" width="26" height="24" rx="2"/><rect x="105" y="89" width="26" height="24" rx="2"/>
+    <rect x="27" y="133" width="26" height="24" rx="2"/><rect x="66" y="133" width="26" height="24" rx="2"/><rect x="105" y="133" width="26" height="24" rx="2"/>
+    <rect x="27" y="177" width="26" height="24" rx="2"/><rect x="66" y="177" width="26" height="24" rx="2"/><rect x="105" y="177" width="26" height="24" rx="2"/>
+  </g>
+  <!-- Window glass glints -->
+  <g stroke="#cfe7ec" stroke-width="1.8" stroke-linecap="round">
+    <path d="M32 52l6-4m33 4l6-4m33 4l6-4M32 96l6-4m33 4l6-4m33 4l6-4M32 140l6-4m33 4l6-4m33 4l6-4M32 184l6-4m33 4l6-4m33 4l6-4"/>
+  </g>
+  <!-- Ground floor lobby & entrance canopy -->
+  <rect x="15" y="216" width="128" height="62" fill="#d9ceb6"/>
+  <rect x="24" y="232" width="24" height="30" rx="2" fill="#89bcc8" stroke="#4c6b75" stroke-width="1.8"/>
+  <rect x="110" y="232" width="24" height="30" rx="2" fill="#89bcc8" stroke="#4c6b75" stroke-width="1.8"/>
+  <rect x="58" y="232" width="42" height="46" rx="2" fill="#638b98" stroke="#455f68" stroke-width="2"/>
+  <path d="M79 232v46" stroke="#455f68" stroke-width="1.8"/>
+  <path d="M74 256v6m10-6v6" stroke="#e9dfc9" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Entrance overhang -->
+  <path d="M51 224h56l4 9H47Z" fill="#c97458" stroke="#7d4a3a" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Plinth base -->
+  <rect x="12" y="274" width="134" height="6" rx="2" fill="#8d999e" stroke="#536068" stroke-width="1.6"/>
+</svg>

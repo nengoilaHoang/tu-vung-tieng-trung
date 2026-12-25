@@ -20,6 +20,33 @@
             "path": "datas/room"
         },
         {
+            "slug": "phong-khach",
+            "title": "Phòng khách",
+            "titleHanzi": "客厅",
+            "titlePinyin": "kètīng",
+            "count": 17,
+            "preview": "sofa.svg",
+            "path": "datas/phong-khach"
+        },
+        {
+            "slug": "nha-bep",
+            "title": "Nhà bếp",
+            "titleHanzi": "厨房",
+            "titlePinyin": "chúfáng",
+            "count": 18,
+            "preview": "rice-cooker.svg",
+            "path": "datas/nha-bep"
+        },
+        {
+            "slug": "phong-tam",
+            "title": "Phòng tắm",
+            "titleHanzi": "浴室",
+            "titlePinyin": "yùshì",
+            "count": 17,
+            "preview": "bathtub.svg",
+            "path": "datas/phong-tam"
+        },
+        {
             "slug": "quan-tra-sua",
             "title": "Quán trà sữa",
             "titleHanzi": "奶茶店",
@@ -29,6 +56,15 @@
             "path": "datas/quan-tra-sua"
         },
         {
+            "slug": "sieu-thi",
+            "title": "Siêu thị",
+            "titleHanzi": "超市",
+            "titlePinyin": "chāoshì",
+            "count": 18,
+            "preview": "shopping-cart.svg",
+            "path": "datas/sieu-thi"
+        },
+        {
             "slug": "cong-vien",
             "title": "Công viên",
             "titleHanzi": "公园",
@@ -36,6 +72,15 @@
             "count": 15,
             "preview": "bench.svg",
             "path": "datas/cong-vien"
+        },
+        {
+            "slug": "duong-pho",
+            "title": "Đường phố",
+            "titleHanzi": "街道",
+            "titlePinyin": "jiēdào",
+            "count": 17,
+            "preview": "bus.svg",
+            "path": "datas/duong-pho"
         }
     ]
 }

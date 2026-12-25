@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 84">
+  <!-- Shadows on Shelf -->
+  <ellipse cx="28" cy="79" rx="19" ry="3.5" fill="#7c5d3f" opacity=".2"/>
+  <ellipse cx="77" cy="79" rx="19" ry="3.5" fill="#7c5d3f" opacity=".2"/>
+  <ellipse cx="126" cy="79" rx="19" ry="3.5" fill="#7c5d3f" opacity=".2"/>
+
+  <!-- Jar 1: Salt (Blue Cap) -->
+  <path d="M17 20h22v7l7 8v36q0 7-7 7H17q-7 0-7-7V35l7-8z" fill="#e6efe9" stroke="#7d8f8e" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M13 42h30v29q0 4-4 4H17q-4 0-4-4z" fill="#f9f7f2"/>
+  <rect x="13" y="45" width="30" height="18" rx="2" fill="#e7eff1" stroke="#b3c7cc" stroke-width="1.1"/>
+  <circle cx="28" cy="54" r="4" fill="#7da4b5" opacity=".75"/>
+  <rect x="15" y="10" width="26" height="11" rx="3.5" fill="#7da4b5" stroke="#537584" stroke-width="1.7"/>
+  <path d="M16 37v30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Jar 2: Golden Spice / Sugar (Sage Cap) -->
+  <path d="M66 20h22v7l7 8v36q0 7-7 7H66q-7 0-7-7V35l7-8z" fill="#eef0e5" stroke="#858c79" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M62 40h30v31q0 4-4 4H66q-4 0-4-4z" fill="#deb062"/>
+  <rect x="62" y="45" width="30" height="18" rx="2" fill="#f7efde" stroke="#cbb896" stroke-width="1.1"/>
+  <path d="M71 54h12" stroke="#b88740" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="64" y="10" width="26" height="11" rx="3.5" fill="#7fa07d" stroke="#547353" stroke-width="1.7"/>
+  <path d="M65 37v30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+
+  <!-- Jar 3: Chili / Paprika (Terracotta Cap) -->
+  <path d="M115 20h22v7l7 8v36q0 7-7 7h-22q-7 0-7-7V35l7-8z" fill="#f0e7e1" stroke="#967a70" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M111 39h30v32q0 4-4 4h-22q-4 0-4-4z" fill="#d3684c"/>
+  <rect x="111" y="45" width="30" height="18" rx="2" fill="#f8eee3" stroke="#cca895" stroke-width="1.1"/>
+  <path d="M126 49q5 4 0 10-5-6 0-10z" fill="#c7593e"/>
+  <rect x="113" y="10" width="26" height="11" rx="3.5" fill="#cb6a52" stroke="#924837" stroke-width="1.7"/>
+  <path d="M114 37v30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+</svg>

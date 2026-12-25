@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 94">
+  <ellipse cx="34" cy="88" rx="26" ry="4.5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Top pentagon operating nut -->
+  <rect x="29" y="5" width="10" height="8" rx="2" fill="#c94e43" stroke="#6e2822" stroke-width="1.8"/>
+  <!-- Rounded bonnet dome -->
+  <path d="M18 28c0-11 7-16 16-16s16 5 16 16Z" fill="#db594d" stroke="#6e2822" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M24 23q3-6 10-7" fill="none" stroke="#f5a198" stroke-width="2" stroke-linecap="round"/>
+  <!-- Upper collar flange -->
+  <rect x="13" y="27" width="42" height="7" rx="3" fill="#c94e43" stroke="#6e2822" stroke-width="2"/>
+
+  <!-- Left & right side hose nozzle outlets -->
+  <rect x="7" y="42" width="12" height="14" rx="2.5" fill="#c94e43" stroke="#6e2822" stroke-width="1.8"/>
+  <rect x="4" y="45" width="5" height="8" rx="1.5" fill="#e8ded0" stroke="#5e4b45" stroke-width="1.5"/>
+  <rect x="49" y="42" width="12" height="14" rx="2.5" fill="#c94e43" stroke="#6e2822" stroke-width="1.8"/>
+  <rect x="59" y="45" width="5" height="8" rx="1.5" fill="#e8ded0" stroke="#5e4b45" stroke-width="1.5"/>
+
+  <!-- Main cylindrical hydrant barrel -->
+  <rect x="18" y="34" width="32" height="45" fill="#db594d" stroke="#6e2822" stroke-width="2.2"/>
+  <rect x="22" y="36" width="6" height="41" fill="#ec7c71" opacity=".62"/>
+  <!-- Vertical cast ribs -->
+  <path d="M25 60v14M43 60v14" stroke="#9e3b32" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Central front main outlet cap -->
+  <circle cx="34" cy="49" r="8.5" fill="#c94e43" stroke="#6e2822" stroke-width="2"/>
+  <circle cx="34" cy="49" r="4" fill="#ece2d3" stroke="#6e2822" stroke-width="1.5"/>
+
+  <!-- Heavy bolted base plinth -->
+  <path d="M12 78h44l3 9H9Z" fill="#b8443a" stroke="#6e2822" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#f0d9c8">
+    <circle cx="17" cy="82.5" r="1.6"/><circle cx="34" cy="82.5" r="1.6"/><circle cx="51" cy="82.5" r="1.6"/>
+  </g>
+</svg>

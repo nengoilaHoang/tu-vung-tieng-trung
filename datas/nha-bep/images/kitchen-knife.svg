@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 104">
+  <!-- Soft Tabletop Shadow -->
+  <path d="M14 68 62 24l46 28-44 44q-6 5-14 0L14 76q-4-3 0-8z" fill="#7d5d3f" opacity=".18"/>
+
+  <!-- Wooden Riveted Handle (extending upper-right) -->
+  <path d="M72 34 99 10q5-4 10 1l4 4q5 5 1 10L87 50z" fill="#8b5a3c" stroke="#573521" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M79 34 101 14" stroke="#b57d59" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  <!-- Brass Tang Rivets -->
+  <circle cx="88" cy="34" r="2.3" fill="#e1be74" stroke="#66452a" stroke-width="1"/>
+  <circle cx="100" cy="23" r="2.3" fill="#e1be74" stroke="#66452a" stroke-width="1"/>
+
+  <!-- Steel Bolster Collar -->
+  <path d="M67 37l8-7 13 14-8 7z" fill="#adbcc0" stroke="#5b6b6e" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Iconic Wide Rectangular Chinese Cleaver Blade -->
+  <path d="M9 56 54 16q4-3 8 1l26 28q4 4 0 8L47 93q-5 4-10 0L9 64q-4-4 0-8z" fill="#cfdadd" stroke="#5a6b6e" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Gleaming Beveled Lower Cutting Edge -->
+  <path d="M12 63 39 90q4 4 8 0L84 55l-7-7-36 34-24-24z" fill="#ecf3f4"/>
+  <!-- Subtle Diagonal Steel Sheen -->
+  <path d="M23 55 56 25M32 64 65 34" stroke="#f5fafa" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+  <!-- Hanging Hole near Blade Front Corner -->
+  <circle cx="24" cy="59" r="3.4" fill="#dfba8d" stroke="#5a6b6e" stroke-width="1.5"/>
+</svg>

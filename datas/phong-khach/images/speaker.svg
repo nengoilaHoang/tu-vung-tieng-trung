@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 136">
+  <defs>
+    <linearGradient id="spk-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b87f52"/>
+      <stop offset=".65" stop-color="#9e6942"/>
+      <stop offset="1" stop-color="#805334"/>
+    </linearGradient>
+    <linearGradient id="spk-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#455159"/>
+      <stop offset="1" stop-color="#2e383f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <ellipse cx="31" cy="129" rx="26" ry="5" fill="#705239" opacity=".18"/>
+
+  <!-- Short speaker feet -->
+  <rect x="11" y="122" width="9" height="8" rx="2" fill="#3a454d" stroke="#222a30" stroke-width="1.4"/>
+  <rect x="42" y="122" width="9" height="8" rx="2" fill="#3a454d" stroke="#222a30" stroke-width="1.4"/>
+
+  <!-- Wooden speaker enclosure -->
+  <rect x="6" y="7" width="50" height="117" rx="7" fill="url(#spk-wood)" stroke="#623f27" stroke-width="2.1"/>
+  <path d="M12 11h38" stroke="#e4b588" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Dark acoustic front baffle -->
+  <rect x="12" y="15" width="38" height="101" rx="4" fill="url(#spk-face)" stroke="#232b30" stroke-width="1.5"/>
+
+  <!-- Upper tweeter cone -->
+  <circle cx="31" cy="36" r="11.5" fill="#596873" stroke="#252e34" stroke-width="1.5"/>
+  <circle cx="31" cy="36" r="7.5" fill="#313c43" stroke="#768794" stroke-width="1"/>
+  <circle cx="31" cy="36" r="3.4" fill="#d4a65e"/>
+  <path d="M27 32q3-3 7-1" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+
+  <!-- Lower woofer cone -->
+  <circle cx="31" cy="74" r="16" fill="#596873" stroke="#252e34" stroke-width="1.6"/>
+  <circle cx="31" cy="74" r="11.2" fill="#313c43" stroke="#7b8d99" stroke-width="1.1"/>
+  <circle cx="31" cy="74" r="5" fill="#c99b55" stroke="#6f5328" stroke-width="1"/>
+  <path d="M25 68q4-4 10-2" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+
+  <!-- Bass reflex port & power LED -->
+  <rect x="20" y="100" width="22" height="7" rx="3.5" fill="#1d2429" stroke="#566670" stroke-width="1.1"/>
+  <circle cx="43" cy="21" r="1.8" fill="#63d18d"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 74">
+  <ellipse cx="46" cy="67" rx="40" ry="5.5" fill="#6b5a4d" opacity=".24"/>
+  <!-- Left tomato -->
+  <g>
+    <path d="M29 22c-14 0-23 9-23 22 0 13 10 22 23 22 14 0 23-9 23-22 0-13-9-22-23-22Z" fill="#e65335" stroke="#a6331e" stroke-width="2"/>
+    <path d="M15 36q2-7 8-9" fill="none" stroke="#ffcab8" stroke-width="2.4" stroke-linecap="round" opacity=".82"/>
+    <!-- 5-pointed star green calyx -->
+    <path d="M29 14v8m0 0-11-3 7 6-9 5 11-1 2 7 3-7 10 1-8-5 7-6Z" fill="#5aa147" stroke="#3b732d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- Right tomato -->
+  <g>
+    <path d="M62 24c-14 0-24 9-24 22 0 13 10 21 24 21 14 0 24-8 24-21 0-13-10-22-24-22Z" fill="#f0603e" stroke="#a6331e" stroke-width="2"/>
+    <path d="M48 38q2-7 8-9" fill="none" stroke="#ffd2c2" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+    <!-- 5-pointed star green calyx -->
+    <path d="M62 16v8m0 0-11-3 7 6-9 5 11-1 2 7 3-7 10 1-8-5 7-6Z" fill="#62ab4e" stroke="#3b732d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

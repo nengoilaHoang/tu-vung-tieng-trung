@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#eaf1ea"/>
+      <stop offset=".45" stop-color="#f6f3e8"/>
+      <stop offset="1" stop-color="#ede6d7"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#dfd5c4"/>
+      <stop offset=".45" stop-color="#ece3d3"/>
+      <stop offset="1" stop-color="#f6efe2"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#d5b18b"/>
+      <stop offset="1" stop-color="#b78f6a"/>
+    </linearGradient>
+    <linearGradient id="counterTop" x2="0" y2="1">
+      <stop stop-color="#f2dec3"/>
+      <stop offset="1" stop-color="#d7ba9a"/>
+    </linearGradient>
+    <linearGradient id="counterBody" x2="0" y2="1">
+      <stop stop-color="#6f9a90"/>
+      <stop offset="1" stop-color="#537871"/>
+    </linearGradient>
+    <linearGradient id="iceCase" x2="0" y2="1">
+      <stop stop-color="#eef9fc"/>
+      <stop offset="1" stop-color="#c3e1ec"/>
+    </linearGradient>
+    <linearGradient id="glassTint" x2="0" y2="1">
+      <stop stop-color="#d7f0f7" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a8d3e0" stop-opacity=".2"/>
+    </linearGradient>
+    <pattern id="wallTile" width="32" height="24" patternUnits="userSpaceOnUse">
+      <rect width="32" height="24" fill="#f5f1e4"/>
+      <path d="M0 24V0h32" fill="none" stroke="#dfd7c7" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Back wall and perspective side walls -->
+  <path d="M0 0h960v408H0Z" fill="url(#wall)"/>
+  <path d="M0 0h22v392L0 408Z" fill="#dce4dc"/>
+  <path d="M938 0h22v408l-22-16Z" fill="#dce4dc"/>
+  <path d="M22 0v393M938 0v393" stroke="#c4cfc5" stroke-width="1.8" opacity=".65"/>
+
+  <!-- Ceiling fascia and warm supermarket light fixtures -->
+  <path d="M0 0h960v36H0Z" fill="#dce7de"/>
+  <path d="M22 36h916" stroke="#b9cbbe" stroke-width="2"/>
+  <g>
+    <path d="M134 36v14m104-14v14" stroke="#99ada4" stroke-width="2.2"/>
+    <rect x="116" y="47" width="140" height="12" rx="6" fill="#6d968a" stroke="#53786e" stroke-width="1.6"/>
+    <rect x="124" y="55" width="124" height="5" rx="2.5" fill="#fffbe8"/>
+    <path d="M120 60h132l34 62H86Z" fill="#fff9db" opacity=".2"/>
+  </g>
+  <g>
+    <path d="M440 36v14m104-14v14" stroke="#99ada4" stroke-width="2.2"/>
+    <rect x="422" y="47" width="140" height="12" rx="6" fill="#6d968a" stroke="#53786e" stroke-width="1.6"/>
+    <rect x="430" y="55" width="124" height="5" rx="2.5" fill="#fffbe8"/>
+    <path d="M426 60h132l34 62H392Z" fill="#fff9db" opacity=".18"/>
+  </g>
+  <g>
+    <path d="M744 36v14m104-14v14" stroke="#99ada4" stroke-width="2.2"/>
+    <rect x="726" y="47" width="140" height="12" rx="6" fill="#6d968a" stroke="#53786e" stroke-width="1.6"/>
+    <rect x="734" y="55" width="124" height="5" rx="2.5" fill="#fffbe8"/>
+    <path d="M730 60h132l34 62H696Z" fill="#fff9db" opacity=".2"/>
+  </g>
+
+  <!-- Subtle market tile backsplash behind right fresh zones -->
+  <rect x="444" y="122" width="486" height="270" rx="4" fill="url(#wallTile)" stroke="#d2c9b8" stroke-width="1.6"/>
+  <path d="M446 124h482" stroke="#fffaf0" stroke-width="2" opacity=".7"/>
+
+  <!-- Floor and perspective tile grid -->
+  <path d="M0 408l22-16h916l22 16v212H0Z" fill="url(#floor)"/>
+  <path d="M0 404l22-16h916l22 16v9l-22-15H22L0 413Z" fill="#c7bfb0" stroke="#b3aa9b" stroke-width="1.2"/>
+  <path d="M0 436h960M0 468h960M0 506h960M0 552h960M0 604h960M118 408 42 620M246 408 194 620M374 408 352 620M502 408 510 620M630 408 668 620M758 408 826 620M874 408l86 178" fill="none" stroke="#c8bcab" stroke-width="1.35" opacity=".58"/>
+
+  <!-- Soft ground shadows under wall fixtures -->
+  <path d="M32 398h396l12 14H22Z" fill="#7d7468" opacity=".18"/>
+  <path d="M448 398h314l14 14H440Z" fill="#7d7468" opacity=".18"/>
+  <path d="M768 398h166l12 14H762Z" fill="#7d7468" opacity=".18"/>
+
+  <!-- Fresh Produce Display Stand (center-right) -->
+  <g>
+    <!-- Back wooden frame -->
+    <rect x="450" y="114" width="308" height="288" rx="4" fill="#d9c6ab" stroke="#9e856d" stroke-width="1.8"/>
+    <rect x="458" y="122" width="292" height="114" rx="3" fill="#efe6d6" stroke="#c4b095" stroke-width="1.4"/>
+    <!-- Decorative produce header dots / leaf emblem -->
+    <circle cx="576" cy="144" r="5" fill="#78aa7d" opacity=".45"/>
+    <circle cx="604" cy="144" r="5" fill="#d97b62" opacity=".45"/>
+    <circle cx="632" cy="144" r="5" fill="#e5ba56" opacity=".5"/>
+    <!-- Striped market awning (444..764 = 320px, 8 even 40px scallops) -->
+    <path d="M444 106l10-28h300l10 28Z" fill="#f7f1e1" stroke="#859a8c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M454 78h37l-7 28h-40Z M529 78h37l-2 28h-40Z M604 78h37l3 28h-40Z M679 78h37l8 28h-40Z" fill="#6f9e85"/>
+    <path d="M444 106q20 13 40 0v-4h-40Z M524 106q20 13 40 0v-4h-40Z M604 106q20 13 40 0v-4h-40Z M684 106q20 13 40 0v-4h-40Z" fill="#6f9e85" stroke="#57806a" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M484 106q20 13 40 0v-4h-40Z M564 106q20 13 40 0v-4h-40Z M644 106q20 13 40 0v-4h-40Z M724 106q20 13 40 0v-4h-40Z" fill="#f7f1e1" stroke="#859a8c" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Upper tilted display bin -->
+    <path d="M456 234h296l10 24H446Z" fill="#90b38d" stroke="#6d8f6d" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M446 258h316v14H446Z" fill="url(#wood)" stroke="#927053" stroke-width="1.7"/>
+    <path d="M450 262h308" stroke="#ebd1b2" stroke-width="1.6"/>
+    <!-- Lower tilted display bin -->
+    <path d="M456 324h296l10 34H446Z" fill="#90b38d" stroke="#6d8f6d" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M446 358h316v14H446Z" fill="url(#wood)" stroke="#927053" stroke-width="1.7"/>
+    <path d="M450 362h308" stroke="#ebd1b2" stroke-width="1.6"/>
+    <!-- Base cabinet -->
+    <rect x="452" y="372" width="304" height="32" fill="#c39c76" stroke="#927053" stroke-width="1.7"/>
+    <path d="M490 372v32m38-32v32m38-32v32m38-32v32m38-32v32m38-32v32m38-32v32" stroke="#a37e5c" stroke-width="1.4" opacity=".6"/>
+    <rect x="456" y="396" width="296" height="8" fill="#8b6d55"/>
+  </g>
+
+  <!-- Chilled Seafood Ice Display Case (far right) -->
+  <g>
+    <!-- Rear refrigerated wall -->
+    <rect x="774" y="198" width="154" height="128" rx="6" fill="#d8edf4" stroke="#7da3b2" stroke-width="1.8"/>
+    <rect x="782" y="206" width="138" height="22" rx="4" fill="#6396aa"/>
+    <path d="M812 217h78" stroke="#d9f0f7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <!-- Sloped crushed-ice bed -->
+    <path d="M778 258h146l8 64H770Z" fill="url(#iceCase)" stroke="#7fa6b5" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M792 276l18-8 16 9-14 12Z M834 270l22-6 14 11-18 10Z M878 274l24-7 16 12-19 10Z M786 300l24-9 20 11-18 11Z M842 298l26-8 18 12-22 10Z M886 302l22-8 15 11-16 9Z" fill="#ffffff" opacity=".65" stroke="#b6d6e3" stroke-width="1"/>
+    <!-- Curved glass front shield -->
+    <path d="M772 232q8-28 24-28h110q16 0 24 28l2 90H770Z" fill="url(#glassTint)" stroke="#8cb6c4" stroke-width="1.6"/>
+    <path d="M792 214l-14 48m118-48-16 48" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".48"/>
+    <!-- Chiller base cabinet -->
+    <rect x="770" y="322" width="162" height="82" rx="4" fill="#6d99a8" stroke="#527885" stroke-width="1.8"/>
+    <rect x="782" y="334" width="138" height="44" rx="4" fill="#89b2bf" stroke="#5b8290" stroke-width="1.4"/>
+    <path d="M794 348h114m-114 9h114m-114 9h114" stroke="#527885" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <rect x="776" y="394" width="150" height="10" fill="#496873"/>
+  </g>
+
+  <!-- Foreground Checkout & Weighing Counter (bottom-right) -->
+  <g>
+    <!-- Floor shadow -->
+    <path d="M518 590h414l14 14H508Z" fill="#6e6459" opacity=".2"/>
+    <!-- Main cabinet body -->
+    <path d="M524 514h404v76q0 6-6 6H530q-6 0-6-6Z" fill="url(#counterBody)" stroke="#44645e" stroke-width="2"/>
+    <rect x="538" y="528" width="174" height="50" rx="5" fill="#7fa89e" stroke="#4f746c" stroke-width="1.5"/>
+    <rect x="726" y="528" width="188" height="50" rx="5" fill="#7fa89e" stroke="#4f746c" stroke-width="1.5"/>
+    <path d="M550 540h150m-150 26h150M738 540h164m-164 26h164" stroke="#a6c8be" stroke-width="1.5" opacity=".7"/>
+    <rect x="530" y="586" width="392" height="10" rx="2" fill="#44625c"/>
+    <!-- Tabletop surface -->
+    <path d="M532 470h386l18 42v12H514v-12Z" fill="url(#counterTop)" stroke="#9a7e63" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M534 472h382l15 39H519Z" fill="#f5e4cb"/>
+    <!-- Conveyor belt accent strip in center of checkout counter -->
+    <path d="M664 478h128l6 30H658Z" fill="#596b6e" stroke="#445457" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M674 486h110m-112 8h114m-116 8h118" stroke="#75888b" stroke-width="1.6" stroke-dasharray="14 8" opacity=".6"/>
+    <path d="M518 516h414" stroke="#fff3de" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 164">
+  <ellipse cx="83" cy="157" rx="78" ry="5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Building shell -->
+  <rect x="12" y="26" width="142" height="128" rx="5" fill="#f5efe0" stroke="#5d6568" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Top fascia signboard (classic 3-stripe convenience store banner) -->
+  <rect x="8" y="10" width="150" height="34" rx="5" fill="#f9f5eb" stroke="#4b5c58" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="10" y="12" width="146" height="9" rx="2" fill="#469672"/>
+  <rect x="10" y="21" width="146" height="6" fill="#e69249"/>
+  <rect x="10" y="27" width="146" height="6" fill="#cf5e4e"/>
+  <!-- "24H" emblem box -->
+  <rect x="57" y="14" width="52" height="24" rx="4" fill="#fffdf6" stroke="#4b5c58" stroke-width="1.8"/>
+  <text x="83" y="31" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#3a6b54">24H</text>
+
+  <!-- Striped awning -->
+  <path d="M6 44h154l4 18H2Z" fill="#4e9e79" stroke="#3c6b55" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 45h18l1 16H22Zm38 0h18l1 16H60Zm38 0h18l1 16H98Zm38 0h18l2 16h-21Z" fill="#f6efe0"/>
+  <path d="M4 62q9 7 18 0t18 0 18 0 18 0 18 0 18 0 18 0 18 0 14 0" fill="none" stroke="#3c6b55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Left storefront display window with colorful shelves inside -->
+  <rect x="22" y="72" width="76" height="62" rx="3" fill="#cce4e8" stroke="#4f6c74" stroke-width="2"/>
+  <!-- Interior shelves & snack/drink items -->
+  <path d="M26 95h68M26 116h68" stroke="#7d9aa1" stroke-width="2"/>
+  <g stroke="#50646b" stroke-width="1.2">
+    <rect x="30" y="83" width="9" height="11" rx="1.5" fill="#e58d54"/>
+    <rect x="42" y="85" width="9" height="9" rx="1.5" fill="#e8c45e"/>
+    <rect x="54" y="82" width="10" height="12" rx="1.5" fill="#cf6b5b"/>
+    <rect x="68" y="84" width="9" height="10" rx="1.5" fill="#63a884"/>
+    <rect x="80" y="83" width="9" height="11" rx="1.5" fill="#6c9cc0"/>
+    <rect x="32" y="103" width="11" height="12" rx="1.5" fill="#63a884"/>
+    <rect x="47" y="104" width="10" height="11" rx="1.5" fill="#e58d54"/>
+    <rect x="61" y="102" width="12" height="13" rx="1.5" fill="#e8c45e"/>
+    <rect x="77" y="104" width="11" height="11" rx="1.5" fill="#cf6b5b"/>
+  </g>
+  <!-- Glass sheen -->
+  <path d="M28 80l12-5m-10 14l22-10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+
+  <!-- Sliding glass entrance door -->
+  <rect x="106" y="72" width="38" height="82" rx="2" fill="#9bc7d1" stroke="#4b6870" stroke-width="2"/>
+  <path d="M125 72v82" stroke="#4b6870" stroke-width="1.8"/>
+  <path d="M120 110v12m10-12v12" stroke="#f5efe0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M111 82l9-5m10 8l9-5" stroke="#e4f3f6" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Storefront lower baseboard & step -->
+  <rect x="20" y="138" width="80" height="16" fill="#d9cbb0" stroke="#7a7468" stroke-width="1.4"/>
+  <rect x="8" y="152" width="150" height="6" rx="2" fill="#949c9a" stroke="#535f5e" stroke-width="1.6"/>
+</svg>

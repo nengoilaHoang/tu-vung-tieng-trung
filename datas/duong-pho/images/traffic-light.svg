@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 168">
+  <ellipse cx="35" cy="161" rx="22" ry="4.5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Pole & pedestal base -->
+  <rect x="30" y="88" width="10" height="66" fill="#5a6b73" stroke="#37454d" stroke-width="2"/>
+  <path d="M33 94v54" stroke="#8ea0a8" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M22 152h26l4 9H18Z" fill="#6d7e87" stroke="#37454d" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top pole cap -->
+  <rect x="29" y="5" width="12" height="7" rx="3" fill="#5a6b73" stroke="#37454d" stroke-width="1.8"/>
+
+  <!-- Side light visors/hoods (giving unmistakable traffic-light silhouette) -->
+  <path d="M16 19l-8 5v6l8-1Zm38 0l8 5v6l-8-1ZM16 42l-8 5v6l8-1Zm38 0l8 5v6l-8-1ZM16 65l-8 5v6l8-1Zm38 0l8 5v6l-8-1Z" fill="#46555d" stroke="#2c373d" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Main signal housing box -->
+  <rect x="16" y="11" width="38" height="80" rx="8" fill="#4a5a63" stroke="#2c373d" stroke-width="2.2"/>
+  <rect x="20" y="15" width="30" height="72" rx="5" fill="#36434a"/>
+
+  <!-- Red light -->
+  <circle cx="35" cy="28" r="9.2" fill="#e0564b" stroke="#252f35" stroke-width="1.6"/>
+  <path d="M31 24a5 5 0 0 1 6-1" fill="none" stroke="#f9b5ad" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Amber / Yellow light -->
+  <circle cx="35" cy="51" r="9.2" fill="#f0bd4b" stroke="#252f35" stroke-width="1.6"/>
+  <path d="M31 47a5 5 0 0 1 6-1" fill="none" stroke="#fce6a8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Green light -->
+  <circle cx="35" cy="74" r="9.2" fill="#4ab87d" stroke="#252f35" stroke-width="1.6"/>
+  <path d="M31 70a5 5 0 0 1 6-1" fill="none" stroke="#aee8c8" stroke-width="2" stroke-linecap="round"/>
+</svg>

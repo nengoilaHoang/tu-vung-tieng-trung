@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 120">
+  <ellipse cx="41" cy="114" rx="35" ry="4.5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Feet -->
+  <rect x="15" y="108" width="12" height="7" rx="2" fill="#4f5f68" stroke="#354249" stroke-width="1.6"/>
+  <rect x="55" y="108" width="12" height="7" rx="2" fill="#4f5f68" stroke="#354249" stroke-width="1.6"/>
+  <!-- Main body -->
+  <rect x="9" y="8" width="64" height="102" rx="6" fill="#d96a57" stroke="#7d3b31" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Cream top header strip -->
+  <rect x="13" y="12" width="56" height="10" rx="3" fill="#f6efe0"/>
+  <path d="M18 17h32" stroke="#d96a57" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Glass beverage display window -->
+  <rect x="14" y="26" width="40" height="54" rx="3" fill="#e5f2f4" stroke="#634039" stroke-width="1.8"/>
+  <!-- 3 shelves -->
+  <path d="M15 44h38M15 62h38" stroke="#7d959e" stroke-width="2"/>
+  <!-- Drinks Row 1 -->
+  <rect x="18" y="31" width="7" height="11" rx="1.5" fill="#e57a5c" stroke="#6b3c31" stroke-width="1.1"/>
+  <rect x="27" y="31" width="7" height="11" rx="1.5" fill="#f0c457" stroke="#7c632b" stroke-width="1.1"/>
+  <rect x="36" y="31" width="7" height="11" rx="1.5" fill="#5ca882" stroke="#36664e" stroke-width="1.1"/>
+  <rect x="45" y="32" width="6" height="10" rx="1.5" fill="#6aa5c9" stroke="#3c627a" stroke-width="1.1"/>
+  <!-- Drinks Row 2 -->
+  <rect x="18" y="49" width="7" height="11" rx="1.5" fill="#6aa5c9" stroke="#3c627a" stroke-width="1.1"/>
+  <rect x="27" y="49" width="7" height="11" rx="1.5" fill="#d96a57" stroke="#6b3c31" stroke-width="1.1"/>
+  <rect x="36" y="49" width="7" height="11" rx="1.5" fill="#e89a4f" stroke="#7a4e26" stroke-width="1.1"/>
+  <rect x="45" y="49" width="6" height="11" rx="1.5" fill="#5ca882" stroke="#36664e" stroke-width="1.1"/>
+  <!-- Drinks Row 3 -->
+  <rect x="18" y="67" width="8" height="11" rx="1.5" fill="#5ca882" stroke="#36664e" stroke-width="1.1"/>
+  <rect x="29" y="67" width="8" height="11" rx="1.5" fill="#f0c457" stroke="#7c632b" stroke-width="1.1"/>
+  <rect x="40" y="67" width="9" height="11" rx="1.5" fill="#6aa5c9" stroke="#3c627a" stroke-width="1.1"/>
+  <!-- Glass highlight -->
+  <path d="M18 30l8-3m-8 14l14-6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Control keypad & payment panel on right -->
+  <rect x="57" y="26" width="12" height="54" rx="2" fill="#f2ead9" stroke="#7d3b31" stroke-width="1.5"/>
+  <rect x="59" y="30" width="8" height="9" rx="1" fill="#4f6c78"/>
+  <rect x="60" y="43" width="6" height="3" rx="1" fill="#569c77"/>
+  <!-- Mini keypad buttons -->
+  <g fill="#7d8f96">
+    <circle cx="61" cy="52" r="1.4"/><circle cx="65" cy="52" r="1.4"/>
+    <circle cx="61" cy="57" r="1.4"/><circle cx="65" cy="57" r="1.4"/>
+    <circle cx="61" cy="62" r="1.4"/><circle cx="65" cy="62" r="1.4"/>
+  </g>
+  <rect x="60" y="69" width="6" height="7" rx="1" fill="#637075"/>
+
+  <!-- Pickup dispenser bin -->
+  <rect x="14" y="86" width="54" height="17" rx="3" fill="#4c5c64" stroke="#334047" stroke-width="1.8"/>
+  <rect x="18" y="90" width="46" height="6" rx="1.5" fill="#6e808a"/>
+</svg>

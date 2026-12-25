@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 48">
+  <defs>
+    <linearGradient id="comb-wood" x2="0" y2="1">
+      <stop stop-color="#e5ae73"/>
+      <stop offset="1" stop-color="#c38448"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle shelf shadow -->
+  <ellipse cx="40" cy="43" rx="31" ry="3" fill="#7a6855" opacity=".17"/>
+
+  <g transform="rotate(-10 39 24)">
+    <!-- Comb teeth (10 crisp rounded teeth) -->
+    <g fill="#d59659" stroke="#8f5c32" stroke-width="1.4">
+      <rect x="10" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="16" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="22" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="28" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="34" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="40" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="46" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="52" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="58" y="22" width="3.4" height="17" rx="1.7"/>
+      <rect x="64" y="22" width="3.4" height="17" rx="1.7"/>
+    </g>
+
+    <!-- Curved top spine of comb -->
+    <path d="M8 21q0-9 12-10h38q12 1 12 10v3H8z" fill="url(#comb-wood)" stroke="#88562d" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Warm sheen along spine -->
+    <path d="M16 15.5q23-2.5 46 0" fill="none" stroke="#f7d3a6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

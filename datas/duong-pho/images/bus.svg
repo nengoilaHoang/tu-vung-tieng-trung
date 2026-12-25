@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 106">
+  <ellipse cx="128" cy="99" rx="120" ry="5.5" fill="#2c353b" opacity=".28"/>
+  <!-- Rooftop AC unit -->
+  <rect x="72" y="5" width="92" height="10" rx="4" fill="#dfe6e3" stroke="#476662" stroke-width="1.8"/>
+  <path d="M84 10h26m14 0h28" stroke="#8ea39e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Main bus body (facing right) -->
+  <path d="M18 14h214q12 0 15 11l4 24v32q0 7-7 7H14q-6 0-6-6V24q0-10 10-10Z" fill="#58a38d" stroke="#336256" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Upper cream band -->
+  <path d="M18 15h214q11 0 14 10l3 19v13H9V24q0-9 9-9Z" fill="#f3efe2"/>
+  <!-- Golden-amber transit livery stripe -->
+  <rect x="9" y="57" width="241" height="8" fill="#e8b854"/>
+  <!-- Lower trim shadow -->
+  <path d="M9 79h241v3q0 5-6 5H14q-5 0-5-5Z" fill="#448270"/>
+
+  <!-- Passenger windows -->
+  <g fill="#b4dbe3" stroke="#3c626b" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="17" y="23" width="38" height="29" rx="3"/>
+    <rect x="61" y="23" width="38" height="29" rx="3"/>
+    <rect x="105" y="23" width="38" height="29" rx="3"/>
+    <rect x="180" y="23" width="32" height="29" rx="3"/>
+  </g>
+  <!-- Folding middle passenger door -->
+  <rect x="149" y="23" width="25" height="58" rx="2.5" fill="#d7ebe6" stroke="#345c52" stroke-width="1.8"/>
+  <rect x="152" y="27" width="9" height="25" rx="1.5" fill="#9bc7d1"/>
+  <rect x="163" y="27" width="9" height="25" rx="1.5" fill="#9bc7d1"/>
+  <path d="M161.5 23v58" stroke="#345c52" stroke-width="1.6"/>
+
+  <!-- Front panoramic windshield -->
+  <path d="M218 23h21q6 0 7 6l3 23h-31Z" fill="#a8d3de" stroke="#3c626b" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- LED route display strip inside front upper corner -->
+  <rect x="220" y="25" width="20" height="6" rx="1.5" fill="#35464d"/>
+  <path d="M223 28h14" stroke="#f5cb5c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Glass reflections -->
+  <g stroke="#eef9fc" stroke-width="2" stroke-linecap="round">
+    <path d="M24 34l9-7m35 7l9-7m35 7l9-7m66 7l8-6m27 11l9-8"/>
+  </g>
+
+  <!-- Exterior side mirror -->
+  <path d="M248 34h5v13h-5" fill="none" stroke="#33454a" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="249" y="34" width="4" height="10" rx="1.5" fill="#465c63"/>
+
+  <!-- Taillight, headlight & bumpers -->
+  <rect x="8" y="67" width="6" height="10" rx="1.5" fill="#de564a" stroke="#692e29" stroke-width="1.3"/>
+  <rect x="243" y="68" width="8" height="9" rx="2" fill="#fae296" stroke="#6e5a28" stroke-width="1.4"/>
+  <rect x="5" y="79" width="10" height="7" rx="2" fill="#4c5c63" stroke="#2f3a40" stroke-width="1.5"/>
+  <rect x="243" y="79" width="10" height="7" rx="2" fill="#4c5c63" stroke="#2f3a40" stroke-width="1.5"/>
+
+  <!-- Wheel arches -->
+  <path d="M40 88a18 18 0 0 1 36 0Z M185 88a18 18 0 0 1 36 0Z" fill="#2c453e"/>
+  <!-- Wheels -->
+  <circle cx="58" cy="86" r="15" fill="#3a454c" stroke="#222a2e" stroke-width="2"/>
+  <circle cx="58" cy="86" r="7.5" fill="#d5dce0" stroke="#596870" stroke-width="1.6"/>
+  <circle cx="58" cy="86" r="2.6" fill="#596870"/>
+
+  <circle cx="203" cy="86" r="15" fill="#3a454c" stroke="#222a2e" stroke-width="2"/>
+  <circle cx="203" cy="86" r="7.5" fill="#d5dce0" stroke="#596870" stroke-width="1.6"/>
+  <circle cx="203" cy="86" r="2.6" fill="#596870"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 110">
+  <defs>
+    <linearGradient id="art-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e6c4"/>
+      <stop offset="1" stop-color="#fcf4e1"/>
+    </linearGradient>
+    <linearGradient id="frame-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bd895b"/>
+      <stop offset="1" stop-color="#96643f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hanging wire & nail -->
+  <path d="M52 13 78 4l26 9" fill="none" stroke="#998268" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="78" cy="4" r="2.4" fill="#7b6147"/>
+
+  <!-- Wall drop shadow -->
+  <rect x="10" y="17" width="140" height="89" rx="4" fill="#8b765f" opacity=".2"/>
+
+  <!-- Outer wooden frame -->
+  <rect x="6" y="12" width="144" height="90" rx="4" fill="url(#frame-wood)" stroke="#6f4a30" stroke-width="2.1"/>
+  <!-- Inner mat -->
+  <rect x="15" y="21" width="126" height="72" rx="2" fill="#fbf7ec" stroke="#b59472" stroke-width="1.2"/>
+
+  <!-- Landscape artwork inside -->
+  <g>
+    <rect x="21" y="27" width="114" height="60" fill="url(#art-sky)"/>
+    <!-- Warm sun -->
+    <circle cx="105" cy="44" r="10.5" fill="#de7859"/>
+    <!-- Distant misty mountain -->
+    <path d="M21 73 53 45q5-4 10 0l24 21 16-12q5-3 9 1l23 18v14H21z" fill="#95b3a0"/>
+    <!-- Foreground mountain -->
+    <path d="M21 87 46 61q4-4 9 0l22 17 20-16q4-3 9 0l29 21v4H21z" fill="#5b8475"/>
+    <!-- Soft river ribbon -->
+    <path d="M54 87q18-6 28-10 14-5 24-4" fill="none" stroke="#e8e2c7" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    <!-- Tiny pine silhouettes -->
+    <path d="M34 83l4-10 4 10zm10 1 3-8 3 8z" fill="#3e6257"/>
+    <rect x="21" y="27" width="114" height="60" fill="none" stroke="#d4c5ab" stroke-width="1"/>
+  </g>
+
+  <!-- Frame top highlight -->
+  <path d="M12 16h132" stroke="#e4b889" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+</svg>

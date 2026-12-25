@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 138">
+  <!-- Tabletop Shadow -->
+  <ellipse cx="79" cy="131" rx="58" ry="5.5" fill="#7d5d3f" opacity=".2"/>
+
+  <!-- Leafy Green Bok Choy / Vegetables in Back -->
+  <path d="M26 62C14 40 20 18 39 14c16-3 26 9 25 27 8-13 24-17 34-7 10 9 7 25-2 32z" fill="#6f9d63" stroke="#456e3f" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40 58c-6-16-4-30 9-36 12-5 24 4 25 21 8-7 20-5 24 8l-6 12z" fill="#86b376" stroke="#4b7544" stroke-width="1.6"/>
+  <!-- Bok Choy Pale Stems & Veins -->
+  <path d="M35 28q8 14 10 31M56 26q0 16-2 33M78 36q-5 12-10 23" fill="none" stroke="#dcebd2" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Carrot Peeking Out Right -->
+  <path d="M126 30c8-10 17-12 22-8-3 6-7 10-14 12 7 0 13 3 15 9-7 3-14 2-20-3z" fill="#67965d" stroke="#436b3c" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M90 60 124 30q8-5 12 2t-2 12L103 68z" fill="#e18242" stroke="#9e5122" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M107 48l4 4m7-11 4 4" stroke="#b55f2a" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Two Plump Red Tomatoes -->
+  <circle cx="64" cy="56" r="17" fill="#d55a45" stroke="#8f3628" stroke-width="1.8"/>
+  <path d="M55 48q4-4 9-3" fill="none" stroke="#f59c89" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M64 39l-3 5-5-1 4 4-2 4 6-2 5 3-1-5 5-3-6 0z" fill="#527f48"/>
+
+  <circle cx="94" cy="59" r="15" fill="#df674f" stroke="#943b2b" stroke-width="1.8"/>
+  <path d="M86 52q4-3 8-2" fill="none" stroke="#f7a996" stroke-width="2" stroke-linecap="round"/>
+  <path d="M94 44l-2 4-5-1 3 3-1 4 5-2 4 2-1-4 4-3-5 0z" fill="#527f48"/>
+
+  <!-- Side Basket Handles -->
+  <path d="M21 67h-7q-8 0-8 9t8 9h9" fill="none" stroke="#8c633b" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M137 67h7q8 0 8 9t-8 9h-9" fill="none" stroke="#8c633b" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Woven Rattan Basket Body -->
+  <path d="M17 65h124l-13 54q-3 12-17 12H47q-14 0-17-12z" fill="#c99a65" stroke="#875f39" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Woven Horizontal & Vertical Strips -->
+  <path d="M23 82h112M27 98h104M32 114h94" fill="none" stroke="#a67948" stroke-width="2"/>
+  <path d="M44 68l5 62M67 68l2 62M91 68l-2 62M114 68l-5 62" fill="none" stroke="#a67948" stroke-width="1.8"/>
+  <path d="M35 88h18m26 0h18m25 0h12M48 105h18m26 0h18" fill="none" stroke="#e4bc8a" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <!-- Basket Thick Rim Lip -->
+  <rect x="13" y="59" width="132" height="12" rx="6" fill="#d9ad78" stroke="#875f39" stroke-width="1.9"/>
+  <path d="M21 63h116" stroke="#f2d2a7" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

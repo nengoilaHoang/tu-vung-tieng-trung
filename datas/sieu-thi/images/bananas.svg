@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 84">
+  <ellipse cx="58" cy="76" rx="48" ry="5.5" fill="#6b5e4d" opacity=".22"/>
+  <!-- Back banana (1) -->
+  <g>
+    <path d="M75 11l6-3 3 5-5 4Z" fill="#8f7236" stroke="#6b5122" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M74 12C64 33 41 44 12 43c-4 0-6 4-3 7 15 14 48 13 67-9 9-10 11-20 7-26Z" fill="#ebbd36" stroke="#a67c1d" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M10 45l-3 2 2 3 3-2Z" fill="#6b5122"/>
+  </g>
+  <!-- Middle banana (2) -->
+  <g>
+    <path d="M88 21l6-3 3 5-5 4Z" fill="#8f7236" stroke="#6b5122" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M87 22C77 44 52 56 23 55c-4 0-6 4-3 7 16 14 50 12 69-10 9-11 11-21 7-27Z" fill="#f7ce46" stroke="#a67c1d" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M80 35C70 49 52 58 31 59" fill="none" stroke="#fff0a6" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M21 57l-3 2 2 3 3-2Z" fill="#6b5122"/>
+  </g>
+  <!-- Front banana (3) -->
+  <g>
+    <path d="M100 32l6-3 3 5-5 4Z" fill="#8f7236" stroke="#6b5122" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M99 33C89 54 64 66 36 65c-4 0-6 4-3 7 16 12 49 10 67-11 9-10 11-19 7-25Z" fill="#fad957" stroke="#a67c1d" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M92 46C82 59 64 67 45 69" fill="none" stroke="#fff6c4" stroke-width="2.2" stroke-linecap="round" opacity=".88"/>
+    <path d="M34 67l-3 2 2 3 3-2Z" fill="#6b5122"/>
+  </g>
+</svg>

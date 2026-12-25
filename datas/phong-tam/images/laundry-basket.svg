@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 114">
+  <defs>
+    <linearGradient id="basket-grad" x2="1" y2="0">
+      <stop stop-color="#e3b67e"/>
+      <stop offset=".6" stop-color="#cfa068"/>
+      <stop offset="1" stop-color="#b8854e"/>
+    </linearGradient>
+    <pattern id="rattan-weave" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h16M0 14h16" stroke="#a77442" stroke-width="1.3" opacity=".55"/>
+      <path d="M8 0v7M0 7v7M16 7v7" stroke="#996738" stroke-width="1.4" opacity=".5"/>
+      <path d="M2 3.5h4M10 10.5h4" stroke="#f4d5a7" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+    </pattern>
+  </defs>
+
+  <!-- Soft floor shadow -->
+  <ellipse cx="66" cy="105" rx="50" ry="6.5" fill="#6f858d" opacity=".2"/>
+
+  <!-- Soft colorful clothes peeking out of top of laundry basket -->
+  <!-- Sky-blue shirt fold (left) -->
+  <path d="M23 33c0-15 12-23 25-21 10 1 17 7 19 21z" fill="#82bedd" stroke="#4f85a3" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M32 21q8-4 18 0" fill="none" stroke="#bce3f5" stroke-width="2" stroke-linecap="round"/>
+  <!-- Butter-yellow cloth fold (center-right) -->
+  <path d="M52 33c3-16 14-24 27-23 11 1 18 9 19 23z" fill="#f3d27d" stroke="#b38d3c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M64 18q9-3 17 2" fill="none" stroke="#fff0be" stroke-width="2" stroke-linecap="round"/>
+  <!-- Coral-pink towel/sleeve fold (right front) -->
+  <path d="M74 34c4-11 13-16 24-14 9 1 14 7 14 14z" fill="#ec9388" stroke="#aa5b52" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M84 25q7-2 14 1" fill="none" stroke="#ffd0c9" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Side woven grip handles -->
+  <path d="M16 40c-9 0-11 14-2 17" fill="none" stroke="#966537" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M16 40c-9 0-11 14-2 17" fill="none" stroke="#dfb178" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M116 40c9 0 11 14 2 17" fill="none" stroke="#966537" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M116 40c9 0 11 14 2 17" fill="none" stroke="#dfb178" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Main tapered woven rattan basket body -->
+  <path d="M16 34h100l-10 61q-2 10-12 10H38q-10 0-12-10z" fill="url(#basket-grad)" stroke="#8b5c32" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M16 34h100l-10 61q-2 10-12 10H38q-10 0-12-10z" fill="url(#rattan-weave)"/>
+
+  <!-- Thick braided top basket rim -->
+  <rect x="11" y="28" width="110" height="11" rx="5.5" fill="#e6ba83" stroke="#8b5c32" stroke-width="2"/>
+  <path d="M19 32.5h94" stroke="#f7dbb0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M28 29l-3 9m14-9-3 9m14-9-3 9m14-9-3 9m14-9-3 9m14-9-3 9m14-9-3 9" stroke="#a87544" stroke-width="1.3" opacity=".65"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 112">
+  <defs>
+    <linearGradient id="basketBody" x2="0" y2="1">
+      <stop stop-color="#e36d59"/>
+      <stop offset="1" stop-color="#c44e3c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="71" cy="104" rx="58" ry="6" fill="#6b5852" opacity=".24"/>
+  <!-- Back carrying handle -->
+  <path d="M42 42L52 14q3-6 10-6h18q7 0 10 6l10 28" fill="none" stroke="#455659" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 42L52 14q3-6 10-6h18q7 0 10 6l10 28" fill="none" stroke="#6c8085" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Basket dark interior rim -->
+  <path d="M16 40h110l-4 10H20Z" fill="#9c3c2e" stroke="#7d2e22" stroke-width="1.7"/>
+  <!-- Main tapered basket body -->
+  <path d="M10 43h122l-13 55q-2 7-9 7H32q-7 0-9-7Z" fill="url(#basketBody)" stroke="#8c3326" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Reinforced top lip -->
+  <rect x="6" y="37" width="130" height="11" rx="5" fill="#eb7a67" stroke="#8c3326" stroke-width="2"/>
+  <path d="M14 41h114" stroke="#ffb8aa" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Ventilated basket slots -->
+  <g fill="#9e3b2d" stroke="#822e22" stroke-width="1.1">
+    <rect x="24" y="57" width="24" height="8" rx="4"/>
+    <rect x="59" y="57" width="24" height="8" rx="4"/>
+    <rect x="94" y="57" width="24" height="8" rx="4"/>
+    <rect x="28" y="72" width="22" height="8" rx="4"/>
+    <rect x="60" y="72" width="22" height="8" rx="4"/>
+    <rect x="92" y="72" width="22" height="8" rx="4"/>
+    <rect x="34" y="87" width="20" height="7" rx="3.5"/>
+    <rect x="61" y="87" width="20" height="7" rx="3.5"/>
+    <rect x="88" y="87" width="20" height="7" rx="3.5"/>
+  </g>
+  <!-- Front carrying handle folded up slightly & pivot rivets -->
+  <path d="M36 42L47 19q3-6 10-6h28q7 0 10 6l11 23" fill="none" stroke="#39494c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 42L47 19q3-6 10-6h28q7 0 10 6l11 23" fill="none" stroke="#5d7278" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56" y="10" width="30" height="7" rx="3.5" fill="#f5c962" stroke="#8c631c" stroke-width="1.4"/>
+  <circle cx="36" cy="42" r="4" fill="#d8e0e0" stroke="#455659" stroke-width="1.5"/>
+  <circle cx="106" cy="42" r="4" fill="#d8e0e0" stroke="#455659" stroke-width="1.5"/>
+</svg>

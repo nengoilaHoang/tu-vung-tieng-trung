@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 84">
+  <ellipse cx="43" cy="77" rx="28" ry="5" fill="#5e6958" opacity=".22"/>
+  <!-- Outer back leaves -->
+  <path d="M43 44C26 35 12 22 14 11c2-8 14-7 22 3 5 6 7 17 7 30Z" fill="#468f4d" stroke="#2f6935" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M43 44c17-9 31-22 29-33-2-8-14-7-22 3-5 6-7 17-7 30Z" fill="#468f4d" stroke="#2f6935" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Side leaves -->
+  <path d="M35 55C18 49 6 38 7 26c1-9 13-10 22-2 8 7 11 19 10 31Z" fill="#57a65c" stroke="#337039" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M51 55c17-6 29-17 28-29-1-9-13-10-22-2-8 7-11 19-10 31Z" fill="#57a65c" stroke="#337039" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Center crown leaf -->
+  <path d="M43 52C31 40 27 20 34 11c5-6 13-6 18 0 7 9 3 29-9 41Z" fill="#63b567" stroke="#337039" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Leaf veins -->
+  <path d="M23 19c6 9 11 18 14 27m26-27c-6 9-11 18-14 27M16 32c8 7 15 14 19 21m35-21c-8 7-15 14-19 21M43 17v31" fill="none" stroke="#c7e8b8" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+  <!-- Crisp pale-jade bok choy bulbous stalks -->
+  <path d="M25 48q4 26 18 28 14-2 18-28-9 5-18 5t-18-5Z" fill="#e6f2d8" stroke="#6c9466" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M32 51q2 17 11 24m11-24q-2 17-11 24" fill="none" stroke="#a6c49b" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M36 74q7 4 14 0" fill="none" stroke="#7d9e73" stroke-width="2" stroke-linecap="round"/>
+</svg>

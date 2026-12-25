@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="upper-wall" x2="1" y2="1">
+      <stop stop-color="#d8eaec"/>
+      <stop offset=".52" stop-color="#eaf4f4"/>
+      <stop offset="1" stop-color="#dcebed"/>
+    </linearGradient>
+    <radialGradient id="ceiling-glow" cx=".5" cy=".16" r=".62">
+      <stop stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="subway-tiles" width="44" height="24" patternUnits="userSpaceOnUse">
+      <rect width="44" height="24" fill="#f5f9f9"/>
+      <path d="M0 12h44M0 24h44M22 0v12M0 12v12M44 12v12" fill="none" stroke="#d1e2e5" stroke-width="1.35"/>
+    </pattern>
+    <linearGradient id="floor-grad" x2="0" y2="1">
+      <stop stop-color="#cfdddd"/>
+      <stop offset=".45" stop-color="#dfe9e9"/>
+      <stop offset="1" stop-color="#edf2f1"/>
+    </linearGradient>
+    <linearGradient id="vanity-wood" x2="0" y2="1">
+      <stop stop-color="#d3a87d"/>
+      <stop offset="1" stop-color="#ba8d64"/>
+    </linearGradient>
+    <linearGradient id="sun-beam" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffef2" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#fffef2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back upper wall & soft ceiling glow -->
+  <rect width="960" height="422" fill="url(#upper-wall)"/>
+  <rect width="960" height="380" fill="url(#ceiling-glow)"/>
+  <path d="M36 24h888" stroke="#ffffff" stroke-opacity=".65" stroke-width="2"/>
+
+  <!-- Lower subway-tile wainscoting on back wall -->
+  <rect x="36" y="176" width="888" height="246" fill="url(#subway-tiles)"/>
+  <!-- Subtle vertical shading near corners -->
+  <rect x="36" y="176" width="28" height="246" fill="#9fb9be" opacity=".14"/>
+  <rect x="896" y="176" width="28" height="246" fill="#9fb9be" opacity=".14"/>
+  <!-- Tile border molding strip -->
+  <rect x="36" y="171" width="888" height="7" fill="#eef4f4" stroke="#b9cfd3" stroke-width="1.2"/>
+  <path d="M36 172.5h888" stroke="#ffffff" stroke-width="1.4" opacity=".8"/>
+
+  <!-- Perspective side walls -->
+  <path d="M0 0h36v174L0 185z" fill="#c3d9dc"/>
+  <path d="M0 185l36-11v230L0 434z" fill="#d9e7e9"/>
+  <path d="M0 182l36-11v6L0 188z" fill="#dce9eb" stroke="#b0c7cb" stroke-width="1"/>
+  <path d="M960 0h-36v174l36 11z" fill="#c8dde0"/>
+  <path d="M960 185l-36-11v230l36 30z" fill="#ddebee"/>
+  <path d="M960 182l-36-11v6l36 11z" fill="#e0ecee" stroke="#b0c7cb" stroke-width="1"/>
+  <path d="M36 0v404M924 0v404" stroke="#9fb9be" stroke-width="1.8" opacity=".65"/>
+
+  <!-- Soft sunlight wash from upper right -->
+  <path d="M770 0h154v170L610 416H470z" fill="url(#sun-beam)"/>
+
+  <!-- Ceramic tiled floor -->
+  <path d="M0 430l36-26h888l36 26v190H0z" fill="url(#floor-grad)"/>
+  <!-- Baseboard shadow & trim -->
+  <path d="M0 430l36-26h888l36 26v12l-36-25H36L0 442z" fill="#89a1a6" opacity=".24"/>
+  <path d="M0 421l36-25h888l36 25v11l-36-24H36L0 432z" fill="#eef3f3" stroke="#b4c6c9" stroke-width="1.2"/>
+
+  <!-- Perspective floor tile grid -->
+  <g fill="none" stroke="#9fb5b9" stroke-opacity=".35" stroke-width="1.35">
+    <path d="M25 443h910M6 468h948M0 499h960M0 537h960M0 582h960"/>
+    <path d="M126 420L36 620M226 420l-66 200M326 420l-42 200M428 420l-18 200M532 420l18 200M634 420l42 200M734 420l66 200M834 420l90 200"/>
+  </g>
+  <!-- Subtle floor light sheen -->
+  <path d="M342 426h268l132 194H262z" fill="#ffffff" opacity=".24"/>
+
+  <!-- Ambient floor contact shadows under fixtures -->
+  <ellipse cx="176" cy="477" rx="134" ry="12" fill="#7c9499" opacity=".22"/>
+  <ellipse cx="666" cy="480" rx="52" ry="10" fill="#7c9499" opacity=".2"/>
+  <ellipse cx="863" cy="475" rx="68" ry="11" fill="#7c9499" opacity=".22"/>
+  <path d="M340 471h266l16 14H328z" fill="#7c9499" opacity=".2"/>
+
+  <!-- Built-in shower wall ledge (holds shampoo & body-wash) -->
+  <path d="M180 250h124l4 6H176z" fill="#9fb5bb" opacity=".28"/>
+  <rect x="178" y="241" width="128" height="9" rx="3" fill="#e9f2f3" stroke="#99b1b8" stroke-width="1.6"/>
+  <path d="M184 244h116" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M196 250v10m92-10v10" stroke="#8fa6ae" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Built-in floating mirror ledge (holds toothbrush, toothpaste & comb) -->
+  <path d="M342 269h268l4 7H338z" fill="#99aeb3" opacity=".24"/>
+  <rect x="338" y="259" width="276" height="10" rx="3.5" fill="#d9b288" stroke="#9c7552" stroke-width="1.6"/>
+  <path d="M344 262h264" stroke="#f0d3b1" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="366" y="269" width="8" height="10" rx="2" fill="#a8bbc2" stroke="#7b9098" stroke-width="1.1"/>
+  <rect x="578" y="269" width="8" height="10" rx="2" fill="#a8bbc2" stroke="#7b9098" stroke-width="1.1"/>
+
+  <!-- Built-in warm oak bathroom vanity cabinet & marble countertop -->
+  <rect x="345" y="366" width="256" height="109" rx="4" fill="url(#vanity-wood)" stroke="#8b6546" stroke-width="2"/>
+  <!-- Toe kick -->
+  <path d="M346 462h254v11q0 2-2 2H348q-2 0-2-2z" fill="#8f6a4c"/>
+  <!-- Two shaker cabinet doors -->
+  <rect x="355" y="376" width="114" height="80" rx="3" fill="#ddba93" stroke="#9d7655" stroke-width="1.5"/>
+  <rect x="363" y="384" width="98" height="64" rx="2" fill="#d1a87e" stroke="#ae8664" stroke-width="1.1"/>
+  <rect x="477" y="376" width="114" height="80" rx="3" fill="#d8b48c" stroke="#9d7655" stroke-width="1.5"/>
+  <rect x="485" y="384" width="98" height="64" rx="2" fill="#cca379" stroke="#ae8664" stroke-width="1.1"/>
+  <!-- Brushed chrome handles -->
+  <path d="M457 404v20m32-20v20" stroke="#70848e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M457 404v20m32-20v20" stroke="#e4eef2" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Countertop marble slab -->
+  <path d="M346 346h254l12 15v9H334v-9z" fill="#dfe8ea" stroke="#8ea3aa" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M335 361l11-15h254l11 15z" fill="#f7faf9"/>
+  <path d="M342 364h262" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

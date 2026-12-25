@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 116">
+  <!-- Counter Shadow -->
+  <ellipse cx="27" cy="111" rx="22" ry="3.5" fill="#7c5f43" opacity=".2"/>
+  <!-- Jug Pouring Handle -->
+  <path d="M39 46h8q6 0 6 8v19q0 8-6 8h-8" fill="none" stroke="#c89a39" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M40 46h6q5 0 5 7v19q0 7-5 7h-6" fill="none" stroke="#f5d982" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Clear Bottle Body with Golden Oil -->
+  <path d="M19 22h16v11l10 11v58q0 8-8 8H17q-8 0-8-8V44l10-11z" fill="#f3d274" stroke="#a67a29" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Oil Fill Level & Rich Golden Shade -->
+  <path d="M11 45h32v57q0 6-6 6H17q-6 0-6-6z" fill="#e5b03e"/>
+  <path d="M11 45q16-4 32 0v6q-16 3-32 0z" fill="#f7da84"/>
+  <!-- Ribbed Bottle Waist Accent -->
+  <path d="M11 54h32M11 93h32" stroke="#c48e29" stroke-width="1.2" opacity=".5"/>
+  <!-- Front Label with Golden Oil Droplet -->
+  <rect x="13" y="59" width="28" height="29" rx="3.5" fill="#faf3e0" stroke="#bd9242" stroke-width="1.3"/>
+  <path d="M27 64q7 8 7 13a7 7 0 0 1-14 0q0-5 7-13z" fill="#e5a632" stroke="#b37b1d" stroke-width="1.2"/>
+  <path d="M24 75q0 3 2 4" fill="none" stroke="#fff3c2" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Yellow Cap & Collar -->
+  <rect x="17" y="18" width="20" height="5" rx="2" fill="#e2a833" stroke="#996d1c" stroke-width="1.4"/>
+  <rect x="18" y="8" width="18" height="11" rx="3" fill="#e8b33f" stroke="#996d1c" stroke-width="1.7"/>
+  <!-- Gloss Highlight -->
+  <path d="M15 47v48" stroke="#fff7d4" stroke-width="2.2" stroke-linecap="round" opacity=".68"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 96">
+  <!-- Tabletop Shadow -->
+  <path d="M9 82h146q6 0 4 5l-3 5H8q-5 0-3-5z" fill="#7d5d3f" opacity=".2"/>
+  <!-- Thick Chopping Board Base & Side Edge -->
+  <path d="M19 16h126q8 0 10 8l6 50q1 12-10 12H13q-11 0-10-12l6-50q2-8 10-8z" fill="#bc8f5c" stroke="#805c38" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Smooth Bamboo Top Surface -->
+  <path d="M19 13h126q7 0 9 7l6 46q1 10-9 10H13q-10 0-9-10l6-46q2-7 9-7z" fill="#e6c798" stroke="#8a653f" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Subtle Wood Grain Planks -->
+  <path d="M20 31h124M16 49h132M13 65h138" fill="none" stroke="#d4af7c" stroke-width="1.3" opacity=".6"/>
+  <!-- Recessed Juice Groove -->
+  <path d="M40 21h100q5 0 6 5l4 35q1 6-6 6H40q-6 0-5-6l1-35q0-5 4-5z" fill="none" stroke="#c79e6a" stroke-width="1.6"/>
+  <!-- Left Cutout Hanging Handle Slot -->
+  <rect x="17" y="34" width="11" height="22" rx="5.5" fill="#b48a5b" stroke="#85613c" stroke-width="1.6"/>
+  <path d="M21 37v16" stroke="#d8b282" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Front Rim Highlight -->
+  <path d="M14 75h136" stroke="#f5dfb9" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

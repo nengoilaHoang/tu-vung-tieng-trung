@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 86">
+  <defs>
+    <linearGradient id="pack" x2="0" y2="1">
+      <stop stop-color="#e99a56"/>
+      <stop offset="1" stop-color="#d27a38"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="44" cy="79" rx="34" ry="5" fill="#7c6352" opacity=".22"/>
+  <!-- Crimped top & bottom bag body -->
+  <path d="M16 10l6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 8 4v6h-4l4 50q1 8-8 9H20q-9-1-8-9l4-50h-4v-6Z" fill="url(#pack)" stroke="#9a5627" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top sealed strip -->
+  <path d="M16 20h56" stroke="#9a5627" stroke-width="1.6"/>
+  <path d="M22 15h44" stroke="#f7cf9e" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Cream center label band with transparent cookie window -->
+  <rect x="20" y="27" width="48" height="42" rx="8" fill="#fdf2dc" stroke="#b56d37" stroke-width="1.5"/>
+  <!-- Clear window showing 3 crisp biscuits inside -->
+  <rect x="25" y="34" width="38" height="28" rx="6" fill="#e7cfa6" stroke="#c0884f" stroke-width="1.3"/>
+  <g fill="#d99a4e" stroke="#965d26" stroke-width="1.4">
+    <circle cx="36" cy="49" r="9"/>
+    <circle cx="52" cy="49" r="9"/>
+    <circle cx="44" cy="43" r="9.5" fill="#e4aa5c"/>
+  </g>
+  <!-- Chocolate chips / biscuit dots -->
+  <g fill="#734520">
+    <circle cx="41" cy="40" r="1.4"/><circle cx="47" cy="41" r="1.5"/><circle cx="44" cy="46" r="1.4"/>
+    <circle cx="33" cy="50" r="1.3"/><circle cx="38" cy="53" r="1.3"/>
+    <circle cx="51" cy="52" r="1.3"/><circle cx="55" cy="48" r="1.2"/>
+  </g>
+  <path d="M28 38l8-2" stroke="#fff8e8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+</svg>

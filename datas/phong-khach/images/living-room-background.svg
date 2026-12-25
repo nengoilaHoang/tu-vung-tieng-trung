@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e6d3"/>
+      <stop offset=".52" stop-color="#faf3e6"/>
+      <stop offset="1" stop-color="#ecddc6"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d29f6d"/>
+      <stop offset="1" stop-color="#eccb9f"/>
+    </linearGradient>
+    <radialGradient id="sun-glow" cx=".16" cy=".28" r=".58">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fffbe8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp-glow" cx=".49" cy=".16" r=".32">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8d1e7"/>
+      <stop offset=".68" stop-color="#d8eef7"/>
+      <stop offset="1" stop-color="#f4f3df"/>
+    </linearGradient>
+    <linearGradient id="accent-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d7bf"/>
+      <stop offset="1" stop-color="#dfd0b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main walls & side perspective walls -->
+  <path d="M0 0h960v426H0z" fill="url(#wall)"/>
+  <path d="M0 0h960v420H0z" fill="url(#sun-glow)"/>
+  <path d="M0 0h960v360H0z" fill="url(#lamp-glow)"/>
+  <path d="M0 0h34v406L0 434z" fill="#e0cfba"/>
+  <path d="M960 0h-26v406l26 28z" fill="#e3d3bd"/>
+  <path d="M34 0v406M934 0v406" stroke="#ccb89f" stroke-width="2" opacity=".7"/>
+  <!-- Crown molding line -->
+  <path d="M34 22h900" stroke="#fffbf0" stroke-opacity=".75" stroke-width="2.2"/>
+  <path d="M34 25h900" stroke="#d8c6ad" stroke-opacity=".45" stroke-width="1.2"/>
+
+  <!-- Subtle wainscoting / TV accent wall backdrop -->
+  <rect x="526" y="162" width="212" height="244" rx="4" fill="url(#accent-panel)" opacity=".48"/>
+  <path d="M542 166v236M558 166v236M574 166v236M590 166v236M606 166v236M622 166v236M638 166v236M654 166v236M670 166v236M686 166v236M702 166v236M718 166v236" stroke="#cbb89c" stroke-width="1.2" opacity=".32"/>
+  <path d="M526 162h212" stroke="#f7efe0" stroke-width="1.6" opacity=".8"/>
+
+  <!-- Background window (framed by curtains.svg) -->
+  <rect x="68" y="80" width="124" height="168" rx="4" fill="#d9b489" stroke="#997451" stroke-width="2.2"/>
+  <rect x="76" y="88" width="108" height="152" rx="2" fill="url(#sky)" stroke="#b38d65" stroke-width="1.4"/>
+  <!-- Clouds & soft outdoor trees -->
+  <path d="M86 128q6-11 19-9 8-9 21-4 11 1 13 13z" fill="#ffffff" opacity=".82"/>
+  <path d="M138 152q5-8 14-7 6-7 16-3 7 1 9 10z" fill="#ffffff" opacity=".72"/>
+  <path d="M77 212q18-16 39-6 18-19 42-5 15-8 25 2v36H77z" fill="#92b487" opacity=".75"/>
+  <path d="M77 224q24-12 52-4 22-10 54 1v18H77z" fill="#7da174" opacity=".68"/>
+  <!-- Window mullions & glass sheen -->
+  <path d="M130 88v152M76 166h108" stroke="#c7a076" stroke-width="4.2"/>
+  <path d="M130 88v152M76 166h108" stroke="#edd2b0" stroke-width="1.3"/>
+  <path d="M88 104l18 28M144 102l16 25M92 180l14 22" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <!-- Windowsill -->
+  <rect x="61" y="246" width="138" height="11" rx="3" fill="#e4c298" stroke="#997451" stroke-width="1.8"/>
+  <path d="M66 250h128" stroke="#f6dfc0" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Floor & baseboard -->
+  <path d="M0 426l34-20h900l26 20v194H0z" fill="url(#floor)"/>
+  <path d="M0 426l34-20h900l26 20v12l-26-18H34L0 438z" fill="#9d734f" opacity=".28"/>
+  <path d="M0 418l34-19h900l26 19v10l-26-17H34L0 428z" fill="#f2e7d2" stroke="#c5b498" stroke-width="1.2"/>
+
+  <!-- Wood floor plank lines -->
+  <path d="M44 438h872M18 458h924M0 482h960M0 510h960M0 544h960M0 584h960" fill="none" stroke="#996d46" stroke-opacity=".28" stroke-width="1.4"/>
+  <path d="M128 438l-20 20m210-20-10 20m220-20 4 20m240-20 15 20M204 458l-16 24m230-24-4 24m235-24 10 24m206-24 22 24M116 482l-22 28m228-28-10 28m238-28 6 28m224-28 20 28M236 510l-16 34m240-34-2 34m216-34 14 34m204-34 25 34M94 544l-26 40m248-40-12 40m270-40 8 40m220-40 24 40M196 584l-20 36m276-36-2 36m244-36 16 36m196-36 22 36" fill="none" stroke="#996d46" stroke-opacity=".28" stroke-width="1.4"/>
+  <!-- Soft wood grain highlights -->
+  <path d="M16 492h102m640-2h124M44 568h118m618-10h132M594 526h104m-544-56h72m712-16h86" fill="none" stroke="#fff4d8" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Soft sunlit diagonal light cast from window -->
+  <path d="M74 406h118l168 186H134z" fill="#fff7da" opacity=".2"/>
+
+  <!-- Subtle grounded floor ambient shadows -->
+  <ellipse cx="338" cy="462" rx="148" ry="12" fill="#7c5638" opacity=".11"/>
+  <ellipse cx="628" cy="462" rx="108" ry="10" fill="#7c5638" opacity=".11"/>
+  <ellipse cx="874" cy="462" rx="56" ry="8" fill="#7c5638" opacity=".12"/>
+</svg>

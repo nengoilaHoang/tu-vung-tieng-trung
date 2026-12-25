@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 104">
+  <ellipse cx="57" cy="96" rx="44" ry="5" fill="#5e5a4d" opacity=".2"/>
+  <g transform="rotate(-14 57 52)">
+    <!-- Ferrule tip at top -->
+    <path d="M57 5v9" stroke="#5a656c" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Wooden shaft & curved J-handle -->
+    <path d="M57 50v36q0 10-9 10t-9-9" fill="none" stroke="#8d5d3b" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 50v35" fill="none" stroke="#b8835a" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Open scalloped umbrella canopy -->
+    <path d="M9 56C10 27 31 12 57 12s47 15 48 44q-12-9-24 0-12-9-24 0-12-9-24 0-12-9-24 0Z" fill="#d96254" stroke="#78342d" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Alternating warm cream canopy panels -->
+    <path d="M57 12C43 13 33 28 33 56q12-9 24 0Z" fill="#f6efe0" stroke="#78342d" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M57 12C71 13 81 28 81 56q12-9 24 0C104 27 83 12 57 12Z" fill="#d96254" stroke="#78342d" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M57 12c14 1 24 16 24 44q-12-9-24 0Z" fill="#e58758" stroke="#78342d" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Outer ribs & canopy highlight -->
+    <path d="M9 56C10 27 31 12 57 12s47 15 48 44q-12-9-24 0-12-9-24 0-12-9-24 0-12-9-24 0Z" fill="none" stroke="#78342d" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M23 36q6-11 18-16" fill="none" stroke="#f5b3a8" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Top cap button -->
+    <circle cx="57" cy="12" r="3" fill="#5a656c"/>
+  </g>
+</svg>

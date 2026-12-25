@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 120">
+  <defs>
+    <radialGradient id="bulb-glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".65" stop-color="#fae4a2"/>
+      <stop offset="1" stop-color="#e5bd6c"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8b062"/>
+      <stop offset=".5" stop-color="#edd08b"/>
+      <stop offset="1" stop-color="#b48a42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft warm light halo around globes -->
+  <circle cx="29" cy="84" r="22" fill="#ffe99f" opacity=".28"/>
+  <circle cx="76" cy="94" r="24" fill="#ffe99f" opacity=".32"/>
+  <circle cx="123" cy="84" r="22" fill="#ffe99f" opacity=".28"/>
+
+  <!-- Ceiling canopy mount -->
+  <path d="M58 0h36v6q0 6-7 6H65q-7 0-7-6z" fill="url(#brass)" stroke="#856330" stroke-width="1.8"/>
+  <!-- Central downrod -->
+  <rect x="73" y="12" width="6" height="44" fill="url(#brass)" stroke="#856330" stroke-width="1.6"/>
+  <!-- Central hub ball -->
+  <circle cx="76" cy="56" r="8" fill="url(#brass)" stroke="#856330" stroke-width="1.8"/>
+  <path d="M76 64v12" stroke="#856330" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Curved brass chandelier arms -->
+  <path d="M68 57Q34 57 29 72M84 57q34 0 39 15" fill="none" stroke="#b98e46" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M68 57Q34 57 29 72M84 57q34 0 39 15" fill="none" stroke="#856330" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Decorative inner scrollwork -->
+  <path d="M69 52q-18-8-30 2M83 52q18-8 30 2" fill="none" stroke="#a67e3b" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Lamp socket caps -->
+  <path d="M20 71h18l-2 7H22zM67 76h18l-2 7H69zM114 71h18l-2 7h-14z" fill="url(#brass)" stroke="#856330" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Three warm glowing glass globes -->
+  <circle cx="29" cy="88" r="14" fill="url(#bulb-glow)" stroke="#b38c46" stroke-width="1.7"/>
+  <circle cx="76" cy="95" r="16" fill="url(#bulb-glow)" stroke="#b38c46" stroke-width="1.8"/>
+  <circle cx="123" cy="88" r="14" fill="url(#bulb-glow)" stroke="#b38c46" stroke-width="1.7"/>
+
+  <!-- Glass highlights -->
+  <path d="M22 83q3-5 8-5M68 89q3-6 9-6M116 83q3-5 8-5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".82"/>
+</svg>

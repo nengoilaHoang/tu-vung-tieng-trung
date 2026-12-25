@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 70">
+  <ellipse cx="57" cy="63" rx="50" ry="5" fill="#7c6e5c" opacity=".22"/>
+  <!-- Open hinged carton lid in back -->
+  <path d="M16 28L24 9q2-4 7-4h52q5 0 7 4l8 19Z" fill="#e4cda9" stroke="#9e825f" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M26 14h62m-65 7h68" stroke="#c7ad87" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Carton tray interior -->
+  <path d="M11 28h92l4 10H7Z" fill="#cbb189" stroke="#9e825f" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Back row of 3 eggs (clearly visible above front row) -->
+  <g stroke="#a38262" stroke-width="1.6">
+    <ellipse cx="32" cy="24" rx="10" ry="12" fill="#f6e6cc"/>
+    <ellipse cx="57" cy="24" rx="10" ry="12" fill="#f9ecda"/>
+    <ellipse cx="82" cy="24" rx="10" ry="12" fill="#f2dec0"/>
+  </g>
+  <!-- Front row of 3 eggs -->
+  <g stroke="#a38262" stroke-width="1.7">
+    <ellipse cx="30" cy="39" rx="11" ry="12.5" fill="#faeedc"/>
+    <ellipse cx="57" cy="39" rx="11" ry="12.5" fill="#f3dfc2"/>
+    <ellipse cx="84" cy="39" rx="11" ry="12.5" fill="#faeedc"/>
+  </g>
+  <!-- Egg highlights -->
+  <path d="M28 19q2-2.5 4-3m21 3q2-2.5 4-3m21 3q2-2.5 4-3M26 34q2-2.5 4-3.5m23 3.5q2-2.5 4-3.5m23 3.5q2-2.5 4-3.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+  <!-- Molded front carton wall with egg dividers -->
+  <path d="M7 38h100l-5 21q-1 4-6 4H18q-5 0-6-4Z" fill="#d8be96" stroke="#967a57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M43 38l-2 25m30-25 2 25" stroke="#b3966f" stroke-width="1.7"/>
+  <path d="M14 45h86" stroke="#ecd7b7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

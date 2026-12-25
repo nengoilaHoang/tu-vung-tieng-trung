@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 118">
+  <!-- Left Mitt Hanging Loop -->
+  <path d="M21 19V10q0-5 5-5t5 5v9" fill="none" stroke="#9c553e" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Right Mitt Hanging Loop -->
+  <path d="M81 19V10q0-5 5-5t5 5v9" fill="none" stroke="#9c553e" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Left Oven Mitt -->
+  <path d="M9 30h33v27q8 0 9 9 1 11-9 13v16q0 17-17 17T8 95V30z" fill="#d97b5c" stroke="#944b36" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Left Quilted Stitch Lines -->
+  <path d="M14 42l23 24M12 58l27 28M14 78l23 24M38 42L12 68M40 58L14 84M40 76L19 97" fill="none" stroke="#b55d43" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+  <path d="M13 38v48" stroke="#ee9f82" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <!-- Left Cuff -->
+  <rect x="6" y="18" width="39" height="15" rx="4" fill="#f3e6d0" stroke="#9d8368" stroke-width="1.8"/>
+  <path d="M10 25h31" stroke="#d49675" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Right Oven Mitt (mirrored) -->
+  <path d="M70 30h33v65q0 17-17 17T69 95V79q-10-2-9-13 1-9 9-9V30z" fill="#d97b5c" stroke="#944b36" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Right Quilted Stitch Lines -->
+  <path d="M75 42l23 24M73 58l27 28M75 78l23 24M99 42L73 68M101 58L75 84M101 76L80 97" fill="none" stroke="#b55d43" stroke-width="1.2" opacity=".65" stroke-linecap="round"/>
+  <path d="M98 38v48" stroke="#ee9f82" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <!-- Right Cuff -->
+  <rect x="67" y="18" width="39" height="15" rx="4" fill="#f3e6d0" stroke="#9d8368" stroke-width="1.8"/>
+  <path d="M71 25h31" stroke="#d49675" stroke-width="2" stroke-linecap="round"/>
+</svg>

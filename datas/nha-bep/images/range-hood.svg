@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 158">
+  <defs>
+    <linearGradient id="duct" x2="1" y2="0">
+      <stop stop-color="#b4c0c2"/><stop offset=".35" stop-color="#dfe6e7"/><stop offset=".75" stop-color="#c3ced0"/><stop offset="1" stop-color="#9eabae"/>
+    </linearGradient>
+    <linearGradient id="canopy" x2="0" y2="1">
+      <stop stop-color="#d5dedf"/><stop offset="1" stop-color="#aebbbd"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft Under-hood Warm Light Glow -->
+  <path d="M36 146h184l14 10H22z" fill="#fce8a9" opacity=".4"/>
+  <!-- Chimney Duct -->
+  <rect x="84" y="4" width="88" height="72" rx="3" fill="url(#duct)" stroke="#6c7b7e" stroke-width="2"/>
+  <path d="M98 10v60" stroke="#f2f6f6" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+  <!-- Flared Hood Canopy -->
+  <path d="M84 74h88l74 50H10z" fill="url(#canopy)" stroke="#67777a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M88 79 26 120" stroke="#eef4f4" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+  <!-- Underside Recessed Filter Lip -->
+  <path d="M16 142h224l-12 8H28z" fill="#4d5e61" stroke="#3c4c4f" stroke-width="1.6"/>
+  <path d="M54 146h148" stroke="#7c8f92" stroke-width="2" stroke-dasharray="10 6"/>
+  <!-- Front Fascia Control Bar -->
+  <rect x="10" y="122" width="236" height="22" rx="4" fill="#c7d2d4" stroke="#647477" stroke-width="2"/>
+  <path d="M18 126h220" stroke="#edf2f2" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Control Panel Buttons -->
+  <rect x="82" y="128" width="92" height="10" rx="4" fill="#46575a"/>
+  <circle cx="96" cy="133" r="3" fill="#e6a64c"/>
+  <circle cx="114" cy="133" r="2.7" fill="#c8d6d8"/>
+  <circle cx="130" cy="133" r="2.7" fill="#c8d6d8"/>
+  <circle cx="146" cy="133" r="2.7" fill="#c8d6d8"/>
+  <circle cx="162" cy="133" r="2.7" fill="#98c4b0"/>
+</svg>

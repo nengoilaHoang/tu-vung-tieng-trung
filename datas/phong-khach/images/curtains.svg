@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210">
+  <defs>
+    <linearGradient id="drape-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dc8b72"/>
+      <stop offset="1" stop-color="#be6952"/>
+    </linearGradient>
+    <linearGradient id="drape-r" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dc8b72"/>
+      <stop offset="1" stop-color="#be6952"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Curtain rod & finials -->
+  <rect x="10" y="9" width="160" height="6" rx="3" fill="#9a7250" stroke="#6c4d35" stroke-width="1.6"/>
+  <circle cx="8" cy="12" r="5" fill="#c79b65" stroke="#6c4d35" stroke-width="1.6"/>
+  <circle cx="172" cy="12" r="5" fill="#c79b65" stroke="#6c4d35" stroke-width="1.6"/>
+  <!-- Rod brackets -->
+  <rect x="24" y="6" width="5" height="12" rx="2" fill="#7c5a3e"/>
+  <rect x="151" y="6" width="5" height="12" rx="2" fill="#7c5a3e"/>
+
+  <!-- Left curtain panel (draped & tied back) -->
+  <path d="M16 15h46q-2 48-16 104 11 40 12 85H13q-2-52 3-96-3-46 0-93z" fill="url(#drape-l)" stroke="#884a39" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Left drape folds -->
+  <path d="M26 16q-3 50 1 99-5 44-5 88M39 16q-4 48-5 99 6 43 7 88M51 16q-4 46-10 98" fill="none" stroke="#9e5440" stroke-width="1.5" stroke-linecap="round" opacity=".68"/>
+  <path d="M21 24q-2 42 1 82M33 24q-2 40-3 80M29 130q-4 32-4 66" fill="none" stroke="#f1b59f" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <!-- Left tie-back ribbon -->
+  <path d="M13 116q16 8 34 3l-2 9q-16 4-32-3z" fill="#e8c37e" stroke="#9c7538" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Right curtain panel (mirrored) -->
+  <path d="M118 15h46q3 47 0 93 5 44 3 96h-45q1-45 12-85-14-56-16-104z" fill="url(#drape-r)" stroke="#884a39" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Right drape folds -->
+  <path d="M154 16q3 50-1 99 5 44 5 88M141 16q4 48 5 99-6 43-7 88M129 16q4 46 10 98" fill="none" stroke="#9e5440" stroke-width="1.5" stroke-linecap="round" opacity=".68"/>
+  <path d="M159 24q2 42-1 82M147 24q2 40 3 80M151 130q4 32 4 66" fill="none" stroke="#f1b59f" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <!-- Right tie-back ribbon -->
+  <path d="M167 116q-16 8-34 3l2 9q16 4 32-3z" fill="#e8c37e" stroke="#9c7538" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Curtain rings on rod -->
+  <g fill="#d9b277" stroke="#7a5838" stroke-width="1.2">
+    <rect x="20" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="33" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="46" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="57" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="119" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="130" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="143" y="9" width="4" height="8" rx="1.5"/>
+    <rect x="156" y="9" width="4" height="8" rx="1.5"/>
+  </g>
+</svg>

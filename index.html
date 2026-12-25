@@ -3,9 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Học danh từ, lượng từ tiếng Trung qua hình ảnh tương tác và luyện tập ghép cặp từ vựng.">
+    <meta name="description" content="Góc tiếng Trung — Học danh từ, lượng từ tiếng Trung qua hình ảnh tương tác và luyện ghép cặp xúc giác theo phong cách sổ tay ấn triện hiện đại.">
     <title>Góc tiếng Trung</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23264d3e'/%3E%3Cpath d='M16 9.5c-2.7-1.8-5.4-1.9-8.5-1.1v12.2c3.1-.8 5.8-.7 8.5 1.1 2.7-1.8 5.4-1.9 8.5-1.1V8.4c-3.1-.8-5.8-.7-8.5 1.1v12.2' fill='none' stroke='%23fbfff7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C73E2B'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='4' fill='none' stroke='%23FCF8F0' stroke-opacity='0.55' stroke-width='1.2'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='serif' font-weight='700' font-size='19' fill='%23FCF8F0'%3E%E5%AD%A6%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
@@ -13,37 +16,63 @@
     <header class="site-header">
         <div class="site-header-inner">
             <a class="brand" href="./" id="brand-link">
-                <span class="brand-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 6.5C9.3 4.7 6.6 4.6 3.5 5.4v12.2c3.1-.8 5.8-.7 8.5 1.1 2.7-1.8 5.4-1.9 8.5-1.1V5.4c-3.1-.8-5.8-.7-8.5 1.1v12.2M6.7 9.1c1.1-.1 1.9 0 2.8.4m5 .1c.9-.4 1.7-.5 2.8-.4"/>
-                    </svg>
+                <span class="brand-seal" aria-hidden="true">
+                    <span class="brand-seal-char" lang="zh-CN">学</span>
                 </span>
                 <span class="brand-text">
                     <strong>Góc tiếng Trung</strong>
-                    <small>Từ vựng qua hình ảnh &amp; ghép cặp</small>
+                    <small>Sổ tay từ vựng hình ảnh &amp; ghép cặp</small>
                 </span>
             </a>
 
             <div class="header-meta">
-                <span id="overall-progress-pill" class="lesson-type" title="Tổng tiến độ đã khám phá trên tất cả chủ đề">
-                    Danh từ tiếng Trung
-                </span>
+                <button type="button" id="overall-progress-pill" class="progress-seal-pill" title="Mở sổ tay xem tiến độ tất cả chủ đề">
+                    <span class="progress-seal-dot" aria-hidden="true"></span>
+                    <span id="overall-progress-text">Danh từ tiếng Trung</span>
+                </button>
             </div>
         </div>
     </header>
 
     <main class="page">
+        <!-- SMART TOPIC RIBBON (for 9+ lessons) -->
         <section class="lesson-menu-section" id="lesson-menu-section" aria-labelledby="lesson-menu-heading" hidden>
-            <div class="lesson-menu-head">
-                <h2 id="lesson-menu-heading" class="section-eyebrow">Chủ đề bài học</h2>
-                <span id="lesson-menu-summary" class="lesson-menu-summary"></span>
+            <div class="topic-ribbon-shell">
+                <h2 id="lesson-menu-heading" class="sr-only">Chọn chủ đề bài học</h2>
+                <button type="button" class="ribbon-nav-btn" id="ribbon-prev-btn" aria-label="Cuộn sang trái các chủ đề" title="Chủ đề trước">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+
+                <nav class="lesson-menu" id="lesson-menu" aria-label="Chọn chủ đề nhanh"></nav>
+
+                <button type="button" class="ribbon-nav-btn" id="ribbon-next-btn" aria-label="Cuộn sang phải các chủ đề" title="Chủ đề sau">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <div class="ribbon-divider" aria-hidden="true"></div>
+
+                <button type="button" class="btn-handbook" id="open-handbook-btn" aria-haspopup="dialog" aria-controls="topics-modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span id="open-handbook-label">Tất cả chủ đề</span>
+                    <span class="handbook-count-badge" id="handbook-count-badge">0</span>
+                </button>
             </div>
-            <nav class="lesson-menu" id="lesson-menu" aria-label="Chọn bài học"></nav>
         </section>
 
+        <!-- PAGE INTRO & MODE SWITCHER -->
         <header class="page-intro">
             <div class="page-intro-main">
-                <p class="eyebrow" id="mode-eyebrow">Học qua hình ảnh</p>
+                <div class="eyebrow-row">
+                    <span class="eyebrow-seal" id="topic-index-seal" aria-hidden="true">一</span>
+                    <p class="eyebrow" id="mode-eyebrow">Học qua hình ảnh</p>
+                    <span class="eyebrow-sep" aria-hidden="true">·</span>
+                    <span id="lesson-menu-summary" class="lesson-menu-summary"></span>
+                </div>
                 <div class="topic-heading">
                     <h1 id="room-title">Góc tiếng Trung</h1>
                     <p id="room-title-reading" hidden>
@@ -112,14 +141,10 @@
                 </section>
 
                 <aside class="word-card" aria-labelledby="card-title">
+                    <span class="word-card-watermark" id="word-card-watermark" aria-hidden="true" lang="zh-CN">词</span>
                     <header class="card-header">
                         <div class="card-header-left">
-                            <span class="card-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="4" y="5" width="16" height="14" rx="2.5"/>
-                                    <path d="M8 10h8m-8 4h5"/>
-                                </svg>
-                            </span>
+                            <span class="card-seal" aria-hidden="true" lang="zh-CN">词</span>
                             <h2 id="card-title">Thẻ từ vựng</h2>
                         </div>
                         <div class="card-nav">
@@ -231,6 +256,10 @@
                     </div>
 
                     <div class="quiz-metrics" aria-label="Chỉ số hiện tại">
+                        <div class="metric-pill metric-streak" id="quiz-streak-pill" title="Chuỗi ghép đúng liên tiếp">
+                            <span class="metric-label">Chuỗi</span>
+                            <strong id="quiz-streak">0</strong>
+                        </div>
                         <div class="metric-pill">
                             <span class="metric-label">Chính xác</span>
                             <strong id="quiz-accuracy">100%</strong>
@@ -270,13 +299,12 @@
 
                 <div id="quiz-summary" class="quiz-summary" hidden>
                     <div class="summary-hero">
-                        <span class="summary-trophy" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M8 21h8m-4-4v4"/>
-                                <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/>
-                                <path d="M7 6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3"/>
-                            </svg>
-                        </span>
+                        <div class="summary-seal-wrap" aria-hidden="true">
+                            <div class="summary-seal" id="summary-seal">
+                                <span class="summary-seal-hanzi" id="summary-seal-hanzi" lang="zh-CN">精通</span>
+                            </div>
+                            <span class="summary-rank-pill" id="summary-rank-label">Xuất sắc</span>
+                        </div>
                         <p class="eyebrow">Hoàn thành bài kiểm tra</p>
                         <h2 id="summary-title">Chúc mừng bạn!</h2>
                         <p id="summary-subtitle" class="summary-subtitle"></p>
@@ -287,6 +315,11 @@
                             <span class="summary-stat-label">Độ chính xác</span>
                             <strong id="summary-accuracy" class="summary-stat-value">100%</strong>
                             <small id="summary-accuracy-detail"></small>
+                        </div>
+                        <div class="summary-stat summary-stat-amber">
+                            <span class="summary-stat-label">Chuỗi cao nhất</span>
+                            <strong id="summary-streak" class="summary-stat-value">0</strong>
+                            <small id="summary-streak-detail"></small>
                         </div>
                         <div class="summary-stat">
                             <span class="summary-stat-label">Thời gian</span>
@@ -326,5 +359,36 @@
             </div>
         </section>
     </main>
+
+    <!-- TOPIC HANDBOOK MODAL (Sổ tay tất cả chủ đề) -->
+    <div id="topics-modal" class="handbook-modal" role="dialog" aria-modal="true" aria-labelledby="handbook-modal-title" hidden>
+        <div class="handbook-backdrop" id="handbook-backdrop"></div>
+        <div class="handbook-dialog">
+            <header class="handbook-header">
+                <div class="handbook-title-group">
+                    <span class="handbook-seal" aria-hidden="true" lang="zh-CN">目</span>
+                    <div>
+                        <p class="eyebrow">Sổ tay từ vựng đời sống</p>
+                        <h2 id="handbook-modal-title">Tất cả chủ đề</h2>
+                    </div>
+                </div>
+                <button type="button" class="handbook-close-btn" id="close-handbook-btn" aria-label="Đóng sổ tay chủ đề" title="Đóng (Esc)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </header>
+
+            <div class="handbook-overview">
+                <div class="handbook-overview-top">
+                    <span id="handbook-overview-stats" class="handbook-overview-stats">Đã khám phá 0 / 0 từ</span>
+                    <span id="handbook-tested-stats" class="handbook-tested-stats">Đã test 0 / 0 chủ đề</span>
+                </div>
+                <progress id="handbook-total-progress" class="handbook-total-progress" value="0" max="1"></progress>
+            </div>
+
+            <div id="handbook-grid" class="handbook-grid"></div>
+        </div>
+    </div>
 </body>
 </html>

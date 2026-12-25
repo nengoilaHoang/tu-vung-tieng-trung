@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 138">
+  <defs>
+    <linearGradient id="rug-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2e6cf"/>
+      <stop offset="1" stop-color="#e5d4b6"/>
+    </linearGradient>
+    <pattern id="rug-weave" width="12" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 3h12M0 7h12" stroke="#d5c09e" stroke-width=".75" opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <!-- Subtle floor shadow under rug -->
+  <path d="M54 11h272q7 0 10 6l36 105q4 11-8 11H16q-12 0-8-11L44 17q3-6 10-6z" fill="#8b6542" opacity=".2"/>
+
+  <!-- Left & right short fringe tassels -->
+  <path d="M40 20H31m6 13H27m6 13H23m6 14H19m6 14H15m6 14H11m6 14H7m6 14H3" stroke="#cbb592" stroke-width="2" stroke-linecap="round"/>
+  <path d="M340 20h9m-6 13h10m-6 13h10m-6 14h10m-6 14h10m-6 14h10m-6 14h10m-6 14h10" stroke="#cbb592" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main woven trapezoid rug -->
+  <path d="M54 7h272q7 0 10 6l36 105q4 11-8 11H16q-12 0-8-11L44 17q3-6 10-6z" fill="url(#rug-base)" stroke="#b3926b" stroke-width="2.1"/>
+  <path d="M54 7h272q7 0 10 6l36 105q4 11-8 11H16q-12 0-8-11L44 17q3-6 10-6z" fill="url(#rug-weave)"/>
+
+  <!-- Terracotta decorative outer frame -->
+  <path d="M62 17h256l31 99H31z" fill="none" stroke="#c87b5e" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M70 25h240l26 83H44z" fill="none" stroke="#6f968f" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Subtle geometric diamond motif across center -->
+  <path d="M126 66l24-18 24 18-24 18zm64 0l24-18 24 18-24 18zm64 0l24-18 24 18-24 18z" fill="none" stroke="#c87b5e" stroke-width="1.6" opacity=".55" stroke-linejoin="round"/>
+  <path d="M88 66l18-13 18 13-18 13zm204 0l18-13 18 13-18 13z" fill="none" stroke="#c87b5e" stroke-width="1.4" opacity=".45" stroke-linejoin="round"/>
+</svg>

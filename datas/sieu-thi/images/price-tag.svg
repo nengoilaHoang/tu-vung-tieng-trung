@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 64">
+  <ellipse cx="35" cy="59" rx="24" ry="4" fill="#7c6e5c" opacity=".2"/>
+  <!-- Stand / clip base -->
+  <path d="M22 57h26l-4-11H26Z" fill="#6b8380" stroke="#4c615f" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Main yellow price card -->
+  <rect x="6" y="7" width="58" height="42" rx="6" fill="#fae05c" stroke="#b58324" stroke-width="2"/>
+  <!-- Red supermarket promo top banner -->
+  <path d="M7 13q0-5 5-5h46q5 0 5 5v9H7Z" fill="#de5646"/>
+  <path d="M16 15h38" stroke="#ffe7dc" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Vector ¥9.9 price numerals (font-independent) -->
+  <g fill="none" stroke="#b83428" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ¥ -->
+    <path d="M14 28l5 6 5-6m-5 6v9m-4-6h8m-8 3.5h8"/>
+    <!-- 9 -->
+    <circle cx="34.5" cy="31.5" r="3.6"/>
+    <path d="M38.1 31.5v7.5q0 4-4.2 4-2 0-3.1-1.1"/>
+    <!-- . -->
+    <circle cx="43.5" cy="42" r="1.2" fill="#b83428" stroke="none"/>
+    <!-- 9 -->
+    <circle cx="51.5" cy="31.5" r="3.6"/>
+    <path d="M55.1 31.5v7.5q0 4-4.2 4-2 0-3.1-1.1"/>
+  </g>
+</svg>

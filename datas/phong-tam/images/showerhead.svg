@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 190">
+  <defs>
+    <linearGradient id="chrome-v" x2="1" y2="0">
+      <stop stop-color="#b5c6cf"/>
+      <stop offset=".45" stop-color="#edf4f7"/>
+      <stop offset="1" stop-color="#96aab5"/>
+    </linearGradient>
+    <linearGradient id="head-metal" x2="1" y2="1">
+      <stop stop-color="#eff5f8"/>
+      <stop offset=".55" stop-color="#c3d3dc"/>
+      <stop offset="1" stop-color="#8fa3ae"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall mounting brackets -->
+  <rect x="10" y="42" width="16" height="10" rx="3" fill="#b7c8d1" stroke="#6c808b" stroke-width="1.6"/>
+  <rect x="10" y="136" width="16" height="10" rx="3" fill="#b7c8d1" stroke="#6c808b" stroke-width="1.6"/>
+
+  <!-- Vertical chrome riser rail & gooseneck curve -->
+  <path d="M22 170V34C22 10 56 8 64 26" fill="none" stroke="#687d88" stroke-width="10.5" stroke-linecap="round"/>
+  <path d="M22 170V34C22 10 56 8 64 26" fill="none" stroke="url(#chrome-v)" stroke-width="6.8" stroke-linecap="round"/>
+  <path d="M21 164V34C21 14 48 11 60 22" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+
+  <!-- Mixer valve plate & handle at bottom -->
+  <rect x="12" y="156" width="24" height="28" rx="7" fill="url(#chrome-v)" stroke="#687d88" stroke-width="1.8"/>
+  <circle cx="24" cy="170" r="6.5" fill="#d9e5eb" stroke="#687d88" stroke-width="1.5"/>
+  <path d="M24 170h21" stroke="#687d88" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M24 170h21" stroke="#eaf2f6" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="19" cy="162" r="2" fill="#e16a64"/>
+  <circle cx="29" cy="162" r="2" fill="#5aa8d6"/>
+
+  <!-- Showerhead bell & nozzle face -->
+  <g transform="rotate(14 66 36)">
+    <path d="M56 22h18l12 13H44z" fill="url(#head-metal)" stroke="#637883" stroke-width="1.9" stroke-linejoin="round"/>
+    <ellipse cx="65" cy="36" rx="22" ry="6.5" fill="#dce7ed" stroke="#637883" stroke-width="1.8"/>
+    <ellipse cx="65" cy="36" rx="16.5" ry="3.8" fill="#9fb4bf"/>
+    <path d="M56 26h14" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- Crisp sky-blue water spray droplets -->
+  <g fill="#73c5e8" stroke="#4da2c9" stroke-width="1">
+    <path d="M48 53c-2.5 4.5-3.5 8-1 9.5s5-1.5 3.5-6.5z"/>
+    <path d="M62 56c-1.5 5-1.5 8.5 1 9.5s4.5-2 2-7z"/>
+    <path d="M77 58c-.5 5 .5 8.5 3 9s3.5-2.5.5-7.5z"/>
+    <path d="M43 74c-2.5 4.5-3.5 8-1 9.5s5-1.5 3.5-6.5z"/>
+    <path d="M59 78c-1.5 5-1.5 8.5 1 9.5s4.5-2 2-7z"/>
+    <path d="M76 80c-.5 5 .5 8.5 3 9s3.5-2.5.5-7.5z"/>
+    <path d="M54 100c-1.5 4.5-1.5 7.5 1 8.5s4-2 1.8-6.5z"/>
+    <path d="M72 103c-.5 4.5.5 7.5 2.8 8s3.2-2 .5-6.8z"/>
+  </g>
+</svg>

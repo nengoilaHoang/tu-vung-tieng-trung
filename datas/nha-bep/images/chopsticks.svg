@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 42">
+  <!-- Subtle Tabletop Shadow -->
+  <ellipse cx="86" cy="36" rx="74" ry="4" fill="#7d5d3f" opacity=".17"/>
+
+  <!-- Celadon Ceramic Chopstick Rest -->
+  <rect x="26" y="7" width="18" height="28" rx="6" fill="#89b19a" stroke="#517462" stroke-width="1.7"/>
+  <path d="M31 11v20" stroke="#bdd9c8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Upper Chopstick -->
+  <path d="M9 15 162 9q3 0 3 3.5t-3 3.5L9 19q-2 0-2-2t2-2z" fill="#cfa066" stroke="#855f35" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Lacquered Dark Handle End on Upper Chopstick -->
+  <path d="M126 10.4 162 9q3 0 3 3.5t-3 3.5l-36 1z" fill="#5e3a28" stroke="#422618" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 10.5v6.5m7-6.8v6.5" stroke="#dfb56f" stroke-width="1.4"/>
+  <path d="M20 15.5l98-3.6" stroke="#ebd0a0" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+
+  <!-- Lower Chopstick -->
+  <path d="M9 24 162 24q3 0 3 3.5t-3 3.5L9 28q-2 0-2-2t2-2z" fill="#cfa066" stroke="#855f35" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Lacquered Dark Handle End on Lower Chopstick -->
+  <path d="M126 24h36q3 0 3 3.5t-3 3.5h-36z" fill="#5e3a28" stroke="#422618" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M133 24.5v6m7-6v6" stroke="#dfb56f" stroke-width="1.4"/>
+  <path d="M20 25.4h98" stroke="#ebd0a0" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+</svg>

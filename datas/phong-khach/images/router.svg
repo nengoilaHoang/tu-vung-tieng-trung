@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 54">
+  <defs>
+    <linearGradient id="router-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8f9"/>
+      <stop offset="1" stop-color="#dce4e7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle shadow on cabinet -->
+  <ellipse cx="31" cy="49" rx="25" ry="3.5" fill="#5e402a" opacity=".2"/>
+
+  <!-- Three Wi-Fi antennas -->
+  <path d="M15 33L11 7" stroke="#485861" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M15 33L11 7" stroke="#7c8f99" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M31 32V5" stroke="#485861" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M31 32V5" stroke="#7c8f99" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M47 33L51 7" stroke="#485861" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M47 33L51 7" stroke="#7c8f99" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Antenna base joints -->
+  <circle cx="15" cy="31" r="2.6" fill="#3a4952"/>
+  <circle cx="31" cy="30" r="2.6" fill="#3a4952"/>
+  <circle cx="47" cy="31" r="2.6" fill="#3a4952"/>
+
+  <!-- Router chassis top & front -->
+  <path d="M10 31h42l6 6v9q0 3-3 3H7q-3 0-3-3v-9z" fill="#465761" stroke="#2c3840" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M10 31h42l5 6H5z" fill="url(#router-top)" stroke="#687b85" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Front status LEDs (power, internet, Wi-Fi, LAN) -->
+  <circle cx="14" cy="43" r="1.9" fill="#5ed48e"/>
+  <circle cx="22" cy="43" r="1.9" fill="#64bce3"/>
+  <circle cx="30" cy="43" r="1.9" fill="#64bce3"/>
+  <circle cx="38" cy="43" r="1.9" fill="#f0c75e"/>
+  <rect x="45" y="41.6" width="8" height="2.8" rx="1.2" fill="#8296a1"/>
+</svg>

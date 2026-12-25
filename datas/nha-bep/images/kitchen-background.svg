@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="wall" x2="1" y2=".9">
+      <stop stop-color="#efe3cf"/><stop offset=".5" stop-color="#f8f1e4"/><stop offset="1" stop-color="#eadcc7"/>
+    </linearGradient>
+    <radialGradient id="sun-glow" cx=".2" cy=".22" r=".58">
+      <stop stop-color="#fffbe6" stop-opacity=".75"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b4d7de"/><stop offset=".7" stop-color="#deeee6"/><stop offset="1" stop-color="#f2f3df"/>
+    </linearGradient>
+    <linearGradient id="cabinet" x2="0" y2="1">
+      <stop stop-color="#96ac92"/><stop offset="1" stop-color="#7c947b"/>
+    </linearGradient>
+    <linearGradient id="counter-top" x2="0" y2="1">
+      <stop stop-color="#e8cca4"/><stop offset="1" stop-color="#d4b183"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#d4b392"/><stop offset="1" stop-color="#ebd2b5"/>
+    </linearGradient>
+    <linearGradient id="island-top" x2="0" y2="1">
+      <stop stop-color="#ecd3ad"/><stop offset=".6" stop-color="#dfb98b"/><stop offset="1" stop-color="#cfa677"/>
+    </linearGradient>
+    <pattern id="subway-tile" width="44" height="22" patternUnits="userSpaceOnUse">
+      <rect width="44" height="22" fill="#f7f2e7"/>
+      <path d="M0 11h44M0 22h44M22 0v11M0 11v11M44 11v11" fill="none" stroke="#dbd0bf" stroke-width="1.3"/>
+    </pattern>
+    <clipPath id="win-clip">
+      <rect x="64" y="46" width="192" height="126" rx="4"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main Wall & Side Perspective Walls -->
+  <path d="M0 0h960v430H0z" fill="url(#wall)"/>
+  <path d="M0 0h960v420H0z" fill="url(#sun-glow)"/>
+  <path d="M0 0h28v414L0 434z" fill="#dfd0b9"/>
+  <path d="M932 0h28v434l-28-20z" fill="#dfd0b9"/>
+  <path d="M28 0v414M932 0v414" stroke="#cab99f" stroke-width="2" opacity=".6"/>
+  <path d="M30 22h900" stroke="#fffaf0" stroke-width="2.4" opacity=".65"/>
+
+  <!-- Left Kitchen Window -->
+  <rect x="54" y="36" width="212" height="142" rx="6" fill="#e6d6be" stroke="#b39f85" stroke-width="2"/>
+  <rect x="64" y="46" width="192" height="126" rx="4" fill="url(#sky)" stroke="#b39f85" stroke-width="1.6"/>
+  <g clip-path="url(#win-clip)">
+    <path d="M62 138q34-22 68-8t66-12q34-12 64 12v44H62z" fill="#b4cbb1"/>
+    <path d="M62 150q44-16 88-2t108-10v36H62z" fill="#9ab798"/>
+    <path d="M76 46h64l-42 126H62z" fill="#fffce8" opacity=".32"/>
+    <path d="M160 46v126M64 110h192" stroke="#efe3cf" stroke-width="6"/>
+    <path d="M160 46v126M64 110h192" stroke="#c8b69d" stroke-width="1.4"/>
+  </g>
+  <rect x="48" y="172" width="224" height="11" rx="3" fill="#e8d4b7" stroke="#ae967a" stroke-width="1.6"/>
+  <path d="M54 175h212" stroke="#f8ebd5" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Right Wall Wooden Spice Shelf -->
+  <path d="M620 174h12v18h-7zm132 0h12l-5 18h-7z" fill="#a88662" stroke="#85684a" stroke-width="1.3"/>
+  <path d="M608 156h170l8 8v10H600v-10z" fill="#c9a176" stroke="#8f6e4e" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M608 156h170l7 8H601z" fill="#e3c198"/>
+  <path d="M604 166h178" stroke="#f2d9b8" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Right Wall Brass Rail & Pegs for Oven Mitts -->
+  <path d="M800 79h100" stroke="#9e7f54" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M800 78h100" stroke="#d5b77c" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="803" cy="79" r="3.5" fill="#b49461" stroke="#826741" stroke-width="1.2"/>
+  <circle cx="897" cy="79" r="3.5" fill="#b49461" stroke="#826741" stroke-width="1.2"/>
+  <circle cx="820" cy="79" r="2.8" fill="#8f7248"/>
+  <circle cx="880" cy="79" r="2.8" fill="#8f7248"/>
+
+  <!-- Ceramic Subway Tile Backsplash -->
+  <rect x="38" y="198" width="884" height="110" rx="3" fill="url(#subway-tile)" stroke="#cbbca8" stroke-width="1.8"/>
+  <path d="M39 200h882" stroke="#fffdf7" stroke-width="2" opacity=".75"/>
+
+  <!-- Floor & Baseboard -->
+  <path d="M0 434l28-20h904l28 20v186H0z" fill="url(#floor)"/>
+  <path d="M0 426l28-19h904l28 19v9l-28-17H28L0 435z" fill="#e5d5bc" stroke="#bba88d" stroke-width="1.2"/>
+  <!-- Perspective Floor Tile Lines -->
+  <path d="M0 456h960M0 492h960M0 536h960M0 588h960" fill="none" stroke="#b39172" stroke-width="1.3" opacity=".42"/>
+  <path d="M120 434 52 620M256 434l-42 186M400 434l-14 186M560 434l14 186M704 434l42 186M840 434l68 186" fill="none" stroke="#b39172" stroke-width="1.3" opacity=".36"/>
+  <path d="M58 434h176l150 186H130z" fill="#fff7db" opacity=".2"/>
+
+  <!-- Lower Kitchen Cabinetry -->
+  <path d="M44 464h872l18 11H28z" fill="#7c634d" opacity=".18"/>
+  <path d="M46 346h868v116q0 7-7 7H53q-7 0-7-7z" fill="url(#cabinet)" stroke="#687e67" stroke-width="2"/>
+  <rect x="52" y="454" width="856" height="15" rx="2" fill="#6b806a"/>
+  <!-- Cabinet Doors & Drawers -->
+  <rect x="58" y="356" width="124" height="92" rx="4" fill="#a2b79e" stroke="#738a71" stroke-width="1.5"/>
+  <rect x="190" y="356" width="124" height="92" rx="4" fill="#a2b79e" stroke="#738a71" stroke-width="1.5"/>
+  <!-- Center Stove Drawers -->
+  <rect x="326" y="356" width="260" height="36" rx="4" fill="#a8bca3" stroke="#738a71" stroke-width="1.5"/>
+  <rect x="326" y="400" width="260" height="48" rx="4" fill="#9fb49b" stroke="#738a71" stroke-width="1.5"/>
+  <!-- Right Doors -->
+  <rect x="598" y="356" width="132" height="92" rx="4" fill="#a2b79e" stroke="#738a71" stroke-width="1.5"/>
+  <rect x="738" y="356" width="164" height="92" rx="4" fill="#a2b79e" stroke="#738a71" stroke-width="1.5"/>
+  <!-- Brass Cabinet Handles -->
+  <path d="M164 388v24M206 388v24M432 374h48M432 422h48M712 388v24M754 388v24" fill="none" stroke="#c8a263" stroke-width="4" stroke-linecap="round"/>
+  <path d="M164 388v24M206 388v24M432 374h48M432 422h48M712 388v24M754 388v24" fill="none" stroke="#ebd199" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Main Butcher-Block Countertop -->
+  <path d="M52 300h856l20 38v11H32v-11z" fill="#c79f72" stroke="#8e6c49" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M52 301h856l19 36H33z" fill="url(#counter-top)"/>
+  <path d="M36 339h888" stroke="#f5dfbe" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Built-in 2-Burner Gas Cooktop Surface -->
+  <path d="M328 305h252l10 27H318z" fill="#3a4a4c" stroke="#253234" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M332 308h244" stroke="#627578" stroke-width="1.2" opacity=".7"/>
+  <!-- Left & Right Burner Grates -->
+  <ellipse cx="388" cy="319" rx="42" ry="9" fill="#2c3a3c" stroke="#687a7c" stroke-width="1.4"/>
+  <ellipse cx="388" cy="319" rx="22" ry="4.5" fill="#1f2a2c"/>
+  <ellipse cx="518" cy="319" rx="42" ry="9" fill="#2c3a3c" stroke="#687a7c" stroke-width="1.4"/>
+  <ellipse cx="518" cy="319" rx="22" ry="4.5" fill="#1f2a2c"/>
+  <!-- Cooktop Front Knobs -->
+  <circle cx="424" cy="343" r="3.4" fill="#445658" stroke="#273436" stroke-width="1"/>
+  <circle cx="446" cy="343" r="3.4" fill="#445658" stroke="#273436" stroke-width="1"/>
+  <circle cx="468" cy="343" r="3.4" fill="#445658" stroke="#273436" stroke-width="1"/>
+
+  <!-- Foreground Kitchen Prep Island / Dining Table -->
+  <ellipse cx="480" cy="606" rx="430" ry="11" fill="#7d5f47" opacity=".18"/>
+  <!-- Table Legs & Under-apron -->
+  <path d="M74 584h24v32H74zm788 0h24v32h-24z" fill="#9c7752" stroke="#755739" stroke-width="1.8"/>
+  <path d="M98 584h764v11H98z" fill="#8b6846" opacity=".45"/>
+  <!-- Tabletop Apron & Perspective Surface -->
+  <path d="M76 450h808l34 124v16H42v-16z" fill="#b98e62" stroke="#856341" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 451h808l32 122H44z" fill="url(#island-top)"/>
+  <path d="M47 574h866" stroke="#f7e5c6" stroke-width="2" stroke-linecap="round"/>
+  <!-- Subtle Wood Plank Grain Lines -->
+  <path d="M92 478h776M74 510h812M58 544h844" fill="none" stroke="#c39a6d" stroke-width="1.2" opacity=".38"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 112">
+  <defs>
+    <linearGradient id="dryer-body" x2="0" y2="1">
+      <stop stop-color="#7c96b8"/>
+      <stop offset=".58" stop-color="#5e7696"/>
+      <stop offset="1" stop-color="#485d78"/>
+    </linearGradient>
+    <linearGradient id="dryer-gold" x2="1" y2="1">
+      <stop stop-color="#f2cd8c"/>
+      <stop offset="1" stop-color="#cfa058"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall ring holder behind dryer -->
+  <rect x="67" y="42" width="12" height="16" rx="3" fill="#c6d5dd" stroke="#6c808b" stroke-width="1.6"/>
+  <path d="M40 50h30" stroke="#7d929e" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M40 50h30" stroke="#e4eef2" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Coiled dark power cord hanging cleanly below handle -->
+  <path d="M55 86c0 12-10 18-18 14-6-3-6-11 0-12 5-1 8 4 6 10-2 6-10 9-17 7" fill="none" stroke="#47586c" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Angled ergonomic handle -->
+  <path d="M44 43h17l4 39q0 6-6 6h-7q-6 0-6-6z" fill="url(#dryer-body)" stroke="#38495e" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Cord strain relief grommet -->
+  <rect x="51" y="87" width="8" height="6" rx="2" fill="#3b4c61"/>
+  <!-- Power & heat switches on handle -->
+  <rect x="46" y="57" width="4.5" height="9" rx="2" fill="#e87a6e" stroke="#38495e" stroke-width="1.1"/>
+  <rect x="46.5" y="69" width="4.5" height="7" rx="2" fill="#dce7f2" stroke="#38495e" stroke-width="1.1"/>
+
+  <!-- Concentrator air nozzle on left -->
+  <path d="M8 17l13 3v24L8 47q-2 0-2-2V19q0-2 2-2z" fill="#3f526a" stroke="#2c3a4c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M11 22v20" stroke="#6a819e" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Main cylindrical barrel -->
+  <path d="M21 20l41-6q14 0 14 18t-14 18l-41-6z" fill="url(#dryer-body)" stroke="#38495e" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Glossy top barrel highlight -->
+  <path d="M25 24l36-4.5" stroke="#b6cce6" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+
+  <!-- Champagne-gold intake trim ring & cap -->
+  <path d="M62 14.5q13 .5 13 17.5t-13 17.5" fill="url(#dryer-gold)" stroke="#8a6835" stroke-width="1.8"/>
+  <circle cx="67" cy="27" r="1.4" fill="#7c5c2d"/>
+  <circle cx="69" cy="32" r="1.4" fill="#7c5c2d"/>
+  <circle cx="67" cy="37" r="1.4" fill="#7c5c2d"/>
+</svg>

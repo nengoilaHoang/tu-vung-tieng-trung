@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 48">
+  <!-- Subtle shelf contact shadow -->
+  <ellipse cx="44" cy="43" rx="35" ry="3.2" fill="#7a6855" opacity=".18"/>
+
+  <!-- Bristles tuft block on left head -->
+  <path d="M11 24l1-13q0-2 2-2h14q2 0 2 2l1 13z" fill="#eef8fc" stroke="#5c98b5" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Blue indicator center bristles -->
+  <rect x="16" y="10" width="9" height="13" rx="1.5" fill="#73c0e0"/>
+  <!-- Crisp bristle grooves -->
+  <path d="M14.5 10v13M18 10v13M21.5 10v13M25 10v13M28 10v13" stroke="#4f8ba8" stroke-width="1" opacity=".65"/>
+
+  <!-- Ergonomic coral-red handle & tapered neck -->
+  <path d="M7 26q0-4 5-4h20q4 0 8 3l8 4q5 2 12 2h16q5 0 5 5.5T76 42H55q-9 0-15-3l-9-5q-3-1.5-8-1.5H12q-5 0-5-4.5z" fill="#e66f65" stroke="#a24841" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- White rubber thumb grip & specular highlight -->
+  <path d="M47 33.5q5 2 11 2h14q3 0 3 2.3T72 40H57q-6 0-11-2.2z" fill="#f7fbfc" stroke="#c85f56" stroke-width="1"/>
+  <path d="M11 25.5h20q4 0 8 2.6l8 3.6" fill="none" stroke="#f7a8a0" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

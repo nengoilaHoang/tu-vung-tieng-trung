@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 164">
+  <!-- Subtle asphalt backing matching the road so stripes also stand out clearly on light vocab cards -->
+  <path d="M12 4h98l8 156H4Z" fill="#5b6770" fill-opacity=".86"/>
+  <!-- 5 bold perspective zebra crossing stripes -->
+  <g fill="#f7f4ea" stroke="#455058" stroke-width="2" stroke-linejoin="round">
+    <path d="M18 11h86l2 20H16Z"/>
+    <path d="M16 42h90l2 21H14Z"/>
+    <path d="M14 74h94l2 21H12Z"/>
+    <path d="M12 106h98l2 22H10Z"/>
+    <path d="M10 139h102l2 20H8Z"/>
+  </g>
+  <!-- Subtle white paint highlight sheen -->
+  <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".75">
+    <path d="M24 16h74M22 47h78M20 79h82M18 111h86M16 144h90"/>
+  </g>
+</svg>

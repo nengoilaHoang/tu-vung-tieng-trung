@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 270">
+  <defs>
+    <linearGradient id="wood-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c99262"/>
+      <stop offset=".55" stop-color="#b98153"/>
+      <stop offset="1" stop-color="#a26c44"/>
+    </linearGradient>
+    <linearGradient id="wood-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b6a44"/>
+      <stop offset="1" stop-color="#875a38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor contact shadow -->
+  <path d="M10 256h96l8 10H4z" fill="#705239" opacity=".16"/>
+
+  <!-- Feet -->
+  <path d="M14 244h12l-2 22h-9zm76 0h12l1 22h-9z" fill="#8b5d3c" stroke="#684329" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Outer frame -->
+  <rect x="7" y="8" width="102" height="239" rx="5" fill="url(#wood-body)" stroke="#6e482d" stroke-width="2.1"/>
+  <!-- Top overhang trim -->
+  <path d="M4 9q0-4 4-4h100q4 0 4 4v5H4z" fill="#dfa977" stroke="#6e482d" stroke-width="1.9"/>
+  <path d="M9 8h98" stroke="#f4cfa4" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- 4 Recessed shelves -->
+  <rect x="15" y="18" width="86" height="49" rx="2" fill="url(#wood-back)" stroke="#7a5133" stroke-width="1.2"/>
+  <rect x="15" y="75" width="86" height="49" rx="2" fill="url(#wood-back)" stroke="#7a5133" stroke-width="1.2"/>
+  <rect x="15" y="132" width="86" height="49" rx="2" fill="url(#wood-back)" stroke="#7a5133" stroke-width="1.2"/>
+  <rect x="15" y="189" width="86" height="49" rx="2" fill="url(#wood-back)" stroke="#7a5133" stroke-width="1.2"/>
+
+  <!-- Shelf 1: colorful books -->
+  <rect x="20" y="29" width="11" height="38" rx="1.5" fill="#d97a5f" stroke="#7d4030" stroke-width="1.3"/>
+  <rect x="31" y="25" width="10" height="42" rx="1.5" fill="#6b968e" stroke="#3f625c" stroke-width="1.3"/>
+  <rect x="41" y="33" width="12" height="34" rx="1.5" fill="#e5b864" stroke="#8e6c2f" stroke-width="1.3"/>
+  <rect x="53" y="28" width="9" height="39" rx="1.5" fill="#7c8fb0" stroke="#485975" stroke-width="1.3"/>
+  <path d="M64 67l6-33 10 2-6 31z" fill="#c96b6b" stroke="#783939" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M23 36h5M34 32h4M45 40h4" stroke="#fff6e8" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Shelf 2: stacked books + upright books -->
+  <rect x="20" y="114" width="34" height="10" rx="1.5" fill="#7e9c78" stroke="#486144" stroke-width="1.3"/>
+  <rect x="23" y="105" width="29" height="9" rx="1.5" fill="#e5c377" stroke="#8d6e30" stroke-width="1.3"/>
+  <rect x="62" y="84" width="11" height="40" rx="1.5" fill="#5e879c" stroke="#375769" stroke-width="1.3"/>
+  <rect x="73" y="89" width="10" height="35" rx="1.5" fill="#d9896c" stroke="#804a37" stroke-width="1.3"/>
+  <rect x="83" y="82" width="11" height="42" rx="1.5" fill="#a586ad" stroke="#614869" stroke-width="1.3"/>
+  <!-- Tiny ceramic ornament on stacked books -->
+  <circle cx="37" cy="98" r="6" fill="#f3e6cf" stroke="#8b765b" stroke-width="1.2"/>
+
+  <!-- Shelf 3: row of books -->
+  <rect x="21" y="141" width="10" height="40" rx="1.5" fill="#e0a958" stroke="#8a622a" stroke-width="1.3"/>
+  <rect x="31" y="146" width="12" height="35" rx="1.5" fill="#6b947f" stroke="#3c5e4e" stroke-width="1.3"/>
+  <rect x="43" y="139" width="10" height="42" rx="1.5" fill="#cf6e58" stroke="#7c3b2d" stroke-width="1.3"/>
+  <rect x="53" y="145" width="11" height="36" rx="1.5" fill="#8299b3" stroke="#4a5d73" stroke-width="1.3"/>
+  <rect x="64" y="149" width="10" height="32" rx="1.5" fill="#e8d6b3" stroke="#8e7a58" stroke-width="1.3"/>
+  <rect x="74" y="142" width="11" height="39" rx="1.5" fill="#6c8d8a" stroke="#3d5a57" stroke-width="1.3"/>
+
+  <!-- Shelf 4: woven storage basket + thick volumes -->
+  <rect x="20" y="205" width="40" height="33" rx="4" fill="#d7b484" stroke="#8a6842" stroke-width="1.4"/>
+  <path d="M24 214h32M24 222h32M24 230h32" stroke="#a68156" stroke-width="1.2" opacity=".7"/>
+  <rect x="34" y="210" width="12" height="4.5" rx="2" fill="#7c5b3b"/>
+  <rect x="66" y="198" width="12" height="40" rx="1.5" fill="#5e7f8c" stroke="#38515c" stroke-width="1.3"/>
+  <rect x="78" y="202" width="12" height="36" rx="1.5" fill="#c77a5e" stroke="#754330" stroke-width="1.3"/>
+
+  <!-- Shelf front edge highlights -->
+  <path d="M13 69h90M13 126h90M13 183h90M13 240h90" stroke="#e4b584" stroke-width="2" stroke-linecap="round"/>
+</svg>

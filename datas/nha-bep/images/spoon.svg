@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 44">
+  <!-- Soft Tabletop Shadow -->
+  <ellipse cx="68" cy="36" rx="58" ry="4.5" fill="#7d5d3f" opacity=".18"/>
+  <!-- Spoon Silhouette (Scoop Bowl + Neck + Rounded Handle) -->
+  <path d="M31 7c15 0 25 6 28 11h61q9 0 9 5t-9 5H59c-3 5-13 11-28 11C15 39 6 32 6 23S15 7 31 7z" fill="#ced9db" stroke="#5f7073" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Deep Recessed Scoop Interior -->
+  <ellipse cx="31" cy="23" rx="19" ry="11" fill="#adbcc0" stroke="#7e8f92" stroke-width="1.3"/>
+  <path d="M17 20q8-6 24-5" fill="none" stroke="#f0f6f7" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M21 28q10 3 21 0" fill="none" stroke="#85979a" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Handle Metallic Highlight -->
+  <path d="M62 21.5h56" stroke="#eff6f7" stroke-width="2" stroke-linecap="round"/>
+</svg>

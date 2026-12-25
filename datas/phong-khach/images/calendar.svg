@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 100">
+  <!-- Hanging string & pin -->
+  <path d="M24 14 38 4l14 10" fill="none" stroke="#8f7860" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="4" r="2.4" fill="#775c44"/>
+
+  <!-- Wall shadow -->
+  <rect x="11" y="17" width="58" height="79" rx="5" fill="#8b765f" opacity=".2"/>
+
+  <!-- Stacked paper edge -->
+  <rect x="9" y="16" width="58" height="78" rx="4" fill="#e4d8c3" stroke="#998770" stroke-width="1.6"/>
+  <!-- Top calendar page -->
+  <rect x="7" y="13" width="58" height="77" rx="4" fill="#fffdf6" stroke="#8d7962" stroke-width="1.8"/>
+
+  <!-- Red header banner -->
+  <path d="M7 17q0-4 4-4h50q4 0 4 4v18H7z" fill="#cb5e4a" stroke="#8f3c2e" stroke-width="1.6"/>
+  <path d="M12 18h48" stroke="#e78c7a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+  <!-- Month label bar -->
+  <rect x="24" y="22" width="24" height="6" rx="3" fill="#fff6eb" opacity=".9"/>
+
+  <!-- Spiral rings at top -->
+  <g fill="#f5ead7" stroke="#6c5947" stroke-width="1.4">
+    <rect x="16" y="8" width="4" height="9" rx="2"/>
+    <rect x="28" y="8" width="4" height="9" rx="2"/>
+    <rect x="40" y="8" width="4" height="9" rx="2"/>
+    <rect x="52" y="8" width="4" height="9" rx="2"/>
+  </g>
+
+  <!-- Calendar grid -->
+  <path d="M13 44h46M13 54h46M13 64h46M13 74h46M13 83h46" stroke="#dfd3be" stroke-width="1.1"/>
+  <path d="M22 40v43M31 40v43M41 40v43M50 40v43" stroke="#dfd3be" stroke-width="1.1"/>
+
+  <!-- Date dots & highlighted red circle -->
+  <g fill="#6d6258">
+    <circle cx="17" cy="49" r="1.7"/><circle cx="26.5" cy="49" r="1.7"/><circle cx="36" cy="49" r="1.7"/><circle cx="45.5" cy="49" r="1.7"/><circle cx="55" cy="49" r="1.7"/>
+    <circle cx="17" cy="59" r="1.7"/><circle cx="26.5" cy="59" r="1.7"/><circle cx="45.5" cy="59" r="1.7"/><circle cx="55" cy="59" r="1.7"/>
+    <circle cx="17" cy="69" r="1.7"/><circle cx="26.5" cy="69" r="1.7"/><circle cx="36" cy="69" r="1.7"/><circle cx="45.5" cy="69" r="1.7"/><circle cx="55" cy="69" r="1.7"/>
+    <circle cx="17" cy="79" r="1.7"/><circle cx="26.5" cy="79" r="1.7"/><circle cx="36" cy="79" r="1.7"/>
+  </g>
+  <!-- Highlighted date -->
+  <circle cx="36" cy="59" r="4.2" fill="#d96752"/>
+  <circle cx="36" cy="59" r="1.6" fill="#fffdf6"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 132">
+  <defs>
+    <linearGradient id="towel-front" x2="1" y2="0">
+      <stop stop-color="#f0a884"/>
+      <stop offset=".55" stop-color="#e38f6a"/>
+      <stop offset="1" stop-color="#ce7855"/>
+    </linearGradient>
+    <linearGradient id="towel-back" x2="0" y2="1">
+      <stop stop-color="#c9724f"/>
+      <stop offset="1" stop-color="#b46040"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft wall drop shadow -->
+  <path d="M24 24h64q4 0 4 5v94q0 5-5 5H27q-5 0-5-5V29q0-5 2-5z" fill="#779097" opacity=".18"/>
+
+  <!-- Brushed chrome wall towel bar & mounts -->
+  <circle cx="13" cy="20" r="6.5" fill="#d3e0e6" stroke="#6d818c" stroke-width="1.8"/>
+  <circle cx="91" cy="20" r="6.5" fill="#d3e0e6" stroke="#6d818c" stroke-width="1.8"/>
+  <rect x="13" y="16.5" width="78" height="7" rx="3.5" fill="#dfe9ee" stroke="#6d818c" stroke-width="1.7"/>
+  <path d="M18 18.8h68" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Back hanging fold of towel (peeks slightly lower for realistic depth) -->
+  <path d="M24 20h60q4 0 4 6v93q0 5-5 5H29q-5 0-5-5z" fill="url(#towel-back)" stroke="#8c4c34" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- Front plush towel draped neatly over the bar -->
+  <path d="M25 13h54q6 0 6 8v89q0 6-6 6H25q-6 0-6-6V21q0-8 6-8z" fill="url(#towel-front)" stroke="#935138" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Soft top wrap highlight over chrome rod -->
+  <path d="M25 17.5h54" stroke="#fbd1ba" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Subtle vertical fabric drape shadows -->
+  <path d="M35 28v78m34-78v78" stroke="#c67150" stroke-width="1.8" stroke-linecap="round" opacity=".48"/>
+  <path d="M49 26v80" stroke="#f7bea0" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Cream decorative woven border stripes near bottom -->
+  <rect x="20" y="92" width="64" height="6" fill="#fbf3ec" opacity=".9"/>
+  <rect x="20" y="101" width="64" height="3.2" fill="#fbf3ec" opacity=".85"/>
+  <path d="M20 92h64M20 98h64M20 101h64M20 104.2h64" stroke="#b96b4d" stroke-width=".9" opacity=".6"/>
+</svg>

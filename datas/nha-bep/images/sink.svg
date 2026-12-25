@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 48">
+  <!-- Outer Stainless Rim Flange on Counter -->
+  <path d="M16 7h138q8 0 10 8l3 18q1 9-10 9H13Q2 42 3 33l3-18q2-8 10-8z" fill="#cbd6d8" stroke="#6d7d80" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18 10h134" stroke="#eef4f4" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Recessed Sink Basin -->
+  <path d="M23 13h124q5 0 6 5l2 13q1 6-6 6H21q-7 0-6-6l2-13q1-5 6-5z" fill="#8b9c9f" stroke="#5b6b6e" stroke-width="1.7"/>
+  <!-- Sloped Basin Floor -->
+  <path d="M26 23h118l4 10q0 3-4 3H26q-4 0-4-3z" fill="#aebcc0"/>
+  <!-- Back Wall Vertical Reflection Lines -->
+  <path d="M25 14v9M145 14v9" stroke="#708184" stroke-width="1.4"/>
+  <path d="M36 16h34" stroke="#c3d0d3" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <!-- Stainless Drain Strainer -->
+  <ellipse cx="85" cy="29" rx="11" ry="4" fill="#6b7b7e" stroke="#4d5c5f" stroke-width="1.4"/>
+  <ellipse cx="85" cy="29" rx="6" ry="2.1" fill="#465457"/>
+  <!-- Subtle Water Glimmer -->
+  <path d="M54 29h14m34 0h16" stroke="#e4f0f2" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 110">
+  <defs>
+    <linearGradient id="pot-body" x2="1" y2="0">
+      <stop stop-color="#d46b53"/><stop offset=".6" stop-color="#c45942"/><stop offset="1" stop-color="#a84733"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle Rising Steam Wisps -->
+  <path d="M44 23q-4-7 1-13M62 19q4-7-1-13M79 23q-4-6 1-12" fill="none" stroke="#bdb3a4" stroke-width="2.3" stroke-linecap="round" opacity=".62"/>
+  <!-- Contact Shadow -->
+  <ellipse cx="61" cy="103" rx="44" ry="4.5" fill="#202a2c" opacity=".25"/>
+  <!-- Left & Right Loop Handles -->
+  <path d="M21 56h-8q-7 0-7 8t7 8h9" fill="none" stroke="#4c5b5e" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M101 56h8q7 0 7 8t-7 8h-9" fill="none" stroke="#4c5b5e" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M19 56h-6q-5 0-5 7" fill="none" stroke="#859699" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M103 56h6q5 0 5 7" fill="none" stroke="#859699" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Main Stockpot Body -->
+  <path d="M19 48h84v41q0 14-16 14H35q-16 0-16-14z" fill="url(#pot-body)" stroke="#823828" stroke-width="2"/>
+  <path d="M28 57v29q0 6 4 9" fill="none" stroke="#eb9780" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  <!-- Stainless Rim -->
+  <ellipse cx="61" cy="48" rx="43" ry="9" fill="#d3dddd" stroke="#6d7c7f" stroke-width="1.8"/>
+  <!-- Domed Lid -->
+  <path d="M20 47q4-19 41-19t41 19q-18 6-41 6t-41-6z" fill="#c7d4d6" stroke="#68777a" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M32 39q12-7 28-7" fill="none" stroke="#f2f7f7" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Lid Top Knob -->
+  <path d="M51 28v-4q0-5 10-5t10 5v4" fill="none" stroke="#495759" stroke-width="4.2" stroke-linecap="round"/>
+  <rect x="49" y="26" width="24" height="5" rx="2.5" fill="#7c8d90" stroke="#4c5b5e" stroke-width="1.3"/>
+</svg>

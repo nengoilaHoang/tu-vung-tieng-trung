@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 102">
+  <ellipse cx="33" cy="96" rx="26" ry="4.5" fill="#5e5a4d" opacity=".2"/>
+  <!-- Pedestal base -->
+  <path d="M12 86h42l4 9H8Z" fill="#2e6b50" stroke="#1f4a37" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Cylindrical pillar body (classic China Post emerald green) -->
+  <path d="M14 26h38v62H14Z" fill="#3d8c68" stroke="#22523d" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Subtle lighter cylinder highlight on left -->
+  <rect x="18" y="28" width="7" height="58" fill="#55a681" opacity=".68"/>
+  <!-- Golden-yellow postal collar band -->
+  <rect x="14" y="42" width="38" height="7" fill="#ecc458" stroke="#22523d" stroke-width="1.6"/>
+  <!-- Rounded dome cap & rim -->
+  <path d="M11 25C11 11 21 6 33 6s22 5 22 19v4H11Z" fill="#469973" stroke="#22523d" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M19 19q4-8 14-8" fill="none" stroke="#85cca8" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="10" y="24" width="46" height="6" rx="2.5" fill="#2f7354" stroke="#22523d" stroke-width="1.8"/>
+
+  <!-- Mail drop slot -->
+  <rect x="20" y="34" width="26" height="5" rx="2" fill="#1e3d30" stroke="#183026" stroke-width="1.4"/>
+
+  <!-- Crisp white envelope emblem on front -->
+  <rect x="20" y="55" width="26" height="18" rx="2.5" fill="#f7f4ea" stroke="#22523d" stroke-width="1.8"/>
+  <path d="M21 56l12 9 12-9" fill="none" stroke="#22523d" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M21 72l8-7m16 7-8-7" fill="none" stroke="#6d8f7e" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

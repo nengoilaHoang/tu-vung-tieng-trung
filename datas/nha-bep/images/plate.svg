@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 82">
+  <!-- Tabletop Shadow -->
+  <ellipse cx="73" cy="69" rx="58" ry="9" fill="#7d5d3f" opacity=".2"/>
+  <!-- Curved Porcelain Underside -->
+  <ellipse cx="73" cy="47" rx="64" ry="27" fill="#dfd7c7" stroke="#847b6e" stroke-width="1.8"/>
+  <!-- Main Plate Rim Surface -->
+  <ellipse cx="73" cy="40" rx="66" ry="30" fill="#faf6ee" stroke="#7e7568" stroke-width="2"/>
+  <!-- Refined Blue-Slate Rim Band -->
+  <ellipse cx="73" cy="40" rx="59" ry="26" fill="none" stroke="#598394" stroke-width="2.4"/>
+  <!-- Recessed Center Well -->
+  <ellipse cx="73" cy="41" rx="43" ry="18" fill="#efe8da" stroke="#cfc5b3" stroke-width="1.5"/>
+  <!-- Ceramic Specular Highlights -->
+  <path d="M26 27q18-9 44-10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M40 43q12 8 34 9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+</svg>

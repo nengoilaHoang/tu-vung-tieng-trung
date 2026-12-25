@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 48">
+  <defs>
+    <linearGradient id="tube-grad" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#edf6fb"/>
+      <stop offset="1" stop-color="#cfe3f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shelf shadow -->
+  <ellipse cx="42" cy="43" rx="34" ry="3.2" fill="#7a6855" opacity=".18"/>
+
+  <!-- Crimped flat tail seal on left -->
+  <path d="M6 12h7v28H6q-2 0-2-2V14q0-2 2-2z" fill="#d9eaf4" stroke="#537e9e" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M8.5 15v22m2.5-22v22" stroke="#85adc9" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Main squeezable tapered tube body -->
+  <path d="M13 12l49 6q4 .5 4 5v6q0 4.5-4 5l-49 6z" fill="url(#tube-grad)" stroke="#4c7a9c" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- Fresh blue & mint stripe branding on tube -->
+  <path d="M15 22c14-4 28 5 46 0v8c-18 5-32-4-46 0z" fill="#519ad0"/>
+  <path d="M15 27c14-3.5 28 4.5 46-.5v3.5c-18 5-32-3-46 .5z" fill="#75c7b8"/>
+  <!-- Mint sparkle star -->
+  <path d="M26 18v5m-2.5-2.5h5" stroke="#519ad0" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Top tube highlight -->
+  <path d="M17 15.5l41 4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+
+  <!-- Threaded white neck & cap on right -->
+  <rect x="66" y="21" width="5" height="10" rx="1" fill="#dcebf4" stroke="#4c7a9c" stroke-width="1.5"/>
+  <rect x="70" y="19" width="10" height="14" rx="2.5" fill="#4f96cb" stroke="#366b94" stroke-width="1.7"/>
+  <path d="M73 22v8m3.5-8v8" stroke="#88bee6" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
