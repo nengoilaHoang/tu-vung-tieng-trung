@@ -65,6 +65,8 @@ const dom = {
     listenTabBadge: document.querySelector("#listen-tab-badge"),
     tabQuiz: document.querySelector("#tab-quiz"),
     quizTabCount: document.querySelector("#quiz-tab-count"),
+    tabAsk: document.querySelector("#tab-ask"),
+    askTabBadge: document.querySelector("#ask-tab-badge"),
     status: document.querySelector("#load-status"),
     fileFallback: document.querySelector("#file-fallback"),
     fileInput: document.querySelector("#room-file"),
@@ -180,6 +182,76 @@ const dom = {
     summaryNextLessonBtn: document.querySelector("#summary-next-lesson-btn"),
     summaryNextLessonLabel: document.querySelector("#summary-next-lesson-label"),
 
+    // Mode 4: Q&A Hanzi Input (这是什么？)
+    askPanel: document.querySelector("#ask-panel"),
+    askFormatWordBtn: document.querySelector("#ask-format-word"),
+    askFormatPhraseBtn: document.querySelector("#ask-format-phrase"),
+    askToggleBankBtn: document.querySelector("#ask-toggle-bank"),
+    askToggleBankLabel: document.querySelector("#ask-toggle-bank-label"),
+    askToggleAudioBtn: document.querySelector("#ask-toggle-audio"),
+    askToggleAudioLabel: document.querySelector("#ask-toggle-audio-label"),
+    askReviewBadge: document.querySelector("#ask-review-badge"),
+    askRestartBtn: document.querySelector("#ask-restart-btn"),
+    askProgressText: document.querySelector("#ask-progress-text"),
+    askRemainingText: document.querySelector("#ask-remaining-text"),
+    askProgress: document.querySelector("#ask-progress"),
+    askStreakPill: document.querySelector("#ask-streak-pill"),
+    askStreak: document.querySelector("#ask-streak"),
+    askCleanCount: document.querySelector("#ask-clean-count"),
+    askAccuracy: document.querySelector("#ask-accuracy"),
+    askStage: document.querySelector("#ask-stage"),
+    askTopicChip: document.querySelector("#ask-topic-chip"),
+    askToggleSceneBtn: document.querySelector("#ask-toggle-scene-btn"),
+    askToggleSceneLabel: document.querySelector("#ask-toggle-scene-label"),
+    askObjectStage: document.querySelector("#ask-object-stage"),
+    askItemImage: document.querySelector("#ask-item-image"),
+    askContextSceneWrap: document.querySelector("#ask-context-scene-wrap"),
+    askContextScene: document.querySelector("#ask-context-scene"),
+    askLengthPill: document.querySelector("#ask-length-pill"),
+    askSpeakQuestionBtn: document.querySelector("#ask-speak-question-btn"),
+    askHintsArea: document.querySelector("#ask-hints-area"),
+    askAnswerCard: document.querySelector("#ask-answer-card"),
+    askInput: document.querySelector("#ask-input"),
+    askSubmitBtn: document.querySelector("#ask-submit-btn"),
+    askSubmitLabel: document.querySelector("#ask-submit-label"),
+    askHintBtn: document.querySelector("#ask-hint-btn"),
+    askHintLabel: document.querySelector("#ask-hint-label"),
+    askRevealBtn: document.querySelector("#ask-reveal-btn"),
+    askCharBank: document.querySelector("#ask-char-bank"),
+    askBankBackspaceBtn: document.querySelector("#ask-bank-backspace-btn"),
+    askBankClearBtn: document.querySelector("#ask-bank-clear-btn"),
+    askBankTiles: document.querySelector("#ask-bank-tiles"),
+    askFeedbackBox: document.querySelector("#ask-feedback-box"),
+    askFeedbackMessage: document.querySelector("#ask-feedback-message"),
+    askSpeakAnswerBtn: document.querySelector("#ask-speak-answer-btn"),
+    askDiffRow: document.querySelector("#ask-diff-row"),
+    askModelAnswer: document.querySelector("#ask-model-answer"),
+    askModelZh: document.querySelector("#ask-model-zh"),
+    askModelPy: document.querySelector("#ask-model-py"),
+    askModelVi: document.querySelector("#ask-model-vi"),
+    askSummary: document.querySelector("#ask-summary"),
+    askSummarySeal: document.querySelector("#ask-summary-seal"),
+    askSummarySealHanzi: document.querySelector("#ask-summary-seal-hanzi"),
+    askSummaryRankLabel: document.querySelector("#ask-summary-rank-label"),
+    askSummaryTitle: document.querySelector("#ask-summary-title"),
+    askSummarySubtitle: document.querySelector("#ask-summary-subtitle"),
+    askSummaryAccuracy: document.querySelector("#ask-summary-accuracy"),
+    askSummaryAccuracyDetail: document.querySelector("#ask-summary-accuracy-detail"),
+    askSummaryStreak: document.querySelector("#ask-summary-streak"),
+    askSummaryStreakDetail: document.querySelector("#ask-summary-streak-detail"),
+    askSummaryClean: document.querySelector("#ask-summary-clean"),
+    askSummaryCleanDetail: document.querySelector("#ask-summary-clean-detail"),
+    askSummaryBest: document.querySelector("#ask-summary-best"),
+    askSummaryBestDetail: document.querySelector("#ask-summary-best-detail"),
+    askSummaryMissedTitle: document.querySelector("#ask-summary-missed-title"),
+    askSummaryMissedCount: document.querySelector("#ask-summary-missed-count"),
+    askSummaryMissedList: document.querySelector("#ask-summary-missed-list"),
+    askSummaryReviewBtn: document.querySelector("#ask-summary-review-btn"),
+    askSummaryReplayBtn: document.querySelector("#ask-summary-replay-btn"),
+    askSummaryBackLearnBtn: document.querySelector("#ask-summary-back-learn-btn"),
+    askSummaryNextLessonBtn: document.querySelector("#ask-summary-next-lesson-btn"),
+    askSummaryNextLessonLabel: document.querySelector("#ask-summary-next-lesson-label"),
+
     // Topic Handbook Modal
     topicsModal: document.querySelector("#topics-modal"),
     handbookBackdrop: document.querySelector("#handbook-backdrop"),
@@ -250,6 +322,30 @@ const quizState = {
     pendingTimers: new Set(),
 };
 
+const askState = {
+    slug: null,
+    pool: [],
+    currentIndex: 0,
+    isReviewSubset: false,
+    phase: "answering", // "answering" | "resolved" | "finished"
+    hintsUsed: 0,
+    currentWrongTries: 0,
+    currentForceBank: false,
+    currentBankChars: [],
+    showSceneContext: false,
+    sceneButtonsById: new Map(),
+    sceneSlugRendered: null,
+    selfSolvedCount: 0,
+    cleanSolvedCount: 0,
+    totalWrongAttempts: 0,
+    streak: 0,
+    bestStreak: 0,
+    reviewRecords: new Map(), // itemId -> { item, wrongTries, hintsUsed, revealed }
+    lastResult: null,
+    isComposing: false,
+    lastCompositionEndAt: 0,
+};
+
 /* ---------- Storage ---------- */
 
 function normalizeListenRate(value) {
@@ -269,6 +365,9 @@ function defaultStore() {
             listenShowHanzi: true,
             listenShowPinyin: true,
             listenShowMeaning: true,
+            askFormat: "word",
+            askShowBank: false,
+            askAutoSpeak: true,
         },
     };
 }
@@ -289,6 +388,9 @@ function loadStore() {
                 listenShowHanzi: parsed.prefs?.listenShowHanzi !== false,
                 listenShowPinyin: parsed.prefs?.listenShowPinyin !== false,
                 listenShowMeaning: parsed.prefs?.listenShowMeaning !== false,
+                askFormat: parsed.prefs?.askFormat === "phrase" ? "phrase" : "word",
+                askShowBank: parsed.prefs?.askShowBank === true,
+                askAutoSpeak: parsed.prefs?.askAutoSpeak !== false,
             },
         };
     } catch {
@@ -313,6 +415,8 @@ function getLessonProgress(slug) {
             quizCompletions: 0,
             listenCompleted: false,
             listenCompletions: 0,
+            askBestAccuracy: null,
+            askCompletions: 0,
         };
     }
     if (!appState.store.lessons[slug]) {
@@ -323,12 +427,16 @@ function getLessonProgress(slug) {
             quizCompletions: 0,
             listenCompleted: false,
             listenCompletions: 0,
+            askBestAccuracy: null,
+            askCompletions: 0,
         };
     }
     const record = appState.store.lessons[slug];
     if (!Array.isArray(record.visited)) record.visited = [];
     if (typeof record.listenCompleted !== "boolean") record.listenCompleted = false;
     if (typeof record.listenCompletions !== "number") record.listenCompletions = 0;
+    if (typeof record.askBestAccuracy !== "number") record.askBestAccuracy = null;
+    if (typeof record.askCompletions !== "number") record.askCompletions = 0;
     return record;
 }
 
@@ -364,6 +472,8 @@ if (speechSupported) {
 } else {
     dom.speakWordBtn.hidden = true;
     dom.quizToggleAudioBtn.hidden = true;
+    dom.askToggleAudioBtn.hidden = true;
+    dom.askSpeakQuestionBtn.hidden = true;
 }
 
 function speakChinese(text, triggerEl = null, { rate = 0.88 } = {}) {
@@ -517,7 +627,14 @@ function readRouteFromUrl() {
 
     return {
         lesson: lesson || null,
-        mode: mode === "quiz" ? "quiz" : mode === "listen" ? "listen" : "learn",
+        mode:
+            mode === "quiz"
+                ? "quiz"
+                : mode === "listen"
+                    ? "listen"
+                    : mode === "ask" || mode === "write"
+                        ? "ask"
+                        : "learn",
     };
 }
 
@@ -526,7 +643,7 @@ function syncUrl(slug, mode, replace = false) {
     try {
         const url = new URL(location.href);
         url.searchParams.set("lesson", slug);
-        if (mode === "quiz" || mode === "listen") {
+        if (mode === "quiz" || mode === "listen" || mode === "ask") {
             url.searchParams.set("mode", mode);
         } else {
             url.searchParams.delete("mode");
@@ -793,6 +910,13 @@ function renderHandbookGrid() {
             score.textContent = `✓ ${progress.quizBestAccuracy}%`;
             badges.append(score);
         }
+        if (typeof progress.askBestAccuracy === "number") {
+            const askScore = document.createElement("span");
+            askScore.className = "handbook-badge-ask";
+            askScore.title = `Kỷ lục 这是什么？: ${progress.askBestAccuracy}%`;
+            askScore.textContent = `写 ${progress.askBestAccuracy}%`;
+            badges.append(askScore);
+        }
         if (isCurrent) {
             const cur = document.createElement("span");
             cur.className = "handbook-badge-active";
@@ -860,14 +984,22 @@ function updateActiveLessonTabProgress() {
 
 /* ---------- Mode Switching ---------- */
 
-function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
-    const normalized = mode === "quiz" ? "quiz" : mode === "listen" ? "listen" : "learn";
+function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false } = {}) {
+    const normalized =
+        mode === "quiz"
+            ? "quiz"
+            : mode === "listen"
+                ? "listen"
+                : mode === "ask" || mode === "write"
+                    ? "ask"
+                    : "learn";
     const prevMode = appState.currentMode;
     appState.currentMode = normalized;
 
     const isLearn = normalized === "learn";
     const isListen = normalized === "listen";
     const isQuiz = normalized === "quiz";
+    const isAsk = normalized === "ask";
 
     if (prevMode === "listen" && !isListen) {
         stopListeningPlayback({ resetIndex: false });
@@ -876,9 +1008,11 @@ function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
     dom.tabLearn.setAttribute("aria-selected", String(isLearn));
     dom.tabListen.setAttribute("aria-selected", String(isListen));
     dom.tabQuiz.setAttribute("aria-selected", String(isQuiz));
+    dom.tabAsk.setAttribute("aria-selected", String(isAsk));
     dom.lessonPanel.hidden = !isLearn;
     dom.listenPanel.hidden = !isListen;
     dom.quizPanel.hidden = !isQuiz;
+    dom.askPanel.hidden = !isAsk;
 
     if (isQuiz) {
         dom.modeEyebrow.textContent = "Kiểm tra ghép cặp từ";
@@ -895,6 +1029,19 @@ function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
         dom.introText.textContent =
             "Nghe từng câu hoặc cả bài ở 3 tốc độ (0.5x · 0.75x · 1x), tranh tự làm nổi bật đồ vật tương ứng.";
         ensureListeningLoadedForCurrentLesson();
+    } else if (isAsk) {
+        stopQuizTimer();
+        dom.modeEyebrow.textContent = "Hỏi đáp nhập Hán tự · 这是什么？";
+        dom.introText.textContent =
+            "Nhìn hình đồ vật và nhập chữ Hán vào mẫu câu «这是 ___ 。» để rèn nhớ mặt chữ.";
+        if (resetAsk || askState.slug !== appState.currentSlug || !askState.pool.length) {
+            startAskSession(appState.currentRoom.items, false);
+        } else {
+            syncAskControlStates();
+            if (askState.phase === "answering" && window.innerWidth > 680) {
+                dom.askInput.focus();
+            }
+        }
     } else {
         stopQuizTimer();
         dom.modeEyebrow.textContent = "Học qua hình ảnh";
@@ -915,7 +1062,9 @@ function updateDocumentTitle() {
             ? "Test ghép cặp: "
             : appState.currentMode === "listen"
                 ? "Luyện nghe: "
-                : "";
+                : appState.currentMode === "ask"
+                    ? "这是什么？: "
+                    : "";
     document.title = `${prefix}${appState.currentRoom.title} · Góc tiếng Trung`;
 }
 
@@ -2645,6 +2794,842 @@ function getNextLessonMeta() {
     return lessons[(currentIdx + 1) % lessons.length];
 }
 
+/* ---------- Mode 4: Q&A Hanzi Input Engine (这是什么？) ---------- */
+
+function toHalfWidthAscii(str) {
+    return Array.from(str)
+        .map((ch) => {
+            const code = ch.charCodeAt(0);
+            if (code >= 0xff01 && code <= 0xff5e) {
+                return String.fromCharCode(code - 0xfee0);
+            }
+            return ch;
+        })
+        .join("");
+}
+
+function normalizeChineseAnswer(raw) {
+    if (typeof raw !== "string") return "";
+    let s = toHalfWidthAscii(raw);
+    // Strip all whitespace including full-width space \u3000
+    s = s.replace(/[\s\u3000]+/g, "");
+    // Strip leading/trailing Chinese & ASCII punctuation
+    s = s.replace(/^[。\.！!？?，,、；;：:「」『』“”"']+|[。\.！!？?，,、；;：:「」『』“”"']+$/g, "");
+    // Gracefully strip "这是" if learner typed the full sentence "这是电饭锅。"
+    if (s.startsWith("这是") && s.length > 2) {
+        s = s.slice(2);
+    }
+    // Normalize Latin letters (T恤 / U盘) to uppercase
+    s = s.replace(/[a-z]/g, (c) => c.toUpperCase());
+    return s;
+}
+
+function computeCharDiff(actualStr, expectedStr) {
+    const a = Array.from(actualStr);
+    const b = Array.from(expectedStr);
+    const m = a.length;
+    const n = b.length;
+
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = m - 1; i >= 0; i -= 1) {
+        for (let j = n - 1; j >= 0; j -= 1) {
+            if (a[i] === b[j]) {
+                dp[i][j] = 1 + dp[i + 1][j + 1];
+            } else {
+                dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+            }
+        }
+    }
+
+    const result = [];
+    let i = 0;
+    let j = 0;
+    while (i < m && j < n) {
+        if (a[i] === b[j]) {
+            result.push({ type: "ok", char: a[i] });
+            i += 1;
+            j += 1;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            result.push({ type: "err", char: a[i] });
+            i += 1;
+        } else {
+            result.push({ type: "miss", char: "_" });
+            j += 1;
+        }
+    }
+    while (i < m) {
+        result.push({ type: "err", char: a[i] });
+        i += 1;
+    }
+    while (j < n) {
+        result.push({ type: "miss", char: "_" });
+        j += 1;
+    }
+    return result;
+}
+
+function formatVietnameseSentenceTail(phraseMeaning) {
+    if (!phraseMeaning) return "";
+    const trimmed = phraseMeaning.trim();
+    if (!trimmed) return "";
+    // Preserve acronyms like "USB..." while lowercasing regular Vietnamese capitals ("Một chiếc..." -> "một chiếc...")
+    const first = trimmed[0];
+    const second = trimmed[1] || "";
+    const isAcronym = first === first.toUpperCase() && second && second === second.toUpperCase() && /[A-Z]/.test(second);
+    const body = isAcronym ? trimmed : first.toLowerCase() + trimmed.slice(1);
+    return `Đây là ${body}.`;
+}
+
+function updateAskTabBadge() {
+    const slug = appState.currentSlug;
+    if (!slug) {
+        dom.askTabBadge.hidden = true;
+        return;
+    }
+    const progress = getLessonProgress(slug);
+    if (typeof progress.askBestAccuracy === "number") {
+        dom.askTabBadge.textContent = `✓${progress.askBestAccuracy}%`;
+        dom.askTabBadge.hidden = false;
+    } else {
+        dom.askTabBadge.hidden = true;
+    }
+}
+
+function getAskTarget(item, format = appState.store.prefs.askFormat) {
+    const display = getQuizDisplay(item, format);
+    return {
+        display,
+        expectedText: display.fullHanzi,
+        normalizedExpected: normalizeChineseAnswer(display.fullHanzi),
+        normalizedBase: normalizeChineseAnswer(item.hanzi),
+        normalizedPhrase: hasQuantifier(item)
+            ? normalizeChineseAnswer(getPhraseParts(item).fullHanzi)
+            : normalizeChineseAnswer(item.hanzi),
+        charCount: Array.from(display.fullHanzi).length,
+    };
+}
+
+function renderAskContextScene(room, imageBase) {
+    const { width, height, background, items } = room;
+    const backdrop = document.createElement("img");
+    backdrop.className = "room-background";
+    backdrop.src = imagePath(background, imageBase);
+    backdrop.alt = "";
+    backdrop.draggable = false;
+
+    const btnMap = new Map();
+    const nodes = items.map((item) => {
+        const { x, y, width: itemWidth, height: itemHeight } = item;
+        const el = document.createElement("div");
+        el.className = "listen-object";
+        el.dataset.item = item.id;
+        el.style.left = percent(x, width);
+        el.style.top = percent(y, height);
+        el.style.width = percent(itemWidth, width);
+        el.style.height = percent(itemHeight, height);
+
+        const img = document.createElement("img");
+        img.src = imagePath(item.image, imageBase);
+        img.alt = "";
+        img.draggable = false;
+        el.append(img);
+        btnMap.set(item.id, el);
+        return el;
+    });
+
+    askState.sceneButtonsById = btnMap;
+    askState.sceneSlugRendered = appState.currentSlug;
+    dom.askContextScene.style.setProperty("--scene-ratio", `${width} / ${height}`);
+    dom.askContextScene.replaceChildren(backdrop, ...nodes);
+}
+
+function syncAskScenePreviewVisibility() {
+    const showScene = askState.showSceneContext;
+    dom.askObjectStage.hidden = showScene;
+    dom.askContextSceneWrap.hidden = !showScene;
+    dom.askToggleSceneBtn.setAttribute("aria-pressed", String(showScene));
+    dom.askToggleSceneLabel.textContent = showScene ? "Xem cận cảnh" : "Trong tranh";
+
+    if (showScene && appState.currentRoom) {
+        if (askState.sceneSlugRendered !== appState.currentSlug) {
+            renderAskContextScene(appState.currentRoom, appState.currentImageBase);
+        }
+        const item = askState.pool[askState.currentIndex];
+        for (const [id, el] of askState.sceneButtonsById.entries()) {
+            el.classList.toggle("is-spotlight", Boolean(item && id === item.id));
+        }
+    }
+}
+
+function buildAskCharBank(item, expectedText) {
+    const targetChars = Array.from(expectedText);
+    const uniqueSet = new Set(targetChars);
+    const distractors = [];
+    const roomItems = appState.currentRoom?.items || [];
+    const format = appState.store.prefs.askFormat;
+
+    for (const other of shuffle(roomItems)) {
+        if (other.id === item.id) continue;
+        const source = format === "phrase" && hasQuantifier(other)
+            ? getPhraseParts(other).fullHanzi
+            : other.hanzi;
+        for (const ch of Array.from(source)) {
+            if (!uniqueSet.has(ch) && !distractors.includes(ch)) {
+                distractors.push(ch);
+            }
+        }
+    }
+
+    const desiredSize = Math.min(10, Math.max(8, uniqueSet.size + 4));
+    const neededDistractors = Math.max(0, desiredSize - uniqueSet.size);
+    const chosen = [...uniqueSet, ...shuffle(distractors).slice(0, neededDistractors)];
+    return shuffle(chosen);
+}
+
+function renderAskCharBank() {
+    const visible =
+        askState.phase === "answering" &&
+        (appState.store.prefs.askShowBank || askState.currentForceBank);
+    dom.askCharBank.hidden = !visible;
+    if (!visible) return;
+
+    const disabled = askState.phase !== "answering";
+    dom.askBankBackspaceBtn.disabled = disabled;
+    dom.askBankClearBtn.disabled = disabled;
+
+    const frag = document.createDocumentFragment();
+    for (const ch of askState.currentBankChars) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bank-tile";
+        btn.lang = "zh-CN";
+        btn.textContent = ch;
+        btn.disabled = disabled;
+        btn.setAttribute("aria-label", `Điền chữ ${ch}`);
+        btn.addEventListener("click", () => {
+            if (askState.phase !== "answering") return;
+            dom.askInput.value += ch;
+            dom.askAnswerCard.classList.remove("is-wrong", "is-partial");
+            if (window.innerWidth > 680) {
+                dom.askInput.focus();
+            }
+        });
+        frag.append(btn);
+    }
+    dom.askBankTiles.replaceChildren(frag);
+}
+
+function renderAskHints() {
+    const item = askState.pool[askState.currentIndex];
+    if (!item || askState.hintsUsed <= 0) {
+        dom.askHintsArea.hidden = true;
+        dom.askHintsArea.replaceChildren();
+        return;
+    }
+
+    const target = getAskTarget(item);
+    const frag = document.createDocumentFragment();
+
+    // Tier 1: Vietnamese meaning
+    const h1 = document.createElement("span");
+    h1.className = "ask-hint-pill";
+    const t1 = document.createElement("span");
+    t1.className = "ask-hint-tag";
+    t1.textContent = "Nghĩa";
+    const v1 = document.createElement("strong");
+    v1.textContent = target.display.meaning;
+    h1.append(t1, v1);
+    frag.append(h1);
+
+    // Tier 2: Full Pinyin
+    if (askState.hintsUsed >= 2) {
+        const h2 = document.createElement("span");
+        h2.className = "ask-hint-pill";
+        const t2 = document.createElement("span");
+        t2.className = "ask-hint-tag";
+        t2.textContent = "Pinyin";
+        const v2 = document.createElement("span");
+        v2.className = "ask-hint-val-py";
+        v2.lang = "zh-Latn-pinyin";
+        v2.textContent = target.display.pinyin;
+        h2.append(t2, v2);
+        frag.append(h2);
+    }
+
+    // Tier 3: First character mask (or open bank for 1-char nouns)
+    if (askState.hintsUsed >= 3) {
+        const chars = Array.from(target.expectedText);
+        const h3 = document.createElement("span");
+        h3.className = "ask-hint-pill";
+        const t3 = document.createElement("span");
+        t3.className = "ask-hint-tag";
+        t3.textContent = "Mở đầu";
+        const v3 = document.createElement("span");
+        if (chars.length <= 1) {
+            v3.textContent = "Từ 1 chữ — chọn trong Khay ghép chữ bên dưới!";
+        } else {
+            v3.className = "ask-hint-val-hz";
+            v3.lang = "zh-CN";
+            v3.textContent = `${chars[0]} ${Array(chars.length - 1).fill("_").join(" ")}`;
+        }
+        h3.append(t3, v3);
+        frag.append(h3);
+    }
+
+    dom.askHintsArea.replaceChildren(frag);
+    dom.askHintsArea.hidden = false;
+}
+
+function syncAskControlStates() {
+    const { askFormat, askShowBank, askAutoSpeak } = appState.store.prefs;
+    const isPhrase = askFormat === "phrase";
+    dom.askFormatWordBtn.setAttribute("aria-pressed", String(!isPhrase));
+    dom.askFormatPhraseBtn.setAttribute("aria-pressed", String(isPhrase));
+
+    dom.askToggleBankBtn.setAttribute("aria-pressed", String(askShowBank));
+    dom.askToggleBankLabel.textContent = askShowBank ? "Khay ghép chữ: Bật" : "Khay ghép chữ";
+
+    if (speechSupported) {
+        dom.askToggleAudioBtn.setAttribute("aria-pressed", String(askAutoSpeak));
+        dom.askToggleAudioLabel.textContent = askAutoSpeak ? "Tự đọc đáp án: Bật" : "Tự đọc đáp án: Tắt";
+    }
+}
+
+function updateAskStats({ popStreak = false } = {}) {
+    const total = askState.pool.length;
+    const completed = askState.phase === "finished"
+        ? total
+        : askState.phase === "resolved"
+            ? askState.currentIndex + 1
+            : askState.currentIndex;
+    const attempts = completed + askState.totalWrongAttempts;
+    const accuracy = attempts > 0 ? Math.round((askState.selfSolvedCount / attempts) * 100) : 100;
+
+    dom.askProgress.max = Math.max(1, total);
+    dom.askProgress.value = completed;
+    dom.askProgressText.textContent =
+        askState.phase === "finished"
+            ? `Đã hoàn thành ${total} / ${total} câu`
+            : `Câu ${Math.min(askState.currentIndex + 1, total)} / ${total}`;
+    const remaining = Math.max(0, total - completed);
+    dom.askRemainingText.textContent = remaining > 0 ? `Còn ${remaining} câu` : "Hoàn thành!";
+
+    dom.askStreak.textContent = askState.streak >= 2 ? `${askState.streak}×` : String(askState.streak);
+    dom.askStreakPill.classList.toggle("is-hot", askState.streak >= 2);
+    if (popStreak && askState.streak >= 2) {
+        dom.askStreakPill.classList.remove("is-pop");
+        void dom.askStreakPill.offsetWidth;
+        dom.askStreakPill.classList.add("is-pop");
+    }
+
+    dom.askCleanCount.textContent = String(askState.cleanSolvedCount);
+    dom.askAccuracy.textContent = `${Math.max(0, Math.min(100, accuracy))}%`;
+}
+
+function startAskSession(items, isReviewSubset = false) {
+    askState.slug = appState.currentSlug;
+    askState.pool = shuffle(items);
+    askState.currentIndex = 0;
+    askState.isReviewSubset = isReviewSubset;
+    askState.phase = "answering";
+    askState.hintsUsed = 0;
+    askState.currentWrongTries = 0;
+    askState.currentForceBank = false;
+    askState.showSceneContext = false;
+    askState.selfSolvedCount = 0;
+    askState.cleanSolvedCount = 0;
+    askState.totalWrongAttempts = 0;
+    askState.streak = 0;
+    askState.bestStreak = 0;
+    askState.reviewRecords = new Map();
+    askState.lastResult = null;
+    askState.isComposing = false;
+
+    dom.askReviewBadge.hidden = !isReviewSubset;
+    dom.askStage.hidden = false;
+    dom.askSummary.hidden = true;
+
+    syncAskControlStates();
+    renderAskQuestion();
+}
+
+function renderAskQuestion() {
+    const item = askState.pool[askState.currentIndex];
+    const room = appState.currentRoom;
+    if (!item || !room) return;
+
+    askState.phase = "answering";
+    askState.hintsUsed = 0;
+    askState.currentWrongTries = 0;
+    askState.currentForceBank = false;
+
+    const target = getAskTarget(item);
+    askState.currentBankChars = buildAskCharBank(item, target.expectedText);
+
+    dom.askTopicChip.textContent = room.titleHanzi
+        ? `${room.title} · ${room.titleHanzi}`
+        : room.title;
+    dom.askItemImage.src = imagePath(item.image);
+    dom.askItemImage.alt = "Đồ vật cần trả lời bằng chữ Hán";
+    syncAskScenePreviewVisibility();
+
+    const modeHint = appState.store.prefs.askFormat === "phrase" && hasQuantifier(item)
+        ? `${target.charCount} chữ (kèm lượng từ)`
+        : `${target.charCount} chữ`;
+    dom.askLengthPill.textContent = modeHint;
+
+    dom.askInput.value = "";
+    dom.askInput.readOnly = false;
+    dom.askInput.placeholder =
+        appState.store.prefs.askFormat === "phrase" && hasQuantifier(item)
+            ? "Ví dụ: 一个…"
+            : "Nhập Hán tự…";
+
+    dom.askAnswerCard.classList.remove("is-correct", "is-wrong", "is-partial");
+    dom.askSubmitBtn.classList.remove("is-next");
+    dom.askSubmitLabel.textContent = "Kiểm tra";
+    dom.askHintBtn.hidden = false;
+    dom.askHintBtn.disabled = false;
+    dom.askHintLabel.textContent = "Gợi ý (0/3)";
+    dom.askRevealBtn.hidden = false;
+
+    dom.askFeedbackBox.hidden = true;
+    dom.askFeedbackBox.classList.remove("is-correct", "is-wrong", "is-partial", "is-revealed");
+    dom.askDiffRow.hidden = true;
+    dom.askModelAnswer.hidden = true;
+    dom.askSpeakAnswerBtn.hidden = true;
+
+    renderAskHints();
+    renderAskCharBank();
+    updateAskStats();
+
+    if (window.innerWidth > 680) {
+        dom.askInput.focus();
+    }
+}
+
+function recordAskReviewItem(item, { wrongTries = 0, hintsUsed = 0, revealed = false }) {
+    if (wrongTries === 0 && hintsUsed === 0 && !revealed) return;
+    const prev = askState.reviewRecords.get(item.id) || {
+        item,
+        wrongTries: 0,
+        hintsUsed: 0,
+        revealed: false,
+    };
+    prev.wrongTries = Math.max(prev.wrongTries, wrongTries);
+    prev.hintsUsed = Math.max(prev.hintsUsed, hintsUsed);
+    prev.revealed = prev.revealed || revealed;
+    askState.reviewRecords.set(item.id, prev);
+}
+
+function renderAskModelAnswer(item, { tone, message }) {
+    const phrase = getPhraseParts(item);
+    const fullSentenceZh = `这是${phrase.fullHanzi}。`;
+    const fullSentencePy = `Zhè shì ${phrase.pinyin}.`;
+    const fullSentenceVi = formatVietnameseSentenceTail(phrase.meaning);
+
+    dom.askFeedbackBox.classList.remove("is-correct", "is-wrong", "is-partial", "is-revealed");
+    dom.askFeedbackBox.classList.add(tone);
+    dom.askFeedbackMessage.textContent = message;
+    dom.askDiffRow.hidden = true;
+
+    dom.askModelZh.replaceChildren();
+    dom.askModelZh.append(document.createTextNode("这是"));
+    if (phrase.quantifier) {
+        const qSpan = document.createElement("span");
+        qSpan.className = "ask-model-quantifier";
+        qSpan.textContent = phrase.quantifier;
+        dom.askModelZh.append(qSpan);
+    }
+    dom.askModelZh.append(document.createTextNode(`${phrase.noun}。`));
+
+    dom.askModelPy.textContent = fullSentencePy;
+    dom.askModelVi.textContent = fullSentenceVi;
+    dom.askModelAnswer.hidden = false;
+
+    if (speechSupported) {
+        dom.askSpeakAnswerBtn.hidden = false;
+        dom.askSpeakAnswerBtn.onclick = () => speakChinese(fullSentenceZh, dom.askSpeakAnswerBtn);
+        if (appState.store.prefs.askAutoSpeak) {
+            speakChinese(fullSentenceZh, dom.askSpeakAnswerBtn);
+        }
+    } else {
+        dom.askSpeakAnswerBtn.hidden = true;
+    }
+
+    dom.askFeedbackBox.hidden = false;
+}
+
+function resolveAskQuestion(item, { solvedBySelf, tone, message, fillDisplay }) {
+    askState.phase = "resolved";
+    dom.askInput.value = fillDisplay;
+    dom.askInput.readOnly = true;
+
+    dom.askAnswerCard.classList.remove("is-wrong", "is-partial", "is-correct");
+    if (solvedBySelf) {
+        dom.askAnswerCard.classList.add("is-correct");
+    }
+
+    const isLast = askState.currentIndex >= askState.pool.length - 1;
+    dom.askSubmitBtn.classList.add("is-next");
+    dom.askSubmitLabel.textContent = isLast ? "Xem kết quả" : "Câu tiếp theo";
+    dom.askHintBtn.hidden = true;
+    dom.askRevealBtn.hidden = true;
+
+    recordAskReviewItem(item, {
+        wrongTries: askState.currentWrongTries,
+        hintsUsed: askState.hintsUsed,
+        revealed: !solvedBySelf,
+    });
+
+    renderAskModelAnswer(item, { tone, message });
+    renderAskCharBank();
+    updateAskStats({ popStreak: solvedBySelf });
+}
+
+function focusAskInputIfAppropriate() {
+    const usingBank = appState.store.prefs.askShowBank || askState.currentForceBank;
+    if (window.innerWidth > 680 || !usingBank) {
+        dom.askInput.focus();
+    }
+}
+
+function submitAskAnswer() {
+    if (askState.phase !== "answering") return;
+    const item = askState.pool[askState.currentIndex];
+    if (!item) return;
+
+    const raw = dom.askInput.value;
+    const norm = normalizeChineseAnswer(raw);
+
+    if (!norm) {
+        dom.askAnswerCard.classList.remove("is-wrong");
+        void dom.askAnswerCard.offsetWidth;
+        dom.askAnswerCard.classList.add("is-wrong");
+        dom.askFeedbackBox.classList.remove("is-correct", "is-wrong", "is-partial", "is-revealed");
+        dom.askFeedbackBox.classList.add("is-partial");
+        dom.askFeedbackMessage.textContent = "Bạn hãy nhập chữ Hán (hoặc bật «Khay ghép chữ») rồi bấm Kiểm tra nhé!";
+        dom.askDiffRow.hidden = true;
+        dom.askModelAnswer.hidden = true;
+        dom.askSpeakAnswerBtn.hidden = true;
+        dom.askFeedbackBox.hidden = false;
+        focusAskInputIfAppropriate();
+        return;
+    }
+
+    const target = getAskTarget(item);
+    const format = appState.store.prefs.askFormat;
+
+    const isExactMatch = norm === target.normalizedExpected;
+    const isPhraseBonusInWordMode =
+        format === "word" && hasQuantifier(item) && norm === target.normalizedPhrase;
+    const isBaseOnlyInPhraseMode =
+        format === "phrase" && hasQuantifier(item) && norm === target.normalizedBase;
+
+    if (isExactMatch || isPhraseBonusInWordMode) {
+        askState.selfSolvedCount += 1;
+        askState.streak += 1;
+        if (askState.streak > askState.bestStreak) {
+            askState.bestStreak = askState.streak;
+        }
+        if (askState.currentWrongTries === 0 && askState.hintsUsed === 0) {
+            askState.cleanSolvedCount += 1;
+        }
+
+        const msg = isPhraseBonusInWordMode
+            ? `✓ Tuyệt vời! Bạn viết đúng và nhớ luôn cả cụm lượng từ «${getPhraseParts(item).fullHanzi}»!`
+            : askState.streak >= 3
+                ? `✓ Chính xác! Chuỗi ${askState.streak}× liên tiếp — nhấn Enter để sang câu tiếp.`
+                : "✓ Chính xác! Nhấn Enter hoặc bấm «Câu tiếp theo» để tiếp tục.";
+
+        resolveAskQuestion(item, {
+            solvedBySelf: true,
+            tone: "is-correct",
+            message: msg,
+            fillDisplay: isPhraseBonusInWordMode ? getPhraseParts(item).fullHanzi : target.expectedText,
+        });
+        return;
+    }
+
+    if (isBaseOnlyInPhraseMode) {
+        const qLen = Array.from(`${item.quantity.hanzi}${item.classifier.hanzi}`).length;
+        dom.askAnswerCard.classList.remove("is-wrong", "is-partial");
+        void dom.askAnswerCard.offsetWidth;
+        dom.askAnswerCard.classList.add("is-partial");
+        dom.askFeedbackBox.classList.remove("is-correct", "is-wrong", "is-partial", "is-revealed");
+        dom.askFeedbackBox.classList.add("is-partial");
+        dom.askFeedbackMessage.textContent =
+            `Gần đúng rồi! Bạn đã viết đúng từ gốc «${item.hanzi}» — hãy thêm số lượng & lượng từ (${qLen} chữ) phía trước nhé!`;
+        dom.askDiffRow.hidden = true;
+        dom.askModelAnswer.hidden = true;
+        dom.askSpeakAnswerBtn.hidden = true;
+        dom.askFeedbackBox.hidden = false;
+        focusAskInputIfAppropriate();
+        return;
+    }
+
+    // Wrong answer -> increment mistake, show smart character-by-character diff!
+    askState.currentWrongTries += 1;
+    askState.totalWrongAttempts += 1;
+    askState.streak = 0;
+
+    dom.askAnswerCard.classList.remove("is-wrong", "is-partial");
+    void dom.askAnswerCard.offsetWidth;
+    dom.askAnswerCard.classList.add("is-wrong");
+
+    dom.askFeedbackBox.classList.remove("is-correct", "is-wrong", "is-partial", "is-revealed");
+    dom.askFeedbackBox.classList.add("is-wrong");
+    dom.askFeedbackMessage.textContent =
+        "✕ Chưa khớp — đối chiếu từng chữ bên dưới rồi sửa lại, hoặc bấm Gợi ý / Xem đáp án nhé!";
+    dom.askModelAnswer.hidden = true;
+    dom.askSpeakAnswerBtn.hidden = true;
+
+    const diffTokens = computeCharDiff(norm, target.normalizedExpected);
+    const diffFrag = document.createDocumentFragment();
+    const diffLabel = document.createElement("span");
+    diffLabel.className = "ask-diff-label";
+    diffLabel.textContent = "So sánh:";
+    diffFrag.append(diffLabel);
+    for (const token of diffTokens) {
+        const cell = document.createElement("span");
+        cell.className = `diff-cell diff-${token.type}`;
+        cell.lang = "zh-CN";
+        cell.textContent = token.char;
+        cell.title =
+            token.type === "ok"
+                ? "Chữ đúng"
+                : token.type === "err"
+                    ? "Chữ sai hoặc dư"
+                    : "Còn thiếu chữ ở vị trí này";
+        diffFrag.append(cell);
+    }
+    dom.askDiffRow.replaceChildren(diffFrag);
+    dom.askDiffRow.hidden = false;
+    dom.askFeedbackBox.hidden = false;
+
+    updateAskStats();
+    focusAskInputIfAppropriate();
+}
+
+function advanceAskHint() {
+    if (askState.phase !== "answering") return;
+    const item = askState.pool[askState.currentIndex];
+    if (!item || askState.hintsUsed >= 3) return;
+
+    askState.hintsUsed += 1;
+    const target = getAskTarget(item);
+    if (askState.hintsUsed === 3 && target.charCount <= 1) {
+        askState.currentForceBank = true;
+        renderAskCharBank();
+    }
+
+    dom.askHintLabel.textContent = `Gợi ý (${askState.hintsUsed}/3)`;
+    dom.askHintBtn.disabled = askState.hintsUsed >= 3;
+    renderAskHints();
+}
+
+function revealAskAnswer() {
+    if (askState.phase !== "answering") return;
+    const item = askState.pool[askState.currentIndex];
+    if (!item) return;
+
+    askState.streak = 0;
+    const target = getAskTarget(item);
+    resolveAskQuestion(item, {
+        solvedBySelf: false,
+        tone: "is-revealed",
+        message: "Đáp án chuẩn bên dưới — hãy đọc theo và ghi nhớ để ôn lại cuối bài nhé!",
+        fillDisplay: target.expectedText,
+    });
+}
+
+function goToNextAskQuestion() {
+    if (askState.phase !== "resolved") return;
+    if (askState.currentIndex + 1 < askState.pool.length) {
+        askState.currentIndex += 1;
+        renderAskQuestion();
+    } else {
+        finishAskSession();
+    }
+}
+
+function finishAskSession() {
+    askState.phase = "finished";
+    const total = askState.pool.length;
+    const attempts = total + askState.totalWrongAttempts;
+    const accuracy = attempts > 0 ? Math.round((askState.selfSolvedCount / attempts) * 100) : 100;
+
+    const progressRecord = getLessonProgress(appState.currentSlug);
+    let isNewRecord = false;
+    if (!askState.isReviewSubset) {
+        progressRecord.askCompletions = (progressRecord.askCompletions || 0) + 1;
+        if (progressRecord.askBestAccuracy === null || accuracy > progressRecord.askBestAccuracy) {
+            progressRecord.askBestAccuracy = accuracy;
+            isNewRecord = true;
+        }
+        saveStore();
+        updateAskTabBadge();
+        updateActiveLessonTabProgress();
+    }
+
+    askState.lastResult = {
+        total,
+        accuracy,
+        bestStreak: askState.bestStreak,
+        cleanCount: askState.cleanSolvedCount,
+        isNewRecord,
+    };
+    updateAskStats();
+    renderAskSummary();
+}
+
+function renderAskSummary() {
+    const result = askState.lastResult;
+    const room = appState.currentRoom;
+    if (!result || !room) return;
+
+    const { total, accuracy, bestStreak, cleanCount, isNewRecord } = result;
+    const progressRecord = getLessonProgress(appState.currentSlug);
+
+    dom.askStage.hidden = true;
+    dom.askSummary.hidden = false;
+
+    dom.askSummaryTitle.textContent = askState.isReviewSubset
+        ? "Đã ôn xong các từ cần nhớ!"
+        : `Hoàn thành «这是什么？» · ${room.title}!`;
+
+    dom.askSummarySeal.classList.remove("tier-perfect", "tier-good", "tier-keep-going");
+    dom.askSummaryRankLabel.classList.remove("tier-perfect", "tier-good", "tier-keep-going");
+    if (accuracy === 100) {
+        dom.askSummarySeal.classList.add("tier-perfect");
+        dom.askSummaryRankLabel.classList.add("tier-perfect");
+        dom.askSummarySealHanzi.textContent = "精通";
+        dom.askSummaryRankLabel.textContent = "Xuất sắc";
+        dom.askSummarySubtitle.textContent = "Xuất sắc! Bạn đã tự gõ chuẩn xác toàn bộ chữ Hán của chủ đề này.";
+    } else if (accuracy >= 80) {
+        dom.askSummarySeal.classList.add("tier-good");
+        dom.askSummaryRankLabel.classList.add("tier-good");
+        dom.askSummarySealHanzi.textContent = "熟稔";
+        dom.askSummaryRankLabel.textContent = "Thông thạo";
+        dom.askSummarySubtitle.textContent = "Rất ấn tượng! Ôn nhanh vài từ bên dưới để viết trôi chảy không cần gợi ý nhé.";
+    } else {
+        dom.askSummarySeal.classList.add("tier-keep-going");
+        dom.askSummaryRankLabel.classList.add("tier-keep-going");
+        dom.askSummarySealHanzi.textContent = "精进";
+        dom.askSummaryRankLabel.textContent = "Cố lên";
+        dom.askSummarySubtitle.textContent = "Gõ chữ Hán cần luyện đều tay — hãy bấm Ôn lại các từ cần nhớ bên dưới nhé!";
+    }
+
+    dom.askSummaryAccuracy.textContent = `${accuracy}%`;
+    dom.askSummaryAccuracyDetail.textContent = `${askState.selfSolvedCount}/${total} câu tự trả lời · ${askState.totalWrongAttempts} lần nhầm`;
+    dom.askSummaryStreak.textContent = `${bestStreak}×`;
+    dom.askSummaryStreakDetail.textContent =
+        bestStreak >= total && askState.totalWrongAttempts === 0 && total > 0
+            ? "Chuỗi chuẩn xác trọn bài!"
+            : "Câu đúng liên tiếp cao nhất";
+    dom.askSummaryClean.textContent = `${cleanCount} / ${total}`;
+
+    const bestAcc = progressRecord.askBestAccuracy ?? accuracy;
+    dom.askSummaryBest.textContent = `${bestAcc}%`;
+    dom.askSummaryBestDetail.textContent = askState.isReviewSubset
+        ? "Chế độ ôn tập bổ trợ"
+        : isNewRecord
+            ? "Kỷ lục mới của bài này!"
+            : `Đã hoàn thành ${progressRecord.askCompletions} lần`;
+
+    const reviewEntries = Array.from(askState.reviewRecords.values()).sort((a, b) => {
+        const scoreA = (a.revealed ? 10 : 0) + a.wrongTries * 3 + a.hintsUsed;
+        const scoreB = (b.revealed ? 10 : 0) + b.wrongTries * 3 + b.hintsUsed;
+        return scoreB - scoreA;
+    });
+
+    if (reviewEntries.length === 0) {
+        dom.askSummaryMissedTitle.textContent = "Viết Hán tự hoàn hảo";
+        dom.askSummaryMissedCount.textContent = "0 từ cần ôn";
+        const perfect = document.createElement("p");
+        perfect.className = "missed-perfect";
+        perfect.textContent = "Bạn đã viết chính xác toàn bộ từ mà không cần gợi ý — thử bật chế độ «Cụm lượng từ» để nâng cấp thử thách!";
+        dom.askSummaryMissedList.replaceChildren(perfect);
+        dom.askSummaryReviewBtn.hidden = true;
+    } else {
+        dom.askSummaryMissedTitle.textContent = "Từ cần ôn lại";
+        dom.askSummaryMissedCount.textContent = `${reviewEntries.length} từ`;
+        const frag = document.createDocumentFragment();
+        const format = appState.store.prefs.askFormat;
+
+        for (const entry of reviewEntries) {
+            const { item, wrongTries, hintsUsed, revealed } = entry;
+            const display = getQuizDisplay(item, format);
+            const row = document.createElement("div");
+            row.className = "missed-item";
+
+            const img = document.createElement("img");
+            img.className = "missed-item-img";
+            img.src = imagePath(item.image);
+            img.alt = "";
+
+            const body = document.createElement("div");
+            body.className = "missed-item-body";
+
+            const zhLine = document.createElement("div");
+            zhLine.className = "missed-item-zh";
+            const hz = document.createElement("span");
+            hz.className = "missed-item-hanzi";
+            hz.lang = "zh-CN";
+            hz.textContent = display.fullHanzi;
+            const py = document.createElement("span");
+            py.className = "missed-item-pinyin";
+            py.lang = "zh-Latn-pinyin";
+            py.textContent = display.pinyin;
+            const reason = document.createElement("span");
+            reason.className = "missed-item-count";
+            reason.textContent = revealed
+                ? "Xem đáp án"
+                : wrongTries > 0
+                    ? `Nhầm ${wrongTries} lần`
+                    : `Gợi ý ${hintsUsed}/3`;
+            zhLine.append(hz, py, reason);
+
+            const meaning = document.createElement("div");
+            meaning.className = "missed-item-meaning";
+            meaning.textContent = display.meaning;
+
+            body.append(zhLine, meaning);
+            row.append(img, body);
+
+            if (speechSupported) {
+                const speakBtn = document.createElement("button");
+                speakBtn.type = "button";
+                speakBtn.className = "match-speak-btn";
+                speakBtn.setAttribute("aria-label", `Nghe phát âm ${display.fullHanzi}`);
+                speakBtn.append(createSpeakerSvg());
+                speakBtn.addEventListener("click", () => speakChinese(display.fullHanzi, speakBtn));
+                row.append(speakBtn);
+            }
+
+            frag.append(row);
+        }
+
+        dom.askSummaryMissedList.replaceChildren(frag);
+        dom.askSummaryReviewBtn.hidden = false;
+        dom.askSummaryReviewBtn.querySelector("span").textContent = `Ôn lại ${reviewEntries.length} từ cần nhớ`;
+        dom.askSummaryReviewBtn.onclick = () => {
+            startAskSession(reviewEntries.map((e) => e.item), true);
+        };
+    }
+
+    const nextMeta = getNextLessonMeta();
+    if (nextMeta) {
+        dom.askSummaryNextLessonBtn.hidden = false;
+        dom.askSummaryNextLessonLabel.textContent = `Bài tiếp: ${nextMeta.title} →`;
+        dom.askSummaryNextLessonBtn.onclick = () => {
+            selectLesson(nextMeta.slug, "ask", { updateUrl: true });
+        };
+    } else {
+        dom.askSummaryNextLessonBtn.hidden = true;
+    }
+}
+
 /* ---------- Data Fetching ---------- */
 
 async function fetchLessonData(meta) {
@@ -2677,8 +3662,9 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
 
         renderRoom(room, { slug: meta.slug, imageBase: `${meta.path}/images` });
         updateListenTabBadge();
+        updateAskTabBadge();
         renderLessonMenu();
-        setMode(mode, { updateUrl: false, resetQuiz: true });
+        setMode(mode, { updateUrl: false, resetQuiz: true, resetAsk: true });
 
         if (updateUrl) {
             syncUrl(meta.slug, appState.currentMode, replaceUrl);
@@ -2781,6 +3767,12 @@ dom.tabListen.addEventListener("click", () => {
 dom.tabQuiz.addEventListener("click", () => {
     if (appState.currentMode !== "quiz") {
         setMode("quiz", { updateUrl: true, resetQuiz: quizState.finished || !quizState.pool.length });
+    }
+});
+
+dom.tabAsk.addEventListener("click", () => {
+    if (appState.currentMode !== "ask") {
+        setMode("ask", { updateUrl: true, resetAsk: askState.phase === "finished" || !askState.pool.length });
     }
 });
 
@@ -3020,6 +4012,118 @@ dom.summaryReplayBtn.addEventListener("click", () => {
 });
 
 dom.summaryBackLearnBtn.addEventListener("click", () => {
+    setMode("learn", { updateUrl: true });
+});
+
+// Mode 4: Q&A Hanzi Input controls & IME-safe keyboard handling
+dom.askFormatWordBtn.addEventListener("click", () => {
+    if (appState.store.prefs.askFormat === "word") return;
+    appState.store.prefs.askFormat = "word";
+    saveStore();
+    syncAskControlStates();
+    if (askState.phase === "finished") {
+        renderAskSummary();
+    } else if (askState.phase === "answering" && askState.pool.length) {
+        renderAskQuestion();
+    }
+});
+
+dom.askFormatPhraseBtn.addEventListener("click", () => {
+    if (appState.store.prefs.askFormat === "phrase") return;
+    appState.store.prefs.askFormat = "phrase";
+    saveStore();
+    syncAskControlStates();
+    if (askState.phase === "finished") {
+        renderAskSummary();
+    } else if (askState.phase === "answering" && askState.pool.length) {
+        renderAskQuestion();
+    }
+});
+
+dom.askToggleBankBtn.addEventListener("click", () => {
+    appState.store.prefs.askShowBank = !appState.store.prefs.askShowBank;
+    saveStore();
+    syncAskControlStates();
+    renderAskCharBank();
+});
+
+dom.askToggleAudioBtn.addEventListener("click", () => {
+    appState.store.prefs.askAutoSpeak = !appState.store.prefs.askAutoSpeak;
+    saveStore();
+    syncAskControlStates();
+});
+
+dom.askRestartBtn.addEventListener("click", () => {
+    if (!appState.currentRoom) return;
+    startAskSession(appState.currentRoom.items, false);
+});
+
+dom.askToggleSceneBtn.addEventListener("click", () => {
+    askState.showSceneContext = !askState.showSceneContext;
+    syncAskScenePreviewVisibility();
+});
+
+dom.askSpeakQuestionBtn.addEventListener("click", () => {
+    speakChinese("这是什么？", dom.askSpeakQuestionBtn);
+});
+
+dom.askInput.addEventListener("compositionstart", () => {
+    askState.isComposing = true;
+});
+
+dom.askInput.addEventListener("compositionend", () => {
+    askState.isComposing = false;
+    askState.lastCompositionEndAt = performance.now();
+});
+
+dom.askInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    const justFinishedIME = performance.now() - askState.lastCompositionEndAt < 120;
+    if (event.isComposing || askState.isComposing || event.keyCode === 229 || justFinishedIME) {
+        return;
+    }
+    event.preventDefault();
+    if (askState.phase === "answering") {
+        submitAskAnswer();
+    } else if (askState.phase === "resolved") {
+        goToNextAskQuestion();
+    }
+});
+
+dom.askSubmitBtn.addEventListener("click", () => {
+    if (askState.phase === "answering") {
+        submitAskAnswer();
+    } else if (askState.phase === "resolved") {
+        goToNextAskQuestion();
+    }
+});
+
+dom.askHintBtn.addEventListener("click", () => {
+    advanceAskHint();
+});
+
+dom.askRevealBtn.addEventListener("click", () => {
+    revealAskAnswer();
+});
+
+dom.askBankBackspaceBtn.addEventListener("click", () => {
+    if (askState.phase !== "answering") return;
+    const chars = Array.from(dom.askInput.value);
+    chars.pop();
+    dom.askInput.value = chars.join("");
+});
+
+dom.askBankClearBtn.addEventListener("click", () => {
+    if (askState.phase !== "answering") return;
+    dom.askInput.value = "";
+});
+
+dom.askSummaryReplayBtn.addEventListener("click", () => {
+    if (!appState.currentRoom) return;
+    startAskSession(appState.currentRoom.items, false);
+});
+
+dom.askSummaryBackLearnBtn.addEventListener("click", () => {
     setMode("learn", { updateUrl: true });
 });
 

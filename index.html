@@ -109,8 +109,17 @@
                         <rect x="13.5" y="14" width="7.5" height="5" rx="1.5"/>
                         <path d="M10.5 7.5h3m-3 9h3"/>
                     </svg>
-                    <span>Test ghép cặp</span>
+                    <span>Ghép cặp</span>
                     <span class="mode-tab-badge" id="quiz-tab-count"></span>
+                </button>
+                <button type="button" class="mode-tab" id="tab-ask" role="tab" aria-selected="false" aria-controls="ask-panel" data-mode="ask">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8Z"/>
+                        <path d="M9.5 8.5a2.3 2.3 0 0 1 4.4.8c0 1.4-1.9 1.7-1.9 2.9"/>
+                        <path d="M12 14.5h.01"/>
+                    </svg>
+                    <span lang="zh-CN">这是什么？</span>
+                    <span class="mode-tab-badge" id="ask-tab-badge" hidden></span>
                 </button>
             </div>
         </header>
@@ -511,6 +520,255 @@
                         </button>
                         <button type="button" id="summary-next-lesson-btn" class="btn-accent-soft">
                             <span id="summary-next-lesson-label">Học bài tiếp theo →</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODE 4: Q&A HANZI INPUT (这是什么？) -->
+        <section id="ask-panel" class="ask-panel" role="tabpanel" aria-labelledby="tab-ask" hidden>
+            <div class="ask-shell">
+                <div class="ask-top">
+                    <div class="ask-controls" aria-label="Tùy chỉnh bài tập hỏi đáp">
+                        <div class="segmented-mini" role="group" aria-label="Đáp án cần gõ">
+                            <button type="button" class="seg-btn" id="ask-format-word" data-format="word" aria-pressed="true">Từ gốc</button>
+                            <button type="button" class="seg-btn" id="ask-format-phrase" data-format="phrase" aria-pressed="false">Cụm lượng từ</button>
+                        </div>
+
+                        <button type="button" class="toggle-chip" id="ask-toggle-bank" aria-pressed="false" title="Hiện bảng quân chữ Hán để bấm ghép nếu chưa cài bộ gõ tiếng Trung">
+                            <span class="chip-dot" aria-hidden="true"></span>
+                            <span id="ask-toggle-bank-label">Khay ghép chữ</span>
+                        </button>
+
+                        <button type="button" class="toggle-chip" id="ask-toggle-audio" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                            </svg>
+                            <span id="ask-toggle-audio-label">Tự đọc đáp án: Bật</span>
+                        </button>
+                    </div>
+
+                    <div class="ask-actions-top">
+                        <span id="ask-review-badge" class="review-mode-badge" hidden>Chế độ ôn từ cần nhớ</span>
+                        <button type="button" class="btn-subtle" id="ask-restart-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                                <path d="M3 3v5h5"/>
+                            </svg>
+                            <span>Làm mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ask-stats-bar">
+                    <div class="quiz-progress-wrap">
+                        <div class="progress-label">
+                            <span id="ask-progress-text">Câu 1 / 1</span>
+                            <span id="ask-remaining-text" class="quiz-queue-text"></span>
+                        </div>
+                        <progress id="ask-progress" value="0" max="1"></progress>
+                    </div>
+
+                    <div class="quiz-metrics ask-metrics" aria-label="Chỉ số bài tập hỏi đáp">
+                        <div class="metric-pill metric-streak" id="ask-streak-pill" title="Chuỗi trả lời đúng liên tiếp">
+                            <span class="metric-label">Chuỗi</span>
+                            <strong id="ask-streak">0</strong>
+                        </div>
+                        <div class="metric-pill">
+                            <span class="metric-label">Tự viết chuẩn</span>
+                            <strong id="ask-clean-count">0</strong>
+                        </div>
+                        <div class="metric-pill">
+                            <span class="metric-label">Chính xác</span>
+                            <strong id="ask-accuracy">100%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Q&A Stage -->
+                <div id="ask-stage" class="ask-stage">
+                    <div class="ask-visual-col">
+                        <div class="ask-visual-plate" id="ask-visual-plate">
+                            <div class="ask-plate-top">
+                                <span id="ask-topic-chip" class="ask-topic-chip">Chủ đề</span>
+                                <button type="button" id="ask-toggle-scene-btn" class="ask-scene-toggle-btn" aria-pressed="false" title="Xem vị trí đồ vật trong bức tranh tổng thể">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                                        <circle cx="8.5" cy="9.5" r="1.5"/>
+                                        <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/>
+                                    </svg>
+                                    <span id="ask-toggle-scene-label">Trong tranh</span>
+                                </button>
+                            </div>
+
+                            <div id="ask-object-stage" class="ask-object-stage">
+                                <img id="ask-item-image" alt="Hình đồ vật cần gọi tên bằng chữ Hán">
+                            </div>
+
+                            <div id="ask-context-scene-wrap" class="ask-context-scene-wrap" hidden>
+                                <div id="ask-context-scene" class="listen-scene has-spotlight"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ask-dialogue-col">
+                        <!-- Question Prompt -->
+                        <div class="ask-question-bubble">
+                            <span class="ask-role-seal ask-seal-q" aria-hidden="true" lang="zh-CN">问</span>
+                            <div class="ask-question-main">
+                                <div class="ask-question-line">
+                                    <strong class="ask-question-zh" lang="zh-CN">这是什么？</strong>
+                                    <span class="ask-question-py" lang="zh-Latn-pinyin">Zhè shì shénme?</span>
+                                </div>
+                                <div class="ask-question-sub">
+                                    <span>Đây là cái gì?</span>
+                                    <span class="ask-length-pill" id="ask-length-pill">2 chữ</span>
+                                </div>
+                            </div>
+                            <button type="button" id="ask-speak-question-btn" class="match-speak-btn" aria-label="Nghe câu hỏi 这是什么？" title="Nghe 这是什么？">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Progressive 3-Tier Hint Tray -->
+                        <div id="ask-hints-area" class="ask-hints-area" hidden></div>
+
+                        <!-- Answer Sentence Frame -->
+                        <div class="ask-answer-card" id="ask-answer-card">
+                            <div class="ask-answer-sentence">
+                                <span class="ask-role-seal ask-seal-a" aria-hidden="true" lang="zh-CN">答</span>
+                                <span class="ask-prefix-zh" lang="zh-CN">这是</span>
+                                <div class="ask-input-wrap">
+                                    <input
+                                        id="ask-input"
+                                        class="ask-input"
+                                        type="text"
+                                        lang="zh-CN"
+                                        autocomplete="off"
+                                        autocorrect="off"
+                                        autocapitalize="off"
+                                        spellcheck="false"
+                                        enterkeyhint="done"
+                                        placeholder="Nhập Hán tự…"
+                                        aria-label="Nhập chữ Hán trả lời câu hỏi 这是什么？"
+                                    >
+                                </div>
+                                <span class="ask-suffix-zh" lang="zh-CN" aria-hidden="true">。</span>
+                            </div>
+
+                            <div class="ask-action-row">
+                                <button type="button" id="ask-submit-btn" class="btn-primary ask-submit-cta">
+                                    <span id="ask-submit-label">Kiểm tra</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                                </button>
+                                <button type="button" id="ask-hint-btn" class="btn-subtle ask-hint-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 18h6m-5 3h4"/>
+                                        <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/>
+                                    </svg>
+                                    <span id="ask-hint-label">Gợi ý (0/3)</span>
+                                </button>
+                                <button type="button" id="ask-reveal-btn" class="btn-subtle ask-reveal-btn">
+                                    <span>Xem đáp án</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Deep Learning Feedback Box -->
+                        <div id="ask-feedback-box" class="ask-feedback-box" role="status" aria-live="polite" hidden>
+                            <div class="ask-feedback-head">
+                                <span id="ask-feedback-message" class="ask-feedback-message"></span>
+                                <button type="button" id="ask-speak-answer-btn" class="match-speak-btn" aria-label="Nghe câu trả lời chuẩn" title="Nghe câu trả lời chuẩn" hidden>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="ask-diff-row" class="ask-diff-row" hidden></div>
+                            <div id="ask-model-answer" class="ask-model-answer" hidden>
+                                <p id="ask-model-zh" class="ask-model-zh" lang="zh-CN"></p>
+                                <p id="ask-model-py" class="ask-model-py" lang="zh-Latn-pinyin"></p>
+                                <p id="ask-model-vi" class="ask-model-vi"></p>
+                            </div>
+                        </div>
+
+                        <!-- Optional Hanzi Tile Bank (for learners without Chinese IME) -->
+                        <div id="ask-char-bank" class="ask-char-bank" hidden>
+                            <div class="ask-bank-head">
+                                <span class="ask-bank-title">Khay ghép chữ Hán — bấm từng chữ để điền</span>
+                                <div class="ask-bank-tools">
+                                    <button type="button" id="ask-bank-backspace-btn" class="ask-bank-util-btn" aria-label="Xóa một chữ cuối">⌫ Xóa</button>
+                                    <button type="button" id="ask-bank-clear-btn" class="ask-bank-util-btn">Xóa hết</button>
+                                </div>
+                            </div>
+                            <div id="ask-bank-tiles" class="ask-bank-tiles" role="group" aria-label="Quân chữ Hán gợi ý"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End-of-Lesson Q&A Summary -->
+                <div id="ask-summary" class="quiz-summary" hidden>
+                    <div class="summary-hero">
+                        <div class="summary-seal-wrap" aria-hidden="true">
+                            <div class="summary-seal" id="ask-summary-seal">
+                                <span class="summary-seal-hanzi" id="ask-summary-seal-hanzi" lang="zh-CN">精通</span>
+                            </div>
+                            <span class="summary-rank-pill" id="ask-summary-rank-label">Xuất sắc</span>
+                        </div>
+                        <p class="eyebrow">Hoàn thành luyện viết Hán tự</p>
+                        <h2 id="ask-summary-title">Xuất sắc!</h2>
+                        <p id="ask-summary-subtitle" class="summary-subtitle"></p>
+                    </div>
+
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <span class="summary-stat-label">Độ chính xác</span>
+                            <strong id="ask-summary-accuracy" class="summary-stat-value">100%</strong>
+                            <small id="ask-summary-accuracy-detail"></small>
+                        </div>
+                        <div class="summary-stat summary-stat-amber">
+                            <span class="summary-stat-label">Chuỗi cao nhất</span>
+                            <strong id="ask-summary-streak" class="summary-stat-value">0×</strong>
+                            <small id="ask-summary-streak-detail"></small>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-stat-label">Tự viết chuẩn</span>
+                            <strong id="ask-summary-clean" class="summary-stat-value">0 / 0</strong>
+                            <small id="ask-summary-clean-detail">Không cần gợi ý hay xem đáp án</small>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="summary-stat-label">Kỷ lục chủ đề</span>
+                            <strong id="ask-summary-best" class="summary-stat-value">100%</strong>
+                            <small id="ask-summary-best-detail"></small>
+                        </div>
+                    </div>
+
+                    <div class="summary-missed">
+                        <div class="summary-missed-head">
+                            <h3 id="ask-summary-missed-title">Từ cần ôn lại</h3>
+                            <span id="ask-summary-missed-count" class="lesson-type"></span>
+                        </div>
+                        <div id="ask-summary-missed-list" class="missed-list"></div>
+                    </div>
+
+                    <div class="summary-actions">
+                        <button type="button" id="ask-summary-review-btn" class="btn-primary" hidden>
+                            <span>Ôn lại từ cần nhớ</span>
+                        </button>
+                        <button type="button" id="ask-summary-replay-btn" class="btn-secondary">
+                            <span>Làm lại toàn bài</span>
+                        </button>
+                        <button type="button" id="ask-summary-back-learn-btn" class="btn-subtle">
+                            <span>Xem lại hình ảnh</span>
+                        </button>
+                        <button type="button" id="ask-summary-next-lesson-btn" class="btn-accent-soft">
+                            <span id="ask-summary-next-lesson-label">Bài tiếp theo →</span>
                         </button>
                     </div>
                 </div>
