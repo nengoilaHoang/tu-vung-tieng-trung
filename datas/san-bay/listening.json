@@ -1,0 +1,75 @@
+{
+  "slug": "san-bay",
+  "title": "Chuẩn bị lên máy bay",
+  "titleHanzi": "准备登机",
+  "titlePinyin": "zhǔnbèi dēngjī",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Hôm nay tôi ra sân bay đi du lịch, từ lúc xem lịch bay, làm thủ tục, qua cổng an ninh đến khi tới cửa lên máy bay.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "今天我要去旅游，推着一辆行李车走进机场，抬头看航班牌。",
+      "pinyin": "Jīntiān wǒ yào qù lǚyóu, tuīzhe yí liàng xínglǐchē zǒujìn jīchǎng, táitóu kàn hángbānpái.",
+      "meaning": "Hôm nay tôi đi du lịch, đẩy một chiếc xe đẩy hành lý bước vào sân bay rồi ngẩng đầu nhìn bảng lịch bay.",
+      "focusItems": ["luggage-cart", "flight-board"],
+      "keywords": ["行李车", "航班牌"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "去值机台前，我仔细检查了护照和身份证。",
+      "pinyin": "Qù zhíjītái qián, wǒ zǐxì jiǎnchá le hùzhào hé shēnfènzhèng.",
+      "meaning": "Trước khi tới quầy làm thủ tục, tôi kiểm tra kỹ hộ chiếu và thẻ căn cước.",
+      "focusItems": ["check-in-counter", "passport", "id-card"],
+      "keywords": ["值机台", "护照", "身份证"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "我很快拿到一张机票，然后把行李箱放到传送带上。",
+      "pinyin": "Wǒ hěn kuài nádào yì zhāng jīpiào, ránhòu bǎ xínglǐxiāng fàngdào chuánsòngdài shàng.",
+      "meaning": "Tôi nhanh chóng nhận được một tấm vé máy bay, sau đó đặt vali lên băng chuyền hành lý.",
+      "focusItems": ["boarding-pass", "suitcase", "conveyor-belt"],
+      "keywords": ["机票", "行李箱", "传送带"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "前面有一道安检门，我先从包里拿出相机和充电宝。",
+      "pinyin": "Qiánmian yǒu yí dào ānjiǎnmén, wǒ xiān cóng bāo lǐ náchū xiàngjī hé chōngdiànbǎo.",
+      "meaning": "Phía trước có một cổng an ninh, tôi lấy máy ảnh và sạc dự phòng từ trong túi ra trước.",
+      "focusItems": ["security-gate", "camera", "power-bank"],
+      "keywords": ["安检门", "相机", "充电宝"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "过完安检，我打开钱包，用信用卡买了一杯咖啡。",
+      "pinyin": "Guòwán ānjiǎn, wǒ dǎkāi qiánbāo, yòng xìnyòngkǎ mǎi le yì bēi kāfēi.",
+      "meaning": "Qua an ninh xong, tôi mở ví tiền, dùng thẻ tín dụng mua một cốc cà phê.",
+      "focusItems": ["wallet", "credit-card"],
+      "keywords": ["钱包", "信用卡"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "我一边喝咖啡，一边看手里的地图，找想去的地方。",
+      "pinyin": "Wǒ yìbiān hē kāfēi, yìbiān kàn shǒu lǐ de dìtú, zhǎo xiǎng qù de dìfang.",
+      "meaning": "Tôi vừa uống cà phê, vừa xem bản đồ trên tay để tìm những nơi muốn đi.",
+      "focusItems": ["map"],
+      "keywords": ["地图"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "为了在路上舒服地休息，我还准备了一个颈枕和一副眼罩。",
+      "pinyin": "Wèile zài lùshang shūfu de xiūxi, wǒ hái zhǔnbèi le yí gè jǐngzhěn hé yí fù yǎnzhào.",
+      "meaning": "Để nghỉ ngơi thoải mái trên đường đi, tôi còn chuẩn bị một chiếc gối kê cổ và một chiếc bịt mắt ngủ.",
+      "focusItems": ["neck-pillow", "eye-mask"],
+      "keywords": ["颈枕", "眼罩"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "时间到了，我走向登机口，看见窗外有一架飞机，非常开心！",
+      "pinyin": "Shíjiān dào le, wǒ zǒuxiàng dēngjīkǒu, kànjiàn chuāngwài yǒu yí jià fēijī, fēicháng kāixīn!",
+      "meaning": "Đến giờ rồi, tôi bước về phía cửa lên máy bay, nhìn thấy ngoài cửa sổ có một chiếc máy bay, cảm thấy vô cùng vui vẻ!",
+      "focusItems": ["boarding-gate", "airplane"],
+      "keywords": ["登机口", "飞机"]
+    }
+  ]
+}

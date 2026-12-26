@@ -1,0 +1,127 @@
+{
+  "slug": "cua-hang-quan-ao",
+  "title": "Mua sắm ở cửa hàng quần áo",
+  "titleHanzi": "逛服装店",
+  "titlePinyin": "guàng fúzhuāngdiàn",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Cuối tuần tôi đến cửa hàng quần áo mua sắm, từ lúc chọn trang phục, thử váy trong phòng thử đồ đến khi mua giày và phụ kiện.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "周末我来服装店买衣服，先选了一件T恤，又看了看衬衫。",
+      "pinyin": "Zhōumò wǒ lái fúzhuāngdiàn mǎi yīfu, xiān xuǎn le yí jiàn tīxù, yòu kàn le kàn chènshān.",
+      "meaning": "Cuối tuần tôi đến cửa hàng quần áo mua đồ, đầu tiên chọn một chiếc áo phông rồi xem thêm áo sơ mi.",
+      "focusItems": [
+        "t-shirt",
+        "shirt"
+      ],
+      "keywords": [
+        "T恤",
+        "衬衫"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "天气快冷了，这件毛衣很厚，那件外套一定也很暖和。",
+      "pinyin": "Tiānqì kuài lěng le, zhè jiàn máoyī hěn hòu, nà jiàn wàitào yídìng yě hěn nuǎnhuo.",
+      "meaning": "Trời sắp lạnh rồi, chiếc áo len này rất dày, chiếc áo khoác kia chắc hẳn cũng rất ấm.",
+      "focusItems": [
+        "sweater",
+        "coat"
+      ],
+      "keywords": [
+        "毛衣",
+        "外套"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "下面挂着裤子和牛仔裤，我更喜欢右边的那条裙子。",
+      "pinyin": "Xiàmian guà zhe kùzi hé niúzǎikù, wǒ gèng xǐhuan yòubian de nà tiáo qúnzi.",
+      "meaning": "Bên dưới treo quần dài và quần bò, tôi thích chiếc chân váy ở bên phải hơn.",
+      "focusItems": [
+        "pants",
+        "jeans",
+        "skirt"
+      ],
+      "keywords": [
+        "裤子",
+        "牛仔裤",
+        "裙子"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "三个衣架旁边有一条连衣裙，我马上拿去试衣间试穿。",
+      "pinyin": "Sān gè yījià pángbiān yǒu yì tiáo liányīqún, wǒ mǎshàng náqù shìyījiān shìchuān.",
+      "meaning": "Bên cạnh ba chiếc móc áo có một chiếc váy liền, tôi lập tức mang vào phòng thử đồ mặc thử.",
+      "focusItems": [
+        "hangers",
+        "dress",
+        "fitting-room"
+      ],
+      "keywords": [
+        "衣架",
+        "连衣裙",
+        "试衣间"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "试完我很满意，去右边戴上一顶帽子，围巾的颜色也很好看。",
+      "pinyin": "Shìwán wǒ hěn mǎnyì, qù yòubian dàishàng yì dǐng màozi, wéijīn de yánsè yě hěn hǎokàn.",
+      "meaning": "Thử xong tôi rất hài lòng, sang bên phải đội một chiếc mũ, màu của khăn quàng cổ cũng rất đẹp.",
+      "focusItems": [
+        "hat",
+        "scarf"
+      ],
+      "keywords": [
+        "帽子",
+        "围巾"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "接着我拿了一双袜子，换上运动鞋走两步，比皮鞋舒服多了。",
+      "pinyin": "Jiēzhe wǒ ná le yì shuāng wàzi, huànshàng yùndòngxié zǒu liǎng bù, bǐ píxié shūfu duō le.",
+      "meaning": "Tiếp theo tôi lấy một đôi tất, xỏ giày thể thao đi thử hai bước, thoải mái hơn giày da nhiều.",
+      "focusItems": [
+        "socks",
+        "sneakers",
+        "leather-shoes"
+      ],
+      "keywords": [
+        "袜子",
+        "运动鞋",
+        "皮鞋"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "然后我给爸爸挑了那条皮带，还给自己选了一副墨镜。",
+      "pinyin": "Ránhòu wǒ gěi bàba tiāo le nà tiáo pídài, hái gěi zìjǐ xuǎn le yí fù mòjìng.",
+      "meaning": "Sau đó tôi chọn chiếc thắt lưng kia cho bố, còn chọn thêm một chiếc kính râm cho mình.",
+      "focusItems": [
+        "belt",
+        "sunglasses"
+      ],
+      "keywords": [
+        "皮带",
+        "墨镜"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后我把那个手提包也一起买了，高高兴兴地回家了。",
+      "pinyin": "Zuìhòu wǒ bǎ nà gè shǒutíbāo yě yìqǐ mǎi le, gāogāoxìngxìng de huíjiā le.",
+      "meaning": "Cuối cùng tôi mua luôn cả chiếc túi xách tay kia rồi vui vẻ trở về nhà.",
+      "focusItems": [
+        "handbag"
+      ],
+      "keywords": [
+        "手提包"
+      ]
+    }
+  ]
+}

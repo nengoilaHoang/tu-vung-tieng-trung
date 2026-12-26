@@ -1,0 +1,125 @@
+{
+  "slug": "phong-tam",
+  "title": "Tắm rửa buổi tối trong phòng tắm",
+  "titleHanzi": "晚上洗热水澡",
+  "titlePinyin": "wǎnshang xǐ rèshuǐzǎo",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Tối chạy bộ về nhà, tôi vào phòng tắm giặt quần áo, tắm nước nóng thư giãn, sấy tóc rồi đánh răng trước khi về phòng nghỉ ngơi.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "晚上跑步回家，我先把脏衣篮里的衣服放进洗衣机。",
+      "pinyin": "Wǎnshang pǎobù huíjiā, wǒ xiān bǎ zāngyīlán lǐ de yīfu fàngjìn xǐyījī.",
+      "meaning": "Tối chạy bộ về nhà, trước tiên tôi bỏ quần áo trong giỏ đựng đồ giặt vào máy giặt.",
+      "focusItems": [
+        "laundry-basket",
+        "washing-machine"
+      ],
+      "keywords": [
+        "脏衣篮",
+        "洗衣机"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "接着，我走到洗手盆前，拿起一块香皂，把手洗干净。",
+      "pinyin": "Jiēzhe, wǒ zǒudào xǐshǒupén qián, náqǐ yí kuài xiāngzào, bǎ shǒu xǐ gānjìng.",
+      "meaning": "Tiếp theo, tôi bước đến trước bồn rửa mặt, cầm một bánh xà phòng lên rửa sạch tay.",
+      "focusItems": [
+        "sink",
+        "soap"
+      ],
+      "keywords": [
+        "洗手盆",
+        "香皂"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "然后，我打开花洒，站在浴缸里，热水冲在身上真舒服。",
+      "pinyin": "Ránhòu, wǒ dǎkāi huāsǎ, zhàn zài yùgāng lǐ, rèshuǐ chōng zài shēnshang zhēn shūfu.",
+      "meaning": "Sau đó, tôi mở vòi hoa sen, đứng trong bồn tắm, nước nóng xối lên người thật thoải mái.",
+      "focusItems": [
+        "showerhead",
+        "bathtub"
+      ],
+      "keywords": [
+        "花洒",
+        "浴缸"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "旁边有一瓶洗发水和一瓶沐浴露，味道很香，我用来洗头洗澡。",
+      "pinyin": "Pángbiān yǒu yì píng xǐfàshuǐ hé yì píng mùyùlù, wèidao hěn xiāng, wǒ yònglái xǐtóu xǐzǎo.",
+      "meaning": "Bên cạnh có một chai dầu gội đầu và một chai sữa tắm, mùi rất thơm, tôi dùng để gội đầu và tắm.",
+      "focusItems": [
+        "shampoo",
+        "body-wash"
+      ],
+      "keywords": [
+        "洗发水",
+        "沐浴露"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "洗完出来，地上铺着一张地垫，我踩上去，用一条毛巾擦干身体。",
+      "pinyin": "Xǐ wán chūlái, dìshang pūzhe yì zhāng dìdiàn, wǒ cǎi shàngqù, yòng yì tiáo máojīn cāgān shēntǐ.",
+      "meaning": "Tắm xong bước ra, trên sàn có trải một tấm thảm chùi chân, tôi bước lên rồi dùng một chiếc khăn tắm lau khô người.",
+      "focusItems": [
+        "bath-mat",
+        "towel"
+      ],
+      "keywords": [
+        "地垫",
+        "毛巾"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "对着镜子，我用吹风机把头发吹干，再拿梳子梳整齐。",
+      "pinyin": "Duìzhe jìngzi, wǒ yòng chuīfēngjī bǎ tóufa chuīgān, zài ná shūzi shū zhěngqí.",
+      "meaning": "Đứng trước gương, tôi dùng máy sấy tóc sấy khô tóc rồi cầm lược chải cho gọn gàng.",
+      "focusItems": [
+        "mirror",
+        "hairdryer",
+        "comb"
+      ],
+      "keywords": [
+        "镜子",
+        "吹风机",
+        "梳子"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "睡觉前还要刷牙，我在牙刷上挤一点儿牙膏，认真刷了两分钟。",
+      "pinyin": "Shuìjiào qián hái yào shuāyá, wǒ zài yáshuā shàng jǐ yìdiǎnr yágāo, rènzhēn shuā le liǎng fēnzhōng.",
+      "meaning": "Trước khi ngủ còn phải đánh răng, tôi nặn một chút kem đánh răng lên bàn chải rồi chải thật kỹ hai phút.",
+      "focusItems": [
+        "toothbrush",
+        "toothpaste"
+      ],
+      "keywords": [
+        "牙刷",
+        "牙膏"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "离开浴室前，我在马桶旁边放好一卷卫生纸，关灯回房间休息。",
+      "pinyin": "Líkāi yùshì qián, wǒ zài mǎtǒng pángbiān fànghǎo yì juǎn wèishēngzhǐ, guāndēng huí fángjiān xiūxi.",
+      "meaning": "Trước khi rời khỏi phòng tắm, tôi đặt sẵn một cuộn giấy vệ sinh bên cạnh bồn cầu, tắt đèn rồi về phòng nghỉ ngơi.",
+      "focusItems": [
+        "toilet",
+        "toilet-paper"
+      ],
+      "keywords": [
+        "马桶",
+        "卫生纸"
+      ]
+    }
+  ]
+}

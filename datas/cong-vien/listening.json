@@ -1,0 +1,75 @@
+{
+  "slug": "cong-vien",
+  "title": "Cuối tuần đi công viên",
+  "titleHanzi": "周末去公园",
+  "titlePinyin": "zhōumò qù gōngyuán",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Chiều cuối tuần ấm áp, tôi đạp xe ra công viên dạo mát, ngắm bầu trời, đi qua đài phun nước, khu vui chơi và bờ ao yên bình.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "周末下午，太阳很暖和，我骑自行车来公园散步。",
+      "pinyin": "Zhōumò xiàwǔ, tàiyáng hěn nuǎnhuo, wǒ qí zìxíngchē lái gōngyuán sànbù.",
+      "meaning": "Chiều cuối tuần, mặt trời rất ấm áp, tôi đạp xe đến công viên đi dạo.",
+      "focusItems": ["sun", "bicycle"],
+      "keywords": ["太阳", "自行车"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "我把车停在一棵树旁边，坐在长椅上休息一会儿。",
+      "pinyin": "Wǒ bǎ chē tíng zài yì kē shù pángbiān, zuò zài chángyǐ shàng xiūxi yíhuìr.",
+      "meaning": "Tôi dựng xe bên cạnh một cái cây rồi ngồi trên ghế dài nghỉ một lát.",
+      "focusItems": ["tree", "bench"],
+      "keywords": ["树", "长椅"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "不远处，三朵花开得很漂亮，一只猫正安静地看着我。",
+      "pinyin": "Bù yuǎnchù, sān duǒ huā kāi de hěn piàoliang, yì zhī māo zhèng ānjìng de kànzhe wǒ.",
+      "meaning": "Cách đó không xa, ba bông hoa nở rất đẹp, một con mèo đang lặng lẽ nhìn tôi.",
+      "focusItems": ["flowers", "cat"],
+      "keywords": ["花", "猫"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "我抬头一看，风筝正飞向一朵云，一只鸟也从空中飞过。",
+      "pinyin": "Wǒ táitóu yí kàn, fēngzheng zhèng fēixiàng yì duǒ yún, yì zhī niǎo yě cóng kōngzhōng fēiguò.",
+      "meaning": "Tôi ngẩng đầu nhìn lên, con diều đang bay về phía một đám mây, một con chim cũng bay qua trên không.",
+      "focusItems": ["kite", "cloud", "bird"],
+      "keywords": ["风筝", "云", "鸟"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "喝完水，我把瓶子扔进路灯旁的垃圾桶，继续往前走。",
+      "pinyin": "Hē wán shuǐ, wǒ bǎ píngzi rēng jìn lùdēng páng de lājītǒng, jìxù wǎng qián zǒu.",
+      "meaning": "Uống xong nước, tôi vứt chai vào thùng rác bên cạnh đèn đường rồi tiếp tục đi về phía trước.",
+      "focusItems": ["lamp", "bin"],
+      "keywords": ["路灯", "垃圾桶"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "路过一座喷泉时，我看见一只狗正高兴地追着足球跑。",
+      "pinyin": "Lùguò yí zuò pēnquán shí, wǒ kànjiàn yì zhī gǒu zhèng gāoxìng de zhuīzhe zúqiú pǎo.",
+      "meaning": "Khi đi ngang qua một đài phun nước, tôi thấy một con chó đang vui vẻ chạy đuổi theo quả bóng đá.",
+      "focusItems": ["fountain", "dog", "soccer-ball"],
+      "keywords": ["喷泉", "狗", "足球"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "再往右走，我经过秋千和滑梯，发现天上飘着三个气球。",
+      "pinyin": "Zài wǎng yòu zǒu, wǒ jīngguò qiūqiān hé huátī, fāxiàn tiānshàng piāozhe sān gè qìqiú.",
+      "meaning": "Đi thêm sang bên phải, tôi đi qua xích đu và cầu trượt, phát hiện trên trời có ba quả bóng bay đang trôi lơ lửng.",
+      "focusItems": ["swing", "slide", "balloons"],
+      "keywords": ["秋千", "滑梯", "气球"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后，我坐在池塘边的一块石头上，看一只鸭子游泳，心里真开心！",
+      "pinyin": "Zuìhòu, wǒ zuò zài chítáng biān de yí kuài shítou shàng, kàn yì zhī yāzi yóuyǒng, xīnlǐ zhēn kāixīn!",
+      "meaning": "Cuối cùng, tôi ngồi trên một hòn đá bên bờ ao, ngắm một con vịt bơi lội, trong lòng thật vui!",
+      "focusItems": ["pond", "stone", "duck"],
+      "keywords": ["池塘", "石头", "鸭子"]
+    }
+  ]
+}

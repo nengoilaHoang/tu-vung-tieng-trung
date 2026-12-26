@@ -1,0 +1,133 @@
+{
+  "slug": "goc-hoc-tap",
+  "title": "Buổi tối ôn bài ở góc học tập",
+  "titleHanzi": "在学习角复习",
+  "titlePinyin": "zài xuéxí jiǎo fùxí",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Tối nay tôi ngồi vào góc học tập để nghe giảng, ghi chép, làm bài tập toán và sắp xếp gọn gàng sách vở, tài liệu trước khi nghỉ ngơi.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "晚上七点，我把充电器插在插座上，打开笔记本电脑复习。",
+      "pinyin": "Wǎnshang qī diǎn, wǒ bǎ chōngdiànqì chā zài chāzuò shàng, dǎkāi bǐjìběn diànnǎo fùxí.",
+      "meaning": "Bảy giờ tối, tôi cắm bộ sạc vào ổ cắm điện rồi mở máy tính xách tay ôn bài.",
+      "focusItems": [
+        "charger",
+        "socket",
+        "laptop"
+      ],
+      "keywords": [
+        "充电器",
+        "插座",
+        "笔记本电脑"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "我戴上一副耳机听课，一边看课本，一边用荧光笔画重点。",
+      "pinyin": "Wǒ dài shàng yí fù ěrjī tīngkè, yìbiān kàn kèběn, yìbiān yòng yíngguāngbǐ huà zhòngdiǎn.",
+      "meaning": "Tôi đeo một bộ tai nghe để nghe giảng, vừa đọc sách giáo khoa vừa dùng bút dạ quang đánh dấu trọng tâm.",
+      "focusItems": [
+        "headphones",
+        "textbook",
+        "highlighter"
+      ],
+      "keywords": [
+        "耳机",
+        "课本",
+        "荧光笔"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "然后我用圆珠笔在笔记本上写生词，还在三张便签纸上记问题。",
+      "pinyin": "Ránhòu wǒ yòng yuánzhūbǐ zài bǐjìběn shàng xiě shēngcí, hái zài sān zhāng biànqiānzhǐ shàng jì wèntí.",
+      "meaning": "Sau đó tôi dùng bút bi viết từ mới vào sổ tay, còn ghi lại các câu hỏi lên ba tờ giấy ghi chú.",
+      "focusItems": [
+        "ballpoint-pen",
+        "notebook",
+        "sticky-notes"
+      ],
+      "keywords": [
+        "圆珠笔",
+        "笔记本",
+        "便签纸"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "做数学题前，我用卷笔刀削好两支铅笔，再拿一把尺子画线。",
+      "pinyin": "Zuò shùxué tí qián, wǒ yòng juǎnbǐdāo xiāo hǎo liǎng zhī qiānbǐ, zài ná yì bǎ chǐzi huà xiàn.",
+      "meaning": "Trước khi làm bài tập toán, tôi dùng đồ gọt bút chì gọt sẵn hai cây bút chì rồi lấy một cây thước kẻ để kẻ đường.",
+      "focusItems": [
+        "sharpener",
+        "pencils",
+        "ruler"
+      ],
+      "keywords": [
+        "卷笔刀",
+        "铅笔",
+        "尺子"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "画错了就用橡皮擦掉，算完以后再用计算器检查答案。",
+      "pinyin": "Huà cuò le jiù yòng xiàngpí cā diào, suàn wán yǐhòu zài yòng jìsuànqì jiǎnchá dá'àn.",
+      "meaning": "Kẻ sai thì dùng cục tẩy xóa đi, tính xong tôi lại dùng máy tính cầm tay kiểm tra đáp án.",
+      "focusItems": [
+        "eraser",
+        "calculator"
+      ],
+      "keywords": [
+        "橡皮",
+        "计算器"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "这时我发现一页纸破了，就用剪刀剪一点儿胶带，把它粘好。",
+      "pinyin": "Zhè shí wǒ fāxiàn yí yè zhǐ pò le, jiù yòng jiǎndāo jiǎn yìdiǎnr jiāodài, bǎ tā zhān hǎo.",
+      "meaning": "Lúc này tôi phát hiện có một trang giấy bị rách, liền dùng kéo cắt một chút băng keo để dán lại.",
+      "focusItems": [
+        "scissors",
+        "tape"
+      ],
+      "keywords": [
+        "剪刀",
+        "胶带"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "作业都写完了，我用订书机订整齐，再用三个回形针夹好资料。",
+      "pinyin": "Zuòyè dōu xiě wán le, wǒ yòng dìngshūjī dìng zhěngqí, zài yòng sān gè huíxíngzhēn jiā hǎo zīliào.",
+      "meaning": "Bài tập đều đã làm xong, tôi dùng dập ghim bấm lại cho ngay ngắn rồi dùng ba chiếc kẹp giấy kẹp gọn tài liệu.",
+      "focusItems": [
+        "stapler",
+        "paperclips"
+      ],
+      "keywords": [
+        "订书机",
+        "回形针"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后我在笔记本里放一张书签，把文具收进笔袋，准备休息。",
+      "pinyin": "Zuìhòu wǒ zài bǐjìběn lǐ fàng yì zhāng shūqiān, bǎ wénjù shōu jìn bǐdài, zhǔnbèi xiūxi.",
+      "meaning": "Cuối cùng tôi đặt một thẻ đánh dấu trang vào sổ tay, cất đồ dùng học tập vào túi đựng bút rồi chuẩn bị nghỉ ngơi.",
+      "focusItems": [
+        "notebook",
+        "bookmark",
+        "pencil-case"
+      ],
+      "keywords": [
+        "笔记本",
+        "书签",
+        "笔袋"
+      ]
+    }
+  ]
+}

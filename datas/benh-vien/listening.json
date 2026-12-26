@@ -1,0 +1,137 @@
+{
+  "slug": "benh-vien",
+  "title": "Cùng ông nội đi khám bệnh",
+  "titleHanzi": "陪爷爷看病",
+  "titlePinyin": "péi yéye kànbìng",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Ông nội không cẩn thận bị ngã, tôi liền đưa ông đến bệnh viện khám, xử lý vết thương, truyền dịch rồi lĩnh thuốc mang về nhà.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "爷爷不小心摔伤了脚，到医院后我戴好口罩，借了一辆轮椅。",
+      "pinyin": "Yéye bù xiǎoxīn shuāishāng le jiǎo, dào yīyuàn hòu wǒ dài hǎo kǒuzhào, jiè le yí liàng lúnyǐ.",
+      "meaning": "Ông nội không cẩn thận bị ngã bị thương ở chân, đến bệnh viện tôi đeo khẩu trang cẩn thận rồi mượn một chiếc xe lăn.",
+      "focusItems": [
+        "mask",
+        "wheelchair"
+      ],
+      "keywords": [
+        "口罩",
+        "轮椅"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "我把病历本交给医生，他先用体温计给爷爷量了体温。",
+      "pinyin": "Wǒ bǎ bìnglìběn jiāogěi yīshēng, tā xiān yòng tǐwēnjì gěi yéye liáng le tǐwēn.",
+      "meaning": "Tôi đưa sổ khám bệnh cho bác sĩ, bác sĩ dùng nhiệt kế đo thân nhiệt cho ông nội trước.",
+      "focusItems": [
+        "medical-record",
+        "thermometer"
+      ],
+      "keywords": [
+        "病历本",
+        "体温计"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "接着，医生打开血压计帮他检查，又戴上听诊器听心跳。",
+      "pinyin": "Jiēzhe, yīshēng dǎkāi xuèyājì bāng tā jiǎnchá, yòu dài shàng tīngzhěnqì tīng xīntiào.",
+      "meaning": "Tiếp theo, bác sĩ bật máy đo huyết áp kiểm tra cho ông, rồi đeo ống nghe y tế nghe nhịp tim.",
+      "focusItems": [
+        "blood-pressure-monitor",
+        "stethoscope"
+      ],
+      "keywords": [
+        "血压计",
+        "听诊器"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "护士从医药箱里拿出消毒水和三根棉签，帮爷爷清理伤口。",
+      "pinyin": "Hùshi cóng yīyàoxiāng lǐ náchū xiāodúshuǐ hé sān gēn miánqiān, bāng yéye qīnglǐ shāngkǒu.",
+      "meaning": "Y tá lấy nước sát trùng và ba que tăm bông từ hộp thuốc y tế ra, giúp ông nội làm sạch vết thương.",
+      "focusItems": [
+        "first-aid-kit",
+        "disinfectant",
+        "cotton-swabs"
+      ],
+      "keywords": [
+        "医药箱",
+        "消毒水",
+        "棉签"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "然后她用绷带把脚包好，又在他手上贴了两片创可贴。",
+      "pinyin": "Ránhòu tā yòng bēngdài bǎ jiǎo bāo hǎo, yòu zài tā shǒu shàng tiē le liǎng piàn chuāngkětiē.",
+      "meaning": "Sau đó cô ấy dùng băng gạc băng chân lại cẩn thận, rồi dán hai miếng băng dán cá nhân lên tay ông.",
+      "focusItems": [
+        "bandage",
+        "band-aid"
+      ],
+      "keywords": [
+        "绷带",
+        "创可贴"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "医生说爷爷还有点发烧，我扶他躺到病床上休息。",
+      "pinyin": "Yīshēng shuō yéye hái yǒudiǎn fāshāo, wǒ fú tā tǎng dào bìngchuáng shàng xiūxi.",
+      "meaning": "Bác sĩ nói ông nội vẫn hơi sốt, tôi dìu ông nằm lên giường bệnh nghỉ ngơi.",
+      "focusItems": [
+        "hospital-bed"
+      ],
+      "keywords": [
+        "病床"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "护士先用注射器准备好药水，再帮爷爷挂上输液瓶。",
+      "pinyin": "Hùshi xiān yòng zhùshèqì zhǔnbèi hǎo yàoshuǐ, zài bāng yéye guà shàng shūyèpíng.",
+      "meaning": "Y tá dùng ống tiêm chuẩn bị thuốc nước trước, rồi giúp ông nội treo chai truyền dịch lên.",
+      "focusItems": [
+        "syringe",
+        "iv-bottle"
+      ],
+      "keywords": [
+        "注射器",
+        "输液瓶"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "输完液后，医生开了一张处方，护士把药瓶拿给我。",
+      "pinyin": "Shū wán yè hòu, yīshēng kāi le yì zhāng chǔfāng, hùshi bǎ yàopíng ná gěi wǒ.",
+      "meaning": "Truyền dịch xong, bác sĩ kê một tờ đơn thuốc, y tá mang lọ thuốc đưa cho tôi.",
+      "focusItems": [
+        "prescription",
+        "medicine-bottle"
+      ],
+      "keywords": [
+        "处方",
+        "药瓶"
+      ]
+    },
+    {
+      "id": "s9",
+      "hanzi": "回家后爷爷每天吃三片药片和两粒胶囊，很快就好了。",
+      "pinyin": "Huíjiā hòu yéye měitiān chī sān piàn yàopiàn hé liǎng lì jiāonáng, hěn kuài jiù hǎo le.",
+      "meaning": "Về nhà, mỗi ngày ông nội uống ba viên thuốc và hai viên nang, chẳng mấy chốc đã khỏe lại.",
+      "focusItems": [
+        "pills",
+        "capsules"
+      ],
+      "keywords": [
+        "药片",
+        "胶囊"
+      ]
+    }
+  ]
+}

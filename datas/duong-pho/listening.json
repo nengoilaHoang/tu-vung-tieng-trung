@@ -1,0 +1,125 @@
+{
+  "slug": "duong-pho",
+  "title": "Buổi sáng trên đường phố",
+  "titleHanzi": "早晨的街道",
+  "titlePinyin": "zǎochén de jiēdào",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Buổi sáng đi làm, tôi mang ô đi gửi thư rồi băng qua con phố nhộn nhịp, ghé mua nước và bữa sáng trước khi vào tòa nhà công ty.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "早上可能会下雨，我带了一把雨伞，先去路牌旁边的邮筒寄信。",
+      "pinyin": "Zǎoshang kěnéng huì xiàyǔ, wǒ dài le yì bǎ yǔsǎn, xiān qù lùpái pángbiān de yóutǒng jì xìn.",
+      "meaning": "Buổi sáng có thể sẽ mưa, tôi mang theo một chiếc ô, đến hộp thư bên cạnh biển chỉ đường gửi thư trước.",
+      "focusItems": [
+        "umbrella",
+        "street-sign",
+        "mailbox"
+      ],
+      "keywords": [
+        "雨伞",
+        "路牌",
+        "邮筒"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "寄完信往前走，路边停着一辆电动车，旁边放着一顶头盔。",
+      "pinyin": "Jì wán xìn wǎng qián zǒu, lùbiān tíng zhe yí liàng diàndòngchē, pángbiān fàng zhe yì dǐng tóukuī.",
+      "meaning": "Gửi thư xong đi tiếp về phía trước, bên đường đỗ một chiếc xe máy điện, bên cạnh đặt một chiếc mũ bảo hiểm.",
+      "focusItems": [
+        "electric-scooter",
+        "helmet"
+      ],
+      "keywords": [
+        "电动车",
+        "头盔"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "快到路口时，我看了看前面的交通标志，从消防栓旁走过去。",
+      "pinyin": "Kuài dào lùkǒu shí, wǒ kàn le kàn qiánmiàn de jiāotōng biāozhì, cóng xiāofángshuān páng zǒu guòqù.",
+      "meaning": "Sắp đến ngã tư, tôi nhìn biển báo giao thông phía trước rồi đi ngang qua bên trụ cứu hỏa.",
+      "focusItems": [
+        "traffic-sign",
+        "fire-hydrant"
+      ],
+      "keywords": [
+        "交通标志",
+        "消防栓"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "等红绿灯变绿后，我走过斑马线，来到马路对面。",
+      "pinyin": "Děng hónglǜdēng biàn lǜ hòu, wǒ zǒuguò bānmǎxiàn, láidào mǎlù duìmiàn.",
+      "meaning": "Đợi đèn giao thông chuyển xanh, tôi đi qua vạch sang đường để sang phía bên kia.",
+      "focusItems": [
+        "traffic-light",
+        "crosswalk"
+      ],
+      "keywords": [
+        "红绿灯",
+        "斑马线"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "我有点儿渴，在一台自动售货机前买了水，接着走到公交站。",
+      "pinyin": "Wǒ yǒudiǎnr kě, zài yì tái zìdòng shòuhuòjī qián mǎi le shuǐ, jiēzhe zǒudào gōngjiāozhàn.",
+      "meaning": "Tôi hơi khát, bèn mua nước trước một máy bán hàng tự động rồi đi tiếp tới trạm xe buýt.",
+      "focusItems": [
+        "vending-machine",
+        "bus-stop"
+      ],
+      "keywords": [
+        "自动售货机",
+        "公交站"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "一辆公交车正好停在站旁，我喝了口水，继续走过一座天桥。",
+      "pinyin": "Yí liàng gōngjiāochē zhènghǎo tíng zài zhàn páng, wǒ hē le kǒu shuǐ, jìxù zǒuguò yí zuò tiānqiáo.",
+      "meaning": "Một chiếc xe buýt vừa hay dừng bên trạm, tôi uống một ngụm nước rồi tiếp tục đi qua một cây cầu vượt.",
+      "focusItems": [
+        "bus",
+        "overpass"
+      ],
+      "keywords": [
+        "公交车",
+        "天桥"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "街上越来越热闹，出租车和汽车从前面开过去。",
+      "pinyin": "Jiēshang yuèláiyuè rènao, chūzūchē hé qìchē cóng qiánmiàn kāi guòqù.",
+      "meaning": "Đường phố càng lúc càng nhộn nhịp, xe taxi và ô tô chạy ngang qua phía trước.",
+      "focusItems": [
+        "taxi",
+        "car"
+      ],
+      "keywords": [
+        "出租车",
+        "汽车"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后我去一家便利店买了早饭，高高兴兴地走进大楼上班。",
+      "pinyin": "Zuìhòu wǒ qù yì jiā biànlìdiàn mǎi le zǎofàn, gāogāoxìngxìng de zǒujìn dàlóu shàngbān.",
+      "meaning": "Cuối cùng tôi ghé một cửa hàng tiện lợi mua bữa sáng, rồi vui vẻ bước vào tòa nhà đi làm.",
+      "focusItems": [
+        "convenience-store",
+        "building"
+      ],
+      "keywords": [
+        "便利店",
+        "大楼"
+      ]
+    }
+  ]
+}

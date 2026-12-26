@@ -3,6 +3,7 @@ const LEGACY_DATA_URL = "data/data.json";
 const STORAGE_KEY = "gocTiengTrung.progress.v1";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const QUIZ_VISIBLE_PAIRS = 5;
+const ALLOWED_LISTEN_RATES = [0.5, 0.75, 1];
 
 const TOPIC_PIGMENTS = {
     "goc-hoc-tap": "#1E4E68",
@@ -60,6 +61,8 @@ const dom = {
     introText: document.querySelector("#intro-text"),
     modeSwitcher: document.querySelector("#mode-switcher"),
     tabLearn: document.querySelector("#tab-learn"),
+    tabListen: document.querySelector("#tab-listen"),
+    listenTabBadge: document.querySelector("#listen-tab-badge"),
     tabQuiz: document.querySelector("#tab-quiz"),
     quizTabCount: document.querySelector("#quiz-tab-count"),
     status: document.querySelector("#load-status"),
@@ -95,7 +98,43 @@ const dom = {
     progressCount: document.querySelector("#progress-count"),
     startQuizCta: document.querySelector("#start-quiz-cta"),
 
-    // Mode 2: Quiz
+    // Mode 2: Listen
+    listenPanel: document.querySelector("#listen-panel"),
+    listenStatus: document.querySelector("#listen-status"),
+    listenWorkspace: document.querySelector("#listen-workspace"),
+    listenLevelTag: document.querySelector("#listen-level-tag"),
+    listenDoneBadge: document.querySelector("#listen-done-badge"),
+    listenStoryTitle: document.querySelector("#listen-story-title"),
+    listenStoryReading: document.querySelector("#listen-story-reading"),
+    listenStoryHanzi: document.querySelector("#listen-story-hanzi"),
+    listenStoryPinyin: document.querySelector("#listen-story-pinyin"),
+    listenContextVi: document.querySelector("#listen-context-vi"),
+    listenSceneCard: document.querySelector(".listen-scene-card"),
+    listenFocusCounter: document.querySelector("#listen-focus-counter"),
+    listenScene: document.querySelector("#listen-scene"),
+    listenFocusTray: document.querySelector("#listen-focus-tray"),
+    listenSoundwave: document.querySelector("#listen-soundwave"),
+    listenLiveText: document.querySelector("#listen-live-text"),
+    listenSpeedBtns: Array.from(document.querySelectorAll(".speed-btn")),
+    listenPrevBtn: document.querySelector("#listen-prev-btn"),
+    listenPlayAllBtn: document.querySelector("#listen-play-all-btn"),
+    listenPlayAllLabel: document.querySelector("#listen-play-all-label"),
+    listenStopBtn: document.querySelector("#listen-stop-btn"),
+    listenNextBtn: document.querySelector("#listen-next-btn"),
+    listenLoopBtn: document.querySelector("#listen-loop-btn"),
+    listenProgress: document.querySelector("#listen-progress"),
+    listenHeardCount: document.querySelector("#listen-heard-count"),
+    listenNoSpeech: document.querySelector("#listen-no-speech"),
+    listenSentenceCountPill: document.querySelector("#listen-sentence-count-pill"),
+    listenToggleHanziBtn: document.querySelector("#listen-toggle-hanzi"),
+    listenTogglePinyinBtn: document.querySelector("#listen-toggle-pinyin"),
+    listenToggleMeaningBtn: document.querySelector("#listen-toggle-meaning"),
+    listenBlindBtn: document.querySelector("#listen-blind-btn"),
+    listenBlindLabel: document.querySelector("#listen-blind-label"),
+    listenSentences: document.querySelector("#listen-sentences"),
+    listenToQuizCta: document.querySelector("#listen-to-quiz-cta"),
+
+    // Mode 3: Quiz
     quizPanel: document.querySelector("#quiz-panel"),
     quizFormatWordBtn: document.querySelector("#quiz-format-word"),
     quizFormatPhraseBtn: document.querySelector("#quiz-format-phrase"),
@@ -155,10 +194,11 @@ const dom = {
 const appState = {
     catalog: null,
     lessonCache: new Map(),
+    listeningCache: new Map(),
     currentSlug: null,
     currentImageBase: "data/images",
     currentRoom: null,
-    currentMode: "learn", // "learn" | "quiz"
+    currentMode: "learn", // "learn" | "listen" | "quiz"
     selectedItemIndex: 0,
     sceneButtons: [],
     vocabChips: [],
@@ -166,6 +206,23 @@ const appState = {
     modalOpen: false,
     modalReturnFocusEl: null,
     store: loadStore(),
+};
+
+const listenState = {
+    slug: null,
+    data: null,
+    loadRequestId: 0,
+    currentIndex: 0,
+    isPlaying: false,
+    isPaused: false,
+    finished: false,
+    playMode: null, // "all" | "single" | null
+    loopSingle: false,
+    playbackToken: 0,
+    nextTimerId: null,
+    heardIds: new Set(),
+    revealedIds: new Set(),
+    sceneButtonsById: new Map(),
 };
 
 const quizState = {
@@ -195,6 +252,11 @@ const quizState = {
 
 /* ---------- Storage ---------- */
 
+function normalizeListenRate(value) {
+    const num = Number(value);
+    return ALLOWED_LISTEN_RATES.includes(num) ? num : 1;
+}
+
 function defaultStore() {
     return {
         lastLesson: null,
@@ -203,6 +265,10 @@ function defaultStore() {
             quizFormat: "word",
             showPinyin: true,
             autoSpeak: true,
+            listenRate: 1,
+            listenShowHanzi: true,
+            listenShowPinyin: true,
+            listenShowMeaning: true,
         },
     };
 }
@@ -219,6 +285,10 @@ function loadStore() {
                 quizFormat: parsed.prefs?.quizFormat === "phrase" ? "phrase" : "word",
                 showPinyin: parsed.prefs?.showPinyin !== false,
                 autoSpeak: parsed.prefs?.autoSpeak !== false,
+                listenRate: normalizeListenRate(parsed.prefs?.listenRate),
+                listenShowHanzi: parsed.prefs?.listenShowHanzi !== false,
+                listenShowPinyin: parsed.prefs?.listenShowPinyin !== false,
+                listenShowMeaning: parsed.prefs?.listenShowMeaning !== false,
             },
         };
     } catch {
@@ -235,17 +305,30 @@ function saveStore() {
 }
 
 function getLessonProgress(slug) {
-    if (!slug) return { visited: [], quizBestAccuracy: null, quizBestTimeMs: null, quizCompletions: 0 };
+    if (!slug) {
+        return {
+            visited: [],
+            quizBestAccuracy: null,
+            quizBestTimeMs: null,
+            quizCompletions: 0,
+            listenCompleted: false,
+            listenCompletions: 0,
+        };
+    }
     if (!appState.store.lessons[slug]) {
         appState.store.lessons[slug] = {
             visited: [],
             quizBestAccuracy: null,
             quizBestTimeMs: null,
             quizCompletions: 0,
+            listenCompleted: false,
+            listenCompletions: 0,
         };
     }
     const record = appState.store.lessons[slug];
     if (!Array.isArray(record.visited)) record.visited = [];
+    if (typeof record.listenCompleted !== "boolean") record.listenCompleted = false;
+    if (typeof record.listenCompletions !== "number") record.listenCompletions = 0;
     return record;
 }
 
@@ -283,13 +366,13 @@ if (speechSupported) {
     dom.quizToggleAudioBtn.hidden = true;
 }
 
-function speakChinese(text, triggerEl = null) {
+function speakChinese(text, triggerEl = null, { rate = 0.88 } = {}) {
     if (!speechSupported || !text) return;
     try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "zh-CN";
-        utterance.rate = 0.88;
+        utterance.rate = rate;
         if (!cachedZhVoice) cachedZhVoice = pickChineseVoice();
         if (cachedZhVoice) utterance.voice = cachedZhVoice;
 
@@ -434,7 +517,7 @@ function readRouteFromUrl() {
 
     return {
         lesson: lesson || null,
-        mode: mode === "quiz" ? "quiz" : "learn",
+        mode: mode === "quiz" ? "quiz" : mode === "listen" ? "listen" : "learn",
     };
 }
 
@@ -443,8 +526,8 @@ function syncUrl(slug, mode, replace = false) {
     try {
         const url = new URL(location.href);
         url.searchParams.set("lesson", slug);
-        if (mode === "quiz") {
-            url.searchParams.set("mode", "quiz");
+        if (mode === "quiz" || mode === "listen") {
+            url.searchParams.set("mode", mode);
         } else {
             url.searchParams.delete("mode");
         }
@@ -463,6 +546,7 @@ function computeOverallStats() {
     let totalWords = 0;
     let totalVisited = 0;
     let testedLessons = 0;
+    let listenedLessons = 0;
 
     for (const meta of lessons) {
         const count = Number(meta.count) || 0;
@@ -472,6 +556,9 @@ function computeOverallStats() {
         if (typeof progress.quizBestAccuracy === "number") {
             testedLessons += 1;
         }
+        if (progress.listenCompleted) {
+            listenedLessons += 1;
+        }
     }
 
     return {
@@ -479,6 +566,7 @@ function computeOverallStats() {
         totalWords,
         totalVisited,
         testedLessons,
+        listenedLessons,
     };
 }
 
@@ -498,7 +586,10 @@ function updateOverallProgress() {
     dom.handbookModalTitle.textContent = `Tất cả ${stats.lessonCount} chủ đề`;
 
     dom.handbookOverviewStats.textContent = `Đã khám phá ${stats.totalVisited} / ${stats.totalWords} từ vựng`;
-    dom.handbookTestedStats.textContent = `Đã hoàn thành test ${stats.testedLessons} / ${stats.lessonCount} chủ đề`;
+    dom.handbookTestedStats.textContent =
+        stats.listenedLessons > 0
+            ? `Đã nghe ${stats.listenedLessons}/${stats.lessonCount} · Test ${stats.testedLessons}/${stats.lessonCount}`
+            : `Đã hoàn thành test ${stats.testedLessons} / ${stats.lessonCount} chủ đề`;
     dom.handbookTotalProgress.max = Math.max(1, stats.totalWords);
     dom.handbookTotalProgress.value = stats.totalVisited;
 }
@@ -559,6 +650,14 @@ function renderLessonMenu() {
         title.className = "lesson-tab-title";
         title.textContent = meta.title;
         titleRow.append(title);
+
+        if (progress.listenCompleted) {
+            const listenDot = document.createElement("span");
+            listenDot.className = "lesson-tab-listen-dot";
+            listenDot.title = "Đã hoàn thành bài luyện nghe";
+            listenDot.textContent = "♪";
+            titleRow.append(listenDot);
+        }
 
         if (typeof progress.quizBestAccuracy === "number") {
             const badge = document.createElement("span");
@@ -682,6 +781,12 @@ function renderHandbookGrid() {
 
         const badges = document.createElement("span");
         badges.className = "handbook-card-badges";
+        if (progress.listenCompleted) {
+            const listenBadge = document.createElement("span");
+            listenBadge.className = "handbook-badge-listen";
+            listenBadge.textContent = "♪ Đã nghe";
+            badges.append(listenBadge);
+        }
         if (typeof progress.quizBestAccuracy === "number") {
             const score = document.createElement("span");
             score.className = "handbook-badge-score";
@@ -756,13 +861,23 @@ function updateActiveLessonTabProgress() {
 /* ---------- Mode Switching ---------- */
 
 function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
-    const normalized = mode === "quiz" ? "quiz" : "learn";
+    const normalized = mode === "quiz" ? "quiz" : mode === "listen" ? "listen" : "learn";
+    const prevMode = appState.currentMode;
     appState.currentMode = normalized;
 
+    const isLearn = normalized === "learn";
+    const isListen = normalized === "listen";
     const isQuiz = normalized === "quiz";
-    dom.tabLearn.setAttribute("aria-selected", String(!isQuiz));
+
+    if (prevMode === "listen" && !isListen) {
+        stopListeningPlayback({ resetIndex: false });
+    }
+
+    dom.tabLearn.setAttribute("aria-selected", String(isLearn));
+    dom.tabListen.setAttribute("aria-selected", String(isListen));
     dom.tabQuiz.setAttribute("aria-selected", String(isQuiz));
-    dom.lessonPanel.hidden = isQuiz;
+    dom.lessonPanel.hidden = !isLearn;
+    dom.listenPanel.hidden = !isListen;
     dom.quizPanel.hidden = !isQuiz;
 
     if (isQuiz) {
@@ -774,6 +889,12 @@ function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
         } else if (!quizState.finished && quizState.accumulatedMs > 0) {
             startQuizTimer();
         }
+    } else if (isListen) {
+        stopQuizTimer();
+        dom.modeEyebrow.textContent = "Luyện nghe câu chuyện theo tranh";
+        dom.introText.textContent =
+            "Nghe từng câu hoặc cả bài ở 3 tốc độ (0.5x · 0.75x · 1x), tranh tự làm nổi bật đồ vật tương ứng.";
+        ensureListeningLoadedForCurrentLesson();
     } else {
         stopQuizTimer();
         dom.modeEyebrow.textContent = "Học qua hình ảnh";
@@ -789,7 +910,12 @@ function setMode(mode, { updateUrl = true, resetQuiz = false } = {}) {
 
 function updateDocumentTitle() {
     if (!appState.currentRoom) return;
-    const prefix = appState.currentMode === "quiz" ? "Test ghép cặp: " : "";
+    const prefix =
+        appState.currentMode === "quiz"
+            ? "Test ghép cặp: "
+            : appState.currentMode === "listen"
+                ? "Luyện nghe: "
+                : "";
     document.title = `${prefix}${appState.currentRoom.title} · Góc tiếng Trung`;
 }
 
@@ -1005,7 +1131,774 @@ function triggerSceneHintPulse(button) {
     button.classList.add("is-hinted");
 }
 
-/* ---------- Mode 2: Matching Quiz Engine ---------- */
+/* ---------- Mode 2: Listening Studio Engine ---------- */
+
+function createMiniPlaySvg() {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", "M7 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 7 5.2Z");
+    svg.append(path);
+    return svg;
+}
+
+function createMiniStopSvg() {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
+    const rect = document.createElementNS(SVG_NS, "rect");
+    rect.setAttribute("x", "6");
+    rect.setAttribute("y", "6");
+    rect.setAttribute("width", "12");
+    rect.setAttribute("height", "12");
+    rect.setAttribute("rx", "2");
+    svg.append(rect);
+    return svg;
+}
+
+function clearListenNextTimer() {
+    if (listenState.nextTimerId) {
+        clearTimeout(listenState.nextTimerId);
+        listenState.nextTimerId = null;
+    }
+}
+
+function stopListeningPlayback({ resetIndex = false, silentStatus = false } = {}) {
+    listenState.playbackToken += 1;
+    clearListenNextTimer();
+    if (speechSupported) {
+        try {
+            window.speechSynthesis.cancel();
+        } catch {
+            // Ignore speech cancel errors.
+        }
+    }
+    listenState.isPlaying = false;
+    listenState.isPaused = false;
+    listenState.playMode = null;
+    if (resetIndex) {
+        listenState.currentIndex = 0;
+        listenState.finished = false;
+    }
+    if (!silentStatus && listenState.data) {
+        const total = listenState.data.sentences.length;
+        dom.listenLiveText.textContent = `Sẵn sàng · Câu ${listenState.currentIndex + 1} / ${total}`;
+        updateListenSpotlight();
+        renderListenSentences();
+        syncListenControls();
+    }
+}
+
+function pauseListening() {
+    if (!listenState.isPlaying) return;
+    listenState.playbackToken += 1;
+    clearListenNextTimer();
+    if (speechSupported) {
+        try {
+            window.speechSynthesis.cancel();
+        } catch {
+            // Ignore speech cancel errors.
+        }
+    }
+    listenState.isPlaying = false;
+    listenState.isPaused = true;
+    const total = listenState.data?.sentences?.length || 0;
+    dom.listenLiveText.textContent = `Tạm dừng · Câu ${listenState.currentIndex + 1} / ${total}`;
+    renderListenSentences();
+    syncListenControls();
+}
+
+function updateListenTabBadge() {
+    const slug = appState.currentSlug;
+    if (!slug) {
+        dom.listenTabBadge.hidden = true;
+        return;
+    }
+    const progress = getLessonProgress(slug);
+    const cached = appState.listeningCache.get(slug);
+    const sentenceCount = cached?.sentences?.length;
+
+    if (progress.listenCompleted && sentenceCount) {
+        dom.listenTabBadge.textContent = `✓ ${sentenceCount} câu`;
+        dom.listenTabBadge.hidden = false;
+    } else if (progress.listenCompleted) {
+        dom.listenTabBadge.textContent = "✓";
+        dom.listenTabBadge.hidden = false;
+    } else if (sentenceCount) {
+        dom.listenTabBadge.textContent = `${sentenceCount} câu`;
+        dom.listenTabBadge.hidden = false;
+    } else {
+        dom.listenTabBadge.hidden = true;
+    }
+}
+
+function markListeningCompleted({ incrementRuns = false } = {}) {
+    const slug = appState.currentSlug;
+    if (!slug) return;
+    const record = getLessonProgress(slug);
+    const wasCompleted = record.listenCompleted;
+    record.listenCompleted = true;
+    if (incrementRuns) {
+        record.listenCompletions = (record.listenCompletions || 0) + 1;
+    }
+    if (!wasCompleted || incrementRuns) {
+        saveStore();
+        updateActiveLessonTabProgress();
+    }
+    dom.listenDoneBadge.hidden = false;
+    updateListenTabBadge();
+}
+
+function renderListenScene(room, imageBase) {
+    const { width, height, background, items } = room;
+    const backdrop = document.createElement("img");
+    backdrop.className = "room-background";
+    backdrop.src = imagePath(background, imageBase);
+    backdrop.alt = "";
+    backdrop.draggable = false;
+
+    const btnMap = new Map();
+    const buttons = items.map((item) => {
+        const { x, y, width: itemWidth, height: itemHeight } = item;
+        const button = document.createElement("button");
+        button.className = "listen-object";
+        button.type = "button";
+        button.dataset.item = item.id;
+        button.setAttribute("aria-label", `Nghe từ ${item.meaning} (${item.hanzi})`);
+        button.style.left = percent(x, width);
+        button.style.top = percent(y, height);
+        button.style.width = percent(itemWidth, width);
+        button.style.height = percent(itemHeight, height);
+
+        const image = document.createElement("img");
+        image.src = imagePath(item.image, imageBase);
+        image.alt = "";
+        image.draggable = false;
+
+        const hitArea = document.createElementNS(SVG_NS, "svg");
+        hitArea.classList.add("object-hit-area");
+        hitArea.setAttribute("viewBox", `0 0 ${itemWidth} ${itemHeight}`);
+        hitArea.setAttribute("aria-hidden", "true");
+
+        const shape = document.createElementNS(SVG_NS, "path");
+        shape.setAttribute("d", item.hitArea || `M0 0H${itemWidth}V${itemHeight}H0Z`);
+        hitArea.append(shape);
+
+        button.append(image, hitArea);
+        button.addEventListener("click", () => speakListenWord(item.id));
+        btnMap.set(item.id, button);
+        return button;
+    });
+
+    listenState.sceneButtonsById = btnMap;
+    dom.listenScene.style.setProperty("--scene-ratio", `${width} / ${height}`);
+    dom.listenScene.replaceChildren(backdrop, ...buttons);
+}
+
+function pulseListenSceneObject(itemId) {
+    const btn = listenState.sceneButtonsById.get(itemId);
+    if (!btn) return;
+    btn.classList.remove("is-word-pulse");
+    void btn.offsetWidth;
+    btn.classList.add("is-word-pulse");
+}
+
+function speakListenWord(itemId, triggerEl = null) {
+    const room = appState.currentRoom;
+    if (!room) return;
+    const item = room.items.find((it) => it.id === itemId);
+    if (!item) return;
+
+    // Pause any active story sentence so single-word pronunciation never overlaps.
+    if (listenState.isPlaying) {
+        pauseListening();
+    }
+
+    pulseListenSceneObject(itemId);
+    const rate = appState.store.prefs.listenRate;
+    const isRevealed =
+        listenState.data?.sentences?.[listenState.currentIndex] &&
+        listenState.revealedIds.has(listenState.data.sentences[listenState.currentIndex].id);
+    const showHz = appState.store.prefs.listenShowHanzi || isRevealed;
+    const showPy = appState.store.prefs.listenShowPinyin || isRevealed;
+    const showMean = appState.store.prefs.listenShowMeaning || isRevealed;
+
+    const previewParts = [];
+    if (showHz) previewParts.push(item.hanzi);
+    if (showPy) previewParts.push(`(${item.pinyin})`);
+    if (showMean) previewParts.push(`— ${item.meaning}`);
+    dom.listenLiveText.textContent = previewParts.length
+        ? `Đang đọc từ: ${previewParts.join(" ")}`
+        : "Đang đọc từ vựng trong tranh…";
+
+    speakChinese(item.hanzi, triggerEl, { rate });
+}
+
+function isAnyListenScaffoldHidden() {
+    const { listenShowHanzi, listenShowPinyin, listenShowMeaning } = appState.store.prefs;
+    return !(listenShowHanzi && listenShowPinyin && listenShowMeaning);
+}
+
+function isSentenceLayerVisible(sentenceId, layer) {
+    if (listenState.revealedIds.has(sentenceId)) return true;
+    const prefs = appState.store.prefs;
+    if (layer === "hanzi") return prefs.listenShowHanzi;
+    if (layer === "pinyin") return prefs.listenShowPinyin;
+    if (layer === "meaning") return prefs.listenShowMeaning;
+    return true;
+}
+
+function updateListenSpotlight() {
+    const data = listenState.data;
+    const room = appState.currentRoom;
+    if (!data || !room) return;
+
+    const sentences = data.sentences || [];
+    const activeSentence = sentences[listenState.currentIndex];
+    const focusIds = Array.isArray(activeSentence?.focusItems) ? activeSentence.focusItems : [];
+    const focusSet = new Set(focusIds);
+
+    dom.listenFocusCounter.textContent = `Câu ${listenState.currentIndex + 1} / ${sentences.length}`;
+    dom.listenScene.classList.toggle("has-spotlight", focusSet.size > 0);
+    dom.listenSceneCard?.classList.toggle("is-speaking", listenState.isPlaying);
+
+    for (const [id, btn] of listenState.sceneButtonsById.entries()) {
+        btn.classList.toggle("is-spotlight", focusSet.has(id));
+    }
+
+    // Update focus vocabulary chips below the spotlight scene (respecting scaffolds!)
+    const itemById = new Map(room.items.map((it) => [it.id, it]));
+    const frag = document.createDocumentFragment();
+    const sentenceId = activeSentence?.id || "";
+    const showHz = isSentenceLayerVisible(sentenceId, "hanzi");
+    const showPy = isSentenceLayerVisible(sentenceId, "pinyin");
+    const showMean = isSentenceLayerVisible(sentenceId, "meaning");
+    const allHidden = !showHz && !showPy && !showMean;
+
+    let added = 0;
+    for (const id of focusIds) {
+        const item = itemById.get(id);
+        if (!item) continue;
+        added += 1;
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "focus-vocab-chip";
+        chip.dataset.itemId = id;
+        chip.setAttribute("aria-label", `Nghe từ ${item.hanzi}`);
+        chip.append(createSpeakerSvg());
+
+        if (allHidden) {
+            const masked = document.createElement("span");
+            masked.className = "focus-chip-meaning";
+            masked.textContent = `Từ #${added} (bấm nghe)`;
+            chip.append(masked);
+        } else {
+            if (showHz) {
+                const hz = document.createElement("span");
+                hz.className = "focus-chip-hanzi";
+                hz.lang = "zh-CN";
+                hz.textContent = item.hanzi;
+                chip.append(hz);
+            }
+            if (showPy) {
+                const py = document.createElement("span");
+                py.className = "focus-chip-pinyin";
+                py.lang = "zh-Latn-pinyin";
+                py.textContent = item.pinyin;
+                chip.append(py);
+            }
+            if (showMean) {
+                const mean = document.createElement("span");
+                mean.className = "focus-chip-meaning";
+                mean.textContent = item.meaning;
+                chip.append(mean);
+            }
+        }
+
+        chip.addEventListener("click", () => speakListenWord(id, chip));
+        frag.append(chip);
+    }
+
+    if (added === 0) {
+        const empty = document.createElement("span");
+        empty.className = "focus-tray-empty";
+        empty.textContent = "Câu dẫn chuyện — bấm vào đồ vật bất kỳ trong tranh để nghe phát âm.";
+        frag.append(empty);
+    }
+
+    dom.listenFocusTray.replaceChildren(frag);
+}
+
+function buildHighlightedHanziFragment(sentence, itemById) {
+    const text = sentence.hanzi || "";
+    const focusItems = Array.isArray(sentence.focusItems) ? sentence.focusItems : [];
+    const keywords = Array.isArray(sentence.keywords) ? sentence.keywords : [];
+
+    // Pair keywords with itemIds, deduplicate, and sort LONGEST-FIRST so substrings never steal longer terms.
+    const pairByKeyword = new Map();
+    focusItems.forEach((itemId, idx) => {
+        const kw = keywords[idx] || itemById.get(itemId)?.hanzi || "";
+        if (kw && !pairByKeyword.has(kw)) {
+            pairByKeyword.set(kw, { keyword: kw, itemId });
+        }
+    });
+
+    const entries = Array.from(pairByKeyword.values()).sort(
+        (a, b) => b.keyword.length - a.keyword.length
+    );
+
+    const frag = document.createDocumentFragment();
+    if (!entries.length) {
+        frag.append(document.createTextNode(text));
+        return frag;
+    }
+
+    let pos = 0;
+    let plainBuffer = "";
+
+    const flushPlain = () => {
+        if (plainBuffer) {
+            frag.append(document.createTextNode(plainBuffer));
+            plainBuffer = "";
+        }
+    };
+
+    while (pos < text.length) {
+        let matchedEntry = null;
+        for (const entry of entries) {
+            if (text.startsWith(entry.keyword, pos)) {
+                matchedEntry = entry;
+                break;
+            }
+        }
+
+        if (matchedEntry) {
+            flushPlain();
+            const tokenBtn = document.createElement("button");
+            tokenBtn.type = "button";
+            tokenBtn.className = "kw-token";
+            tokenBtn.dataset.itemId = matchedEntry.itemId;
+            tokenBtn.lang = "zh-CN";
+            tokenBtn.title = `Nghe phát âm từ ${matchedEntry.keyword}`;
+            tokenBtn.setAttribute("aria-label", `Nghe từ ${matchedEntry.keyword}`);
+            tokenBtn.textContent = matchedEntry.keyword;
+            tokenBtn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                speakListenWord(matchedEntry.itemId, tokenBtn);
+            });
+            frag.append(tokenBtn);
+            pos += matchedEntry.keyword.length;
+        } else {
+            plainBuffer += text[pos];
+            pos += 1;
+        }
+    }
+
+    flushPlain();
+    return frag;
+}
+
+function renderListenSentences() {
+    const data = listenState.data;
+    const room = appState.currentRoom;
+    if (!data || !room) return;
+
+    const sentences = data.sentences || [];
+    const itemById = new Map(room.items.map((it) => [it.id, it]));
+    const anyHiddenGlobally = isAnyListenScaffoldHidden();
+
+    const frag = document.createDocumentFragment();
+    sentences.forEach((sentence, idx) => {
+        const isActive = idx === listenState.currentIndex;
+        const isPlayingThis = isActive && listenState.isPlaying;
+        const isHeard = listenState.heardIds.has(sentence.id);
+        const isPeeked = listenState.revealedIds.has(sentence.id);
+
+        const showHz = isSentenceLayerVisible(sentence.id, "hanzi");
+        const showPy = isSentenceLayerVisible(sentence.id, "pinyin");
+        const showMean = isSentenceLayerVisible(sentence.id, "meaning");
+        const allHidden = !showHz && !showPy && !showMean;
+
+        const card = document.createElement("div");
+        card.className = "sentence-card";
+        card.setAttribute("role", "listitem");
+        card.dataset.index = String(idx);
+        card.dataset.sentenceId = sentence.id;
+        if (isActive) card.classList.add("is-active");
+        if (isPlayingThis) card.classList.add("is-playing");
+        if (isHeard) card.classList.add("is-heard");
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "sentence-play-btn";
+        playBtn.disabled = !speechSupported;
+        playBtn.setAttribute(
+            "aria-label",
+            isPlayingThis ? `Dừng câu ${idx + 1}` : `Nghe câu ${idx + 1}`
+        );
+        playBtn.title = isPlayingThis ? `Dừng câu ${idx + 1}` : `Nghe câu ${idx + 1}`;
+        playBtn.append(isPlayingThis ? createMiniStopSvg() : createMiniPlaySvg());
+        playBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (isPlayingThis) {
+                pauseListening();
+            } else {
+                speakListeningSentence(idx, "single");
+            }
+        });
+
+        const body = document.createElement("div");
+        body.className = "sentence-body";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "sentence-meta-row";
+
+        const numGroup = document.createElement("span");
+        numGroup.className = "sentence-num-group";
+        const num = document.createElement("span");
+        num.className = "sentence-num";
+        num.textContent = `CÂU ${String(idx + 1).padStart(2, "0")}`;
+        const heardCheck = document.createElement("span");
+        heardCheck.className = "sentence-heard-check";
+        heardCheck.textContent = "✓ Đã nghe";
+        numGroup.append(num, heardCheck);
+        metaRow.append(numGroup);
+
+        if (anyHiddenGlobally) {
+            const peekBtn = document.createElement("button");
+            peekBtn.type = "button";
+            peekBtn.className = "sentence-peek-btn";
+            peekBtn.setAttribute("aria-pressed", String(isPeeked));
+            peekBtn.textContent = isPeeked ? "Ẩn lại" : "Hé lộ câu này";
+            peekBtn.addEventListener("click", (event) => {
+                event.stopPropagation();
+                if (listenState.revealedIds.has(sentence.id)) {
+                    listenState.revealedIds.delete(sentence.id);
+                } else {
+                    listenState.revealedIds.add(sentence.id);
+                }
+                renderListenSentences();
+                if (idx === listenState.currentIndex) {
+                    updateListenSpotlight();
+                }
+            });
+            metaRow.append(peekBtn);
+        }
+
+        body.append(metaRow);
+
+        if (allHidden) {
+            const placeholder = document.createElement("p");
+            placeholder.className = "sentence-blind-placeholder";
+            placeholder.textContent = "Đang ẩn chữ — bấm nút phát bên trái để nghe, rồi bấm «Hé lộ câu này» để tự kiểm tra.";
+            body.append(placeholder);
+        } else {
+            if (showHz) {
+                const hzP = document.createElement("p");
+                hzP.className = "sentence-hanzi";
+                hzP.lang = "zh-CN";
+                hzP.append(buildHighlightedHanziFragment(sentence, itemById));
+                body.append(hzP);
+            }
+            if (showPy) {
+                const pyP = document.createElement("p");
+                pyP.className = "sentence-pinyin";
+                pyP.lang = "zh-Latn-pinyin";
+                pyP.textContent = sentence.pinyin || "";
+                body.append(pyP);
+            }
+            if (showMean) {
+                const meanP = document.createElement("p");
+                meanP.className = "sentence-meaning";
+                meanP.textContent = sentence.meaning || "";
+                body.append(meanP);
+            }
+        }
+
+        card.append(playBtn, body);
+        card.addEventListener("click", () => {
+            if (listenState.isPlaying && idx !== listenState.currentIndex) {
+                speakListeningSentence(idx, listenState.playMode || "single");
+            } else {
+                selectListenSentence(idx);
+            }
+        });
+
+        frag.append(card);
+    });
+
+    dom.listenSentences.replaceChildren(frag);
+}
+
+function syncListenControls() {
+    const sentences = listenState.data?.sentences || [];
+    const total = sentences.length;
+    const rate = appState.store.prefs.listenRate;
+    const { listenShowHanzi, listenShowPinyin, listenShowMeaning } = appState.store.prefs;
+    const allHidden = !listenShowHanzi && !listenShowPinyin && !listenShowMeaning;
+
+    dom.listenSpeedBtns.forEach((btn) => {
+        const btnRate = Number(btn.dataset.rate);
+        btn.setAttribute("aria-pressed", String(btnRate === rate));
+    });
+
+    dom.listenSoundwave.classList.toggle("is-active", listenState.isPlaying);
+    dom.listenSceneCard?.classList.toggle("is-speaking", listenState.isPlaying);
+
+    dom.listenPlayAllBtn.disabled = !speechSupported || total === 0;
+    dom.listenPlayAllBtn.classList.toggle("is-playing", listenState.isPlaying);
+    dom.listenPlayAllBtn.querySelector(".icon-play")?.toggleAttribute("hidden", listenState.isPlaying);
+    dom.listenPlayAllBtn.querySelector(".icon-pause")?.toggleAttribute("hidden", !listenState.isPlaying);
+    dom.listenPlayAllLabel.textContent = listenState.isPlaying
+        ? "Tạm dừng"
+        : listenState.isPaused
+            ? "Tiếp tục nghe"
+            : "Nghe cả bài";
+
+    dom.listenStopBtn.disabled = !speechSupported || (!listenState.isPlaying && !listenState.isPaused && listenState.currentIndex === 0);
+    dom.listenPrevBtn.disabled = total <= 1 || listenState.currentIndex <= 0;
+    dom.listenNextBtn.disabled = total <= 1 || listenState.currentIndex >= total - 1;
+    dom.listenLoopBtn.setAttribute("aria-pressed", String(listenState.loopSingle));
+
+    dom.listenProgress.max = Math.max(1, total);
+    const heard = listenState.heardIds.size;
+    dom.listenProgress.value = listenState.isPlaying ? Math.max(heard, listenState.currentIndex + 1) : heard;
+    dom.listenHeardCount.textContent = `${heard} / ${total} câu`;
+
+    dom.listenToggleHanziBtn.setAttribute("aria-pressed", String(listenShowHanzi));
+    dom.listenTogglePinyinBtn.setAttribute("aria-pressed", String(listenShowPinyin));
+    dom.listenToggleMeaningBtn.setAttribute("aria-pressed", String(listenShowMeaning));
+    dom.listenBlindBtn.classList.toggle("is-blind-active", allHidden);
+    dom.listenBlindLabel.textContent = allHidden ? "Hiện tất cả" : "Nghe chay";
+
+    dom.listenNoSpeech.hidden = speechSupported;
+}
+
+function selectListenSentence(index, { scroll = false } = {}) {
+    const sentences = listenState.data?.sentences || [];
+    if (!sentences.length) return;
+    const clamped = Math.max(0, Math.min(sentences.length - 1, index));
+    listenState.currentIndex = clamped;
+    listenState.finished = false;
+    if (!listenState.isPlaying) {
+        dom.listenLiveText.textContent = `Đang chọn câu ${clamped + 1} / ${sentences.length}`;
+    }
+    updateListenSpotlight();
+    renderListenSentences();
+    syncListenControls();
+
+    if (scroll) {
+        const card = dom.listenSentences.querySelector(`.sentence-card[data-index="${clamped}"]`);
+        card?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    }
+}
+
+function speakListeningSentence(index, mode = "single") {
+    const sentences = listenState.data?.sentences || [];
+    if (!sentences.length || !speechSupported) return;
+    const clamped = Math.max(0, Math.min(sentences.length - 1, index));
+    const sentence = sentences[clamped];
+    if (!sentence) return;
+
+    const token = ++listenState.playbackToken;
+    clearListenNextTimer();
+    try {
+        window.speechSynthesis.cancel();
+    } catch {
+        // Ignore cancel errors.
+    }
+
+    listenState.currentIndex = clamped;
+    listenState.isPlaying = true;
+    listenState.isPaused = false;
+    listenState.finished = false;
+    listenState.playMode = mode;
+
+    const rate = appState.store.prefs.listenRate;
+    const loopSuffix = listenState.loopSingle ? " · Lặp câu" : "";
+    dom.listenLiveText.textContent = `Đang đọc câu ${clamped + 1} / ${sentences.length} (${rate}x${loopSuffix})…`;
+
+    updateListenSpotlight();
+    renderListenSentences();
+    syncListenControls();
+
+    if (window.innerWidth > 900 || clamped > 0) {
+        const activeCard = dom.listenSentences.querySelector(`.sentence-card[data-index="${clamped}"]`);
+        activeCard?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    }
+
+    try {
+        const utterance = new SpeechSynthesisUtterance(sentence.hanzi);
+        utterance.lang = "zh-CN";
+        utterance.rate = rate;
+        if (!cachedZhVoice) cachedZhVoice = pickChineseVoice();
+        if (cachedZhVoice) utterance.voice = cachedZhVoice;
+
+        utterance.onend = () => {
+            if (token !== listenState.playbackToken) return;
+            listenState.heardIds.add(sentence.id);
+            if (listenState.heardIds.size >= sentences.length) {
+                markListeningCompleted({ incrementRuns: false });
+            }
+
+            if (listenState.loopSingle) {
+                listenState.nextTimerId = setTimeout(() => {
+                    listenState.nextTimerId = null;
+                    if (token !== listenState.playbackToken) return;
+                    speakListeningSentence(clamped, mode);
+                }, 650);
+                renderListenSentences();
+                syncListenControls();
+                return;
+            }
+
+            if (listenState.playMode === "all") {
+                if (clamped + 1 < sentences.length) {
+                    renderListenSentences();
+                    syncListenControls();
+                    listenState.nextTimerId = setTimeout(() => {
+                        listenState.nextTimerId = null;
+                        if (token !== listenState.playbackToken) return;
+                        speakListeningSentence(clamped + 1, "all");
+                    }, 480);
+                    return;
+                }
+                // Completed full story!
+                listenState.isPlaying = false;
+                listenState.isPaused = false;
+                listenState.finished = true;
+                listenState.playMode = null;
+                markListeningCompleted({ incrementRuns: true });
+                dom.listenLiveText.textContent = `✓ Đã nghe trọn ${sentences.length} / ${sentences.length} câu!`;
+                renderListenSentences();
+                syncListenControls();
+                return;
+            }
+
+            // Single-sentence finish
+            listenState.isPlaying = false;
+            listenState.isPaused = false;
+            listenState.playMode = null;
+            dom.listenLiveText.textContent = `Đã đọc xong câu ${clamped + 1} / ${sentences.length}`;
+            renderListenSentences();
+            syncListenControls();
+        };
+
+        utterance.onerror = (event) => {
+            if (token !== listenState.playbackToken) return;
+            if (event?.error === "canceled" || event?.error === "interrupted") return;
+            listenState.isPlaying = false;
+            listenState.isPaused = false;
+            listenState.playMode = null;
+            dom.listenLiveText.textContent = "Không phát được âm thanh câu này — bấm phát để thử lại.";
+            renderListenSentences();
+            syncListenControls();
+        };
+
+        window.speechSynthesis.speak(utterance);
+    } catch {
+        if (token !== listenState.playbackToken) return;
+        listenState.isPlaying = false;
+        listenState.isPaused = false;
+        listenState.playMode = null;
+        dom.listenLiveText.textContent = "Trình duyệt chưa thể phát âm thanh lúc này.";
+        renderListenSentences();
+        syncListenControls();
+    }
+}
+
+async function fetchListeningData(meta) {
+    if (appState.listeningCache.has(meta.slug)) {
+        return appState.listeningCache.get(meta.slug);
+    }
+    const response = await fetch(`${meta.path}/listening.json`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.sentences) || !data.sentences.length) {
+        throw new Error("Dữ liệu bài nghe trống.");
+    }
+    appState.listeningCache.set(meta.slug, data);
+    return data;
+}
+
+function renderListeningStudio(data) {
+    const room = appState.currentRoom;
+    if (!room || !data) return;
+
+    listenState.slug = appState.currentSlug;
+    listenState.data = data;
+    listenState.currentIndex = 0;
+    listenState.isPlaying = false;
+    listenState.isPaused = false;
+    listenState.finished = false;
+    listenState.playMode = null;
+    listenState.heardIds = new Set();
+    listenState.revealedIds = new Set();
+
+    const progress = getLessonProgress(appState.currentSlug);
+    dom.listenLevelTag.textContent = data.level || "HSK 1-3";
+    dom.listenDoneBadge.hidden = !progress.listenCompleted;
+    dom.listenStoryTitle.textContent = data.title || room.title;
+    dom.listenStoryHanzi.textContent = data.titleHanzi || room.titleHanzi || "";
+    dom.listenStoryPinyin.textContent = data.titlePinyin || room.titlePinyin || "";
+    dom.listenStoryReading.hidden = !dom.listenStoryHanzi.textContent;
+    dom.listenContextVi.textContent = data.contextVi || "";
+    dom.listenContextVi.hidden = !data.contextVi;
+
+    const total = data.sentences.length;
+    dom.listenSentenceCountPill.textContent = `${total} câu`;
+    dom.listenLiveText.textContent = `Sẵn sàng · Câu 1 / ${total}`;
+
+    renderListenScene(room, appState.currentImageBase);
+    updateListenSpotlight();
+    renderListenSentences();
+    syncListenControls();
+    updateListenTabBadge();
+
+    dom.listenStatus.hidden = true;
+    dom.listenWorkspace.hidden = false;
+}
+
+async function ensureListeningLoadedForCurrentLesson() {
+    const slug = appState.currentSlug;
+    const meta = appState.catalog?.lessons?.find((l) => l.slug === slug);
+
+    if (!meta) {
+        dom.listenWorkspace.hidden = true;
+        dom.listenStatus.textContent = "Bài luyện nghe chỉ khả dụng khi mở đầy đủ danh mục trong datas/.";
+        dom.listenStatus.hidden = false;
+        return;
+    }
+
+    if (listenState.slug === slug && listenState.data) {
+        dom.listenStatus.hidden = true;
+        dom.listenWorkspace.hidden = false;
+        syncListenControls();
+        return;
+    }
+
+    const reqId = ++listenState.loadRequestId;
+    dom.listenWorkspace.hidden = true;
+    dom.listenStatus.textContent = `Đang tải bài luyện nghe "${meta.title}"…`;
+    dom.listenStatus.hidden = false;
+
+    try {
+        const data = await fetchListeningData(meta);
+        if (reqId !== listenState.loadRequestId || appState.currentSlug !== slug) return;
+        renderListeningStudio(data);
+    } catch {
+        if (reqId !== listenState.loadRequestId || appState.currentSlug !== slug) return;
+        dom.listenWorkspace.hidden = true;
+        dom.listenStatus.textContent = `Chưa có bài luyện nghe cho chủ đề "${meta.title}". Hãy kiểm tra tệp ${meta.path}/listening.json.`;
+        dom.listenStatus.hidden = false;
+    }
+}
+
+/* ---------- Mode 3: Matching Quiz Engine ---------- */
 
 function clearAllQuizTimers() {
     stopQuizTimer();
@@ -1774,11 +2667,16 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
 
     try {
         clearAllQuizTimers();
+        stopListeningPlayback({ resetIndex: true, silentStatus: true });
+        listenState.slug = null;
+        listenState.data = null;
+
         const room = await fetchLessonData(meta);
         appState.store.lastLesson = meta.slug;
         saveStore();
 
         renderRoom(room, { slug: meta.slug, imageBase: `${meta.path}/images` });
+        updateListenTabBadge();
         renderLessonMenu();
         setMode(mode, { updateUrl: false, resetQuiz: true });
 
@@ -1874,6 +2772,12 @@ dom.tabLearn.addEventListener("click", () => {
     }
 });
 
+dom.tabListen.addEventListener("click", () => {
+    if (appState.currentMode !== "listen") {
+        setMode("listen", { updateUrl: true });
+    }
+});
+
 dom.tabQuiz.addEventListener("click", () => {
     if (appState.currentMode !== "quiz") {
         setMode("quiz", { updateUrl: true, resetQuiz: quizState.finished || !quizState.pool.length });
@@ -1882,6 +2786,118 @@ dom.tabQuiz.addEventListener("click", () => {
 
 dom.startQuizCta.addEventListener("click", () => {
     setMode("quiz", { updateUrl: true, resetQuiz: true });
+});
+
+dom.listenToQuizCta.addEventListener("click", () => {
+    setMode("quiz", { updateUrl: true, resetQuiz: true });
+});
+
+// Listening Studio controls
+dom.listenPlayAllBtn.addEventListener("click", () => {
+    if (!listenState.data?.sentences?.length) return;
+    if (listenState.isPlaying) {
+        pauseListening();
+    } else {
+        const startIdx = listenState.finished ? 0 : listenState.currentIndex;
+        speakListeningSentence(startIdx, "all");
+    }
+});
+
+dom.listenStopBtn.addEventListener("click", () => {
+    stopListeningPlayback({ resetIndex: true });
+});
+
+dom.listenPrevBtn.addEventListener("click", () => {
+    if (!listenState.data?.sentences?.length) return;
+    const prevIdx = Math.max(0, listenState.currentIndex - 1);
+    if (listenState.isPlaying) {
+        speakListeningSentence(prevIdx, listenState.playMode || "single");
+    } else {
+        selectListenSentence(prevIdx, { scroll: true });
+    }
+});
+
+dom.listenNextBtn.addEventListener("click", () => {
+    const total = listenState.data?.sentences?.length || 0;
+    if (!total) return;
+    const nextIdx = Math.min(total - 1, listenState.currentIndex + 1);
+    if (listenState.isPlaying) {
+        speakListeningSentence(nextIdx, listenState.playMode || "single");
+    } else {
+        selectListenSentence(nextIdx, { scroll: true });
+    }
+});
+
+dom.listenLoopBtn.addEventListener("click", () => {
+    listenState.loopSingle = !listenState.loopSingle;
+    if (listenState.isPlaying) {
+        const total = listenState.data?.sentences?.length || 0;
+        const rate = appState.store.prefs.listenRate;
+        const loopSuffix = listenState.loopSingle ? " · Lặp câu" : "";
+        dom.listenLiveText.textContent = `Đang đọc câu ${listenState.currentIndex + 1} / ${total} (${rate}x${loopSuffix})…`;
+    }
+    syncListenControls();
+});
+
+dom.listenSpeedBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const rate = normalizeListenRate(btn.dataset.rate);
+        if (appState.store.prefs.listenRate === rate) return;
+        appState.store.prefs.listenRate = rate;
+        saveStore();
+        syncListenControls();
+
+        if (listenState.isPlaying) {
+            speakListeningSentence(listenState.currentIndex, listenState.playMode || "single");
+        } else if (listenState.data?.sentences?.length) {
+            const total = listenState.data.sentences.length;
+            dom.listenLiveText.textContent = `Tốc độ ${rate}x · Câu ${listenState.currentIndex + 1} / ${total}`;
+        }
+    });
+});
+
+function updateListenScaffoldPref(key, value) {
+    appState.store.prefs[key] = value;
+    // If all 3 layers are now visible again, clear per-sentence peek overrides cleanly.
+    if (!isAnyListenScaffoldHidden()) {
+        listenState.revealedIds.clear();
+    }
+    saveStore();
+    updateListenSpotlight();
+    renderListenSentences();
+    syncListenControls();
+}
+
+dom.listenToggleHanziBtn.addEventListener("click", () => {
+    updateListenScaffoldPref("listenShowHanzi", !appState.store.prefs.listenShowHanzi);
+});
+
+dom.listenTogglePinyinBtn.addEventListener("click", () => {
+    updateListenScaffoldPref("listenShowPinyin", !appState.store.prefs.listenShowPinyin);
+});
+
+dom.listenToggleMeaningBtn.addEventListener("click", () => {
+    updateListenScaffoldPref("listenShowMeaning", !appState.store.prefs.listenShowMeaning);
+});
+
+dom.listenBlindBtn.addEventListener("click", () => {
+    const allHidden =
+        !appState.store.prefs.listenShowHanzi &&
+        !appState.store.prefs.listenShowPinyin &&
+        !appState.store.prefs.listenShowMeaning;
+    const nextVal = allHidden;
+    appState.store.prefs.listenShowHanzi = nextVal;
+    appState.store.prefs.listenShowPinyin = nextVal;
+    appState.store.prefs.listenShowMeaning = nextVal;
+    listenState.revealedIds.clear();
+    saveStore();
+    updateListenSpotlight();
+    renderListenSentences();
+    syncListenControls();
+});
+
+window.addEventListener("pagehide", () => {
+    stopListeningPlayback({ resetIndex: false, silentStatus: true });
 });
 
 // Learn controls

@@ -1,0 +1,75 @@
+{
+  "slug": "nha-bep",
+  "title": "Chuẩn bị bữa tối trong bếp",
+  "titleHanzi": "准备晚饭",
+  "titlePinyin": "zhǔnbèi wǎnfàn",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Tối nay tôi tự vào bếp chuẩn bị bữa tối, từ lúc nấu cơm, rửa và xào rau cho đến khi dọn bát đũa lên bàn.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "晚上六点，我先用电饭锅煮米饭，再用一口汤锅慢慢煮汤。",
+      "pinyin": "Wǎnshang liù diǎn, wǒ xiān yòng diànfànguō zhǔ mǐfàn, zài yòng yì kǒu tāngguō mànmàn zhǔ tāng.",
+      "meaning": "Sáu giờ tối, trước tiên tôi nấu cơm bằng nồi cơm điện, sau đó dùng một chiếc nồi canh đun canh từ từ.",
+      "focusItems": ["rice-cooker", "soup-pot"],
+      "keywords": ["电饭锅", "汤锅"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "接着我从菜篮里拿出青菜，打开水龙头，在水槽里洗干净。",
+      "pinyin": "Jiēzhe wǒ cóng càilán lǐ náchū qīngcài, dǎkāi shuǐlóngtóu, zài shuǐcáo lǐ xǐ gānjìng.",
+      "meaning": "Tiếp theo, tôi lấy rau xanh từ trong rổ rau ra, mở vòi nước rồi rửa sạch trong bồn rửa.",
+      "focusItems": ["vegetable-basket", "faucet", "sink"],
+      "keywords": ["菜篮", "水龙头", "水槽"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "洗完以后，我把青菜放到菜板上，拿起菜刀仔细切好。",
+      "pinyin": "Xǐ wán yǐhòu, wǒ bǎ qīngcài fàng dào càibǎn shàng, náqǐ càidāo zǐxì qiē hǎo.",
+      "meaning": "Rửa xong, tôi đặt rau xanh lên thớt, cầm dao bếp lên thái cẩn thận.",
+      "focusItems": ["chopping-board", "kitchen-knife"],
+      "keywords": ["菜板", "菜刀"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "炒菜前，我打开抽油烟机，往平底锅里倒了一点儿食用油。",
+      "pinyin": "Chǎocài qián, wǒ dǎkāi chōuyóuyānjī, wǎng píngdǐguō lǐ dào le yìdiǎnr shíyòngyóu.",
+      "meaning": "Trước khi xào rau, tôi bật máy hút mùi rồi đổ một chút dầu ăn vào chảo rán.",
+      "focusItems": ["range-hood", "frying-pan", "cooking-oil"],
+      "keywords": ["抽油烟机", "平底锅", "食用油"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "菜快熟了，我加了点儿酱油，还从三个调料瓶里挑了盐和糖。",
+      "pinyin": "Cài kuài shú le, wǒ jiā le diǎnr jiàngyóu, hái cóng sān gè tiáoliàopíng lǐ tiāo le yán hé táng.",
+      "meaning": "Rau sắp chín, tôi thêm chút nước tương, còn chọn lấy muối và đường từ trong ba lọ gia vị.",
+      "focusItems": ["soy-sauce", "spice-jars"],
+      "keywords": ["酱油", "调料瓶"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "这时，我用微波炉热好中午的菜，戴上一副隔热手套拿出来。",
+      "pinyin": "Zhèshí, wǒ yòng wēibōlú rè hǎo zhōngwǔ de cài, dài shàng yí fù gérè shǒutào ná chūlái.",
+      "meaning": "Lúc này, tôi dùng lò vi sóng hâm nóng món ăn buổi trưa, rồi đeo một đôi găng tay cách nhiệt lấy ra.",
+      "focusItems": ["microwave", "oven-mitts"],
+      "keywords": ["微波炉", "隔热手套"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "饭菜都做好了，我把青菜装进盘子里，又拿来两只碗。",
+      "pinyin": "Fàncài dōu zuò hǎo le, wǒ bǎ qīngcài zhuāng jìn pánzi lǐ, yòu nálái liǎng zhī wǎn.",
+      "meaning": "Cơm canh đều nấu xong rồi, tôi cho rau xanh vào đĩa, rồi mang hai cái bát tới.",
+      "focusItems": ["plate", "bowls"],
+      "keywords": ["盘子", "碗"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后，我在桌上放好一双筷子和一把勺子，终于可以吃晚饭了！",
+      "pinyin": "Zuìhòu, wǒ zài zhuō shàng fàng hǎo yì shuāng kuàizi hé yì bǎ sháozi, zhōngyú kěyǐ chī wǎnfàn le!",
+      "meaning": "Cuối cùng, tôi đặt gọn một đôi đũa và một cái thìa lên bàn, vậy là đã có thể ăn tối rồi!",
+      "focusItems": ["chopsticks", "spoon"],
+      "keywords": ["筷子", "勺子"]
+    }
+  ]
+}

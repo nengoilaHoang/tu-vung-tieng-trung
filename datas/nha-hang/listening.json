@@ -1,0 +1,75 @@
+{
+  "slug": "nha-hang",
+  "title": "Bữa tối ấm cúng ở nhà hàng",
+  "titleHanzi": "在餐厅吃晚饭",
+  "titlePinyin": "zài cāntīng chī wǎnfàn",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Tối cuối tuần, tôi cùng bạn đến nhà hàng thưởng thức lẩu, vịt quay và nhiều món ngon, vừa trò chuyện vui vẻ cho đến lúc thanh toán.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "周末晚上，我和朋友来到餐厅，店里挂着一盏灯笼，非常热闹。",
+      "pinyin": "Zhōumò wǎnshang, wǒ hé péngyou láidào cāntīng, diàn lǐ guàzhe yì zhǎn dēnglong, fēicháng rènao.",
+      "meaning": "Tối cuối tuần, tôi và bạn đến nhà hàng, trong quán treo một chiếc đèn lồng, không khí vô cùng nhộn nhịp.",
+      "focusItems": ["lantern"],
+      "keywords": ["灯笼"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "坐下后，我们点了一口火锅和烤鸭，听说这里的味道很不错。",
+      "pinyin": "Zuòxià hòu, wǒmen diǎn le yì kǒu huǒguō hé kǎoyā, tīngshuō zhèlǐ de wèidao hěn búcuò.",
+      "meaning": "Sau khi ngồi xuống, chúng tôi gọi một nồi lẩu và vịt quay, nghe nói hương vị ở đây rất ngon.",
+      "focusItems": ["hotpot", "roast-duck"],
+      "keywords": ["火锅", "烤鸭"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "朋友又要了一盘炒菜和豆腐，服务员很快就把菜端上桌了。",
+      "pinyin": "Péngyou yòu yào le yì pán chǎocài hé dòufu, fúwùyuán hěn kuài jiù bǎ cài duān shàng zhuō le.",
+      "meaning": "Bạn tôi gọi thêm một đĩa món xào và đậu phụ, nhân viên phục vụ rất nhanh đã bưng các món lên bàn.",
+      "focusItems": ["stir-fry", "tofu"],
+      "keywords": ["炒菜", "豆腐"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "接着，三个包子和刚煮好的饺子也送来了，满桌都是好吃的。",
+      "pinyin": "Jiēzhe, sān gè bāozi hé gāng zhǔhǎo de jiǎozi yě sònglái le, mǎnzhuō dōu shì hǎochī de.",
+      "meaning": "Tiếp theo, ba chiếc bánh bao và bánh chẻo vừa luộc xong cũng được mang tới, đầy bàn toàn món ngon.",
+      "focusItems": ["steamed-buns", "dumplings"],
+      "keywords": ["包子", "饺子"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "我爱吃辣，加了大蒜、两个辣椒和醋，吃起来特别香。",
+      "pinyin": "Wǒ ài chī là, jiā le dàsuàn, liǎng gè làjiāo hé cù, chī qǐlái tèbié xiāng.",
+      "meaning": "Tôi thích ăn cay nên cho thêm tỏi, hai quả ớt và giấm, ăn vào đặc biệt thơm ngon.",
+      "focusItems": ["garlic", "chili", "vinegar"],
+      "keywords": ["大蒜", "辣椒", "醋"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "我喝了点汤，觉得很暖和，朋友吃着面条，我慢慢吃米饭。",
+      "pinyin": "Wǒ hē le diǎn tāng, juéde hěn nuǎnhuo, péngyou chīzhe miàntiáo, wǒ mànmàn chī mǐfàn.",
+      "meaning": "Tôi uống một chút canh, cảm thấy rất ấm áp, bạn tôi ăn mì sợi còn tôi từ từ ăn cơm trắng.",
+      "focusItems": ["soup", "noodles", "rice"],
+      "keywords": ["汤", "面条", "米饭"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "聊天时，朋友打开一瓶啤酒，我端起茶杯喝茶，再用餐巾擦擦嘴。",
+      "pinyin": "Liáotiān shí, péngyou dǎkāi yì píng píjiǔ, wǒ duānqǐ chábēi hē chá, zài yòng cānjīn cāca zuǐ.",
+      "meaning": "Lúc trò chuyện, bạn tôi mở một chai bia, tôi nâng tách trà uống trà rồi dùng khăn ăn lau miệng.",
+      "focusItems": ["beer", "teacup", "napkin"],
+      "keywords": ["啤酒", "茶杯", "餐巾"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "吃饱后，我用了一下牙签，就请服务员拿来账单，今晚吃得真开心！",
+      "pinyin": "Chībǎo hòu, wǒ yòng le yí xià yáqiān, jiù qǐng fúwùyuán nálái zhàngdān, jīnwǎn chī de zhēn kāixīn!",
+      "meaning": "Sau khi ăn no, tôi dùng tăm một chút rồi nhờ nhân viên phục vụ mang hóa đơn lại, tối nay ăn thật là vui!",
+      "focusItems": ["toothpicks", "bill"],
+      "keywords": ["牙签", "账单"]
+    }
+  ]
+}

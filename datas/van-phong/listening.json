@@ -1,0 +1,127 @@
+{
+  "slug": "van-phong",
+  "title": "Chuẩn bị cuộc họp buổi sáng ở văn phòng",
+  "titleHanzi": "准备上午的会议",
+  "titlePinyin": "zhǔnbèi shàngwǔ de huìyì",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Sáng nay tôi đến văn phòng từ sớm để sửa báo cáo, in tài liệu và sắp xếp phòng họp chu đáo trước khi khách hàng tới.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "早上八点半，我坐在办公椅上，先看了看台历，再打开显示器。",
+      "pinyin": "Zǎoshang bā diǎn bàn, wǒ zuò zài bàngōngyǐ shàng, xiān kàn le kàn táilì, zài dǎkāi xiǎnshìqì.",
+      "meaning": "Tám giờ rưỡi sáng, tôi ngồi lên ghế văn phòng, xem qua lịch để bàn trước rồi mở màn hình máy tính.",
+      "focusItems": [
+        "office-chair",
+        "desk-calendar",
+        "monitor"
+      ],
+      "keywords": [
+        "办公椅",
+        "台历",
+        "显示器"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "今天上午要开会，我插上一个U盘，用键盘和鼠标修改报告。",
+      "pinyin": "Jīntiān shàngwǔ yào kāihuì, wǒ chāshàng yí gè yōupán, yòng jiànpán hé shǔbiāo xiūgǎi bàogào.",
+      "meaning": "Sáng nay có cuộc họp, tôi cắm một chiếc USB vào rồi dùng bàn phím và chuột máy tính để chỉnh sửa báo cáo.",
+      "focusItems": [
+        "usb-drive",
+        "keyboard",
+        "mouse"
+      ],
+      "keywords": [
+        "U盘",
+        "键盘",
+        "鼠标"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "电话机响了，同事说客户快到了，我赶紧把旧纸放进碎纸机。",
+      "pinyin": "Diànhuàjī xiǎng le, tóngshì shuō kèhù kuài dào le, wǒ gǎnjǐn bǎ jiù zhǐ fàngjìn suìzhǐjī.",
+      "meaning": "Điện thoại bàn reo lên, đồng nghiệp báo khách hàng sắp tới rồi, tôi vội vàng cho chỗ giấy cũ vào máy hủy giấy.",
+      "focusItems": [
+        "telephone",
+        "shredder"
+      ],
+      "keywords": [
+        "电话机",
+        "碎纸机"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "我起身用打印机印好报告，再用旁边的咖啡机煮热咖啡。",
+      "pinyin": "Wǒ qǐshēn yòng dǎyìnjī yìn hǎo bàogào, zài yòng pángbiān de kāfēijī zhǔ rè kāfēi.",
+      "meaning": "Tôi đứng dậy dùng máy in in xong báo cáo, rồi dùng máy pha cà phê bên cạnh pha cà phê nóng.",
+      "focusItems": [
+        "printer",
+        "coffee-machine"
+      ],
+      "keywords": [
+        "打印机",
+        "咖啡机"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "接着，我从文件柜拿出两个文件夹，放到会议桌上。",
+      "pinyin": "Jiēzhe, wǒ cóng wénjiànguì náchū liǎng gè wénjiànjiā, fàngdào huìyìzhuō shàng.",
+      "meaning": "Tiếp theo, tôi lấy hai chiếc kẹp tài liệu từ tủ hồ sơ ra rồi đặt lên bàn họp.",
+      "focusItems": [
+        "filing-cabinet",
+        "folders",
+        "conference-table"
+      ],
+      "keywords": [
+        "文件柜",
+        "文件夹",
+        "会议桌"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "墙上挂着一块白板，我在上面写好重点，然后试了试投影仪。",
+      "pinyin": "Qiáng shàng guà zhe yí kuài báibǎn, wǒ zài shàngmian xiě hǎo zhòngdiǎn, ránhòu shì le shì tóuyǐngyí.",
+      "meaning": "Trên tường có treo một tấm bảng trắng, tôi viết sẵn các ý chính lên đó rồi thử máy chiếu.",
+      "focusItems": [
+        "whiteboard",
+        "projector"
+      ],
+      "keywords": [
+        "白板",
+        "投影仪"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "我又在桌上放了一张名片和一枚印章，方便见面时使用。",
+      "pinyin": "Wǒ yòu zài zhuō shàng fàng le yì zhāng míngpiàn hé yì méi yìnzhāng, fāngbiàn jiànmiàn shí shǐyòng.",
+      "meaning": "Tôi lại đặt thêm một tấm danh thiếp và một con dấu lên bàn để tiện sử dụng khi gặp mặt.",
+      "focusItems": [
+        "business-card",
+        "stamp"
+      ],
+      "keywords": [
+        "名片",
+        "印章"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "一切都准备好了，我拿起桌上的工牌戴好，笑着去迎接客户。",
+      "pinyin": "Yíqiè dōu zhǔnbèi hǎo le, wǒ náqǐ zhuō shàng de gōngpái dài hǎo, xiào zhe qù yíngjiē kèhù.",
+      "meaning": "Mọi thứ đã chuẩn bị xong xuôi, tôi cầm lấy thẻ nhân viên trên bàn đeo vào rồi mỉm cười đi đón khách hàng.",
+      "focusItems": [
+        "id-badge"
+      ],
+      "keywords": [
+        "工牌"
+      ]
+    }
+  ]
+}

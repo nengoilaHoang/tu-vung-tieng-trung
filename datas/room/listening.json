@@ -1,0 +1,133 @@
+{
+  "slug": "room",
+  "title": "Một buổi chiều ở phòng trọ sinh viên",
+  "titleHanzi": "出租屋的下午",
+  "titlePinyin": "chūzūwū de xiàwǔ",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Sau giờ học buổi chiều, tôi trở về căn phòng trọ sinh viên quen thuộc để nấu mì, đun nước nóng, ngồi vào bàn ôn bài rồi nghỉ ngơi.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "下午下课回来，我先放下书包，换上一双拖鞋。",
+      "pinyin": "Xiàwǔ xiàkè huílái, wǒ xiān fàngxià shūbāo, huànshàng yì shuāng tuōxié.",
+      "meaning": "Buổi chiều tan học về, tôi đặt ba lô xuống trước rồi đổi sang một đôi dép đi trong nhà.",
+      "focusItems": [
+        "backpack",
+        "slippers"
+      ],
+      "keywords": [
+        "书包",
+        "拖鞋"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "我把钥匙放在冰箱上，从里面拿出鸡蛋，用电磁炉煮面条。",
+      "pinyin": "Wǒ bǎ yàoshi fàng zài bīngxiāng shàng, cóng lǐmiàn náchū jīdàn, yòng diàncílú zhǔ miàntiáo.",
+      "meaning": "Tôi đặt chìa khóa lên trên tủ lạnh, lấy trứng gà từ bên trong ra rồi dùng bếp từ nấu mì.",
+      "focusItems": [
+        "key",
+        "fridge",
+        "stove"
+      ],
+      "keywords": [
+        "钥匙",
+        "冰箱",
+        "电磁炉"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "接着我用电水壶烧好热水，倒进一只杯子里，再打开窗户透气。",
+      "pinyin": "Jiēzhe wǒ yòng diànshuǐhú shāo hǎo rèshuǐ, dàojìn yì zhī bēizi lǐ, zài dǎkāi chuānghu tòuqì.",
+      "meaning": "Tiếp đó, tôi dùng ấm đun nước điện đun xong nước nóng, rót vào một cái cốc rồi mở cửa sổ cho thoáng khí.",
+      "focusItems": [
+        "kettle",
+        "cup",
+        "window"
+      ],
+      "keywords": [
+        "电水壶",
+        "杯子",
+        "窗户"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "饭后，我给置物架上的一盆盆栽浇水，再把手机放在旁边。",
+      "pinyin": "Fànhòu, wǒ gěi zhìwùjià shàng de yì pén pénzāi jiāoshuǐ, zài bǎ shǒujī fàng zài pángbiān.",
+      "meaning": "Sau bữa ăn, tôi tưới nước cho một chậu cây trên kệ để đồ rồi đặt điện thoại sang bên cạnh.",
+      "focusItems": [
+        "shelf",
+        "plant",
+        "phone"
+      ],
+      "keywords": [
+        "置物架",
+        "盆栽",
+        "手机"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "天慢慢黑了，我在书桌前的椅子上坐下，只开了一盏台灯。",
+      "pinyin": "Tiān mànmàn hēi le, wǒ zài shūzhuō qián de yǐzi shàng zuòxià, zhǐ kāi le yì zhǎn táidēng.",
+      "meaning": "Trời dần tối, tôi ngồi xuống chiếc ghế trước bàn học và chỉ bật một chiếc đèn bàn.",
+      "focusItems": [
+        "desk",
+        "chair",
+        "lamp"
+      ],
+      "keywords": [
+        "书桌",
+        "椅子",
+        "台灯"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "我翻开一本书复习今天的课文，还用平板电脑查生词。",
+      "pinyin": "Wǒ fānkāi yì běn shū fùxí jīntiān de kèwén, hái yòng píngbǎn diànnǎo chá shēngcí.",
+      "meaning": "Tôi mở một quyển sách ra ôn bài khóa hôm nay, còn dùng máy tính bảng tra từ mới.",
+      "focusItems": [
+        "book",
+        "tablet"
+      ],
+      "keywords": [
+        "书",
+        "平板电脑"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "抬头一看挂钟，已经晚上十点了，我马上调好明天的闹钟。",
+      "pinyin": "Táitóu yí kàn guàzhōng, yǐjīng wǎnshang shí diǎn le, wǒ mǎshàng tiáo hǎo míngtiān de nàozhōng.",
+      "meaning": "Ngẩng đầu nhìn đồng hồ treo tường, đã mười giờ tối rồi, tôi liền chỉnh sẵn đồng hồ báo thức cho ngày mai.",
+      "focusItems": [
+        "clock",
+        "alarm-clock"
+      ],
+      "keywords": [
+        "挂钟",
+        "闹钟"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "最后我关了灯，整理好床上的枕头，躺下盖好被子准备睡觉。",
+      "pinyin": "Zuìhòu wǒ guān le dēng, zhěnglǐ hǎo chuáng shàng de zhěntou, tǎngxià gài hǎo bèizi zhǔnbèi shuìjiào.",
+      "meaning": "Cuối cùng, tôi tắt đèn, chỉnh lại chiếc gối trên giường rồi nằm xuống đắp chăn chuẩn bị đi ngủ.",
+      "focusItems": [
+        "bed",
+        "pillow",
+        "quilt"
+      ],
+      "keywords": [
+        "床",
+        "枕头",
+        "被子"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "sieu-thi",
+  "title": "Cuối tuần đi siêu thị",
+  "titleHanzi": "周末去超市",
+  "titlePinyin": "zhōumò qù chāoshì",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Cuối tuần này tôi đẩy xe đi dạo quanh siêu thị, từ kệ bánh sữa, quầy rau củ, trái cây tươi đến cân hàng và thanh toán mang về nhà.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "周末去超市，要买的东西多，我没拿购物篮，推了一辆购物车。",
+      "pinyin": "Zhōumò qù chāoshì, yào mǎi de dōngxi duō, wǒ méi ná gòuwùlán, tuī le yí liàng gòuwùchē.",
+      "meaning": "Cuối tuần đi siêu thị, vì cần mua nhiều đồ nên tôi không lấy giỏ mua sắm mà đẩy một chiếc xe đẩy hàng.",
+      "focusItems": [
+        "shopping-basket",
+        "shopping-cart"
+      ],
+      "keywords": [
+        "购物篮",
+        "购物车"
+      ]
+    },
+    {
+      "id": "s2",
+      "hanzi": "我先走到货架前，挑了两片面包和一杯酸奶当明天的早饭。",
+      "pinyin": "Wǒ xiān zǒudào huòjià qián, tiāo le liǎng piàn miànbāo hé yì bēi suānnǎi dāng míngtiān de zǎofàn.",
+      "meaning": "Trước tiên tôi đi tới kệ hàng, chọn hai lát bánh mì và một hũ sữa chua làm bữa sáng ngày mai.",
+      "focusItems": [
+        "shelf",
+        "bread",
+        "yogurt"
+      ],
+      "keywords": [
+        "货架",
+        "面包",
+        "酸奶"
+      ]
+    },
+    {
+      "id": "s3",
+      "hanzi": "一看价签，饼干正在打折，我拿了一袋，还选了一瓶矿泉水。",
+      "pinyin": "Yí kàn jiàqiān, bǐnggān zhèngzài dǎzhé, wǒ ná le yí dài, hái xuǎn le yì píng kuàngquánshuǐ.",
+      "meaning": "Vừa nhìn bảng giá thấy bánh quy đang giảm giá, tôi lấy một túi và chọn thêm một chai nước khoáng.",
+      "focusItems": [
+        "price-tag",
+        "biscuits",
+        "mineral-water"
+      ],
+      "keywords": [
+        "价签",
+        "饼干",
+        "矿泉水"
+      ]
+    },
+    {
+      "id": "s4",
+      "hanzi": "晚上要做饭，我买了一盒鸡蛋，又挑了两个西红柿和一棵青菜。",
+      "pinyin": "Wǎnshang yào zuòfàn, wǒ mǎi le yì hé jīdàn, yòu tiāo le liǎng gè xīhóngshì hé yì kē qīngcài.",
+      "meaning": "Tối nay phải nấu cơm nên tôi mua một hộp trứng gà, rồi chọn thêm hai quả cà chua và một cây rau cải.",
+      "focusItems": [
+        "eggs",
+        "tomatoes",
+        "bok-choy"
+      ],
+      "keywords": [
+        "鸡蛋",
+        "西红柿",
+        "青菜"
+      ]
+    },
+    {
+      "id": "s5",
+      "hanzi": "水果区特别香，我选了三个苹果，还拿了三根香蕉。",
+      "pinyin": "Shuǐguǒqū tèbié xiāng, wǒ xuǎn le sān gè píngguǒ, hái ná le sān gēn xiāngjiāo.",
+      "meaning": "Khu trái cây rất thơm, tôi chọn ba quả táo và lấy thêm ba quả chuối.",
+      "focusItems": [
+        "apples",
+        "bananas"
+      ],
+      "keywords": [
+        "苹果",
+        "香蕉"
+      ]
+    },
+    {
+      "id": "s6",
+      "hanzi": "天气有点热，我又抱了一个西瓜，带回家和家人一起吃。",
+      "pinyin": "Tiānqì yǒudiǎn rè, wǒ yòu bào le yí gè xīguā, dài huíjiā hé jiārén yìqǐ chī.",
+      "meaning": "Trời hơi nóng nên tôi ôm thêm một quả dưa hấu mang về nhà ăn cùng gia đình.",
+      "focusItems": [
+        "watermelon"
+      ],
+      "keywords": [
+        "西瓜"
+      ]
+    },
+    {
+      "id": "s7",
+      "hanzi": "然后我挑了一条新鲜的鱼，请店员在电子秤上称了一下。",
+      "pinyin": "Ránhòu wǒ tiāo le yì tiáo xīnxiān de yú, qǐng diànyuán zài diànzǐchèng shàng chēng le yí xià.",
+      "meaning": "Sau đó tôi chọn một con cá tươi rồi nhờ nhân viên cân giúp trên cân điện tử.",
+      "focusItems": [
+        "fish",
+        "digital-scale"
+      ],
+      "keywords": [
+        "鱼",
+        "电子秤"
+      ]
+    },
+    {
+      "id": "s8",
+      "hanzi": "去结账时，收银员拿着扫码枪，很快就全都扫完了。",
+      "pinyin": "Qù jiézhàng shí, shōuyínyuán názhe sǎomǎqiāng, hěn kuài jiù quándōu sǎowán le.",
+      "meaning": "Khi đi thanh toán, thu ngân cầm máy quét mã vạch, rất nhanh đã quét xong tất cả.",
+      "focusItems": [
+        "barcode-scanner"
+      ],
+      "keywords": [
+        "扫码枪"
+      ]
+    },
+    {
+      "id": "s9",
+      "hanzi": "付完钱，我把买好的东西装进购物袋，开心地回家了。",
+      "pinyin": "Fùwán qián, wǒ bǎ mǎihǎo de dōngxi zhuāngjìn gòuwùdài, kāixīn de huíjiā le.",
+      "meaning": "Trả tiền xong, tôi cho đồ đã mua vào túi mua sắm rồi vui vẻ về nhà.",
+      "focusItems": [
+        "shopping-bag"
+      ],
+      "keywords": [
+        "购物袋"
+      ]
+    }
+  ]
+}

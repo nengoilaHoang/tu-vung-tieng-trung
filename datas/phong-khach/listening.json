@@ -1,0 +1,75 @@
+{
+  "slug": "phong-khach",
+  "title": "Cuối tuần thư giãn ở phòng khách",
+  "titleHanzi": "周末在客厅休息",
+  "titlePinyin": "zhōumò zài kètīng xiūxi",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Chiều cuối tuần ở nhà, tôi dọn dẹp nhẹ nhàng phòng khách rồi xem tivi, nghe nhạc và đọc sách thư giãn cho đến tối.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "周末下午不太热，我拉开窗帘，不开空调，只开电风扇。",
+      "pinyin": "Zhōumò xiàwǔ bú tài rè, wǒ lākāi chuānglián, bù kāi kōngtiáo, zhǐ kāi diànfēngshàn.",
+      "meaning": "Chiều cuối tuần trời không quá nóng, tôi kéo rèm cửa ra, không bật điều hòa mà chỉ bật quạt điện.",
+      "focusItems": ["curtains", "air-conditioner", "fan"],
+      "keywords": ["窗帘", "空调", "电风扇"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "客厅里铺着一块地毯，我走过去把沙发上的两个抱枕放整齐。",
+      "pinyin": "Kètīng lǐ pūzhe yí kuài dìtǎn, wǒ zǒu guòqù bǎ shāfā shàng de liǎng gè bàozhěn fàng zhěngqí.",
+      "meaning": "Trong phòng khách trải một tấm thảm, tôi bước tới xếp ngay ngắn hai chiếc gối tựa trên ghế sofa.",
+      "focusItems": ["rug", "sofa", "cushions"],
+      "keywords": ["地毯", "沙发", "抱枕"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "墙上挂着一幅画和一本挂历，我轻轻翻到了新的一页。",
+      "pinyin": "Qiáng shàng guàzhe yì fú huà hé yì běn guàlì, wǒ qīngqīng fāndào le xīn de yí yè.",
+      "meaning": "Trên tường treo một bức tranh và một cuốn lịch treo tường, tôi nhẹ nhàng lật sang trang mới.",
+      "focusItems": ["painting", "calendar"],
+      "keywords": ["画", "挂历"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "前面的茶几上摆着一个花瓶，我给里面的花加了点水。",
+      "pinyin": "Qiánmiàn de chájī shàng bǎizhe yí gè huāpíng, wǒ gěi lǐmiàn de huā jiā le diǎn shuǐ.",
+      "meaning": "Trên chiếc bàn trà phía trước đặt một chiếc bình hoa, tôi châm thêm chút nước cho hoa bên trong.",
+      "focusItems": ["coffee-table", "vase"],
+      "keywords": ["茶几", "花瓶"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "收拾好以后，我拿起遥控器，打开电视准备看节目。",
+      "pinyin": "Shōushi hǎo yǐhòu, wǒ náqǐ yáokòngqì, dǎkāi diànshì zhǔnbèi kàn jiémù.",
+      "meaning": "Dọn dẹp xong, tôi cầm điều khiển từ xa lên, bật tivi chuẩn bị xem chương trình.",
+      "focusItems": ["remote", "tv"],
+      "keywords": ["遥控器", "电视"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "可是网络有点慢，我马上检查了一下电视柜上的路由器。",
+      "pinyin": "Kěshì wǎngluò yǒudiǎn màn, wǒ mǎshàng jiǎnchá le yí xià diànshìguì shàng de lùyóuqì.",
+      "meaning": "Nhưng mạng hơi chậm, tôi lập tức kiểm tra lại bộ phát Wi-Fi trên tủ tivi.",
+      "focusItems": ["tv-cabinet", "router"],
+      "keywords": ["电视柜", "路由器"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "网络很快就好了，看完节目，我用旁边的音箱听轻音乐。",
+      "pinyin": "Wǎngluò hěn kuài jiù hǎo le, kànwán jiémù, wǒ yòng pángbiān de yīnxiāng tīng qīngyīnyuè.",
+      "meaning": "Mạng nhanh chóng ổn định lại, xem xong chương trình, tôi dùng chiếc loa bên cạnh nghe nhạc nhẹ.",
+      "focusItems": ["speaker"],
+      "keywords": ["音箱"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "天黑了，我打开吊灯，从书架上拿了一本书来看，觉得很放松。",
+      "pinyin": "Tiān hēi le, wǒ dǎkāi diàodēng, cóng shūjià shàng ná le yì běn shū lái kàn, juéde hěn fàngsōng.",
+      "meaning": "Trời tối rồi, tôi bật đèn chùm lên, lấy một cuốn sách từ trên kệ sách ra đọc và cảm thấy thật thư giãn.",
+      "focusItems": ["chandelier", "bookshelf"],
+      "keywords": ["吊灯", "书架"]
+    }
+  ]
+}

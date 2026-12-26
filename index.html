@@ -90,7 +90,16 @@
                         <circle cx="8.5" cy="9.5" r="1.5"/>
                         <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/>
                     </svg>
-                    <span>Học qua hình ảnh</span>
+                    <span>Học hình ảnh</span>
+                </button>
+                <button type="button" class="mode-tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="listen-panel" data-mode="listen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 13a8 8 0 0 1 16 0"/>
+                        <rect x="2.5" y="13" width="4" height="6.5" rx="1.8"/>
+                        <rect x="17.5" y="13" width="4" height="6.5" rx="1.8"/>
+                    </svg>
+                    <span>Luyện nghe</span>
+                    <span class="mode-tab-badge" id="listen-tab-badge" hidden></span>
                 </button>
                 <button type="button" class="mode-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="quiz-panel" data-mode="quiz">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -210,7 +219,156 @@
             </section>
         </section>
 
-        <!-- MODE 2: MATCHING QUIZ -->
+        <!-- MODE 2: LISTENING STUDIO -->
+        <section id="listen-panel" class="listen-panel" role="tabpanel" aria-labelledby="tab-listen" hidden>
+            <div id="listen-status" class="load-status" role="status" hidden>Đang tải bài luyện nghe…</div>
+
+            <div id="listen-workspace" class="listen-layout" hidden>
+                <!-- Left: Story Context + Live Scene Spotlight + Audio Console -->
+                <div class="listen-stage-col">
+                    <div class="listen-story-banner">
+                        <div class="listen-story-top">
+                            <span class="listen-story-seal" aria-hidden="true" lang="zh-CN">听</span>
+                            <div class="listen-story-titles">
+                                <div class="listen-story-meta-row">
+                                    <span class="listen-level-tag" id="listen-level-tag">HSK 1-3</span>
+                                    <span class="listen-done-badge" id="listen-done-badge" hidden>✓ Đã nghe xong</span>
+                                </div>
+                                <h2 id="listen-story-title">Bài luyện nghe</h2>
+                                <p class="listen-story-reading" id="listen-story-reading">
+                                    <span id="listen-story-hanzi" lang="zh-CN"></span>
+                                    <span id="listen-story-pinyin" lang="zh-Latn-pinyin"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <p id="listen-context-vi" class="listen-context-vi"></p>
+                    </div>
+
+                    <section class="listen-console" id="listen-console" aria-label="Bảng điều khiển luyện nghe">
+                        <div class="listen-console-top">
+                            <div class="listen-live-state">
+                                <span class="soundwave" id="listen-soundwave" aria-hidden="true">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </span>
+                                <span id="listen-live-text" class="listen-live-text" role="status" aria-live="polite">Sẵn sàng nghe</span>
+                            </div>
+
+                            <div class="speed-control" role="group" aria-label="Tốc độ đọc">
+                                <span class="speed-label">Tốc độ</span>
+                                <button type="button" class="speed-btn" data-rate="0.5" aria-pressed="false">0.5x</button>
+                                <button type="button" class="speed-btn" data-rate="0.75" aria-pressed="false">0.75x</button>
+                                <button type="button" class="speed-btn" data-rate="1" aria-pressed="true">1x</button>
+                            </div>
+                        </div>
+
+                        <div class="listen-transport">
+                            <button type="button" id="listen-prev-btn" class="transport-icon-btn" aria-label="Câu trước" title="Câu trước">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M19 20 9 12l10-8v16Z"/>
+                                    <path d="M5 19V5"/>
+                                </svg>
+                            </button>
+
+                            <button type="button" id="listen-play-all-btn" class="btn-primary listen-play-cta">
+                                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M7 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 7 5.2Z"/>
+                                </svg>
+                                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                                    <rect x="6" y="4.5" width="4.5" height="15" rx="1.4"/>
+                                    <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.4"/>
+                                </svg>
+                                <span id="listen-play-all-label">Nghe cả bài</span>
+                            </button>
+
+                            <button type="button" id="listen-stop-btn" class="transport-icon-btn" aria-label="Dừng phát" title="Dừng phát">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                                </svg>
+                            </button>
+
+                            <button type="button" id="listen-next-btn" class="transport-icon-btn" aria-label="Câu tiếp theo" title="Câu tiếp theo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 4l10 8-10 8V4Z"/>
+                                    <path d="M19 5v14"/>
+                                </svg>
+                            </button>
+
+                            <button type="button" id="listen-loop-btn" class="toggle-chip listen-loop-chip" aria-pressed="false" title="Lặp lại câu hiện tại">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17 2l4 4-4 4"/>
+                                    <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                                    <path d="M7 22l-4-4 4-4"/>
+                                    <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                                <span>Lặp 1 câu</span>
+                            </button>
+                        </div>
+
+                        <div class="listen-progress-row">
+                            <progress id="listen-progress" class="listen-progress" value="0" max="1"></progress>
+                            <span id="listen-heard-count" class="listen-heard-count">0 / 0 câu</span>
+                        </div>
+
+                        <p id="listen-no-speech" class="listen-no-speech" hidden>
+                            Trình duyệt hiện tại chưa hỗ trợ giọng đọc tự động (Web Speech API). Bạn vẫn có thể theo dõi từng câu, xem tranh đồng bộ và tự luyện đọc theo Pinyin.
+                        </p>
+                    </section>
+
+                    <section class="listen-scene-card" aria-label="Tranh đồng bộ theo câu đang nghe">
+                        <div class="listen-scene-head">
+                            <span class="listen-scene-kicker">
+                                <span class="spotlight-dot" aria-hidden="true"></span>
+                                <span>Tranh dẫn mắt theo câu</span>
+                            </span>
+                            <span id="listen-focus-counter" class="listen-focus-counter">Câu 1 / 1</span>
+                        </div>
+                        <div class="listen-scene-frame">
+                            <div class="listen-scene" id="listen-scene"></div>
+                        </div>
+                        <div class="listen-focus-tray" id="listen-focus-tray" aria-label="Từ vựng nổi bật trong câu hiện tại"></div>
+                    </section>
+                </div>
+
+                <!-- Right: Progressive Transcript & Sentence List -->
+                <section class="listen-transcript-card" aria-labelledby="listen-transcript-heading">
+                    <header class="listen-transcript-head">
+                        <div class="listen-transcript-title-row">
+                            <h3 id="listen-transcript-heading">Nội dung từng câu</h3>
+                            <span id="listen-sentence-count-pill" class="lesson-type">0 câu</span>
+                        </div>
+
+                        <div class="listen-scaffold-bar" role="group" aria-label="Tùy chỉnh hiển thị nội dung">
+                            <button type="button" class="toggle-chip scaffold-chip" id="listen-toggle-hanzi" aria-pressed="true">
+                                <span class="chip-dot" aria-hidden="true"></span>
+                                <span>Chữ Hán</span>
+                            </button>
+                            <button type="button" class="toggle-chip scaffold-chip" id="listen-toggle-pinyin" aria-pressed="true">
+                                <span class="chip-dot" aria-hidden="true"></span>
+                                <span>Pinyin</span>
+                            </button>
+                            <button type="button" class="toggle-chip scaffold-chip" id="listen-toggle-meaning" aria-pressed="true">
+                                <span class="chip-dot" aria-hidden="true"></span>
+                                <span>Nghĩa Việt</span>
+                            </button>
+                            <button type="button" class="btn-subtle listen-blind-btn" id="listen-blind-btn" title="Ẩn toàn bộ chữ để luyện nghe thuần túy">
+                                <span id="listen-blind-label">Nghe chay</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div id="listen-sentences" class="listen-sentences" role="list"></div>
+
+                    <footer class="listen-transcript-footer">
+                        <p class="listen-tip-text">Bấm vào <strong>từ tô màu</strong> trong câu hoặc <strong>vật tỏa sáng</strong> trên tranh để nghe phát âm riêng từng từ.</p>
+                        <button type="button" id="listen-to-quiz-cta" class="btn-accent-soft">
+                            <span>Làm bài test ghép cặp →</span>
+                        </button>
+                    </footer>
+                </section>
+            </div>
+        </section>
+
+        <!-- MODE 3: MATCHING QUIZ -->
         <section id="quiz-panel" class="quiz-panel" role="tabpanel" aria-labelledby="tab-quiz" hidden>
             <div class="quiz-shell">
                 <div class="quiz-top">

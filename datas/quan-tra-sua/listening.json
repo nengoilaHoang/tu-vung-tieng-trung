@@ -1,0 +1,83 @@
+{
+  "slug": "quan-tra-sua",
+  "title": "Buổi chiều ở quán trà sữa",
+  "titleHanzi": "奶茶店的下午",
+  "titlePinyin": "nǎichádiàn de xiàwǔ",
+  "format": "scene-guided-micro-story",
+  "level": "HSK 1-3",
+  "contextVi": "Buổi chiều ở quán trà sữa, tôi khoác tạp dề đón khách, tự tay pha từng ly đồ uống mát lạnh rồi mang ra bàn phục vụ.",
+  "sentences": [
+    {
+      "id": "s1",
+      "hanzi": "下午两点，我穿上一件围裙，笑着请客人看菜单。",
+      "pinyin": "Xiàwǔ liǎng diǎn, wǒ chuānshàng yí jiàn wéiqún, xiàozhe qǐng kèrén kàn càidān.",
+      "meaning": "Hai giờ chiều, tôi mặc một chiếc tạp dề rồi mỉm cười mời khách xem thực đơn.",
+      "focusItems": ["apron", "menu"],
+      "keywords": ["围裙", "菜单"]
+    },
+    {
+      "id": "s2",
+      "hanzi": "客人选了一块蛋糕和三杯饮料，在收银机前付了钱。",
+      "pinyin": "Kèrén xuǎn le yí kuài dàngāo hé sān bēi yǐnliào, zài shōuyínjī qián fù le qián.",
+      "meaning": "Khách chọn một miếng bánh kem và ba ly đồ uống, rồi trả tiền trước máy tính tiền.",
+      "focusItems": ["cake", "register"],
+      "keywords": ["蛋糕", "收银机"]
+    },
+    {
+      "id": "s3",
+      "hanzi": "我先拿出一罐茶叶，用茶壶泡好红茶，倒进杯子里。",
+      "pinyin": "Wǒ xiān náchū yí guàn cháyè, yòng cháhú pàohǎo hóngchá, dàojìn bēizi lǐ.",
+      "meaning": "Trước tiên tôi lấy ra một lọ lá trà, dùng ấm trà pha sẵn hồng trà rồi rót vào cốc.",
+      "focusItems": ["tea-leaves", "teapot"],
+      "keywords": ["茶叶", "茶壶"]
+    },
+    {
+      "id": "s4",
+      "hanzi": "接着我加入新鲜的牛奶，又放进珍珠和三块冰。",
+      "pinyin": "Jiēzhe wǒ jiārù xīnxiān de niúnǎi, yòu fàngjìn zhēnzhū hé sān kuài bīng.",
+      "meaning": "Tiếp theo tôi thêm sữa bò tươi, rồi cho thêm trân châu và ba viên đá.",
+      "focusItems": ["milk", "pearls", "ice"],
+      "keywords": ["牛奶", "珍珠", "冰"]
+    },
+    {
+      "id": "s5",
+      "hanzi": "然后我用封口机封上杯口，一杯奶茶就做好了。",
+      "pinyin": "Ránhòu wǒ yòng fēngkǒujī fēngshàng bēikǒu, yì bēi nǎichá jiù zuòhǎo le.",
+      "meaning": "Rồi tôi dùng máy dập nắp cốc ép kín miệng cốc, thế là một ly trà sữa đã làm xong.",
+      "focusItems": ["sealer", "milk-tea"],
+      "keywords": ["封口机", "奶茶"]
+    },
+    {
+      "id": "s6",
+      "hanzi": "之后我切开两个柠檬，用搅拌机打了一杯果汁。",
+      "pinyin": "Zhīhòu wǒ qiēkāi liǎng gè níngméng, yòng jiǎobànjī dǎ le yì bēi guǒzhī.",
+      "meaning": "Sau đó tôi cắt đôi hai quả chanh, dùng máy xay sinh tố xay một ly nước ép trái cây.",
+      "focusItems": ["lemons", "blender", "juice"],
+      "keywords": ["柠檬", "搅拌机", "果汁"]
+    },
+    {
+      "id": "s7",
+      "hanzi": "我又准备了一杯咖啡，放在托盘上，一起端到桌子上。",
+      "pinyin": "Wǒ yòu zhǔnbèi le yì bēi kāfēi, fàng zài tuōpán shàng, yìqǐ duān dào zhuōzi shàng.",
+      "meaning": "Tôi chuẩn bị thêm một tách cà phê, đặt lên khay rồi bưng tất cả ra bàn.",
+      "focusItems": ["coffee", "tray", "table"],
+      "keywords": ["咖啡", "托盘", "桌子"]
+    },
+    {
+      "id": "s8",
+      "hanzi": "我多拿了一根，把四根吸管放好，又指了指旁边的纸巾盒。",
+      "pinyin": "Wǒ duō ná le yì gēn, bǎ sì gēn xīguǎn fànghǎo, yòu zhǐ le zhǐ pángbiān de zhǐjīnhé.",
+      "meaning": "Tôi lấy dư thêm một chiếc, đặt sẵn bốn chiếc ống hút rồi chỉ sang hộp khăn giấy ở bên cạnh.",
+      "focusItems": ["straws", "tissue-box"],
+      "keywords": ["吸管", "纸巾盒"]
+    },
+    {
+      "id": "s9",
+      "hanzi": "客人坐在凳子上喝了一口，高兴地说今天的饮料真好喝。",
+      "pinyin": "Kèrén zuò zài dèngzi shàng hē le yì kǒu, gāoxìng de shuō jīntiān de yǐnliào zhēn hǎohē.",
+      "meaning": "Khách ngồi trên ghế đẩu uống một ngụm rồi vui vẻ nói đồ uống hôm nay thật ngon.",
+      "focusItems": ["stool"],
+      "keywords": ["凳子"]
+    }
+  ]
+}

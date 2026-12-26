@@ -28,7 +28,7 @@ const contentTypes = {
 const safeSegment = "[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?";
 const safeFile = "[^/\\\\:*?\"<>|\\u0000-\\u001f]+";
 const legacyImagePattern = new RegExp(`^/data/images/${safeFile}\\.svg$`, "iu");
-const lessonDataPattern = new RegExp(`^/datas/(${safeSegment})/data\\.json$`, "iu");
+const lessonJsonPattern = new RegExp(`^/datas/(${safeSegment})/(data|listening)\\.json$`, "iu");
 const lessonImagePattern = new RegExp(`^/datas/(${safeSegment})/images/(${safeFile}\\.(?:svg|png|jpg|webp))$`, "iu");
 
 function resolveSafeFile(urlPath) {
@@ -39,9 +39,9 @@ function resolveSafeFile(urlPath) {
         return urlPath.slice(1);
     }
 
-    const lessonDataMatch = urlPath.match(lessonDataPattern);
-    if (lessonDataMatch) {
-        return `datas/${lessonDataMatch[1]}/data.json`;
+    const lessonJsonMatch = urlPath.match(lessonJsonPattern);
+    if (lessonJsonMatch) {
+        return `datas/${lessonJsonMatch[1]}/${lessonJsonMatch[2].toLowerCase()}.json`;
     }
 
     const lessonImageMatch = urlPath.match(lessonImagePattern);
