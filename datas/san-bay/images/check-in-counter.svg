@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 164">
+  <ellipse cx="133" cy="156" rx="124" ry="6" fill="#525f66" opacity=".22"/>
+
+  <!-- Overhead check-in counter header board mounted on twin brushed-steel posts -->
+  <path d="M36 42v36M228 42v36" stroke="#6b808c" stroke-width="4" stroke-linecap="round"/>
+  <rect x="26" y="8" width="214" height="36" rx="6" fill="#2f5c70" stroke="#1e3e4d" stroke-width="2.2"/>
+  <rect x="32" y="13" width="202" height="26" rx="3.5" fill="#3c738c"/>
+  <!-- Counter number pill & suitcase icon on header -->
+  <rect x="37" y="16" width="32" height="20" rx="3" fill="#f3c554"/>
+  <rect x="46" y="21" width="14" height="11" rx="2" fill="#2c4b59"/>
+  <path d="M50 21v-2.5q0-1.5 1.5-1.5h3q1.5 0 1.5 1.5V21" fill="none" stroke="#2c4b59" stroke-width="1.6"/>
+  <!-- Signage bar graphics -->
+  <path d="M80 23h74" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M80 31h48" stroke="#b5e0ec" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="214" cy="26" r="5" fill="#63d69b"/>
+
+  <!-- Agent computer monitor on counter left -->
+  <g>
+    <path d="M62 74v10M50 84h24" stroke="#445863" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="38" y="48" width="48" height="28" rx="4" fill="#364854" stroke="#223038" stroke-width="1.9"/>
+    <rect x="42" y="52" width="40" height="20" rx="2" fill="#82c0d4"/>
+    <path d="M46 58h20m-20 5h30m-30 5h16" stroke="#eff9fc" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Boarding pass printer & barcode desk pad on counter center-right -->
+  <rect x="132" y="68" width="38" height="16" rx="3" fill="#dce5e8" stroke="#4c626e" stroke-width="1.8"/>
+  <rect x="139" y="72" width="24" height="4" rx="1.5" fill="#394c57"/>
+  <!-- Small desk divider glass shield -->
+  <rect x="96" y="52" width="28" height="32" rx="3" fill="#c7e8f2" fill-opacity=".68" stroke="#6c94a3" stroke-width="1.6"/>
+  <path d="M102 62l12-6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Countertop slab (warm light oak) -->
+  <path d="M16 82h178q6 0 6 6v10H10V88q0-6 6-6Z" fill="#eccba0" stroke="#8a6c4f" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M16 86h178" stroke="#faebd4" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main counter cabinet body (slate teal with clean vertical flutes) -->
+  <path d="M14 98h182v52q0 5-5 5H19q-5 0-5-5Z" fill="#4b8294" stroke="#2d525e" stroke-width="2.1"/>
+  <rect x="26" y="108" width="158" height="32" rx="4" fill="#5e96a8" stroke="#366270" stroke-width="1.5"/>
+  <!-- Subtle front accent stripe & emblem -->
+  <path d="M36 120h76m-76 8h52" stroke="#c8e7f0" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  <rect x="140" y="114" width="32" height="20" rx="3" fill="#366575"/>
+  <path d="M148 126l14-4-3-4 2-1 5 3 4-1q2 0 2 1t-2 2l-16 5-6-1Z" fill="#f3c554"/>
+  <!-- Kickplate base -->
+  <rect x="18" y="147" width="174" height="8" rx="1.5" fill="#2c4c57"/>
+
+  <!-- Integrated side luggage weighing scale belt platform (right side of check-in counter) -->
+  <rect x="196" y="124" width="58" height="31" rx="4" fill="#cfdbe0" stroke="#455c66" stroke-width="2"/>
+  <rect x="200" y="128" width="50" height="14" rx="2" fill="#485761"/>
+  <path d="M206 135h38" stroke="#6f818c" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <!-- Mini digital weight readout post -->
+  <rect x="210" y="106" width="30" height="18" rx="3" fill="#324652" stroke="#202e36" stroke-width="1.6"/>
+  <path d="M216 115h18" stroke="#66e0a0" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="200" y="147" width="50" height="8" rx="1.5" fill="#4b606b"/>
+</svg>

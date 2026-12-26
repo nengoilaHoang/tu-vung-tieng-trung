@@ -49,11 +49,23 @@
         { "id": "milk-tea", "image": "milk-tea.svg", "hanzi": "奶茶", "pinyin": "nǎichá", "meaning": "Trà sữa", "x": 218, "y": 327, "width": 89, "height": 119,
           "quantity": {"hanzi": "一", "pinyin": "yì"}, "classifier": {"hanzi": "杯", "pinyin": "bēi"}, "phraseMeaning": "Một ly trà sữa",
           "hitArea": "M12 12h65q8 0 8 7v8q0 5-6 5L69 105q-1 8-10 8H30q-9 0-10-8L10 32q-6 0-6-5v-8q0-7 8-7Z" },
+        { "id": "coffee", "image": "coffee.svg", "hanzi": "咖啡", "pinyin": "kāfēi", "meaning": "Cà phê", "x": 304, "y": 376, "width": 72, "height": 68,
+          "quantity": {"hanzi": "一", "pinyin": "yì"}, "classifier": {"hanzi": "杯", "pinyin": "bēi"}, "phraseMeaning": "Một tách cà phê",
+          "hitArea": "M12 23q0-6 20-6t20 6v7h2q9 0 9 9.5 0 10.5-10 10.5h-2q4 3 4 7 0 6-23 6T9 57q0-4 6-7-3-4-3-9Z" },
         { "id": "straws", "image": "straws.svg", "hanzi": "吸管", "pinyin": "xīguǎn", "meaning": "Ống hút", "x": 388, "y": 357, "width": 74, "height": 91,
           "quantity": {"hanzi": "四", "pinyin": "sì"}, "classifier": {"hanzi": "根", "pinyin": "gēn"}, "phraseMeaning": "Bốn chiếc ống hút",
           "hitArea": "M8 16l7-2 10 30h-8Z M25 4h7l6 39h-8Z M42 13l7 1-5 31h-7Z M58 5l7 2-13 41h-7Z M14 44H58l-4 36q-1 7-8 7H26q-7 0-8-7Z" },
+        { "id": "juice", "image": "juice.svg", "hanzi": "果汁", "pinyin": "guǒzhī", "meaning": "Nước ép trái cây", "x": 453, "y": 362, "width": 60, "height": 84,
+          "quantity": {"hanzi": "一", "pinyin": "yì"}, "classifier": {"hanzi": "杯", "pinyin": "bēi"}, "phraseMeaning": "Một ly nước ép trái cây",
+          "hitArea": "M9 17q0-4 18-4 8 0 13 1a13 13 0 1 1 5 18L41 72q-1 6-7 6H20q-6 0-7-6Z" },
         { "id": "stool", "image": "stool.svg", "hanzi": "凳子", "pinyin": "dèngzi", "meaning": "Ghế đẩu", "x": 549, "y": 426, "width": 110, "height": 149,
           "quantity": {"hanzi": "一", "pinyin": "yí"}, "classifier": {"hanzi": "个", "pinyin": "gè"}, "phraseMeaning": "Một cái ghế đẩu",
-          "hitArea": "M21 26h14l-9 115H13Z M75 26h14l8 115H84Z M35 26h12l-4 98H31Z M63 26h12l4 98H67Z M20 89h71v10H20Z M6 21Q6 7 55 7t49 14v11q0 10-49 10T6 32Z" }
+          "hitArea": "M21 26h14l-9 115H13Z M75 26h14l8 115H84Z M35 26h12l-4 98H31Z M63 26h12l4 98H67Z M20 89h71v10H20Z M6 21Q6 7 55 7t49 14v11q0 10-49 10T6 32Z" },
+        { "id": "cake", "image": "cake.svg", "hanzi": "蛋糕", "pinyin": "dàngāo", "meaning": "Bánh kem", "x": 676, "y": 364, "width": 84, "height": 72,
+          "quantity": {"hanzi": "一", "pinyin": "yí"}, "classifier": {"hanzi": "块", "pinyin": "kuài"}, "phraseMeaning": "Một miếng bánh kem",
+          "hitArea": "M43 13q0-7 7-8 7 1 7 8 0 4-2 6l15 13v20q8 3 8 7 0 9-36 9T6 59q0-4 10-7V32l26-12q-1-3 1-7Z" },
+        { "id": "lemons", "image": "lemons.svg", "hanzi": "柠檬", "pinyin": "níngméng", "meaning": "Quả chanh", "x": 780, "y": 382, "width": 88, "height": 54,
+          "quantity": {"hanzi": "两", "pinyin": "liǎng"}, "classifier": {"hanzi": "个", "pinyin": "gè"}, "phraseMeaning": "Hai quả chanh",
+          "hitArea": "M7 27q2-2 4-4 5-10 14-11 6-9 16-7-1 6-7 8 11 1 16 9 6-5 11-4 13 0 19 10 3 2 4 4 1 3-3 5-6 11-20 11-15 0-21-10-4 5-11 6-14 0-20-11-3-2-2-6Z" }
     ]
 }

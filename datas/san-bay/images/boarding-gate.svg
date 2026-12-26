@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 228">
+  <ellipse cx="87" cy="221" rx="76" ry="5.5" fill="#4f5c63" opacity=".22"/>
+
+  <!-- Overhead boarding gate illuminated sign box -->
+  <rect x="10" y="8" width="154" height="38" rx="6" fill="#2b556b" stroke="#1d3b4a" stroke-width="2.2"/>
+  <rect x="16" y="14" width="142" height="26" rx="3.5" fill="#376b85"/>
+  <!-- Golden gate badge & airplane icon on sign -->
+  <rect x="20" y="17" width="38" height="20" rx="3" fill="#f2c453"/>
+  <path d="M27 30l18-6-5-5 3-1 7 4 4-1q3-1 3 1t-3 2l-20 7-7-1Z" fill="#244252"/>
+  <!-- Bold sign lettering blocks ("GATE A12" style crisp graphic) -->
+  <path d="M68 23h44" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M68 31h28" stroke="#b7e1ed" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="122" y="18" width="30" height="18" rx="3" fill="#224557" stroke="#75afc4" stroke-width="1.2"/>
+  <path d="M128 27h18" stroke="#f5cb5c" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Architectural portal frame -->
+  <rect x="14" y="46" width="146" height="174" rx="4" fill="#d5e1e6" stroke="#47616e" stroke-width="2.2"/>
+  <!-- Inner doorway recess showing jetbridge corridor -->
+  <rect x="26" y="56" width="122" height="162" fill="#829ba6"/>
+  <path d="M26 218l24-34h74l24 34Z" fill="#c7d1d4"/>
+  <path d="M50 56v128M124 56v128" stroke="#68808c" stroke-width="1.6"/>
+  <rect x="58" y="82" width="58" height="66" rx="3" fill="#b7dce8" stroke="#6c8c99" stroke-width="1.5"/>
+  <path d="M66 96l16-10m20 26l12-8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Automatic sliding glass doors (partially open for welcoming boarding look) -->
+  <g>
+    <!-- Left sliding glass door -->
+    <rect x="26" y="56" width="34" height="162" fill="#b8dfe9" fill-opacity=".76" stroke="#426170" stroke-width="2"/>
+    <path d="M32 76l20-14M32 134l20-14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <rect x="28" y="138" width="30" height="8" fill="#3a7b91" opacity=".75"/>
+    <!-- Right sliding glass door -->
+    <rect x="114" y="56" width="34" height="162" fill="#b8dfe9" fill-opacity=".76" stroke="#426170" stroke-width="2"/>
+    <path d="M120 76l20-14M120 134l20-14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+    <rect x="116" y="138" width="30" height="8" fill="#3a7b91" opacity=".75"/>
+  </g>
+
+  <!-- Twin Boarding Pass E-Gate Scanner Bollards in front of doorway -->
+  <g>
+    <!-- Left bollard -->
+    <rect x="34" y="156" width="24" height="64" rx="5" fill="#4f6c7a" stroke="#2c414d" stroke-width="2"/>
+    <rect x="38" y="162" width="16" height="14" rx="2.5" fill="#223540"/>
+    <path d="M42 169h8m-3-3 3 3-3 3" fill="none" stroke="#67e0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="39" y="182" width="14" height="24" rx="2" fill="#6b8a99"/>
+    <!-- Right bollard -->
+    <rect x="116" y="156" width="24" height="64" rx="5" fill="#4f6c7a" stroke="#2c414d" stroke-width="2"/>
+    <rect x="120" y="162" width="16" height="14" rx="2.5" fill="#223540"/>
+    <path d="M124 169h8m-3-3 3 3-3 3" fill="none" stroke="#67e0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="121" y="182" width="14" height="24" rx="2" fill="#6b8a99"/>
+    <!-- Translucent swing barrier paddles -->
+    <rect x="58" y="168" width="18" height="32" rx="3" fill="#9ed4e3" fill-opacity=".68" stroke="#3c6778" stroke-width="1.6"/>
+    <rect x="98" y="168" width="18" height="32" rx="3" fill="#9ed4e3" fill-opacity=".68" stroke="#3c6778" stroke-width="1.6"/>
+  </g>
+
+  <!-- Floor threshold bar -->
+  <rect x="10" y="216" width="154" height="6" rx="2" fill="#59707d" stroke="#33454f" stroke-width="1.5"/>
+</svg>

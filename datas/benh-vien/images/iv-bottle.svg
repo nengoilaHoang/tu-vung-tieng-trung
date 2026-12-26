@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 144">
+  <defs>
+    <linearGradient id="iv-glass" x2="1" y2="0">
+      <stop stop-color="#e5f5fa"/>
+      <stop offset=".45" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cce7f0"/>
+    </linearGradient>
+    <linearGradient id="iv-saline" x2="1" y2="0">
+      <stop stop-color="#7ecde8"/>
+      <stop offset=".55" stop-color="#a8e2f5"/>
+      <stop offset="1" stop-color="#68b9d6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hanging plastic loop strap (hooks onto IV pole at x=36, y=6) -->
+  <path d="M29 18V9q0-5 7-5t7 5v9" fill="none" stroke="#688896" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M29 18V9q0-5 7-5t7 5v9" fill="none" stroke="#e9f4f8" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Inverted IV drip bottle body -->
+  <path d="M17 20q0-6 6-6h26q6 0 6 6v48q0 10-10 14l-2 5H29l-2-5q-10-4-10-14z" fill="url(#iv-glass)" stroke="#557d8f" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- Translucent saline fluid inside lower half -->
+  <path d="M19 42q8-2.5 17 0t17 0v25q0 9-9 12.5l-2 5H30l-2-5q-9-3.5-9-12.5z" fill="url(#iv-saline)" opacity=".72"/>
+  <path d="M19 42q8-2.5 17 0t17 0" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".85"/>
+
+  <!-- Bottle graduation marks & small cross emblem -->
+  <path d="M22 26h8M22 33h6M22 40h8M22 47h6M22 54h8M22 61h6" stroke="#5c8a9e" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M40 48h3.5v3h3v3.5h-3v3H40v-3h-3V51h3z" fill="#ffffff" opacity=".9"/>
+
+  <!-- Left glossy glass reflection -->
+  <path d="M22 21v43" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Rubber stopper & bottle neck -->
+  <rect x="29" y="85" width="14" height="8" rx="2" fill="#89a8b5" stroke="#537382" stroke-width="1.5"/>
+
+  <!-- Clear drip chamber -->
+  <rect x="31" y="93" width="10" height="22" rx="4" fill="#eef9fc" stroke="#5b8496" stroke-width="1.6"/>
+  <!-- Falling saline droplet inside chamber -->
+  <path d="M36 98c-1.8 2.4-2.4 3.8-2.4 5a2.4 2.4 0 0 0 4.8 0c0-1.2-.6-2.6-2.4-5z" fill="#52b2d4"/>
+  <rect x="32.5" y="108" width="7" height="5.5" rx="2" fill="#8bd3ec" opacity=".85"/>
+
+  <!-- Roller clamp & trailing translucent IV tubing -->
+  <path d="M36 115v10q0 9 9 9h10q7 0 7-6" fill="none" stroke="#5d8394" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M36 115v10q0 9 9 9h10q7 0 7-6" fill="none" stroke="#d5f0f8" stroke-width="2" stroke-linecap="round"/>
+  <!-- Blue flow regulator clamp -->
+  <rect x="43" y="128" width="11" height="9" rx="2.5" fill="#4696b8" stroke="#2d6780" stroke-width="1.4"/>
+  <circle cx="48.5" cy="132.5" r="2.2" fill="#ffffff"/>
+</svg>

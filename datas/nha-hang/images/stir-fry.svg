@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 88">
+  <!-- Subtle Steam -->
+  <path d="M56 17q-3-6 2-11M79 15q4-6-1-10" fill="none" stroke="#c4b5a2" stroke-width="2" stroke-linecap="round" opacity=".62"/>
+  <!-- Contact Shadow -->
+  <ellipse cx="71" cy="77" rx="60" ry="7.5" fill="#6b4a2e" opacity=".22"/>
+  <!-- Ceramic Serving Plate -->
+  <ellipse cx="71" cy="54" rx="64" ry="27" fill="#ece4d4" stroke="#7b6f60" stroke-width="2"/>
+  <ellipse cx="71" cy="52" rx="62" ry="25" fill="#f9f4ea" stroke="#7b6f60" stroke-width="1.9"/>
+  <ellipse cx="71" cy="52" rx="53" ry="20" fill="none" stroke="#538073" stroke-width="1.6" opacity=".6"/>
+  <!-- Savory Glaze Base -->
+  <ellipse cx="71" cy="53" rx="45" ry="15" fill="#d4964c" opacity=".52"/>
+
+  <!-- Glossy Green Bok Choy & Broccoli Stir-Fry -->
+  <g stroke="#386434" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M30 47c-4-9 6-17 17-14 7 2 10 8 7 15-7 5-19 5-24-1z" fill="#629e4c"/>
+    <path d="M47 36c3-11 16-14 25-8 7 5 8 13 2 18-10 4-23 1-27-10z" fill="#72b058"/>
+    <path d="M74 37c6-10 21-10 28-2 5 6 4 14-4 18-11 3-23-4-24-16z" fill="#599444"/>
+    <path d="M90 48c5-7 17-8 22-1 4 6 0 14-9 16-8 2-15-5-13-15z" fill="#6aa652"/>
+    <path d="M40 56c5-8 19-9 26-2 5 5 2 12-7 14-9 2-20-3-19-12z" fill="#5b9746"/>
+    <path d="M68 56c6-7 20-7 26 0 4 5 1 11-8 13-9 1-19-4-18-13z" fill="#77b65d"/>
+  </g>
+  <!-- Crisp Pale Bok Choy Stems -->
+  <path d="M39 46l9-4M61 44l10 3M95 51l10-3M54 57l9-3" stroke="#e4efd2" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Wood-Ear Mushrooms -->
+  <path d="M51 39q6-6 12-1-2 6-8 6t-4-5zM84 44q6-5 11 0-1 6-7 6t-4-6z" fill="#5c4338" stroke="#3c2a22" stroke-width="1.3"/>
+  <!-- Orange Carrot Slices & Red Bell Pepper Strips -->
+  <ellipse cx="47" cy="52" rx="7" ry="4.5" fill="#ea883a" stroke="#a6521b" stroke-width="1.4"/>
+  <ellipse cx="75" cy="48" rx="7.5" ry="4.5" fill="#ee9242" stroke="#a6521b" stroke-width="1.4"/>
+  <ellipse cx="97" cy="56" rx="6.5" ry="4" fill="#ea883a" stroke="#a6521b" stroke-width="1.4"/>
+  <path d="M61 55q6-4 12-1" fill="none" stroke="#d94430" stroke-width="4" stroke-linecap="round"/>
+  <path d="M81 36q6-2 10 3" fill="none" stroke="#d94430" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Glossy Wok Highlights -->
+  <path d="M37 41q5-4 10-3M69 34q6-3 11 0M86 59q5-2 9 0" fill="none" stroke="#e7f5d5" stroke-width="1.8" stroke-linecap="round" opacity=".82"/>
+</svg>

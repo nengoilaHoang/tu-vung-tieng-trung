@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 132">
+  <defs>
+    <linearGradient id="hp-body" x2="1" y2="0">
+      <stop stop-color="#dd744e"/>
+      <stop offset=".48" stop-color="#c65335"/>
+      <stop offset="1" stop-color="#983822"/>
+    </linearGradient>
+    <linearGradient id="hp-rim" x2="1" y2="0">
+      <stop stop-color="#e5e9e8"/>
+      <stop offset=".5" stop-color="#cfd6d6"/>
+      <stop offset="1" stop-color="#a8b3b4"/>
+    </linearGradient>
+    <clipPath id="hp-mouth-clip">
+      <ellipse cx="98" cy="56" rx="68" ry="23"/>
+    </clipPath>
+  </defs>
+  <!-- Aromatic Rising Steam -->
+  <path d="M68 25q-5-8 2-15M97 21q5-8-2-15M128 25q-4-8 2-15" fill="none" stroke="#c5b4a0" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+  <!-- Table Contact Shadow -->
+  <ellipse cx="98" cy="121" rx="74" ry="8.5" fill="#5e3e26" opacity=".26"/>
+  <!-- Low Induction Base Ring -->
+  <ellipse cx="98" cy="115" rx="64" ry="10" fill="#464d50" stroke="#2c3235" stroke-width="1.8"/>
+  <ellipse cx="98" cy="112" rx="58" ry="8" fill="#596266"/>
+  <!-- Side Metal Loop Handles -->
+  <path d="M24 66h-9q-8 0-8 9t8 9h12" fill="none" stroke="#5c676b" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M172 66h9q8 0 8 9t-8 9h-12" fill="none" stroke="#5c676b" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M22 66h-7q-5 0-5 7M174 66h7q5 0 5 7" fill="none" stroke="#a6b2b5" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Main Round Copper-Red Hotpot Vessel -->
+  <path d="M23 58h150v28q0 28-75 28T23 86z" fill="url(#hp-body)" stroke="#752918" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M35 72q3 19 14 27" fill="none" stroke="#f0a284" stroke-width="2.8" stroke-linecap="round" opacity=".72"/>
+  <!-- Decorative Gold Collar Band -->
+  <path d="M25 76q73 16 146 0" fill="none" stroke="#e8bc68" stroke-width="2.4" opacity=".82"/>
+  <!-- Wide Stainless Rim -->
+  <ellipse cx="98" cy="56" rx="75" ry="27" fill="url(#hp-rim)" stroke="#5c6668" stroke-width="2.1"/>
+
+  <!-- Yuanyang (Yin-Yang) Split Broth Interior -->
+  <g clip-path="url(#hp-mouth-clip)">
+    <!-- Right Half: Creamy Golden Bone Broth -->
+    <rect x="30" y="32" width="136" height="48" fill="#f3ddae"/>
+    <!-- Left Half: Spicy Red Mala Broth -->
+    <path d="M30 32h68c-14 9 14 17 0 26c-12 8 10 15 0 22H30z" fill="#c93622"/>
+    <!-- Spicy Side Toppings (Chilies, Beef Rolls, Tofu, Lotus) -->
+    <ellipse cx="56" cy="52" rx="9" ry="5.5" fill="#e8b88a" stroke="#8a2c1c" stroke-width="1.3"/>
+    <circle cx="56" cy="52" r="2.2" fill="#c93622"/>
+    <rect x="69" y="59" width="13" height="9" rx="2" fill="#f5e3be" stroke="#9e5a36" stroke-width="1.3"/>
+    <circle cx="76" cy="44" r="5.5" fill="#a84936" stroke="#6e2315" stroke-width="1.3"/>
+    <path d="M44 62q7-5 15-1" fill="none" stroke="#eb5438" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="62" cy="67" r="3" fill="#e89238"/>
+    <circle cx="46" cy="44" r="2.6" fill="#f0a146"/>
+
+    <!-- Creamy Bone Broth Side Toppings (Bok Choy, Corn, Mushroom, Fishball) -->
+    <path d="M114 44c5-6 16-5 20 1 2 5-3 9-10 9-7 0-12-5-10-10z" fill="#68a653" stroke="#3c6b31" stroke-width="1.3"/>
+    <ellipse cx="142" cy="54" rx="10" ry="6" fill="#f2c447" stroke="#b0811e" stroke-width="1.3"/>
+    <ellipse cx="142" cy="54" rx="4" ry="2.2" fill="#f9e6a8"/>
+    <circle cx="116" cy="64" r="6.2" fill="#faf3e3" stroke="#9e8e78" stroke-width="1.3"/>
+    <ellipse cx="136" cy="68" rx="8" ry="5" fill="#9c7356" stroke="#694a35" stroke-width="1.3"/>
+    <path d="M132 68h8M136 65v6" stroke="#f7ebd6" stroke-width="1.2"/>
+    <path d="M126 54q5-2 9 1" fill="none" stroke="#6aa652" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Iconic S-Curved Stainless Divider -->
+    <path d="M98 32c-14 9 14 17 0 26c-12 8 10 15 0 22" fill="none" stroke="#cfd8d8" stroke-width="4.4"/>
+    <path d="M98 32c-14 9 14 17 0 26c-12 8 10 15 0 22" fill="none" stroke="#636e70" stroke-width="1.5"/>
+  </g>
+  <!-- Inner Rim Outline & Rim Highlight -->
+  <ellipse cx="98" cy="56" rx="68" ry="23" fill="none" stroke="#6f7a7c" stroke-width="1.6"/>
+  <path d="M40 44q22-11 58-11" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity=".78"/>
+</svg>

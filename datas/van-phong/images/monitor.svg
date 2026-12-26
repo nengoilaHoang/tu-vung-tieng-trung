@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 144">
+  <defs>
+    <linearGradient id="mon-bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f4c56"/>
+      <stop offset="1" stop-color="#28323a"/>
+    </linearGradient>
+    <linearGradient id="mon-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf6fa"/>
+      <stop offset=".55" stop-color="#dbeaf2"/>
+      <stop offset="1" stop-color="#c5dceb"/>
+    </linearGradient>
+    <linearGradient id="mon-stand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b4c0c9"/>
+      <stop offset=".5" stop-color="#d6dfe6"/>
+      <stop offset="1" stop-color="#9caab5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Contact shadow on desk -->
+  <ellipse cx="87" cy="136" rx="44" ry="5.5" fill="#6e5134" opacity=".2"/>
+
+  <!-- Aluminum neck & slim pedestal base -->
+  <path d="M77 104h20l3 25H74z" fill="url(#mon-stand)" stroke="#586773" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M51 131q0-5 8-5h56q8 0 8 5v4H51z" fill="#c5cfd8" stroke="#53626d" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M58 130h58" stroke="#f0f5f8" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Outer widescreen bezel -->
+  <rect x="7" y="8" width="160" height="100" rx="8" fill="url(#mon-bezel)" stroke="#1d242a" stroke-width="2.2"/>
+  <!-- Silver chin accent -->
+  <path d="M9 97h156v4q0 5-6 5H15q-6 0-6-5z" fill="#bcc7d0"/>
+  <circle cx="87" cy="101.5" r="2.1" fill="#4c5b66"/>
+  <circle cx="154" cy="101.5" r="1.9" fill="#4ec78a"/>
+
+  <!-- Bright display panel -->
+  <rect x="14" y="15" width="146" height="80" rx="3" fill="url(#mon-screen)" stroke="#232d35" stroke-width="1.2"/>
+
+  <!-- Clean office dashboard UI on screen -->
+  <!-- Top window bar -->
+  <rect x="14" y="15" width="146" height="12" rx="2" fill="#3a667c"/>
+  <circle cx="22" cy="21" r="2.1" fill="#e57f6d"/>
+  <circle cx="29" cy="21" r="2.1" fill="#ebd079"/>
+  <circle cx="36" cy="21" r="2.1" fill="#77c995"/>
+  <rect x="52" y="19" width="52" height="4" rx="2" fill="#89b5c9" opacity=".75"/>
+
+  <!-- Left sidebar menu -->
+  <rect x="19" y="32" width="32" height="58" rx="3" fill="#ffffff" stroke="#b9cedb" stroke-width="1"/>
+  <rect x="24" y="39" width="22" height="4" rx="2" fill="#4f839c"/>
+  <rect x="24" y="48" width="18" height="3.5" rx="1.7" fill="#a2bcc9"/>
+  <rect x="24" y="56" width="20" height="3.5" rx="1.7" fill="#a2bcc9"/>
+  <rect x="24" y="64" width="16" height="3.5" rx="1.7" fill="#a2bcc9"/>
+  <rect x="24" y="75" width="22" height="9" rx="2" fill="#e79e5e"/>
+
+  <!-- Right analytics chart card & doc card -->
+  <rect x="57" y="32" width="97" height="34" rx="3" fill="#ffffff" stroke="#b9cedb" stroke-width="1"/>
+  <rect x="65" y="49" width="10" height="12" rx="1.5" fill="#73b1c2"/>
+  <rect x="80" y="42" width="10" height="19" rx="1.5" fill="#4f839c"/>
+  <rect x="95" y="46" width="10" height="15" rx="1.5" fill="#e79e5e"/>
+  <rect x="110" y="38" width="10" height="23" rx="1.5" fill="#4aa683"/>
+  <circle cx="137" cy="49" r="9.5" fill="#e6f2f7" stroke="#4f839c" stroke-width="2.5"/>
+  <path d="M137 49V39.5A9.5 9.5 0 0 1 146.5 49Z" fill="#e57f6d"/>
+
+  <!-- Lower spreadsheet rows -->
+  <rect x="57" y="71" width="97" height="19" rx="3" fill="#ffffff" stroke="#b9cedb" stroke-width="1"/>
+  <path d="M64 78h38M64 84h54M114 78h32M126 84h20" stroke="#90acb9" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Diagonal screen gloss -->
+  <path d="M24 16h28L26 78H16z" fill="#ffffff" opacity=".16"/>
+</svg>

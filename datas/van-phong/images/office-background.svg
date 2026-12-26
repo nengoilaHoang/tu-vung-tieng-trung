@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="off-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f4f5"/>
+      <stop offset=".52" stop-color="#f7f8f8"/>
+      <stop offset="1" stop-color="#e8ecee"/>
+    </linearGradient>
+    <linearGradient id="off-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfb28e"/>
+      <stop offset=".45" stop-color="#dec4a2"/>
+      <stop offset="1" stop-color="#ebd7bc"/>
+    </linearGradient>
+    <linearGradient id="off-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ccbe6"/>
+      <stop offset=".62" stop-color="#d2ebf8"/>
+      <stop offset="1" stop-color="#f1f5ea"/>
+    </linearGradient>
+    <radialGradient id="off-daylight" cx=".18" cy=".24" r=".62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="desk-top-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ebd1ad"/>
+      <stop offset="1" stop-color="#dab68c"/>
+    </linearGradient>
+    <linearGradient id="cred-top-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5c8a2"/>
+      <stop offset="1" stop-color="#d4b086"/>
+    </linearGradient>
+    <linearGradient id="cred-body-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f5f6"/>
+      <stop offset="1" stop-color="#dfe4e7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main walls & side perspective strips -->
+  <path d="M0 0h960v426H0z" fill="url(#off-wall)"/>
+  <path d="M0 0h960v416H0z" fill="url(#off-daylight)"/>
+  <path d="M0 0h28v404L0 430z" fill="#dde3e6"/>
+  <path d="M960 0h-26v404l26 26z" fill="#dfe4e7"/>
+  <path d="M28 0v404M934 0v404" stroke="#c3ccd1" stroke-width="2" opacity=".75"/>
+
+  <!-- Subtle ceiling beam & recessed office light strips -->
+  <path d="M28 18h906" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2"/>
+  <path d="M28 21h906" stroke="#ced6db" stroke-opacity=".55" stroke-width="1.2"/>
+  <rect x="116" y="7" width="136" height="6" rx="3" fill="#ffffff" stroke="#d5dde2" stroke-width="1"/>
+  <rect x="646" y="7" width="152" height="6" rx="3" fill="#ffffff" stroke="#d5dde2" stroke-width="1"/>
+
+  <!-- Subtle warm acoustic wood-slat accent panel behind whiteboard & credenza -->
+  <rect x="438" y="88" width="256" height="316" rx="4" fill="#e6d9c7" opacity=".46"/>
+  <path d="M452 92v308M466 92v308M480 92v308M494 92v308M508 92v308M522 92v308M536 92v308M550 92v308M564 92v308M578 92v308M592 92v308M606 92v308M620 92v308M634 92v308M648 92v308M662 92v308M676 92v308" stroke="#c4ad91" stroke-width="1.3" opacity=".32"/>
+  <path d="M438 88h256" stroke="#fbf6ef" stroke-width="1.6" opacity=".8"/>
+
+  <!-- Large modern panoramic office glass window (left wall) -->
+  <rect x="48" y="46" width="278" height="202" rx="5" fill="#4f5f6b" stroke="#36444e" stroke-width="2.2"/>
+  <rect x="56" y="54" width="262" height="186" rx="2" fill="url(#off-sky)"/>
+  <!-- Soft clouds -->
+  <path d="M74 96q7-12 22-10 9-10 24-4 12 1 15 14z" fill="#ffffff" opacity=".85"/>
+  <path d="M212 114q6-10 18-8 8-8 20-3 10 1 12 11z" fill="#ffffff" opacity=".76"/>
+  <!-- Minimalist distant city skyline silhouettes -->
+  <path d="M56 240v-58h24v-16h28v24h18v-32h32v40h22v-22h28v14h24v-28h34v22h26v-12h26v68z" fill="#b4cedd" opacity=".78"/>
+  <path d="M56 240v-36h36v-14h34v20h28v-18h40v24h32v-14h42v18h50v20z" fill="#95b7ca" opacity=".68"/>
+  <!-- Subtle building window lines -->
+  <path d="M134 166h16M134 174h16M134 182h16M238 172h18M238 180h18M238 188h18" stroke="#dceef7" stroke-width="1.6" opacity=".55"/>
+  <!-- Glass vertical mullions & sheer sunlight glare -->
+  <path d="M144 54v186M232 54v186M56 176h262" stroke="#4f5f6b" stroke-width="4.2"/>
+  <path d="M144 54v186M232 54v186M56 176h262" stroke="#788b99" stroke-width="1.2"/>
+  <path d="M74 68l28 46M162 66l26 42M248 70l24 38M80 190l18 30" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".36"/>
+  <!-- Windowsill -->
+  <rect x="42" y="246" width="290" height="10" rx="3" fill="#dce3e7" stroke="#6f7f8a" stroke-width="1.6"/>
+  <path d="M48 250h278" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+
+  <!-- Floor & baseboard -->
+  <path d="M0 426l28-22h906l26 22v194H0z" fill="url(#off-floor)"/>
+  <path d="M0 426l28-22h906l26 22v11l-26-19H28L0 437z" fill="#8f7254" opacity=".24"/>
+  <path d="M0 418l28-20h906l26 20v9l-26-18H28L0 427z" fill="#eef1f2" stroke="#bcc5cb" stroke-width="1.2"/>
+
+  <!-- Modern light-oak floor plank lines -->
+  <path d="M36 438h888M14 458h932M0 484h960M0 514h960M0 548h960M0 586h960" fill="none" stroke="#997958" stroke-opacity=".22" stroke-width="1.3"/>
+  <path d="M132 438l-18 20m204-20-8 20m226-20 4 20m238-20 14 20M210 458l-14 26m228-26-4 26m234-26 10 26m202-26 20 26M118 484l-20 30m232-30-8 30m242-30 6 30m220-30 18 30M234 514l-14 34m240-34-2 34m216-34 12 34m206-34 22 34M96 548l-22 38m246-38-10 38m268-38 8 38m216-38 22 38M196 586l-18 34m274-34-2 34m244-34 14 34m196-34 20 34" fill="none" stroke="#997958" stroke-opacity=".22" stroke-width="1.3"/>
+  <path d="M22 496h92m650-2h118M44 570h110m628-10h124" fill="none" stroke="#fff7e6" stroke-opacity=".42" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Soft diagonal daylight reflection on floor -->
+  <path d="M56 404h240l126 182H144z" fill="#fffdf2" opacity=".18"/>
+
+  <!-- Subtle architectural floor zone mat under conference area -->
+  <path d="M402 478h428l34 120H372z" fill="#6b808c" opacity=".13"/>
+  <path d="M406 482h420l30 112H378z" fill="none" stroke="#5b707c" stroke-width="1.5" opacity=".18"/>
+
+  <!-- Built-in Back-Right Equipment & Pantry Credenza (holds printer & coffee machine) -->
+  <g id="bg-credenza">
+    <!-- Ground shadow -->
+    <path d="M532 428h282l12 10H522z" fill="#6b5239" opacity=".18"/>
+    <!-- Short dark steel legs -->
+    <rect x="542" y="422" width="10" height="16" rx="2" fill="#4a5862" stroke="#303b42" stroke-width="1.4"/>
+    <rect x="790" y="422" width="10" height="16" rx="2" fill="#4a5862" stroke="#303b42" stroke-width="1.4"/>
+    <!-- Cabinet body -->
+    <rect x="530" y="362" width="282" height="62" rx="4" fill="url(#cred-body-grad)" stroke="#7a8891" stroke-width="1.8"/>
+    <!-- 3 cabinet door panels -->
+    <path d="M624 364v58M718 364v58" stroke="#9eaab2" stroke-width="1.5"/>
+    <rect x="562" y="373" width="28" height="4.5" rx="2.2" fill="#7d8d97"/>
+    <rect x="656" y="373" width="28" height="4.5" rx="2.2" fill="#7d8d97"/>
+    <rect x="750" y="373" width="28" height="4.5" rx="2.2" fill="#7d8d97"/>
+    <!-- Perspective wooden counter top -->
+    <path d="M536 334h270q5 0 7 4l5 22q1 4-4 4H528q-5 0-4-4l5-22q2-4 7-4z" fill="url(#cred-top-grad)" stroke="#8b6b4a" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M536 359h270" stroke="#f6e1c4" stroke-width="1.6" stroke-linecap="round" opacity=".82"/>
+  </g>
+
+  <!-- Built-in Left Workstation Desk (holds monitor, keyboard, mouse, telephone, desk-calendar, usb-drive) -->
+  <g id="bg-workstation-desk">
+    <!-- Floor shadow -->
+    <path d="M46 510h362l16 14H32z" fill="#6b5239" opacity=".17"/>
+    <!-- Back steel legs & modesty panel -->
+    <rect x="62" y="402" width="10" height="106" rx="2" fill="#47555f" stroke="#2d373e" stroke-width="1.5"/>
+    <rect x="378" y="402" width="10" height="106" rx="2" fill="#47555f" stroke="#2d373e" stroke-width="1.5"/>
+    <rect x="72" y="410" width="306" height="44" rx="2" fill="#d5dce0" stroke="#8b99a2" stroke-width="1.4"/>
+    <!-- Front matte-charcoal steel legs with crossbar -->
+    <path d="M46 408h12l-3 114H44zm344 0h12l3 114h-11z" fill="#54646f" stroke="#2f3a42" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M56 492h336" stroke="#667782" stroke-width="4" stroke-linecap="round"/>
+    <!-- Desk front apron -->
+    <path d="M32 396h388v12q0 4-4 4H36q-4 0-4-4z" fill="#c7a076" stroke="#7d5c3c" stroke-width="1.8"/>
+    <!-- Perspective light-oak tabletop -->
+    <path d="M48 306h356q7 0 9 5l11 80q1 6-5 6H33q-6 0-5-6l11-80q2-5 9-5z" fill="url(#desk-top-grad)" stroke="#7d5c3c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 312h352M38 391h376" stroke="#faebd2" stroke-width="1.7" stroke-linecap="round" opacity=".82"/>
+    <!-- Subtle cable pass-through grommet at back-center -->
+    <ellipse cx="226" cy="316" rx="12" ry="3.5" fill="#6d7b85" opacity=".6"/>
+  </g>
+
+  <!-- Subtle grounded floor shadow under filing cabinet -->
+  <ellipse cx="880" cy="441" rx="54" ry="8" fill="#6b5239" opacity=".14"/>
+</svg>

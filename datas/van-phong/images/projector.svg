@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 92">
+  <defs>
+    <linearGradient id="proj-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f8fa"/>
+      <stop offset=".68" stop-color="#e2e7ec"/>
+      <stop offset="1" stop-color="#cbd3db"/>
+    </linearGradient>
+    <radialGradient id="proj-lens" cx=".42" cy=".38" r=".58">
+      <stop offset="0" stop-color="#9ad8f0"/>
+      <stop offset=".5" stop-color="#3c6f8c"/>
+      <stop offset="1" stop-color="#1d3544"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ceiling mount plate & drop pole -->
+  <path d="M44 0h48v6q0 4-5 4H49q-5 0-5-4z" fill="#53636e" stroke="#2f3a42" stroke-width="1.8"/>
+  <rect x="62" y="10" width="12" height="26" fill="#6d7e8a" stroke="#313d46" stroke-width="1.7"/>
+  <path d="M50 34h36q4 0 4 4v5H46v-5q0-4 4-4z" fill="#4a5863" stroke="#2d3840" stroke-width="1.6"/>
+
+  <!-- Main projector chassis -->
+  <rect x="12" y="42" width="112" height="40" rx="10" fill="url(#proj-body)" stroke="#485660" stroke-width="2.1"/>
+  <!-- Top contour highlight -->
+  <path d="M22 47h92" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".88"/>
+  <!-- Bottom subtle accent band -->
+  <path d="M16 74h104q0 8-8 8H24q-8 0-8-8z" fill="#bcc6cf"/>
+
+  <!-- Side cooling vents (left) -->
+  <g stroke="#647480" stroke-width="2.1" stroke-linecap="round">
+    <path d="M23 55v16M30 55v16M37 55v16M44 55v16"/>
+  </g>
+
+  <!-- Large recessed optical projection lens (right-center) -->
+  <circle cx="88" cy="62" r="15.5" fill="#3a4752" stroke="#252f37" stroke-width="2"/>
+  <circle cx="88" cy="62" r="11" fill="url(#proj-lens)" stroke="#23323d" stroke-width="1.4"/>
+  <circle cx="84.5" cy="58.5" r="3.2" fill="#ffffff" opacity=".72"/>
+  <circle cx="92" cy="66" r="1.4" fill="#b8ebff" opacity=".6"/>
+
+  <!-- Status indicator LED & IR sensor -->
+  <circle cx="112" cy="55" r="2.6" fill="#46c989" stroke="#297550" stroke-width="1"/>
+  <rect x="108" y="64" width="8" height="4.5" rx="2" fill="#3e4c56"/>
+  <!-- Small leveling feet underneath -->
+  <rect x="26" y="82" width="12" height="4" rx="1.5" fill="#485660"/>
+  <rect x="98" y="82" width="12" height="4" rx="1.5" fill="#485660"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 88">
+  <defs>
+    <linearGradient id="sockCream" x2="0" y2="1">
+      <stop stop-color="#fcf8ef"/>
+      <stop offset="1" stop-color="#ebe1ce"/>
+    </linearGradient>
+  </defs>
+  <!-- Shelf shadow -->
+  <ellipse cx="57" cy="81" rx="46" ry="5" fill="#7c5d3f" opacity=".18"/>
+  <!-- Left Sock (pair of socks - 一双袜子) -->
+  <g>
+    <path d="M24 10h24v38q0 9-7 14l-19 13q-8 5-13-1t1-13l14-12Z" fill="url(#sockCream)" stroke="#8c7a64" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Ribbed cuff & sporty stripes -->
+    <rect x="24" y="10" width="24" height="9" rx="2" fill="#e5d9c3" stroke="#8c7a64" stroke-width="1.4"/>
+    <path d="M25 23h22" stroke="#de6f5c" stroke-width="3.4"/>
+    <path d="M25 29h22" stroke="#e3b559" stroke-width="3.2"/>
+    <!-- Heel & toe accent patches -->
+    <path d="M48 42q-9 1-10 10 8 4 10-2Z" fill="#de6f5c" stroke="#8c7a64" stroke-width="1.2"/>
+    <path d="M16 61q-10 4-7 13 6 5 14-1-1-7-7-12Z" fill="#de6f5c" stroke="#8c7a64" stroke-width="1.2"/>
+  </g>
+  <!-- Right Sock (slightly angled forward) -->
+  <g>
+    <path d="M64 12h24v38q0 9 7 14l10 7q7 5 3 12t-14 1l-22-14q-8-5-8-14Z" fill="url(#sockCream)" stroke="#8c7a64" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Ribbed cuff & sporty stripes -->
+    <rect x="64" y="12" width="24" height="9" rx="2" fill="#e5d9c3" stroke="#8c7a64" stroke-width="1.4"/>
+    <path d="M65 25h22" stroke="#de6f5c" stroke-width="3.4"/>
+    <path d="M65 31h22" stroke="#e3b559" stroke-width="3.2"/>
+    <!-- Heel & toe accent patches -->
+    <path d="M64 46q9 1 10 10-8 4-10-2Z" fill="#de6f5c" stroke="#8c7a64" stroke-width="1.2"/>
+    <path d="M98 63q10 3 9 13-6 5-14 0 1-7 5-13Z" fill="#de6f5c" stroke="#8c7a64" stroke-width="1.2"/>
+  </g>
+</svg>

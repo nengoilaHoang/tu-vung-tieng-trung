@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 70">
+  <defs>
+    <linearGradient id="ba-tan" x2="0" y2="1">
+      <stop stop-color="#f6cfb0"/>
+      <stop offset=".6" stop-color="#e8b690"/>
+      <stop offset="1" stop-color="#d89e74"/>
+    </linearGradient>
+    <linearGradient id="ba-tan2" x2="0" y2="1">
+      <stop stop-color="#f9d8bc"/>
+      <stop offset=".6" stop-color="#edc09b"/>
+      <stop offset="1" stop-color="#ddaa81"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft contact shadow -->
+  <ellipse cx="55" cy="61" rx="44" ry="5.5" fill="#6f878f" opacity=".17"/>
+
+  <!-- Band-Aid 1 (underneath, angled -24 deg) -->
+  <g transform="translate(55 35) rotate(-24)">
+    <rect x="-46" y="-12.5" width="92" height="25" rx="12.5" fill="url(#ba-tan)" stroke="#a3704c" stroke-width="1.9"/>
+    <!-- White absorbent gauze pad -->
+    <rect x="-15" y="-9.5" width="30" height="19" rx="3.5" fill="#fffaf3" stroke="#caa182" stroke-width="1.2"/>
+    <!-- Tiny breathable pores on wings -->
+    <g fill="#a97450">
+      <circle cx="-34" cy="-4.5" r="1.3"/><circle cx="-26" cy="-4.5" r="1.3"/>
+      <circle cx="-34" cy="4.5" r="1.3"/><circle cx="-26" cy="4.5" r="1.3"/>
+      <circle cx="-30" cy="0" r="1.3"/>
+      <circle cx="26" cy="-4.5" r="1.3"/><circle cx="34" cy="-4.5" r="1.3"/>
+      <circle cx="26" cy="4.5" r="1.3"/><circle cx="34" cy="4.5" r="1.3"/>
+      <circle cx="30" cy="0" r="1.3"/>
+    </g>
+  </g>
+
+  <!-- Subtle crossing shadow cast by top bandage -->
+  <ellipse cx="55" cy="36" rx="16" ry="12" fill="#8f5d3c" opacity=".16"/>
+
+  <!-- Band-Aid 2 (on top, angled +24 deg) -->
+  <g transform="translate(55 35) rotate(24)">
+    <rect x="-46" y="-12.5" width="92" height="25" rx="12.5" fill="url(#ba-tan2)" stroke="#a3704c" stroke-width="1.9"/>
+    <!-- Center sterile gauze pad -->
+    <rect x="-15" y="-9.5" width="30" height="19" rx="3.5" fill="#fffcf7" stroke="#caa182" stroke-width="1.3"/>
+    <!-- Gentle top sheen -->
+    <path d="M-36-8.5h72" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    <!-- Tiny breathable pores on wings -->
+    <g fill="#a97450">
+      <circle cx="-34" cy="-4.5" r="1.3"/><circle cx="-26" cy="-4.5" r="1.3"/>
+      <circle cx="-34" cy="4.5" r="1.3"/><circle cx="-26" cy="4.5" r="1.3"/>
+      <circle cx="-30" cy="0" r="1.3"/>
+      <circle cx="26" cy="-4.5" r="1.3"/><circle cx="34" cy="-4.5" r="1.3"/>
+      <circle cx="26" cy="4.5" r="1.3"/><circle cx="34" cy="4.5" r="1.3"/>
+      <circle cx="30" cy="0" r="1.3"/>
+    </g>
+  </g>
+</svg>

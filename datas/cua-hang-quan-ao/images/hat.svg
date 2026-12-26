@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 80">
+  <defs>
+    <linearGradient id="strawCrown" x2="0" y2="1">
+      <stop stop-color="#f2d99a"/>
+      <stop offset="1" stop-color="#d8b56c"/>
+    </linearGradient>
+    <linearGradient id="strawBrim" x2="0" y2="1">
+      <stop stop-color="#ebd08c"/>
+      <stop offset="1" stop-color="#cca65b"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft shelf shadow -->
+  <ellipse cx="66" cy="72" rx="54" ry="5.5" fill="#7c5d3f" opacity=".2"/>
+  <!-- Wide curved sun hat / fedora brim -->
+  <path d="M8 55c14-12 38-16 58-16s44 4 58 16c-6 12-30 18-58 18S14 67 8 55Z" fill="url(#strawBrim)" stroke="#947139" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M16 57c16 8 34 11 50 11s34-3 50-11" fill="none" stroke="#f7e7ba" stroke-width="1.5" opacity=".7"/>
+  <!-- Hat crown -->
+  <path d="M31 48l6-27q4-11 29-11t29 11l6 27q-35 9-70 0Z" fill="url(#strawCrown)" stroke="#947139" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Subtle crown dent & woven straw texture lines -->
+  <path d="M48 16q18 5 36 0" fill="none" stroke="#b8924d" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M38 28q28 5 56 0M35 37q31 5 62 0" fill="none" stroke="#c39d58" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>
+  <!-- Navy blue ribbon band & neat side bow -->
+  <path d="M32 40q34 9 68 0l2 9q-36 9-72 0Z" fill="#446280" stroke="#2d445c" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M89 45l11-6q4 5 0 11Z M89 45l-8-4q-3 4 0 9Z" fill="#547696" stroke="#2d445c" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="89" cy="45" r="3" fill="#446280" stroke="#2d445c" stroke-width="1.2"/>
+</svg>

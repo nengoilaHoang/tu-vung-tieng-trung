@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 98">
+  <defs>
+    <linearGradient id="noodle-bowl" x2="1" y2="0">
+      <stop stop-color="#d46b4c"/>
+      <stop offset=".55" stop-color="#ba5338"/>
+      <stop offset="1" stop-color="#913b25"/>
+    </linearGradient>
+    <radialGradient id="noodle-soup" cx=".5" cy=".45" r=".58">
+      <stop stop-color="#e8b664"/>
+      <stop offset="1" stop-color="#c48636"/>
+    </radialGradient>
+  </defs>
+  <!-- Rising Steam -->
+  <path d="M51 22q-4-6 1-13M72 18q4-7-1-13M94 22q-3-6 2-12" fill="none" stroke="#c4b5a2" stroke-width="2.3" stroke-linecap="round" opacity=".68"/>
+  <!-- Contact Shadow -->
+  <ellipse cx="71" cy="91" rx="38" ry="5" fill="#6b4a2e" opacity=".24"/>
+  <!-- Bowl Foot Ring -->
+  <path d="M47 82h48l-3 8q0 3-21 3t-21-3z" fill="#9a422b" stroke="#682919" stroke-width="1.8"/>
+  <!-- Wide Terracotta Noodle Bowl Body -->
+  <path d="M12 43h118q-4 42-59 42T12 43z" fill="url(#noodle-bowl)" stroke="#682919" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Decorative Cream Rim Band -->
+  <path d="M17 55q54 12 108 0" fill="none" stroke="#f2d59d" stroke-width="3" opacity=".82"/>
+  <path d="M26 63q7 11 16 14" fill="none" stroke="#f5a58b" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  <!-- Bowl Rim & Savory Broth -->
+  <ellipse cx="71" cy="43" rx="59" ry="19" fill="#f3e9d8" stroke="#682919" stroke-width="2"/>
+  <ellipse cx="71" cy="44" rx="52" ry="15.5" fill="url(#noodle-soup)" stroke="#9a6421" stroke-width="1.4"/>
+
+  <!-- Abundant Wavy Golden Wheat Noodles (面条) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M28 45q16-14 36-9t40 5" stroke="#d4a046" stroke-width="6.5"/>
+    <path d="M28 45q16-14 36-9t40 5" stroke="#fce29c" stroke-width="4"/>
+    <path d="M31 50q19-13 40-7t39 4" stroke="#d4a046" stroke-width="6.5"/>
+    <path d="M31 50q19-13 40-7t39 4" stroke="#ffe9ad" stroke-width="4"/>
+    <path d="M38 54q20-11 39-5t32 3" stroke="#d4a046" stroke-width="6"/>
+    <path d="M38 54q20-11 39-5t32 3" stroke="#fce29c" stroke-width="3.6"/>
+    <path d="M47 36q17-10 34-4" stroke="#d4a046" stroke-width="5.5"/>
+    <path d="M47 36q17-10 34-4" stroke="#ffeab2" stroke-width="3.3"/>
+  </g>
+  <!-- Fresh Bok Choy Leaves (Left) -->
+  <path d="M26 42c-2-9 9-14 17-9 5 3 6 9 1 13-7 3-16 2-18-4z" fill="#63a24c" stroke="#3b6b2c" stroke-width="1.4"/>
+  <path d="M31 41l9-3" stroke="#dfeccb" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Half Soft-Boiled Egg (Right) -->
+  <ellipse cx="101" cy="42" rx="12" ry="8.5" fill="#fffdf8" stroke="#998a76" stroke-width="1.5"/>
+  <ellipse cx="101" cy="42" rx="6.2" ry="4.6" fill="#f09c32" stroke="#c26f17" stroke-width="1.2"/>
+  <circle cx="99" cy="40.5" r="1.5" fill="#ffd98a"/>
+  <!-- Chopped Scallions -->
+  <g fill="#5b9c48" stroke="#39692c" stroke-width=".8">
+    <ellipse cx="64" cy="46" rx="3.2" ry="1.8"/>
+    <ellipse cx="75" cy="49" rx="3.2" ry="1.8"/>
+    <ellipse cx="83" cy="43" rx="3" ry="1.7"/>
+  </g>
+</svg>

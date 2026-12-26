@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 178">
+  <ellipse cx="66" cy="170" rx="48" ry="6" fill="#4f5a61" opacity=".24"/>
+
+  <!-- Extended chrome telescoping pull handle -->
+  <path d="M46 52V18q0-8 8-8h24q8 0 8 8v34" fill="none" stroke="#4a5e69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 52V18q0-8 8-8h24q8 0 8 8v34" fill="none" stroke="#cbd7dc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ergonomic charcoal grip at top of telescoping handle -->
+  <rect x="44" y="6" width="44" height="11" rx="5.5" fill="#394952" stroke="#222e36" stroke-width="1.8"/>
+  <rect x="58" y="9" width="16" height="4" rx="2" fill="#708794"/>
+
+  <!-- Short top carry handle -->
+  <path d="M51 54v-6q0-4 4-4h22q4 0 4 4v6" fill="none" stroke="#394952" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 4 Twin spinner wheels underneath -->
+  <g>
+    <rect x="28" y="156" width="12" height="7" rx="2" fill="#465761"/>
+    <circle cx="34" cy="165" r="7" fill="#323f47" stroke="#1e272c" stroke-width="1.8"/>
+    <circle cx="34" cy="165" r="2.5" fill="#a8b8c0"/>
+
+    <rect x="92" y="156" width="12" height="7" rx="2" fill="#465761"/>
+    <circle cx="98" cy="165" r="7" fill="#323f47" stroke="#1e272c" stroke-width="1.8"/>
+    <circle cx="98" cy="165" r="2.5" fill="#a8b8c0"/>
+  </g>
+
+  <!-- Main coral-terracotta hardshell suitcase body (slight 3/4 depth) -->
+  <rect x="20" y="52" width="92" height="106" rx="14" fill="#d96b52" stroke="#7d3324" stroke-width="2.3"/>
+  <!-- Right 3D side gusset & zipper seam -->
+  <path d="M98 53q13 1 13 13v78q0 12-13 13h-8q10-1 10-13V66q0-12-10-13Z" fill="#b84f39"/>
+  <path d="M101 62v86" stroke="#3d2724" stroke-width="2.2" stroke-dasharray="3 3"/>
+  <!-- Side carry handle & TSA lock plate -->
+  <path d="M112 88q6 0 6 8v16q0 8-6 8" fill="none" stroke="#394952" stroke-width="4" stroke-linecap="round"/>
+  <rect x="108" y="68" width="6" height="12" rx="2" fill="#4b5e69" stroke="#29363d" stroke-width="1.3"/>
+
+  <!-- Protective corner bumper caps -->
+  <path d="M21 66q0-13 13-13h8v7q0 6-6 6H21Z" fill="#495b66" stroke="#2c3a42" stroke-width="1.5"/>
+  <path d="M21 144q0 13 13 13h8v-7q0-6-6-6H21Z" fill="#495b66" stroke="#2c3a42" stroke-width="1.5"/>
+
+  <!-- Ribbed polycarbonate vertical shell ridges -->
+  <g stroke-linecap="round">
+    <path d="M36 66v78M52 64v82M68 64v82M84 66v78" stroke="#b84f39" stroke-width="4"/>
+    <path d="M39 67v76M55 65v80M71 65v80M87 67v76" stroke="#ed8c74" stroke-width="2.2"/>
+  </g>
+
+  <!-- Metallic brand badge centered near upper front -->
+  <rect x="52" y="72" width="20" height="8" rx="3" fill="#f3e6cf" stroke="#8c543c" stroke-width="1.3"/>
+
+  <!-- Hanging cream paper luggage tag attached to top handle -->
+  <path d="M77 50l8 8" stroke="#394952" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M82 57h15q3 0 3 3v18q0 3-3 3H82q-3 0-3-3V60q0-3 3-3Z" fill="#f7eed8" stroke="#8c7250" stroke-width="1.6"/>
+  <circle cx="89.5" cy="61" r="1.8" fill="#8c7250"/>
+  <path d="M84 67h11m-11 4.5h8m-8 4.5h10" stroke="#7d96a3" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

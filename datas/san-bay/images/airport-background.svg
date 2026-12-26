@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a5d2e4"/>
+      <stop offset=".58" stop-color="#d2e8ed"/>
+      <stop offset="1" stop-color="#f2ede0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".18" cy=".16" r=".52">
+      <stop stop-color="#fff8d9" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff8d9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassTint" x2="0" y2="1">
+      <stop stop-color="#e3f4fa" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#a7cedb" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="tarmac" x2="0" y2="1">
+      <stop stop-color="#8b9aa3"/>
+      <stop offset="1" stop-color="#75848e"/>
+    </linearGradient>
+    <linearGradient id="backWall" x2="0" y2="1">
+      <stop stop-color="#eae7dc"/>
+      <stop offset="1" stop-color="#dcd6c7"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#dfd7c6"/>
+      <stop offset=".45" stop-color="#ece5d6"/>
+      <stop offset="1" stop-color="#f5efe2"/>
+    </linearGradient>
+    <linearGradient id="tableTop" x2="0" y2="1">
+      <stop stop-color="#f5e4ca"/>
+      <stop offset="1" stop-color="#dfc39d"/>
+    </linearGradient>
+    <linearGradient id="tableBody" x2="0" y2="1">
+      <stop stop-color="#537d8c"/>
+      <stop offset="1" stop-color="#3a5e6b"/>
+    </linearGradient>
+    <pattern id="terrazzo" width="60" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="14" r="1.4" fill="#c3b8a3" opacity=".32"/>
+      <circle cx="44" cy="28" r="1.6" fill="#ffffff" opacity=".4"/>
+      <circle cx="28" cy="36" r="1.2" fill="#9fb0b5" opacity=".24"/>
+      <circle cx="52" cy="10" r="1.1" fill="#c3b8a3" opacity=".28"/>
+    </pattern>
+  </defs>
+
+  <!-- Panoramic exterior sky through terminal glass curtain wall -->
+  <rect x="0" y="34" width="960" height="214" fill="url(#sky)"/>
+  <rect x="0" y="34" width="960" height="190" fill="url(#sunGlow)"/>
+
+  <!-- Soft distant clouds outside glass -->
+  <g fill="#fafbf8" opacity=".78">
+    <path d="M270 90c-9 0-16-5-16-11 0-5 5-9 12-9 3-8 12-12 22-12 10 0 18 5 21 12 8 0 15 4 15 10 0 6-6 10-15 10Z"/>
+    <path d="M582 78c-10 0-17-5-17-12 0-6 6-10 13-10 4-9 14-14 25-14 12 0 21 6 24 14 9 0 17 5 17 11 0 6-7 11-16 11Z"/>
+    <path d="M816 94c-8 0-15-4-15-10 0-5 5-9 11-9 3-7 11-11 20-11 9 0 16 5 19 11 8 0 14 4 14 9 0 6-6 10-14 10Z"/>
+  </g>
+
+  <!-- Distant airport horizon, gentle hills & air traffic control tower -->
+  <path d="M0 176q110-18 220-8t230-10 240 6 270-8v26H0Z" fill="#b7cdd4" opacity=".68"/>
+  <!-- Far control tower & distant terminal silhouettes -->
+  <g fill="#9eb5be" opacity=".78">
+    <rect x="748" y="130" width="16" height="54"/>
+    <path d="M736 118h40l-5 14h-30Z"/>
+    <rect x="740" y="112" width="32" height="6" rx="2"/>
+    <rect x="754" y="101" width="4" height="11"/>
+    <rect x="768" y="158" width="94" height="26" rx="2"/>
+    <rect x="524" y="162" width="110" height="22" rx="2"/>
+    <rect x="64" y="164" width="84" height="20" rx="2"/>
+  </g>
+  <rect x="740" y="121" width="32" height="6" fill="#d9eef5" opacity=".75"/>
+
+  <!-- Runway & apron tarmac outside glass -->
+  <rect x="0" y="182" width="960" height="64" fill="url(#tarmac)"/>
+  <path d="M0 182h960" stroke="#a6b4bc" stroke-width="2"/>
+  <path d="M16 206h928" stroke="#f0ebe0" stroke-width="3.2" stroke-dasharray="32 24" opacity=".74"/>
+  <path d="M0 228h960" stroke="#e9cb74" stroke-width="2.2" opacity=".66"/>
+  <!-- Subtle glass reflection wash & architectural mullions -->
+  <rect x="0" y="34" width="960" height="212" fill="url(#glassTint)"/>
+  <g fill="#ffffff" opacity=".16">
+    <path d="M126 36h44l-54 210H72Z"/>
+    <path d="M462 36h36l-52 210h-36Z"/>
+    <path d="M846 36h42l-54 210h-42Z"/>
+  </g>
+  <g stroke="#7994a1" stroke-width="3" opacity=".55">
+    <path d="M160 36v210M310 36v210M548 36v210M752 36v210M938 36v210"/>
+    <path d="M0 156h960" stroke-width="2" opacity=".42"/>
+  </g>
+
+  <!-- Modern vaulted airport terminal ceiling fascia & recessed lights -->
+  <path d="M0 0h960v36H0Z" fill="#dce5e8"/>
+  <path d="M0 36h960" stroke="#8da3ad" stroke-width="3"/>
+  <path d="M0 28h960" stroke="#c3d2d8" stroke-width="1.6"/>
+  <g>
+    <rect x="64" y="12" width="112" height="10" rx="5" fill="#fffbe8" stroke="#a7bac2" stroke-width="1.3"/>
+    <rect x="266" y="12" width="112" height="10" rx="5" fill="#fffbe8" stroke="#a7bac2" stroke-width="1.3"/>
+    <rect x="572" y="12" width="112" height="10" rx="5" fill="#fffbe8" stroke="#a7bac2" stroke-width="1.3"/>
+    <rect x="780" y="12" width="112" height="10" rx="5" fill="#fffbe8" stroke="#a7bac2" stroke-width="1.3"/>
+  </g>
+
+  <!-- Interior concourse lower wall & architectural trim -->
+  <rect x="0" y="246" width="960" height="90" fill="url(#backWall)"/>
+  <rect x="0" y="244" width="960" height="8" fill="#89a0ab"/>
+  <path d="M0 244h960" stroke="#edf4f7" stroke-width="1.8"/>
+  <!-- Warm wood-slat architectural backdrop behind check-in zone (left) -->
+  <rect x="14" y="254" width="280" height="78" rx="3" fill="#dec8ab" stroke="#bfa484" stroke-width="1.4"/>
+  <path d="M36 254v78M58 254v78M80 254v78M102 254v78M124 254v78M146 254v78M168 254v78M190 254v78M212 254v78M234 254v78M256 254v78M278 254v78" stroke="#cbb08e" stroke-width="1.4" opacity=".6"/>
+  <!-- Architectural wall column between boarding & security zones -->
+  <rect x="744" y="36" width="16" height="302" fill="#cfd9de" stroke="#99adb8" stroke-width="1.5"/>
+  <path d="M748 38v298" stroke="#eef4f7" stroke-width="2" opacity=".7"/>
+  <!-- Side edge columns -->
+  <rect x="0" y="36" width="14" height="302" fill="#cfd9de"/>
+  <rect x="946" y="36" width="14" height="302" fill="#cfd9de"/>
+  <!-- Baseboard strip -->
+  <rect x="0" y="330" width="960" height="9" fill="#9fb0b8"/>
+
+  <!-- Concourse terrazzo floor with perspective grid -->
+  <path d="M0 339h960v281H0Z" fill="url(#floor)"/>
+  <rect x="0" y="339" width="960" height="281" fill="url(#terrazzo)"/>
+  <g fill="none" stroke="#c8beab" stroke-width="1.35" opacity=".56">
+    <path d="M0 374h960M0 416h960M0 464h960M0 520h960M0 584h960"/>
+    <path d="M108 339 18 620M234 339 172 620M360 339 332 620M486 339 486 620M612 339 640 620M738 339 800 620M864 339 954 620"/>
+  </g>
+  <!-- Subtle floor guiding lane strip along concourse -->
+  <rect x="0" y="356" width="960" height="10" fill="#d8e3e6" opacity=".68"/>
+  <path d="M0 356h960M0 366h960" stroke="#9bb2bd" stroke-width="1.2" opacity=".55"/>
+
+  <!-- Soft ambient wall-fixture shadows on floor -->
+  <path d="M22 338h266l10 14H14Z" fill="#70787d" opacity=".16"/>
+  <path d="M304 342h246l12 14H296Z" fill="#70787d" opacity=".16"/>
+  <path d="M566 338h174l10 12H558Z" fill="#70787d" opacity=".16"/>
+  <path d="M766 338h162l10 12H758Z" fill="#70787d" opacity=".16"/>
+
+  <!-- Foreground Traveler's Lounge Packing & Boarding Table (bottom-right) -->
+  <g>
+    <!-- Ground shadow -->
+    <path d="M396 602h550l10 14H388Z" fill="#5e6569" opacity=".2"/>
+    <!-- Sleek modern lounge table cabinet base -->
+    <path d="M402 586h536v22q0 6-6 6H408q-6 0-6-6Z" fill="url(#tableBody)" stroke="#2c4954" stroke-width="2"/>
+    <rect x="420" y="592" width="156" height="14" rx="3" fill="#6894a3" stroke="#365763" stroke-width="1.3"/>
+    <rect x="592" y="592" width="156" height="14" rx="3" fill="#6894a3" stroke="#365763" stroke-width="1.3"/>
+    <rect x="764" y="592" width="156" height="14" rx="3" fill="#6894a3" stroke="#365763" stroke-width="1.3"/>
+    <!-- Brushed steel table side feet accents -->
+    <rect x="410" y="608" width="24" height="8" rx="2" fill="#2d424a"/>
+    <rect x="906" y="608" width="24" height="8" rx="2" fill="#2d424a"/>
+    <!-- Spacious angled oak tabletop surface -->
+    <path d="M412 390h516q8 0 10 8l14 178v12q0 5-5 5H393q-5 0-5-5v-12l14-178q2-8 10-8Z" fill="url(#tableTop)" stroke="#8f7256" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner warm tabletop surface highlight -->
+    <path d="M416 394h508q5 0 7 6l12 174H397l12-174q2-6 7-6Z" fill="#f6e7cf"/>
+    <!-- Subtle inlay leather desk mat zone on tabletop -->
+    <path d="M424 402h492l11 164H413Z" fill="#efe0c6" stroke="#dbc4a2" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Front bevel highlight edge -->
+    <path d="M394 580h552" stroke="#fff6e6" stroke-width="2.2"/>
+    <path d="M394 589h552" stroke="#b59472" stroke-width="1.5"/>
+  </g>
+</svg>

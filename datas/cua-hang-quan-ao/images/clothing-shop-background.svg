@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="wallBg" x2="0" y2="1">
+      <stop stop-color="#faf5ec"/>
+      <stop offset=".55" stop-color="#f3eadc"/>
+      <stop offset="1" stop-color="#e9decb"/>
+    </linearGradient>
+    <linearGradient id="floorWood" x2="0" y2="1">
+      <stop stop-color="#d8b389"/>
+      <stop offset=".45" stop-color="#e3c39b"/>
+      <stop offset="1" stop-color="#ecd1ad"/>
+    </linearGradient>
+    <linearGradient id="oakFrame" x2="0" y2="1">
+      <stop stop-color="#d2a87b"/>
+      <stop offset="1" stop-color="#b4875a"/>
+    </linearGradient>
+    <linearGradient id="oakDark" x2="0" y2="1">
+      <stop stop-color="#b68a5e"/>
+      <stop offset="1" stop-color="#966c44"/>
+    </linearGradient>
+    <linearGradient id="brassBar" x2="0" y2="1">
+      <stop stop-color="#ead08f"/>
+      <stop offset=".5" stop-color="#caa35a"/>
+      <stop offset="1" stop-color="#9f7c3c"/>
+    </linearGradient>
+    <linearGradient id="marbleTop" x2="0" y2="1">
+      <stop stop-color="#fbf8f2"/>
+      <stop offset="1" stop-color="#ede5d8"/>
+    </linearGradient>
+    <linearGradient id="archInterior" x2="0" y2="1">
+      <stop stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f2e6d3"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx=".5" cy=".22" r=".62">
+      <stop stop-color="#fff9e2" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#fff9e2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Back wall and angled side walls -->
+  <path d="M0 0h960v408H0Z" fill="url(#wallBg)"/>
+  <path d="M0 0h960v408H0Z" fill="url(#warmGlow)"/>
+  <path d="M0 0h22v394L0 408Z" fill="#e2d7c5"/>
+  <path d="M938 0h22v408l-22-14Z" fill="#e2d7c5"/>
+  <path d="M22 0v394M938 0v394" stroke="#cabda8" stroke-width="1.6" opacity=".75"/>
+
+  <!-- Subtle wainscoting band along lower wall -->
+  <rect x="22" y="336" width="916" height="62" fill="#efe4d3" opacity=".72"/>
+  <path d="M22 336h916" stroke="#d4c5af" stroke-width="2"/>
+  <path d="M22 340h916" stroke="#fffaf0" stroke-width="1.2" opacity=".7"/>
+
+  <!-- Ceiling fascia & warm brass track lighting -->
+  <path d="M0 0h960v34H0Z" fill="#e6dac8"/>
+  <path d="M22 34h916" stroke="#cbbba4" stroke-width="1.8"/>
+  <rect x="116" y="42" width="728" height="4.5" rx="2.2" fill="url(#brassBar)" stroke="#8f6e34" stroke-width="1"/>
+  <path d="M180 34v8M420 34v8M660 34v8M790 34v8" stroke="#9e7d42" stroke-width="2"/>
+  <!-- Spotlights + soft light cones -->
+  <g>
+    <path d="M148 58h24l42 110H106Z" fill="#fff7d6" opacity=".18"/>
+    <path d="M388 58h24l56 120H332Z" fill="#fff7d6" opacity=".2"/>
+    <path d="M671 58h24l44 126H627Z" fill="#fff7d6" opacity=".22"/>
+    <path d="M826 58h24l42 116H784Z" fill="#fff7d6" opacity=".18"/>
+    <rect x="148" y="45" width="24" height="14" rx="5" fill="#6b5c4d" stroke="#4f4337" stroke-width="1.4"/>
+    <rect x="152" y="56" width="16" height="4" rx="2" fill="#fff7d4"/>
+    <rect x="388" y="45" width="24" height="14" rx="5" fill="#6b5c4d" stroke="#4f4337" stroke-width="1.4"/>
+    <rect x="392" y="56" width="16" height="4" rx="2" fill="#fff7d4"/>
+    <rect x="671" y="45" width="24" height="14" rx="5" fill="#6b5c4d" stroke="#4f4337" stroke-width="1.4"/>
+    <rect x="675" y="56" width="16" height="4" rx="2" fill="#fff7d4"/>
+    <rect x="826" y="45" width="24" height="14" rx="5" fill="#6b5c4d" stroke="#4f4337" stroke-width="1.4"/>
+    <rect x="830" y="56" width="16" height="4" rx="2" fill="#fff7d4"/>
+  </g>
+
+  <!-- Hardwood floor & baseboards -->
+  <path d="M0 408l22-14h916l22 14v212H0Z" fill="url(#floorWood)"/>
+  <path d="M0 402l22-14h916l22 14v11l-22-14H22L0 413Z" fill="#f3ebdc" stroke="#c8bba6" stroke-width="1.2"/>
+  <path d="M0 434h960M0 462h960M0 494h960M0 532h960M0 574h960" fill="none" stroke="#9e744c" stroke-width="1.35" opacity=".28"/>
+  <path d="M120 408l-14 26m184-26-8 26m194-26 2 26m196-26 10 26m178-26 16 26M74 434l-16 28m204-28-10 28m216-28 0 28m214-28 11 28m184-28 18 28M152 462l-18 32m208-32-8 32m216-32 4 32m212-32 14 32M88 494l-22 38m238-38-11 38m224-38 4 38m232-38 18 38M168 532l-24 42m224-42-8 42m228-42 8 42m222-42 20 42M112 574l-26 46m244-46-10 46m234-46 8 46m236-46 24 46" fill="none" stroke="#9e744c" stroke-width="1.3" opacity=".28"/>
+  <path d="M40 448h92M268 446h118M492 448h134M744 452h124M148 598h140M560 606h168" stroke="#fff6e0" stroke-width="2" stroke-linecap="round" opacity=".32"/>
+
+  <!-- Soft wall-fixture floor shadows -->
+  <path d="M30 404h170l10 14H22Z" fill="#7c5b3e" opacity=".16"/>
+  <path d="M214 404h408l10 14H208Z" fill="#7c5b3e" opacity=".16"/>
+  <path d="M626 404h114l8 14H622Z" fill="#7c5b3e" opacity=".15"/>
+  <path d="M750 404h178l10 14H746Z" fill="#7c5b3e" opacity=".17"/>
+
+  <!-- Woven boutique rug under foreground center-right -->
+  <path d="M402 478h484q12 0 18 10l32 100q4 12-10 12H362q-14 0-10-12l32-100q6-10 18-10Z" fill="#9c7855" opacity=".16" transform="translate(0 5)"/>
+  <path d="M402 478h484q12 0 18 10l32 100q4 12-10 12H362q-14 0-10-12l32-100q6-10 18-10Z" fill="#efe2cd" stroke="#c8b091" stroke-width="1.8"/>
+  <path d="M412 488h464l28 88H384Z" fill="none" stroke="#d49e7c" stroke-width="2" stroke-dasharray="6 4" opacity=".6"/>
+
+  <!-- Center Wall Two-Tier Brass Clothing Rack Bay (x=216..618) -->
+  <g>
+    <rect x="216" y="84" width="402" height="320" rx="4" fill="#fbf6ec" stroke="#c5a47d" stroke-width="1.8"/>
+    <path d="M218 86h398" stroke="#fffdf7" stroke-width="2" opacity=".8"/>
+    <!-- Decorative oak top crown ledge -->
+    <rect x="210" y="76" width="414" height="12" rx="4" fill="url(#oakFrame)" stroke="#926b46" stroke-width="1.6"/>
+    <path d="M216 80h402" stroke="#ebd1b0" stroke-width="1.4"/>
+    <!-- Vertical side brass pilasters -->
+    <rect x="220" y="92" width="5" height="304" rx="2.5" fill="url(#brassBar)" stroke="#8c6d35" stroke-width=".9"/>
+    <rect x="609" y="92" width="5" height="304" rx="2.5" fill="url(#brassBar)" stroke="#8c6d35" stroke-width=".9"/>
+    <!-- Upper hanging rail (y=111..115) -->
+    <rect x="222" y="111" width="390" height="5" rx="2.5" fill="url(#brassBar)" stroke="#8c6d35" stroke-width="1"/>
+    <circle cx="417" cy="113.5" r="4.5" fill="#d9b76f" stroke="#8c6d35" stroke-width="1.1"/>
+    <!-- Lower hanging rail (y=253..257) -->
+    <rect x="222" y="253" width="390" height="5" rx="2.5" fill="url(#brassBar)" stroke="#8c6d35" stroke-width="1"/>
+    <circle cx="417" cy="255.5" r="4.5" fill="#d9b76f" stroke="#8c6d35" stroke-width="1.1"/>
+    <!-- Oak base plinth -->
+    <rect x="214" y="394" width="406" height="14" rx="3" fill="url(#oakDark)" stroke="#7c5837" stroke-width="1.6"/>
+    <path d="M218 398h398" stroke="#dbb992" stroke-width="1.3" opacity=".6"/>
+  </g>
+
+  <!-- Arched Boutique Showcase Bay for Dress (x=628..738) -->
+  <g>
+    <path d="M628 408V134a55 55 0 0 1 110 0v274Z" fill="#e7d6be" stroke="#b38f67" stroke-width="1.8"/>
+    <path d="M635 396V135a48 48 0 0 1 96 0v261Z" fill="url(#archInterior)" stroke="#c7a983" stroke-width="1.5"/>
+    <!-- Brass rod inside arch (y=143..147) -->
+    <rect x="635" y="143" width="96" height="5" rx="2.5" fill="url(#brassBar)" stroke="#8c6d35" stroke-width="1"/>
+    <circle cx="639" cy="145.5" r="3.5" fill="#c7a055" stroke="#8c6d35" stroke-width="1"/>
+    <circle cx="727" cy="145.5" r="3.5" fill="#c7a055" stroke="#8c6d35" stroke-width="1"/>
+    <!-- Plinth -->
+    <rect x="626" y="394" width="114" height="14" rx="3" fill="url(#oakDark)" stroke="#7c5837" stroke-width="1.6"/>
+    <path d="M630 398h106" stroke="#dbb992" stroke-width="1.3" opacity=".6"/>
+  </g>
+
+  <!-- Right 3-Tier Accessories Display Cabinet (x=754..924) -->
+  <g>
+    <rect x="754" y="82" width="170" height="326" rx="5" fill="url(#oakFrame)" stroke="#8f6742" stroke-width="1.8"/>
+    <rect x="762" y="90" width="154" height="290" rx="3" fill="#fbf5ea" stroke="#bc9b74" stroke-width="1.3"/>
+    <!-- Shelf 1 (y=176..186) -->
+    <rect x="760" y="176" width="158" height="10" rx="2" fill="url(#oakFrame)" stroke="#8f6742" stroke-width="1.4"/>
+    <path d="M763 179h152" stroke="#ecd3b3" stroke-width="1.3"/>
+    <!-- Shelf 2 (y=276..286) -->
+    <rect x="760" y="276" width="158" height="10" rx="2" fill="url(#oakFrame)" stroke="#8f6742" stroke-width="1.4"/>
+    <path d="M763 279h152" stroke="#ecd3b3" stroke-width="1.3"/>
+    <!-- Base cabinet drawer (y=380..408) -->
+    <rect x="760" y="380" width="158" height="26" rx="2" fill="url(#oakDark)" stroke="#7c5837" stroke-width="1.5"/>
+    <rect x="772" y="386" width="134" height="14" rx="2" fill="#c5996c" stroke="#8a633f" stroke-width="1.2"/>
+    <path d="M826 393h26" stroke="#f0d9a3" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground Left: Low Wooden Shoe Display Bench (x=44..348) -->
+  <g>
+    <path d="M46 588h300l12 12H36Z" fill="#7c5a3c" opacity=".2"/>
+    <!-- Back legs -->
+    <path d="M74 550h12l-4 34h-11Z M306 550h12l3 34h-11Z" fill="#9c724a" stroke="#785433" stroke-width="1.5"/>
+    <!-- Lower slatted shelf -->
+    <path d="M68 572h256v8H68Z" fill="#b98e62" stroke="#7d5938" stroke-width="1.5"/>
+    <path d="M72 575h248" stroke="#dfc19a" stroke-width="1.2" opacity=".7"/>
+    <!-- Front legs -->
+    <path d="M58 552h14l-5 42H54Z M320 552h14l4 42h-13Z" fill="url(#oakDark)" stroke="#785433" stroke-width="1.6"/>
+    <!-- Bench tabletop -->
+    <path d="M56 502h280l12 40H44Z" fill="#ecd2b0" stroke="#966e49" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M60 506h272l9 32H51Z" fill="#f3dfc4"/>
+    <rect x="44" y="542" width="304" height="12" rx="3" fill="url(#oakFrame)" stroke="#8c6440" stroke-width="1.7"/>
+    <path d="M48 545h296" stroke="#f6e4ca" stroke-width="1.3" opacity=".8"/>
+  </g>
+
+  <!-- Foreground Right-Center: Marble & Oak Boutique Display Table (x=412..912) -->
+  <g>
+    <path d="M418 592h488l14 13H406Z" fill="#7c5a3c" opacity=".2"/>
+    <!-- Back legs -->
+    <path d="M452 548h13l-4 38h-11Z M859 548h13l2 38h-11Z" fill="#9c724a" stroke="#785433" stroke-width="1.5"/>
+    <!-- Lower stretcher shelf -->
+    <path d="M444 574h436v8H444Z" fill="#ba8f63" stroke="#7d5938" stroke-width="1.5"/>
+    <path d="M450 577h424" stroke="#e2c49e" stroke-width="1.2" opacity=".7"/>
+    <!-- Front legs -->
+    <path d="M430 550h15l-5 48h-13Z M879 550h15l3 48h-13Z" fill="url(#oakDark)" stroke="#785433" stroke-width="1.6"/>
+    <!-- Marble tabletop -->
+    <path d="M428 480h468l16 58H412Z" fill="url(#marbleTop)" stroke="#9e8264" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M460 500q38-8 66 4t58-4M690 494q42 12 86-2t68 8M530 524q52-9 98 3" fill="none" stroke="#dfd5c5" stroke-width="1.4" opacity=".65"/>
+    <!-- Oak rim apron -->
+    <rect x="412" y="538" width="500" height="14" rx="3" fill="url(#oakFrame)" stroke="#8c6440" stroke-width="1.8"/>
+    <path d="M416 542h492" stroke="#f7e6ce" stroke-width="1.4" opacity=".8"/>
+  </g>
+</svg>

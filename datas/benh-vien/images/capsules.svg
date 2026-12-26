@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62">
+  <defs>
+    <linearGradient id="cap-red" x2="0" y2="1">
+      <stop stop-color="#f26b61"/>
+      <stop offset=".6" stop-color="#df483e"/>
+      <stop offset="1" stop-color="#bd332a"/>
+    </linearGradient>
+    <linearGradient id="cap-teal" x2="0" y2="1">
+      <stop stop-color="#5bc2d6"/>
+      <stop offset=".6" stop-color="#389fb5"/>
+      <stop offset="1" stop-color="#277f94"/>
+    </linearGradient>
+    <linearGradient id="cap-cream" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#f7f2e8"/>
+      <stop offset="1" stop-color="#e3d8c5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Contact shadows -->
+  <ellipse cx="32" cy="52" rx="22" ry="6" fill="#6f878f" opacity=".17"/>
+  <ellipse cx="70" cy="52" rx="22" ry="6" fill="#6f878f" opacity=".17"/>
+
+  <!-- Capsule 1 (left, coral-red & ivory, tilted -28 deg) -->
+  <g transform="translate(30 30) rotate(-28)">
+    <!-- Red half (left) -->
+    <path d="M-11-11H0v22h-11a11 11 0 0 1 0-22z" fill="url(#cap-red)" stroke="#8c261f" stroke-width="1.9"/>
+    <!-- Ivory half (right) -->
+    <path d="M0-11h11a11 11 0 0 1 0 22H0z" fill="url(#cap-cream)" stroke="#7b7c7a" stroke-width="1.9"/>
+    <!-- Seam line -->
+    <path d="M0-11v22" stroke="#855a52" stroke-width="1.5"/>
+    <!-- Glossy gelatin highlight -->
+    <path d="M-13-5.5h25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+  </g>
+
+  <!-- Capsule 2 (right, teal-blue & ivory, tilted +26 deg) -->
+  <g transform="translate(70 32) rotate(26)">
+    <!-- Teal half (left) -->
+    <path d="M-11-11H0v22h-11a11 11 0 0 1 0-22z" fill="url(#cap-teal)" stroke="#1f6373" stroke-width="1.9"/>
+    <!-- Ivory half (right) -->
+    <path d="M0-11h11a11 11 0 0 1 0 22H0z" fill="url(#cap-cream)" stroke="#7b7c7a" stroke-width="1.9"/>
+    <!-- Seam line -->
+    <path d="M0-11v22" stroke="#4b7580" stroke-width="1.5"/>
+    <!-- Glossy gelatin highlight -->
+    <path d="M-13-5.5h25" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+  </g>
+</svg>

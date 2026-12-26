@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 68">
+  <ellipse cx="51" cy="61" rx="40" ry="4.5" fill="#706150" opacity=".22"/>
+
+  <!-- Arched elastic headband strap behind sleep mask (hollow space between strap and mask) -->
+  <path d="M14 35Q51 2 88 35" fill="none" stroke="#3c3759" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M14 35Q51 2 88 35" fill="none" stroke="#857eb0" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Small strap adjuster slider clip -->
+  <rect x="45" y="13" width="12" height="6" rx="2" fill="#d9d3eb" stroke="#453f66" stroke-width="1.4"/>
+
+  <!-- Contoured plush butterfly-shaped sleep eye mask body -->
+  <path d="M10 38q2-14 20-14 14 0 21 4 7-4 21-4 18 0 20 14 0 18-20 20-12 0-21-8-9 8-21 8-20-2-20-20Z" fill="#5e5787" stroke="#363154" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Soft piped lavender satin border trim -->
+  <path d="M14 38q2-10 16-10 13 0 21 4 8-4 21-4 14 0 16 10 0 14-16 16-11 0-21-8-10 8-21 8-16-2-16-16Z" fill="#6f679c" stroke="#c7c0e3" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Soft satin highlight arcs on both eye cups -->
+  <path d="M21 35q7-5 16-3M65 32q9-2 16 3" fill="none" stroke="#a69fd1" stroke-width="2.2" stroke-linecap="round" opacity=".78"/>
+
+  <!-- Delicate gold sleeping-eye eyelashes & tiny crescent moon motif -->
+  <path d="M22 43q8 5 16 0M64 43q8 5 16 0" fill="none" stroke="#f5d77f" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M26 45l-2 3m6-2v3m6-4l2 3M68 45l-2 3m6-2v3m6-4l2 3" stroke="#f5d77f" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Tiny crescent moon centered on bridge -->
+  <path d="M53 34a4.2 4.2 0 1 0 0 7.4 3.4 3.4 0 1 1 0-7.4Z" fill="#f5d77f"/>
+</svg>

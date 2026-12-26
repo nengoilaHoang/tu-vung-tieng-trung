@@ -15,7 +15,7 @@
             "title": "Phòng trọ sinh viên",
             "titleHanzi": "学生出租屋",
             "titlePinyin": "xuéshēng chūzūwū",
-            "count": 17,
+            "count": 21,
             "preview": "desk.svg",
             "path": "datas/room"
         },
@@ -51,9 +51,18 @@
             "title": "Quán trà sữa",
             "titleHanzi": "奶茶店",
             "titlePinyin": "nǎichádiàn",
-            "count": 16,
+            "count": 20,
             "preview": "milk-tea.svg",
             "path": "datas/quan-tra-sua"
+        },
+        {
+            "slug": "nha-hang",
+            "title": "Nhà hàng",
+            "titleHanzi": "餐厅",
+            "titlePinyin": "cāntīng",
+            "count": 18,
+            "preview": "hotpot.svg",
+            "path": "datas/nha-hang"
         },
         {
             "slug": "sieu-thi",
@@ -65,11 +74,20 @@
             "path": "datas/sieu-thi"
         },
         {
+            "slug": "cua-hang-quan-ao",
+            "title": "Cửa hàng quần áo",
+            "titleHanzi": "服装店",
+            "titlePinyin": "fúzhuāngdiàn",
+            "count": 18,
+            "preview": "dress.svg",
+            "path": "datas/cua-hang-quan-ao"
+        },
+        {
             "slug": "cong-vien",
             "title": "Công viên",
             "titleHanzi": "公园",
             "titlePinyin": "gōngyuán",
-            "count": 15,
+            "count": 20,
             "preview": "bench.svg",
             "path": "datas/cong-vien"
         },
@@ -81,6 +99,33 @@
             "count": 17,
             "preview": "bus.svg",
             "path": "datas/duong-pho"
+        },
+        {
+            "slug": "van-phong",
+            "title": "Văn phòng",
+            "titleHanzi": "办公室",
+            "titlePinyin": "bàngōngshì",
+            "count": 18,
+            "preview": "monitor.svg",
+            "path": "datas/van-phong"
+        },
+        {
+            "slug": "benh-vien",
+            "title": "Bệnh viện",
+            "titleHanzi": "医院",
+            "titlePinyin": "yīyuàn",
+            "count": 18,
+            "preview": "first-aid-kit.svg",
+            "path": "datas/benh-vien"
+        },
+        {
+            "slug": "san-bay",
+            "title": "Sân bay",
+            "titleHanzi": "机场",
+            "titlePinyin": "jīchǎng",
+            "count": 18,
+            "preview": "airplane.svg",
+            "path": "datas/san-bay"
         }
     ]
 }

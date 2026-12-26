@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 216">
+  <defs>
+    <linearGradient id="dressCoral" x2="0" y2="1">
+      <stop stop-color="#e37a70"/>
+      <stop offset=".5" stop-color="#d26258"/>
+      <stop offset="1" stop-color="#b84d44"/>
+    </linearGradient>
+  </defs>
+  <!-- Brass hanger hook wrapping onto showcase rod at y=8..10 -->
+  <path d="M49 20v-7q0-7 5-7t4 5" fill="none" stroke="#96743c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M27 29l22-10 22 10" fill="none" stroke="#c89e6d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft floor shadow below dress hem -->
+  <ellipse cx="49" cy="208" rx="34" ry="4.5" fill="#7a5b44" opacity=".16"/>
+  <!-- Dress bodice & flared A-line midi skirt -->
+  <path d="M36 24q13 9 26 0l12 6 11 16-12 10-7-7-3 38c11 36 22 76 26 112q-18 8-40 8t-40-8c4-36 15-76 26-112l-3-38-7 7-12-10 11-16Z" fill="url(#dressCoral)" stroke="#8c362f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Crisp cream Peter-Pan collar -->
+  <path d="M35 24q5 13 14 9-9 2-15-5Z M63 24q-5 13-14 9 9 2 15-5Z" fill="#fbf3e6" stroke="#8c362f" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M36 24q13 10 26 0" fill="none" stroke="#8c362f" stroke-width="1.3"/>
+  <!-- Bodice buttons -->
+  <g fill="#fbf3e6" stroke="#8c362f" stroke-width="1">
+    <circle cx="49" cy="44" r="2"/>
+    <circle cx="49" cy="57" r="2"/>
+    <circle cx="49" cy="70" r="2"/>
+  </g>
+  <!-- Cream ribbon waist sash & bow -->
+  <rect x="33" y="83" width="32" height="9" rx="3" fill="#f7ebd6" stroke="#8c362f" stroke-width="1.5"/>
+  <path d="M49 87l-10-6q-4 5 0 11ZM49 87l10-6q4 5 0 11Z" fill="#fbf3e6" stroke="#8c362f" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M47 92l-5 16M51 92l5 16" stroke="#f7ebd6" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M47 92l-5 16M51 92l5 16" stroke="#8c362f" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- Soft flowing skirt pleat shadows & highlights -->
+  <path d="M41 96c-4 34-10 68-13 105M57 96c4 34 10 68 13 105M49 96v108" fill="none" stroke="#9d3c34" stroke-width="1.5" opacity=".55"/>
+  <path d="M35 104c-6 32-12 62-16 94M63 104c6 32 12 62 16 94" fill="none" stroke="#f5a59c" stroke-width="1.6" opacity=".45"/>
+</svg>

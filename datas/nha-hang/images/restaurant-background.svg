@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620">
+  <defs>
+    <linearGradient id="rest-wall" x2="1" y2=".9">
+      <stop stop-color="#f2e2cb"/>
+      <stop offset=".5" stop-color="#f8efe0"/>
+      <stop offset="1" stop-color="#ebd7bc"/>
+    </linearGradient>
+    <radialGradient id="lantern-glow" cx=".12" cy=".16" r=".36">
+      <stop stop-color="#ffcf8c" stop-opacity=".46"/>
+      <stop offset=".55" stop-color="#ffe5b8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffe5b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rest-garden" x2="0" y2="1">
+      <stop stop-color="#bfd7ce"/>
+      <stop offset=".68" stop-color="#dde9dc"/>
+      <stop offset="1" stop-color="#f2ecd6"/>
+    </linearGradient>
+    <linearGradient id="rest-wood-dark" x2="0" y2="1">
+      <stop stop-color="#7c4c30"/>
+      <stop offset="1" stop-color="#5e3720"/>
+    </linearGradient>
+    <linearGradient id="rest-wainscot" x2="0" y2="1">
+      <stop stop-color="#b9875d"/>
+      <stop offset="1" stop-color="#9e6d47"/>
+    </linearGradient>
+    <linearGradient id="rest-sideboard" x2="0" y2="1">
+      <stop stop-color="#98613d"/>
+      <stop offset="1" stop-color="#7a4a2c"/>
+    </linearGradient>
+    <linearGradient id="rest-counter-top" x2="0" y2="1">
+      <stop stop-color="#e5c092"/>
+      <stop offset="1" stop-color="#cea06d"/>
+    </linearGradient>
+    <linearGradient id="rest-floor" x2="0" y2="1">
+      <stop stop-color="#c99c74"/>
+      <stop offset="1" stop-color="#e4c3a0"/>
+    </linearGradient>
+    <radialGradient id="rest-tabletop" cx=".5" cy=".36" r=".62">
+      <stop stop-color="#f2dab4"/>
+      <stop offset=".6" stop-color="#e1bd8d"/>
+      <stop offset="1" stop-color="#c99b68"/>
+    </radialGradient>
+    <radialGradient id="rest-turntable" cx=".5" cy=".4" r=".58">
+      <stop stop-color="#fbf0dc"/>
+      <stop offset=".72" stop-color="#ecd5b2"/>
+      <stop offset="1" stop-color="#d8b588"/>
+    </radialGradient>
+    <clipPath id="rest-win-clip">
+      <rect x="254" y="42" width="412" height="94" rx="3"/>
+    </clipPath>
+    <clipPath id="rest-scroll-clip">
+      <rect x="746" y="48" width="134" height="86" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main Plaster Wall & Warm Lantern Ambient Glow -->
+  <rect width="960" height="360" fill="url(#rest-wall)"/>
+  <rect width="960" height="360" fill="url(#lantern-glow)"/>
+
+  <!-- Side Architectural Pillars -->
+  <path d="M0 0h30v356L0 374z" fill="#8b593a"/>
+  <path d="M930 0h30v374l-30-18z" fill="#8b593a"/>
+  <path d="M30 0v356M930 0v356" stroke="#683f26" stroke-width="2.2"/>
+  <path d="M22 0v356M938 0v356" stroke="#a67250" stroke-width="1.6" opacity=".6"/>
+
+  <!-- Ceiling Timber Beam & Corbels -->
+  <rect x="0" y="0" width="960" height="22" fill="url(#rest-wood-dark)"/>
+  <path d="M0 22h960" stroke="#472816" stroke-width="2"/>
+  <path d="M30 16h900" stroke="#9e6b48" stroke-width="1.4" opacity=".6"/>
+  <!-- Left & Right Timber Brackets -->
+  <path d="M30 22h34q-2 16-20 18H30zM930 22h-34q2 16 20 18h14z" fill="#6f4329" stroke="#4d2c19" stroke-width="1.5"/>
+  <!-- Brass Lantern Ceiling Hook at x=115 -->
+  <rect x="108" y="18" width="14" height="5" rx="2" fill="#cfa352" stroke="#856224" stroke-width="1.2"/>
+  <circle cx="115" cy="24" r="3.2" fill="none" stroke="#cfa352" stroke-width="2"/>
+
+  <!-- Traditional Chinese Wooden Lattice Window (Center Upper Wall) -->
+  <rect x="244" y="34" width="432" height="110" rx="5" fill="#8d5a39" stroke="#5d3820" stroke-width="2"/>
+  <rect x="254" y="42" width="412" height="94" rx="3" fill="url(#rest-garden)" stroke="#6c4227" stroke-width="1.6"/>
+  <g clip-path="url(#rest-win-clip)">
+    <!-- Soft Courtyard Hills & Bamboo Silhouettes -->
+    <path d="M250 116q64-24 128-8t136-10q78-14 156 14v30H250z" fill="#b4ccb8" opacity=".82"/>
+    <path d="M250 126q82-16 164-4t256-8v28H250z" fill="#9bb9a2" opacity=".85"/>
+    <!-- Bamboo Stalks -->
+    <path d="M294 140l6-96M309 140l4-86M612 140l-6-96M628 140l-4-84" stroke="#7ea287" stroke-width="3.2" opacity=".7"/>
+    <path d="M298 74l-16-6m17 14l16-8m11 4l14-6M608 72l16-7m-17 15l-16-8m-10 14l-14-6" stroke="#709679" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>
+    <!-- Window Sunlight Sheen -->
+    <path d="M356 42h92l-54 94h-76z" fill="#fffbe6" opacity=".28"/>
+    <!-- Traditional Lattice Mullions -->
+    <path d="M392 42v94M528 42v94M254 89h412" stroke="#8b5939" stroke-width="5.2"/>
+    <path d="M392 42v94M528 42v94M254 89h412" stroke="#b07b55" stroke-width="1.4" opacity=".65"/>
+    <!-- Decorative Corner Fretwork Motifs -->
+    <path d="M268 54h22v18h-12v-9m370-9h-22v18h12v-9M268 124h22v-18h-12v9m370 9h-22v-18h12v9" fill="none" stroke="#8b5939" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+  <rect x="236" y="138" width="448" height="10" rx="3" fill="#b47e52" stroke="#6f462a" stroke-width="1.6"/>
+  <path d="M242 141h436" stroke="#deb387" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Right Wall Decorative Ink Mountain Scroll (No Text) -->
+  <rect x="738" y="42" width="150" height="98" rx="3" fill="#e8d6b8" stroke="#9e7652" stroke-width="1.8"/>
+  <rect x="746" y="48" width="134" height="86" rx="2" fill="#f7efdf" stroke="#c3a47f" stroke-width="1.2"/>
+  <g clip-path="url(#rest-scroll-clip)">
+    <circle cx="852" cy="70" r="11" fill="#df886d" opacity=".68"/>
+    <path d="M744 114q32-30 62-12t78-22v58H744z" fill="#b8b5a6" opacity=".62"/>
+    <path d="M744 122q44-24 88-6t52-12v34H744z" fill="#8d8b7d" opacity=".68"/>
+    <path d="M756 128q48-8 112-2" stroke="#6e6d61" stroke-width="1.4" opacity=".55"/>
+  </g>
+  <!-- Wooden Scroll Bars -->
+  <rect x="732" y="38" width="162" height="6" rx="3" fill="#7c4c30" stroke="#53301c" stroke-width="1.2"/>
+  <rect x="732" y="138" width="162" height="6" rx="3" fill="#7c4c30" stroke="#53301c" stroke-width="1.2"/>
+
+  <!-- Lower Wall Wooden Dado & Wainscoting -->
+  <rect x="30" y="182" width="900" height="174" fill="url(#rest-wainscot)"/>
+  <rect x="30" y="176" width="900" height="9" fill="#9c6b45" stroke="#6a4326" stroke-width="1.4"/>
+  <path d="M32 179h896" stroke="#d9b086" stroke-width="1.4" opacity=".65"/>
+  <!-- Subtle Wainscot Vertical Trim -->
+  <path d="M120 185v171M240 185v171M360 185v171M480 185v171M600 185v171M720 185v171M840 185v171" stroke="#855836" stroke-width="1.4" opacity=".32"/>
+
+  <!-- Warm Restaurant Floor & Baseboard -->
+  <path d="M0 374l30-18h900l30 18v246H0z" fill="url(#rest-floor)"/>
+  <path d="M0 366l30-18h900l30 18v10l-30-18H30L0 376z" fill="#8b5a3a" stroke="#5f3a22" stroke-width="1.3"/>
+  <!-- Perspective Floor Tiles -->
+  <path d="M0 404h960M0 448h960M0 502h960M0 568h960" fill="none" stroke="#a67954" stroke-width="1.4" opacity=".38"/>
+  <path d="M110 374 28 620M250 374l-56 246M400 374l-24 246M560 374l24 246M710 374l56 246M850 374l82 246" fill="none" stroke="#a67954" stroke-width="1.4" opacity=".32"/>
+
+  <!-- Back Serving & Condiment Sideboard -->
+  <path d="M44 374h872l18 12H26z" fill="#5e3d26" opacity=".2"/>
+  <rect x="50" y="268" width="860" height="106" rx="5" fill="url(#rest-sideboard)" stroke="#5c361f" stroke-width="2"/>
+  <!-- Cabinet Doors -->
+  <rect x="64" y="280" width="184" height="82" rx="4" fill="#a86f48" stroke="#6c4226" stroke-width="1.5"/>
+  <rect x="262" y="280" width="208" height="82" rx="4" fill="#a86f48" stroke="#6c4226" stroke-width="1.5"/>
+  <rect x="484" y="280" width="212" height="82" rx="4" fill="#a86f48" stroke="#6c4226" stroke-width="1.5"/>
+  <rect x="710" y="280" width="186" height="82" rx="4" fill="#a86f48" stroke="#6c4226" stroke-width="1.5"/>
+  <!-- Brass Circular Chinese Cabinet Pulls -->
+  <circle cx="228" cy="316" r="6" fill="none" stroke="#dfb566" stroke-width="2.2"/>
+  <circle cx="282" cy="316" r="6" fill="none" stroke="#dfb566" stroke-width="2.2"/>
+  <circle cx="676" cy="316" r="6" fill="none" stroke="#dfb566" stroke-width="2.2"/>
+  <circle cx="730" cy="316" r="6" fill="none" stroke="#dfb566" stroke-width="2.2"/>
+  <!-- Sideboard Perspective Wood Surface (y: 230..272) -->
+  <path d="M56 230h848l14 36v10H42v-10z" fill="#b78353" stroke="#6d4528" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M56 231h848l13 34H43z" fill="url(#rest-counter-top)"/>
+  <path d="M46 267h868" stroke="#f6dfc0" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Grand Foreground Chinese Round Banquet Table (圆桌) -->
+  <ellipse cx="480" cy="608" rx="434" ry="14" fill="#5e3e27" opacity=".24"/>
+  <!-- Carved Dark-Wood Table Legs & Pedestal -->
+  <path d="M136 544h34v70h-34zm654 0h34v70h-34z" fill="#6d4026" stroke="#4c2b17" stroke-width="1.8"/>
+  <path d="M412 560h136v54H412z" fill="#633a22" stroke="#482816" stroke-width="1.8"/>
+  <!-- Table Rim Thickness & Apron -->
+  <ellipse cx="480" cy="469" rx="468" ry="148" fill="#8b5533" stroke="#5b341d" stroke-width="2.2"/>
+  <path d="M24 474q120 144 456 144t456-144" fill="none" stroke="#a66c44" stroke-width="2.5" opacity=".55"/>
+  <!-- Polished Round Tabletop Surface -->
+  <ellipse cx="480" cy="456" rx="468" ry="148" fill="url(#rest-tabletop)" stroke="#7a4c2d" stroke-width="2.2"/>
+  <!-- Subtle Concentric Decorative Inlay Rim -->
+  <ellipse cx="480" cy="456" rx="446" ry="137" fill="none" stroke="#b98757" stroke-width="1.6" opacity=".55"/>
+  <path d="M72 528q168 72 408 72t408-72" fill="none" stroke="#f9e6c7" stroke-width="2.2" stroke-linecap="round" opacity=".68"/>
+
+  <!-- Center Lazy Susan Turntable (转盘) -->
+  <ellipse cx="480" cy="427" rx="284" ry="86" fill="#9c6e46" opacity=".2"/>
+  <ellipse cx="480" cy="422" rx="282" ry="84" fill="url(#rest-turntable)" stroke="#b38558" stroke-width="2"/>
+  <ellipse cx="480" cy="422" rx="268" ry="77" fill="none" stroke="#fff6e6" stroke-width="1.5" opacity=".75"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="ball" cx=".38" cy=".32" r=".68">
+      <stop stop-color="#fdfbf2"/><stop offset=".75" stop-color="#ece8d8"/><stop offset="1" stop-color="#d5d2c1"/>
+    </radialGradient>
+    <clipPath id="ballClip"><circle cx="32" cy="31" r="23.5"/></clipPath>
+  </defs>
+  <ellipse cx="32" cy="57" rx="22" ry="4.5" fill="#617c54" opacity=".22"/>
+  <circle cx="32" cy="31" r="24" fill="url(#ball)" stroke="#556869" stroke-width="1.9"/>
+  <g clip-path="url(#ballClip)">
+    <path d="M32 22V9M40 28l12-4M37 38l8 11M27 38l-8 11M24 28l-12-4" fill="none" stroke="#7c8d8b" stroke-width="1.4"/>
+    <path d="M32 22 40 28 37 38 27 38 24 28Z" fill="#4f6467" stroke="#3c4f53" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M24 5h16l-3 7-5 2-5-2Z" fill="#4f6467"/>
+    <path d="M51 17l7 7-3 10-6-2-2-9Z" fill="#4f6467"/>
+    <path d="M13 17l-7 7 3 10 6-2 2-9Z" fill="#4f6467"/>
+    <path d="M40 48l11-2 3 9-12 3-4-5Z" fill="#4f6467"/>
+    <path d="M24 48l-11-2-3 9 12 3 4-5Z" fill="#4f6467"/>
+  </g>
+  <circle cx="32" cy="31" r="24" fill="none" stroke="#556869" stroke-width="1.9"/>
+  <path d="M18 18a17 17 0 0 1 11-6" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity=".78"/>
+</svg>

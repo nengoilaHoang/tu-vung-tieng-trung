@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 112">
+  <defs>
+    <linearGradient id="rx-paper" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".8" stop-color="#fbfcfa"/>
+      <stop offset="1" stop-color="#edf2f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow under sheet -->
+  <path d="M14 13h67v92H14z" fill="#708991" opacity=".16"/>
+
+  <!-- Main prescription paper sheet with neatly folded top-right corner -->
+  <path d="M11 8h54l16 16v80q0 3-3 3H14q-3 0-3-3V11q0-3 3-3z" fill="url(#rx-paper)" stroke="#758f99" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Folded corner triangle -->
+  <path d="M65 8v13q0 3 3 3h13z" fill="#e1edf0" stroke="#758f99" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Top clinic header bar -->
+  <rect x="18" y="16" width="40" height="7" rx="2.5" fill="#50a5b8"/>
+  <path d="M18 28h54" stroke="#bfd5dc" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Iconic geometric 'Rx' prescription symbol -->
+  <g fill="none" stroke="#2c7b91" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- R -->
+    <path d="M21 52V35h7.5a5 5 0 0 1 0 10H21"/>
+    <path d="M26 45l11 13"/>
+    <!-- x leg -->
+    <path d="M36 47l-9 11"/>
+  </g>
+
+  <!-- Handwritten/printed medicine dosage lines -->
+  <g stroke-linecap="round">
+    <path d="M44 41h28M44 48h23" stroke="#7e9ca6" stroke-width="2.1"/>
+    <path d="M20 66h52M20 74h44M20 82h48" stroke="#99b3bc" stroke-width="2"/>
+  </g>
+
+  <!-- Doctor signature squiggle & round red clinic stamp -->
+  <path d="M20 96q6-6 11-1t10-3t9 2" fill="none" stroke="#476c85" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="66" cy="93" r="8.2" fill="#fce8e6" stroke="#d44a42" stroke-width="1.6" stroke-dasharray="2.6 1.6"/>
+  <path d="M62.5 93h7M66 89.5v7" stroke="#d44a42" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

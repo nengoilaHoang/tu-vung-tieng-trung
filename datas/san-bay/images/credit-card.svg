@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 64">
+  <ellipse cx="43" cy="58" rx="36" ry="4" fill="#706150" opacity=".22"/>
+
+  <!-- Midnight-navy metallic credit card body -->
+  <rect x="7" y="10" width="72" height="46" rx="7" fill="#2d4c70" stroke="#1b304a" stroke-width="2.1"/>
+  <!-- Diagonal metallic satin sheen stripe -->
+  <path d="M16 11h26L20 55H14q-6 0-6-6V17q0-6 6-6Z" fill="#3c628c" opacity=".68"/>
+  <path d="M52 11h14L44 55H30Z" fill="#3c628c" opacity=".32"/>
+
+  <!-- Brushed-gold EMV smart chip -->
+  <rect x="15" y="20" width="14" height="11" rx="2.5" fill="#f0c75e" stroke="#9e7420" stroke-width="1.4"/>
+  <path d="M15 25.5h14M20 20v11M24 20v11" stroke="#b5882b" stroke-width="1.1"/>
+
+  <!-- Contactless payment wave arcs next to chip -->
+  <g fill="none" stroke="#b5d7ed" stroke-width="1.6" stroke-linecap="round">
+    <path d="M34 23.5a4 4 0 0 1 0 4"/>
+    <path d="M37 21.5a7 7 0 0 1 0 8"/>
+  </g>
+
+  <!-- Embossed card number 4-group bars -->
+  <g stroke="#e6f2fa" stroke-width="2.6" stroke-linecap="round">
+    <path d="M15 39h10M29 39h10M43 39h10M57 39h10"/>
+  </g>
+  <!-- Cardholder name bar at bottom-left -->
+  <path d="M15 47h24" stroke="#92b6d1" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Iconic dual overlapping crimson & amber payment network circles -->
+  <circle cx="59" cy="46.5" r="5.5" fill="#de564a"/>
+  <circle cx="66" cy="46.5" r="5.5" fill="#f2b844" fill-opacity=".9"/>
+</svg>

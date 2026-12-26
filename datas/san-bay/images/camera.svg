@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 92">
+  <ellipse cx="47" cy="84" rx="38" ry="5" fill="#706150" opacity=".24"/>
+
+  <!-- Shutter release button & mode dial on top deck -->
+  <rect x="17" y="19" width="10" height="8" rx="2.5" fill="#d95d4c" stroke="#853025" stroke-width="1.6"/>
+  <rect x="68" y="19" width="12" height="8" rx="2.5" fill="#5b6e78" stroke="#2c3a42" stroke-width="1.6"/>
+  <!-- Strap eyelets on sides -->
+  <rect x="4" y="38" width="5" height="9" rx="2" fill="#8ea1ab" stroke="#394952" stroke-width="1.4"/>
+  <rect x="85" y="38" width="5" height="9" rx="2" fill="#8ea1ab" stroke="#394952" stroke-width="1.4"/>
+
+  <!-- Main retro-modern charcoal camera body -->
+  <rect x="8" y="26" width="78" height="54" rx="9" fill="#3c4b54" stroke="#222d33" stroke-width="2.2"/>
+  <!-- Brushed-silver upper chassis plate & viewfinder prism bump -->
+  <path d="M17 26h13l5-12q2-3 6-3h12q4 0 6 3l5 12h13q9 0 9 9v6H8v-6q0-9 9-9Z" fill="#d3dee3" stroke="#394c57" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M16 30h62" stroke="#f2f7f9" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Flash window & hot-shoe detail inside viewfinder bump -->
+  <rect x="40" y="16" width="14" height="8" rx="2" fill="#eef8fc" stroke="#536d7a" stroke-width="1.4"/>
+  <circle cx="22" cy="34" r="2.6" fill="#e6604e"/>
+  <rect x="69" y="31" width="9" height="5" rx="1.5" fill="#465963"/>
+
+  <!-- Textured leatherette grip panel on left -->
+  <rect x="12" y="44" width="14" height="31" rx="3" fill="#2d3940"/>
+  <path d="M16 49v21m5-21v21" stroke="#4c5e69" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Multi-ring glass camera lens centered -->
+  <circle cx="49" cy="57" r="20" fill="#526570" stroke="#222d33" stroke-width="2.1"/>
+  <circle cx="49" cy="57" r="15.5" fill="#2b3840" stroke="#9db2bd" stroke-width="1.8"/>
+  <circle cx="49" cy="57" r="11" fill="#3a6e82" stroke="#1e2d36" stroke-width="1.5"/>
+  <circle cx="49" cy="57" r="6" fill="#213540"/>
+  <!-- Crisp glass lens reflections -->
+  <circle cx="44" cy="52" r="3" fill="#b7e8f7" opacity=".85"/>
+  <circle cx="53.5" cy="61.5" r="1.6" fill="#eefaff" opacity=".75"/>
+</svg>

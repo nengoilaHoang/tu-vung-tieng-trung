@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 84">
+  <defs>
+    <linearGradient id="tofu-top" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="tofu-front" x2="0" y2="1">
+      <stop stop-color="#f2e8d7"/>
+      <stop offset="1" stop-color="#e3d4be"/>
+    </linearGradient>
+  </defs>
+  <!-- Contact Shadow -->
+  <ellipse cx="58" cy="75" rx="48" ry="6.5" fill="#6b4a2e" opacity=".22"/>
+  <!-- Deep Slate-Blue Ceramic Dish (High Contrast for White Tofu) -->
+  <ellipse cx="58" cy="58" rx="51" ry="19" fill="#3b5463" stroke="#253945" stroke-width="2"/>
+  <ellipse cx="58" cy="55" rx="49" ry="17" fill="#4f6e80" stroke="#253945" stroke-width="1.8"/>
+  <ellipse cx="58" cy="56" rx="41" ry="12.5" fill="#618294"/>
+
+  <!-- ONE Plump Silken Block of Tofu (一块豆腐) in Crisp 3D Isometric Form -->
+  <!-- Subtle Sauce Pool on Plate -->
+  <ellipse cx="58" cy="57" rx="34" ry="9" fill="#8f532c" opacity=".35"/>
+  <!-- Tofu Left Front Face -->
+  <path d="M26 30l30 13v22L26 52z" fill="url(#tofu-front)" stroke="#8c7d6b" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Tofu Right Front Face -->
+  <path d="M56 43l34-13v22L56 65z" fill="#e5d7c1" stroke="#8c7d6b" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Tofu Smooth Top Face -->
+  <path d="M26 30L60 17l30 13-34 13z" fill="url(#tofu-top)" stroke="#8c7d6b" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Glossy Top Highlight Edge -->
+  <path d="M32 30l24 10 28-10" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".88"/>
+  <!-- Light Soy Drizzle & Fresh Chopped Scallions on Top -->
+  <path d="M46 29q12-4 22 0" fill="none" stroke="#9e5a2b" stroke-width="2.4" stroke-linecap="round" opacity=".62"/>
+  <g fill="#5b9c48" stroke="#3b6b2e" stroke-width=".9">
+    <ellipse cx="53" cy="27" rx="3.4" ry="1.9"/>
+    <ellipse cx="62" cy="26" rx="3.6" ry="2"/>
+    <ellipse cx="58" cy="31" rx="3.4" ry="1.9"/>
+    <ellipse cx="67" cy="30" rx="3" ry="1.8"/>
+    <ellipse cx="48" cy="31" rx="2.8" ry="1.6"/>
+  </g>
+  <!-- Tiny Red Chili Flakes Garnish -->
+  <circle cx="57" cy="28" r="1.7" fill="#d93e2b"/>
+  <circle cx="64" cy="28" r="1.5" fill="#d93e2b"/>
+</svg>

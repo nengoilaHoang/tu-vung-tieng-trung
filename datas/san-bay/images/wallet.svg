@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 80">
+  <ellipse cx="43" cy="74" rx="35" ry="4.5" fill="#706150" opacity=".24"/>
+
+  <!-- Subtle peeking folded green banknote inside top pocket -->
+  <path d="M18 14l42-4q4 0 4 4v12H16v-8q0-4 2-4Z" fill="#78b888" stroke="#3c6e49" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M24 18l30-3" stroke="#bde3c6" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="48" cy="17" r="2.8" fill="#508c5f"/>
+
+  <!-- Back leather fold rim -->
+  <rect x="11" y="19" width="64" height="12" rx="4" fill="#8c5029" stroke="#593016" stroke-width="1.8"/>
+
+  <!-- Main warm saddle-tan leather bifold wallet body -->
+  <rect x="8" y="23" width="70" height="49" rx="8" fill="#ba7444" stroke="#633519" stroke-width="2.2"/>
+  <!-- Upper warm leather sheen -->
+  <path d="M10 31q0-6 6-6h54q6 0 6 6v12H10Z" fill="#cc8654"/>
+  <!-- Perimeter contrast cream saddle-stitching -->
+  <rect x="13" y="28" width="60" height="39" rx="5" fill="none" stroke="#f2d5b3" stroke-width="1.5" stroke-dasharray="4 3.5" opacity=".88"/>
+
+  <!-- Side leather snap clasp tab overlapping right edge -->
+  <path d="M55 39h22q4 0 4 4v9q0 4-4 4H55q-8 0-8-8.5T55 39Z" fill="#a15f33" stroke="#5c3016" stroke-width="2"/>
+  <!-- Brushed brass snap button -->
+  <circle cx="56" cy="47.5" r="4.5" fill="#f0c75e" stroke="#8c6419" stroke-width="1.5"/>
+  <circle cx="54.8" cy="46.3" r="1.4" fill="#fff3c4"/>
+</svg>

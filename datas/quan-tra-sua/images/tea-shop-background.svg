@@ -44,8 +44,10 @@
   <path d="M55 328h849v135q0 9-9 9H64q-9 0-9-9Z" fill="url(#wood)" stroke="#92747a" stroke-width="2"/>
   <rect x="62" y="338" width="503" height="118" rx="5" fill="url(#panels)" stroke="#9c7d85" stroke-width="1.7"/>
   <path d="M578 339h319v111q0 6-6 6H584q-6 0-6-6Z" fill="#a6b4a1" stroke="#82958a" stroke-width="1.7"/>
-  <rect x="592" y="353" width="291" height="89" rx="5" fill="#bdc6af" stroke="#99aa96" stroke-width="1.7"/>
-  <path d="M604 365h267m-267 66h267" stroke="#d6dbc3" stroke-width="1.4" opacity=".78"/>
+  <rect x="592" y="353" width="291" height="89" rx="5" fill="#e6ecdd" stroke="#92a490" stroke-width="1.7"/>
+  <path d="M593 426h289v15q0 1-4 1H597q-4 0-4-1Z" fill="#d8cdb9" stroke="#b2a596" stroke-width="1.1"/>
+  <path d="M604 362h267" stroke="#f7f9ef" stroke-width="1.6" opacity=".82"/>
+  <path d="M634 354h26l-28 72h-26zm46 0h11l-28 72h-11zm145 0h22l-28 72h-22z" fill="#ffffff" opacity=".26"/>
   <path d="M62 459h834v8H62Z" fill="#967a7d"/>
   <path d="M62 309h830l29 15v12H39v-12Z" fill="#d6b7a8" stroke="#a38b83" stroke-width="1.9" stroke-linejoin="round"/>
   <path d="M62 310h830l26 14H42Z" fill="#f5ddc4"/>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 114">
+  <defs>
+    <linearGradient id="knitGold" x2="0" y2="1">
+      <stop stop-color="#e8be63"/>
+      <stop offset="1" stop-color="#cc9b3f"/>
+    </linearGradient>
+  </defs>
+  <!-- Hanger hook on rail -->
+  <path d="M46 19v-6q0-7 5-7t4 5" fill="none" stroke="#96743c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M24 27l22-9 22 9" fill="none" stroke="#c89e6d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main knitted sweater body & long sleeves -->
+  <path d="M33 23q13 7 26 0l13 6 14 54-13 4-8-35v52q0 4-4 4H31q-4 0-4-4V52l-8 35-13-4 14-54Z" fill="url(#knitGold)" stroke="#946c27" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Cozy ribbed crew neckline -->
+  <path d="M32 23q14 11 28 0q-2 9-14 10t-14-10Z" fill="#d9a94b" stroke="#946c27" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Knit chevron / Nordic winter band across chest -->
+  <path d="M27 46h38v14H27Z" fill="#f7eed7" opacity=".88"/>
+  <path d="M28 53l6-5 6 5 6-5 6 5 6-5 6 5" fill="none" stroke="#b86b42" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 46h38M27 60h38" stroke="#946c27" stroke-width="1.3"/>
+  <!-- Subtle vertical cable-knit texture -->
+  <path d="M36 66v28M46 66v28M56 66v28" stroke="#f5dfa0" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" opacity=".75"/>
+  <!-- Ribbed cuffs and bottom hem -->
+  <path d="M7 76l12 3-1 8-12-4Z M85 76l-12 3 1 8 12-4Z" fill="#d4a346" stroke="#946c27" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="27" y="98" width="38" height="10" rx="2" fill="#d4a346" stroke="#946c27" stroke-width="1.5"/>
+  <path d="M33 98v10M39 98v10M46 98v10M53 98v10M59 98v10" stroke="#946c27" stroke-width="1.1" opacity=".65"/>
+</svg>

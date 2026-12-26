@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 76">
+  <defs>
+    <linearGradient id="beltLeather" x2="0" y2="1">
+      <stop stop-color="#b87143"/>
+      <stop offset="1" stop-color="#8b4d27"/>
+    </linearGradient>
+    <linearGradient id="beltInner" x2="0" y2="1">
+      <stop stop-color="#8f512b"/>
+      <stop offset="1" stop-color="#6b391c"/>
+    </linearGradient>
+    <linearGradient id="buckleGold" x2="0" y2="1">
+      <stop stop-color="#f2d380"/>
+      <stop offset=".5" stop-color="#d6aa4e"/>
+      <stop offset="1" stop-color="#a88032"/>
+    </linearGradient>
+  </defs>
+  <!-- Tabletop shadow -->
+  <ellipse cx="67" cy="68" rx="58" ry="6" fill="#7c5d3f" opacity=".2"/>
+  <!-- Coiled back leather strap -->
+  <path d="M28 24c0-13 20-18 46-18s44 6 44 19v17c0 12-19 18-44 18s-46-6-46-18Z" fill="url(#beltInner)" stroke="#5c3118" stroke-width="1.9"/>
+  <!-- Open inner hollow of coiled belt (shows realistic coiled leather thickness) -->
+  <ellipse cx="73" cy="24" rx="34" ry="11" fill="#f5efe3" stroke="#5c3118" stroke-width="1.7"/>
+  <path d="M40 26c6 6 19 9 33 9s27-3 33-9c-5-5-18-8-33-8s-28 3-33 8Z" fill="#784222"/>
+  <!-- Front outer wrap of leather belt + pointed punched tongue extending left -->
+  <path d="M118 25v17c0 14-21 22-48 22H16l-8-9 8-9h54c24 0 42-6 48-21Z" fill="url(#beltLeather)" stroke="#5c3118" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Subtle saddle stitch lines along belt edge -->
+  <path d="M18 50h52c22 0 38-5 44-16M18 60h52c22 0 38-5 44-16" fill="none" stroke="#e6b687" stroke-width="1.1" stroke-dasharray="3.5 2.5" opacity=".8"/>
+  <!-- Punched belt holes on tongue -->
+  <g fill="#4c2813">
+    <circle cx="22" cy="55" r="2.1"/>
+    <circle cx="31" cy="55" r="2.1"/>
+    <circle cx="40" cy="55" r="2.1"/>
+  </g>
+  <!-- Leather keeper loop -->
+  <rect x="70" y="44" width="9" height="22" rx="2.5" fill="#9c5a32" stroke="#5c3118" stroke-width="1.6"/>
+  <!-- Gleaming brass rectangular belt buckle + prong -->
+  <path d="M49 41h24q4 0 4 4v20q0 4-4 4H49q-4 0-4-4V45q0-4 4-4Zm4 5v18h16V46Z" fill="url(#buckleGold)" fill-rule="evenodd" stroke="#7d5d22" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M72 55H52" stroke="#7d5d22" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M72 55H52" stroke="#f7e2a0" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

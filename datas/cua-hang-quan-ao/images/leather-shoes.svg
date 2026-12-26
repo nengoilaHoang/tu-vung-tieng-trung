@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 86">
+  <defs>
+    <linearGradient id="leatherMain" x2="0" y2="1">
+      <stop stop-color="#9e6240"/>
+      <stop offset=".55" stop-color="#804a2c"/>
+      <stop offset="1" stop-color="#61351e"/>
+    </linearGradient>
+    <linearGradient id="leatherBack" x2="0" y2="1">
+      <stop stop-color="#8a5233"/>
+      <stop offset="1" stop-color="#5c311b"/>
+    </linearGradient>
+  </defs>
+  <!-- Bench shadow under pair of leather dress shoes -->
+  <ellipse cx="67" cy="78" rx="58" ry="5.5" fill="#70543a" opacity=".2"/>
+  <!-- Back Leather Oxford Shoe -->
+  <g>
+    <path d="M12 43l3-19q2-3 7-1 8 6 19 4l8-8 23 16q15 2 22 9 3 5-2 7H14q-3 0-2-4Z" fill="url(#leatherBack)" stroke="#472615" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M74 37q8 2 14 6" fill="none" stroke="#c99573" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+    <!-- Formal stacked heel & thin sole -->
+    <path d="M12 46h82v5H44v-2H33v4H12Z" fill="#3b2316" stroke="#29170e" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Fine laces -->
+    <path d="M51 24l6-2M56 28l6-2M61 32l6-2" stroke="#361c10" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- Front Polished Leather Oxford Shoe -->
+  <g>
+    <path d="M36 67l3-20q2-3 7-1 9 6 20 4l8-8 24 17q16 2 23 9 3 5-2 7H38q-3 0-2-4Z" fill="url(#leatherMain)" stroke="#472615" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Cap-toe stitch seam & quarter brogue detail -->
+    <path d="M100 60q-3 6-4 11M56 50q8 9 7 21" fill="none" stroke="#522c18" stroke-width="1.3"/>
+    <!-- Glossy polished leather highlight -->
+    <path d="M102 62q10 2 14 6M42 54q6 4 12 2" fill="none" stroke="#d49f7d" stroke-width="2" stroke-linecap="round" opacity=".62"/>
+    <!-- Fine dress laces -->
+    <path d="M76 47l6-2M81 51l6-2M86 55l6-2" stroke="#361c10" stroke-width="1.7" stroke-linecap="round"/>
+    <!-- Formal stacked wooden heel & dark sole -->
+    <path d="M36 70h85v5H69v-2H57v5H36Z" fill="#3b2316" stroke="#29170e" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M37 72h83" stroke="#85563b" stroke-width="1.2" opacity=".7"/>
+  </g>
+</svg>

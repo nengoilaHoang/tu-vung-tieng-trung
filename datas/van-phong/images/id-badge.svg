@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 96">
+  <defs>
+    <linearGradient id="id-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#edf2f5"/>
+    </linearGradient>
+    <linearGradient id="id-ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f859c"/>
+      <stop offset="1" stop-color="#295d70"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow on conference table -->
+  <rect x="17" y="45" width="42" height="47" rx="5" fill="#5e3e24" opacity=".2"/>
+
+  <!-- Woven fabric neck lanyard loop curving cleanly above clip -->
+  <path d="M31 33C20 26 16 14 23 8c6-5 18-5 24 0 7 6 3 18-8 25" fill="none" stroke="#1e4452" stroke-width="6.2" stroke-linecap="round"/>
+  <path d="M31 33C20 26 16 14 23 8c6-5 18-5 24 0 7 6 3 18-8 25" fill="none" stroke="url(#id-ribbon)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Brushed steel lanyard swivel clip -->
+  <rect x="29" y="30" width="12" height="12" rx="3" fill="#cdd7de" stroke="#485762" stroke-width="1.6"/>
+  <rect x="33" y="39" width="4" height="7" rx="1.5" fill="#8d9ca6" stroke="#485762" stroke-width="1.2"/>
+
+  <!-- Vertical PVC employee ID badge holder -->
+  <rect x="14" y="42" width="42" height="48" rx="5" fill="url(#id-card)" stroke="#4c5c66" stroke-width="1.9"/>
+  <!-- Top teal company banner with slot cutout -->
+  <path d="M14 47q0-5 5-5h32q5 0 5 5v7H14z" fill="#357087" stroke="#224a59" stroke-width="1.4"/>
+  <rect x="29" y="45.2" width="12" height="3.2" rx="1.6" fill="#edf2f5"/>
+
+  <!-- Employee portrait photo box & avatar silhouette -->
+  <rect x="23" y="57" width="24" height="17" rx="2.5" fill="#dcebf2" stroke="#7c98a6" stroke-width="1.2"/>
+  <circle cx="35" cy="63" r="3.6" fill="#467285"/>
+  <path d="M28 73.5q0-5.5 7-5.5t7 5.5z" fill="#467285"/>
+
+  <!-- Name, role & bottom barcode bars -->
+  <path d="M22 79h26" stroke="#2f3f4a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M26 83h18" stroke="#7d909c" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 87h2m3 0h1m3 0h3m2 0h1m3 0h2m3 0h3" stroke="#485762" stroke-width="1.8"/>
+</svg>

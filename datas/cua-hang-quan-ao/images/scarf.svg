@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 84">
+  <defs>
+    <linearGradient id="scarfTeal" x2="0" y2="1">
+      <stop stop-color="#6fa197"/>
+      <stop offset="1" stop-color="#4e7d74"/>
+    </linearGradient>
+    <linearGradient id="scarfBack" x2="0" y2="1">
+      <stop stop-color="#5a8c82"/>
+      <stop offset="1" stop-color="#416b63"/>
+    </linearGradient>
+  </defs>
+  <!-- Shelf shadow -->
+  <ellipse cx="67" cy="76" rx="52" ry="5" fill="#7c5d3f" opacity=".18"/>
+  <!-- Hanging lower tail behind loop -->
+  <path d="M82 32h28l4 36H84Z" fill="url(#scarfBack)" stroke="#355952" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Tassels on right tail -->
+  <path d="M87 68v9M93 68v10M99 68v9M105 68v10M111 68v9" stroke="#f3e6cf" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Left draped scarf tail -->
+  <path d="M24 34h29l-4 34H20Z" fill="url(#scarfTeal)" stroke="#355952" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Stripes on left tail -->
+  <path d="M22 48h29M21 57h29" stroke="#e28466" stroke-width="4"/>
+  <path d="M22 52h29" stroke="#f7edd9" stroke-width="2"/>
+  <!-- Tassels on left tail -->
+  <path d="M23 68v9M29 68v10M35 68v9M41 68v10M47 68v9" stroke="#f3e6cf" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cozy wrapped neck loop on top -->
+  <path d="M22 24q45-16 90 0q8 4 6 16t-12 12q-39 8-78 0q-10-2-12-12t6-16Z" fill="url(#scarfTeal)" stroke="#355952" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Plaid / warm terracotta & cream accent bands across wrap -->
+  <path d="M36 19l-4 32M45 18l-4 34M92 18l4 34M101 19l4 32" stroke="#e28466" stroke-width="3.6" opacity=".9"/>
+  <path d="M26 32q41 8 82 0" fill="none" stroke="#f7edd9" stroke-width="2.6" opacity=".88"/>
+  <path d="M25 38q42 8 84 0" fill="none" stroke="#3c665e" stroke-width="1.4" opacity=".6"/>
+  <!-- Fold overlap detail in center -->
+  <path d="M58 21q10 14 18 32" fill="none" stroke="#355952" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 96">
+  <defs>
+    <linearGradient id="bpm-console" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#edf4f7"/>
+      <stop offset="1" stop-color="#d4e2e8"/>
+    </linearGradient>
+    <linearGradient id="bpm-cuff" x2="1" y2="1">
+      <stop stop-color="#456c8a"/>
+      <stop offset="1" stop-color="#2e4d66"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Contact shadow -->
+  <ellipse cx="62" cy="89" rx="54" ry="5" fill="#6f878f" opacity=".18"/>
+
+  <!-- Flexible air hose connecting monitor console to arm cuff -->
+  <path d="M62 66c8 12 18 15 24 8" fill="none" stroke="#536d7a" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M62 66c8 12 18 15 24 8" fill="none" stroke="#9db2bc" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Digital upper-arm blood pressure monitor console (left) -->
+  <path d="M14 14h42q8 0 10 8l6 54q1 8-7 8H13q-8 0-7-8l5-54q1-8 3-8z" fill="url(#bpm-console)" stroke="#5c7684" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Highlight along left bevel -->
+  <path d="M13 24l-3 50" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+
+  <!-- LCD display screen -->
+  <rect x="16" y="21" width="44" height="36" rx="4.5" fill="#dcece6" stroke="#628582" stroke-width="1.5"/>
+  <!-- Crisp geometric LCD digits: 120 / 80 + heart icon -->
+  <g fill="none" stroke="#284c4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 120 -->
+    <path d="M23 28v9"/>
+    <path d="M28 28h5v4.5h-5V37h5"/>
+    <rect x="37" y="28" width="5" height="9" rx="1.2"/>
+    <!-- Divider & 80 -->
+    <path d="M21 41h34" stroke="#8ab0a8" stroke-width="1.2"/>
+    <rect x="28" y="44.5" width="5" height="8" rx="1.2"/>
+    <path d="M28 48.5h5"/>
+    <rect x="37" y="44.5" width="5" height="8" rx="1.2"/>
+  </g>
+  <!-- Little red heart pulse icon on LCD -->
+  <path d="M51 34c-2.8-2.2-4-3.6-4-5.2a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 1.6-1.2 3-4 5.2z" fill="#dc5249"/>
+
+  <!-- Start / Stop power button -->
+  <circle cx="38" cy="70" r="8.2" fill="#4699b8" stroke="#2c6b84" stroke-width="1.6"/>
+  <path d="M38 66.2v4M35.2 67.6a3.8 3.8 0 1 0 5.6 0" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Small memory dot button -->
+  <circle cx="22" cy="70" r="3" fill="#b7ccd4" stroke="#627b87" stroke-width="1.2"/>
+
+  <!-- Dark navy velcro arm cuff (right) -->
+  <g>
+    <!-- Back curved loop of cuff -->
+    <ellipse cx="97" cy="48" rx="16" ry="26" fill="#233c52" stroke="#1e3447" stroke-width="1.8"/>
+    <ellipse cx="97" cy="48" rx="10" ry="18" fill="#dbe6ec"/>
+    <!-- Front curved cuff sleeve -->
+    <path d="M84 26q14-4 28 3q8 5 8 19t-8 23q-14 7-28 2q-6-10-6-23t6-24z" fill="url(#bpm-cuff)" stroke="#233b4f" stroke-width="2" stroke-linejoin="round"/>
+    <!-- White arterial index line & velcro patch -->
+    <rect x="92" y="34" width="18" height="28" rx="3" fill="#3a5e7a" stroke="#6d92ad" stroke-width="1.2"/>
+    <path d="M96 42h10M96 48h10M96 54h7" stroke="#d3e6f2" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="88" cy="67" r="3.2" fill="#dce6eb" stroke="#36546b" stroke-width="1.3"/>
+  </g>
+</svg>

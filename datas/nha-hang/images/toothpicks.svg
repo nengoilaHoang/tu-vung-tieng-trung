@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 80">
+  <defs>
+    <linearGradient id="tp-jar" x2="1" y2="0">
+      <stop stop-color="#e8c796"/>
+      <stop offset=".55" stop-color="#d4aa72"/>
+      <stop offset="1" stop-color="#b5864f"/>
+    </linearGradient>
+  </defs>
+  <!-- Contact Shadow -->
+  <ellipse cx="37" cy="74" rx="24" ry="4.5" fill="#5e3e26" opacity=".22"/>
+  <!-- Wooden Toothpicks Peeking Out the Top -->
+  <path d="M28 29L22 10" stroke="#ecd39d" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M28 29L22 10" stroke="#997240" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M34 28L32 7" stroke="#f5dfa9" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M34 28L32 7" stroke="#997240" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M39 28L41 6" stroke="#f7e5b4" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M39 28L41 6" stroke="#997240" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M45 29L51 11" stroke="#ecd39d" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M45 29L51 11" stroke="#997240" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- Cylindrical Bamboo Toothpick Holder Body -->
+  <path d="M16 32h42v35q0 7-8 7H24q-8 0-8-7z" fill="url(#tp-jar)" stroke="#75502c" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Decorative Porcelain Red/Cream Band -->
+  <path d="M17 45h40v12H17z" fill="#c94432"/>
+  <path d="M17 48h40M17 54h40" stroke="#f4d793" stroke-width="1.3"/>
+  <!-- Top Rim & Dispenser Opening -->
+  <ellipse cx="37" cy="32" rx="22" ry="7" fill="#f3dfb9" stroke="#75502c" stroke-width="1.9"/>
+  <ellipse cx="37" cy="31.5" rx="14" ry="4" fill="#6d4728"/>
+  <!-- Specular Wood Highlight -->
+  <path d="M23 41v27" stroke="#f9ebd0" stroke-width="2.4" stroke-linecap="round" opacity=".68"/>
+</svg>

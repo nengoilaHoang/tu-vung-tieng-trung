@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 110">
+  <defs>
+    <linearGradient id="teeBody" x2="0" y2="1">
+      <stop stop-color="#ed856f"/>
+      <stop offset="1" stop-color="#d4644e"/>
+    </linearGradient>
+  </defs>
+  <!-- Hanger hook wrapping over rail at y=8..10 -->
+  <path d="M44 19v-6q0-7 5-7t4 5" fill="none" stroke="#96743c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M22 28l22-10 22 10" fill="none" stroke="#c89e6d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- T-shirt back collar lining -->
+  <path d="M33 24q11 8 22 0q-11-3-22 0Z" fill="#b44c3a"/>
+  <!-- Main T-shirt body & short sleeves -->
+  <path d="M32 23q12 9 24 0l12 4 15 17-12 13-8-7v52q0 3-3 3H28q-3 0-3-3V50l-8 7L5 44l15-17Z" fill="url(#teeBody)" stroke="#9e4232" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Crisp cream ribbed crew-neck collar -->
+  <path d="M31 23q13 11 26 0" fill="none" stroke="#fbf2e6" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M31 23q13 11 26 0" fill="none" stroke="#9e4232" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Minimalist cream chest stripes & small pocket -->
+  <path d="M26 52h36M26 60h36" stroke="#fae9dc" stroke-width="3.2" opacity=".82"/>
+  <path d="M51 39h10v10q0 2-2 2h-6q-2 0-2-2Z" fill="#f49d8a" stroke="#9e4232" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Subtle sleeve & bottom hem stitching -->
+  <path d="M28 99h32M11 49l9-8M77 49l-9-8" stroke="#f7bba9" stroke-width="1.3" stroke-dasharray="3 2.5" opacity=".75"/>
+</svg>

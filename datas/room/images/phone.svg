@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 61">
+  <defs>
+    <linearGradient id="phScreen" x2="0" y2="1"><stop stop-color="#c3dfd6"/><stop offset="1" stop-color="#7ca7a4"/></linearGradient>
+  </defs>
+  <ellipse cx="23" cy="58" rx="18" ry="3.2" fill="#7d7a5f" opacity=".2"/>
+  <path d="M9 51h28l3 6q0 2-3 2H9q-3 0-3-2Z" fill="#a8805a" stroke="#7c5a3e" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M38 15v5m0 4v6" stroke="#2c454a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="8" y="4" width="30" height="51" rx="6" fill="#344e52" stroke="#21383d" stroke-width="1.9"/>
+  <rect x="11.5" y="8.5" width="23" height="42" rx="3" fill="url(#phScreen)"/>
+  <path d="M13 10h16L13 38Z" fill="#e5f2ea" opacity=".45"/>
+  <rect x="18" y="10.5" width="10" height="2.2" rx="1.1" fill="#344e52"/>
+  <rect x="14.5" y="16" width="17" height="9" rx="2" fill="#faf3df" opacity=".9"/>
+  <path d="M18 20.5h10" stroke="#537876" stroke-width="2" stroke-linecap="round"/>
+  <rect x="14.5" y="28.5" width="7" height="7" rx="1.8" fill="#e39980"/>
+  <rect x="24.5" y="28.5" width="7" height="7" rx="1.8" fill="#ecc471"/>
+  <rect x="14.5" y="38" width="7" height="7" rx="1.8" fill="#89b59d"/>
+  <rect x="24.5" y="38" width="7" height="7" rx="1.8" fill="#77a2b5"/>
+  <path d="M18 48.2h10" stroke="#f0f7f2" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

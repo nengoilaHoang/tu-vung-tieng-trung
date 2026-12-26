@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 206">
+  <ellipse cx="81" cy="199" rx="68" ry="5.5" fill="#4d5a61" opacity=".22"/>
+
+  <!-- Walk-through Metal Detector Portal Arch (open transparent interior!) -->
+  <!-- Left & right side pillar back depth edges -->
+  <path d="M24 38h16v154H24Z M122 38h16v154h-16Z" fill="#a8bac2" stroke="#455b66" stroke-width="1.8"/>
+
+  <!-- Top control header beam -->
+  <path d="M18 14q0-6 6-6h114q6 0 6 6v30H18Z" fill="#d3dfe4" stroke="#3d525e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M22 14h118" stroke="#f2f7f9" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Dark LED status console in top header -->
+  <rect x="30" y="16" width="102" height="20" rx="4" fill="#2c3e4a" stroke="#1c2a33" stroke-width="1.6"/>
+  <!-- Green walk-through OK indicator & signal bars -->
+  <circle cx="44" cy="26" r="5" fill="#5fd998" stroke="#2c8053" stroke-width="1.3"/>
+  <path d="M56 26h44" stroke="#85a8b8" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Security status indicator dots (green/amber/red) -->
+  <circle cx="110" cy="26" r="2.6" fill="#5fd998"/>
+  <circle cx="118" cy="26" r="2.6" fill="#f4c752"/>
+  <circle cx="126" cy="26" r="2.6" fill="#e6675a"/>
+
+  <!-- Left vertical detector pillar (front face) -->
+  <rect x="18" y="44" width="24" height="148" fill="#dde7eb" stroke="#3d525e" stroke-width="2.1"/>
+  <rect x="23" y="54" width="6" height="126" rx="3" fill="#b7c7cf"/>
+  <!-- Vertical LED sensor strip along left inner edge -->
+  <rect x="34" y="56" width="4" height="122" rx="2" fill="#2c3e4a"/>
+  <path d="M36 62v22m0 12v22m0 12v22m0 12v10" stroke="#5fd998" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Right vertical detector pillar (front face) -->
+  <rect x="120" y="44" width="24" height="148" fill="#dde7eb" stroke="#3d525e" stroke-width="2.1"/>
+  <rect x="133" y="54" width="6" height="126" rx="3" fill="#b7c7cf"/>
+  <!-- Vertical LED sensor strip along right inner edge -->
+  <rect x="124" y="56" width="4" height="122" rx="2" fill="#2c3e4a"/>
+  <path d="M126 62v22m0 12v22m0 12v22m0 12v10" stroke="#5fd998" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Subtle arch soffit bevel under top header -->
+  <rect x="42" y="44" width="78" height="7" fill="#9fb2bc" stroke="#455b66" stroke-width="1.5"/>
+
+  <!-- Heavy rubberized stabilizing feet on left & right pillars -->
+  <path d="M12 190h34q3 0 3 3v5q0 3-3 3H12q-3 0-3-3v-5q0-3 3-3Z" fill="#4d606b" stroke="#2c3a42" stroke-width="1.9"/>
+  <path d="M116 190h34q3 0 3 3v5q0 3-3 3h-34q-3 0-3-3v-5q0-3 3-3Z" fill="#4d606b" stroke="#2c3a42" stroke-width="1.9"/>
+
+  <!-- Low textured floor sensor threshold strip -->
+  <rect x="46" y="194" width="70" height="6" rx="1.5" fill="#6b7e87" stroke="#3d4f59" stroke-width="1.5"/>
+  <path d="M56 197h50" stroke="#f0c85b" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

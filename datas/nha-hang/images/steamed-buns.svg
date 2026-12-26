@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 96">
+  <defs>
+    <linearGradient id="steamer-wood" x2="1" y2="0">
+      <stop stop-color="#dfb881"/>
+      <stop offset=".5" stop-color="#cfa267"/>
+      <stop offset="1" stop-color="#b4854d"/>
+    </linearGradient>
+    <radialGradient id="bao-fill" cx=".4" cy=".32" r=".65">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#f7efe2"/>
+      <stop offset="1" stop-color="#e5d7c1"/>
+    </radialGradient>
+  </defs>
+  <!-- Rising Steam Wisps -->
+  <path d="M48 19q-4-6 1-12M68 15q4-6-1-11M88 19q-3-6 2-12" fill="none" stroke="#c4b5a2" stroke-width="2.2" stroke-linecap="round" opacity=".68"/>
+  <!-- Contact Shadow -->
+  <ellipse cx="67" cy="87" rx="57" ry="7.5" fill="#6b4a2e" opacity=".22"/>
+  <!-- Bamboo Steamer Basket Wall -->
+  <path d="M11 49h112v25q0 14-56 14T11 74z" fill="url(#steamer-wood)" stroke="#7c572f" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Woven Bamboo Band Detail -->
+  <path d="M12 63q55 13 110 0M12 73q55 13 110 0" fill="none" stroke="#996d3d" stroke-width="1.6"/>
+  <path d="M32 58v23M56 62v24M78 62v24M102 58v23" stroke="#996d3d" stroke-width="1.3" opacity=".55"/>
+  <!-- Steamer Rim & Interior -->
+  <ellipse cx="67" cy="49" rx="56" ry="20" fill="#e8c896" stroke="#7c572f" stroke-width="2"/>
+  <ellipse cx="67" cy="50" rx="48" ry="15" fill="#b48854"/>
+
+  <!-- Bun 1 (Back-Center) -->
+  <path d="M46 42c0-13 9-21 21-21s21 8 21 21c0 7-9 11-21 11s-21-4-21-11z" fill="url(#bao-fill)" stroke="#928270" stroke-width="1.8"/>
+  <path d="M67 24q-6 3-9 8M67 24q0 5-2 10M67 24q6 3 9 8M67 24q-9 1-14 4M67 24q9 1 14 4" fill="none" stroke="#c3b39f" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="67" cy="24" r="2.2" fill="#d9cbb7"/>
+
+  <!-- Bun 2 (Front-Left) -->
+  <path d="M24 51c0-13 9-20 21-20s21 7 21 20c0 7-9 12-21 12s-21-5-21-12z" fill="url(#bao-fill)" stroke="#928270" stroke-width="1.8"/>
+  <path d="M45 34q-6 3-9 8M45 34q0 5-2 10M45 34q6 3 9 8M45 34q-9 1-13 4M45 34q9 1 13 4" fill="none" stroke="#c3b39f" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="45" cy="34" r="2.2" fill="#d9cbb7"/>
+  <path d="M31 46q3-5 8-7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+
+  <!-- Bun 3 (Front-Right) -->
+  <path d="M68 51c0-13 9-20 21-20s21 7 21 20c0 7-9 12-21 12s-21-5-21-12z" fill="url(#bao-fill)" stroke="#928270" stroke-width="1.8"/>
+  <path d="M89 34q-6 3-9 8M89 34q0 5-2 10M89 34q6 3 9 8M89 34q-9 1-13 4M89 34q9 1 13 4" fill="none" stroke="#c3b39f" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="89" cy="34" r="2.2" fill="#d9cbb7"/>
+  <path d="M75 46q3-5 8-7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".82"/>
+
+  <!-- Front Steamer Rim Lip Overlapping Base of Front Buns -->
+  <path d="M11 49a56 20 0 0 0 112 0" fill="none" stroke="#e8c896" stroke-width="4.2"/>
+  <path d="M11 49a56 20 0 0 0 112 0" fill="none" stroke="#7c572f" stroke-width="2"/>
+</svg>

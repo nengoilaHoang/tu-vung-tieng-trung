@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 86">
+  <ellipse cx="42" cy="80" rx="28" ry="4.5" fill="#706150" opacity=".24"/>
+
+  <!-- Cream paper page block thickness on right & bottom edge -->
+  <path d="M22 10h42q5 0 5 5v58q0 5-5 5H22q-4 0-4-4V14q0-4 4-4Z" fill="#f5ecd8" stroke="#7d6a54" stroke-width="1.8"/>
+  <path d="M64 14v58M66.5 16v54" stroke="#d4c4a8" stroke-width="1.2"/>
+
+  <!-- Classic burgundy-crimson passport front cover -->
+  <path d="M16 8h43q5 0 5 5v60q0 5-5 5H16q-5 0-5-5V13q0-5 5-5Z" fill="#9c3540" stroke="#5e1b23" stroke-width="2.1"/>
+  <!-- Spine binding highlight & crease -->
+  <path d="M17 10v66" stroke="#c25762" stroke-width="2" opacity=".65"/>
+  <path d="M21 9v68" stroke="#6e212a" stroke-width="1.4" opacity=".65"/>
+  <!-- Subtle diagonal cover sheen -->
+  <path d="M22 10h24L22 44Z" fill="#b84b57" opacity=".28"/>
+
+  <!-- Gold-foil header bar ("PASSPORT") -->
+  <path d="M29 19h22" stroke="#f0c762" stroke-width="3" stroke-linecap="round"/>
+  <path d="M33 25h14" stroke="#f0c762" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+
+  <!-- Gold-foil circular globe emblem -->
+  <g fill="none" stroke="#f0c762" stroke-width="1.7">
+    <circle cx="40" cy="43" r="11.5"/>
+    <ellipse cx="40" cy="43" rx="5.5" ry="11.5"/>
+    <path d="M28.5 43h23M31 37h18M31 49h18"/>
+  </g>
+
+  <!-- Gold biometric chip symbol at bottom -->
+  <rect x="33" y="62" width="14" height="8" rx="1.5" fill="none" stroke="#f0c762" stroke-width="1.5"/>
+  <circle cx="40" cy="66" r="2.2" fill="#f0c762"/>
+  <path d="M33 66h4.5m5 0H47" stroke="#f0c762" stroke-width="1.3"/>
+</svg>

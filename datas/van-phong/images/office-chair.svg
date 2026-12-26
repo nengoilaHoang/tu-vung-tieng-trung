@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 204">
+  <defs>
+    <linearGradient id="oc-mesh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3e7285"/>
+      <stop offset="1" stop-color="#295261"/>
+    </linearGradient>
+    <linearGradient id="oc-seat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#488296"/>
+      <stop offset="1" stop-color="#2f5d6e"/>
+    </linearGradient>
+    <linearGradient id="oc-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a6873"/>
+      <stop offset=".5" stop-color="#8b9ba6"/>
+      <stop offset="1" stop-color="#48555e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor contact shadow -->
+  <ellipse cx="73" cy="195" rx="50" ry="6.5" fill="#6b5239" opacity=".2"/>
+
+  <!-- 5-star metal caster base & swivel wheels -->
+  <g fill="#2b343b" stroke="#1b2227" stroke-width="1.4">
+    <circle cx="31" cy="193" r="6"/>
+    <circle cx="52" cy="196" r="5.5"/>
+    <circle cx="73" cy="197" r="6"/>
+    <circle cx="94" cy="196" r="5.5"/>
+    <circle cx="115" cy="193" r="6"/>
+  </g>
+  <g fill="#758691">
+    <circle cx="31" cy="193" r="2.2"/>
+    <circle cx="73" cy="197" r="2.2"/>
+    <circle cx="115" cy="193" r="2.2"/>
+  </g>
+  <!-- Splayed wheelbase legs -->
+  <path d="M67 170h12l37 16q3 1.5 2 4.5t-4 2.5l-37-13v11h-8v-11l-37 13q-3 1-4-2.5t2-4.5z" fill="url(#oc-metal)" stroke="#2b353c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M70 175l-18 16M76 175l18 16" stroke="#47555f" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Central pneumatic lift cylinder & under-seat mechanism -->
+  <rect x="67" y="139" width="12" height="35" rx="3" fill="url(#oc-metal)" stroke="#2b353c" stroke-width="1.8"/>
+  <rect x="55" y="135" width="36" height="9" rx="3" fill="#3a464f" stroke="#222a30" stroke-width="1.6"/>
+  <path d="M90 140h18" stroke="#2f3a42" stroke-width="2.8" stroke-linecap="round"/>
+  <rect x="104" y="137" width="8" height="5.5" rx="2" fill="#232c33"/>
+
+  <!-- Curved ergonomic armrests (left & right) -->
+  <path d="M22 86h16q4 0 4 4v2q0 4-4 4h-8v24q0 5 6 5h8v8h-10q-12 0-12-13V96h-2q-4 0-4-4v-2q0-4 6-4z" fill="#3a464f" stroke="#222a30" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M124 86h-16q-4 0-4 4v2q0 4 4 4h8v24q0 5-6 5h-8v8h10q12 0 12-13V96h2q4 0 4-4v-2q0-4-6-4z" fill="#3a464f" stroke="#222a30" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Headrest neck & contoured pillow -->
+  <rect x="67" y="23" width="12" height="14" rx="2" fill="#3a464f" stroke="#222a30" stroke-width="1.6"/>
+  <path d="M51 9q22-4 44 0 6 1 6 7v5q0 6-6 7-22 3-44 0-6-1-6-7v-5q0-6 6-7z" fill="url(#oc-seat)" stroke="#1f3b47" stroke-width="1.9"/>
+  <path d="M55 13q18-3 36 0" fill="none" stroke="#7cb6c9" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Ergonomic mesh backrest with dark frame -->
+  <path d="M43 34q30-5 60 0 10 2 10 13l-3 56q-.5 10-10 11H46q-9.5-1-10-11l-3-56q0-11 10-13z" fill="#3a464f" stroke="#222a30" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M47 39q26-4 52 0 6 1 6 9l-2.5 52q-.5 6-6.5 7H49q-6-1-6.5-7L40 48q0-8 7-9z" fill="url(#oc-mesh)"/>
+  <!-- Subtle mesh texture lines & lumbar support strip -->
+  <path d="M46 54h54M47 64h52M48 74h50M49 94h48" stroke="#5a94a8" stroke-width="1.2" opacity=".45"/>
+  <rect x="44" y="81" width="58" height="8" rx="4" fill="#2c3740" stroke="#1e262c" stroke-width="1.3"/>
+  <path d="M50 85h46" stroke="#687a87" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Cushioned seat pan -->
+  <path d="M36 113h74q9 0 11 8l2 10q1 8-8 8H31q-9 0-8-8l2-10q2-8 11-8z" fill="url(#oc-seat)" stroke="#1f3b47" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M38 119h70" stroke="#85bfd1" stroke-width="1.9" stroke-linecap="round" opacity=".72"/>
+  <path d="M29 133h88" stroke="#204350" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+</svg>

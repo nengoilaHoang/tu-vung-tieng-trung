@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 92">
+  <defs>
+    <linearGradient id="pr-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fb"/>
+      <stop offset="1" stop-color="#dce3e8"/>
+    </linearGradient>
+    <linearGradient id="pr-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef2"/>
+      <stop offset="1" stop-color="#cad4dc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow on credenza -->
+  <ellipse cx="69" cy="86" rx="58" ry="5.5" fill="#6b5239" opacity=".2"/>
+
+  <!-- Rear paper feeder tray & stacked white sheets -->
+  <path d="M34 10h70l6 24H28z" fill="#5e6e7a" stroke="#394650" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40 6h58l4 27H36z" fill="#ffffff" stroke="#8596a3" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M46 13h46M46 19h36M46 25h42" stroke="#c3cfd8" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Main printer body -->
+  <path d="M16 32h106q8 0 10 8l3 29q1 13-11 13H14Q2 82 3 69l3-29q2-8 10-8z" fill="url(#pr-body)" stroke="#4c5b66" stroke-width="2.1" stroke-linejoin="round"/>
+  <!-- Top scanner lid surface -->
+  <path d="M19 32h100q6 0 7 6l2 12H10l2-12q1-6 7-6z" fill="url(#pr-top)" stroke="#5c6c78" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M22 37h94" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".88"/>
+
+  <!-- Control panel on right front -->
+  <rect x="92" y="54" width="32" height="13" rx="3" fill="#3a4852" stroke="#252f36" stroke-width="1.3"/>
+  <rect x="96" y="57" width="13" height="7" rx="1.5" fill="#82c9dc"/>
+  <circle cx="115" cy="59" r="2" fill="#57cc8a"/>
+  <circle cx="115" cy="64" r="2" fill="#e69255"/>
+  <circle cx="121" cy="61.5" r="1.8" fill="#cbd6de"/>
+
+  <!-- Front output slot & printed document sheet emerging -->
+  <rect x="22" y="55" width="62" height="18" rx="3" fill="#46545e" stroke="#2c373f" stroke-width="1.5"/>
+  <path d="M30 61h46l5 24H25z" fill="#ffffff" stroke="#7d8f9c" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Printed lines & mini bar graphic on emerging paper -->
+  <path d="M36 68h34M36 74h26M36 79h30" stroke="#7c96a8" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="64" y="72" width="7" height="8" rx="1" fill="#63a8b8"/>
+
+  <!-- Subtle bottom feet -->
+  <rect x="18" y="82" width="16" height="4" rx="1.5" fill="#4c5b66"/>
+  <rect x="104" y="82" width="16" height="4" rx="1.5" fill="#4c5b66"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64">
+  <defs>
+    <linearGradient id="chili-red-1" x2="1" y2="1">
+      <stop stop-color="#f0563c"/>
+      <stop offset=".55" stop-color="#d63122"/>
+      <stop offset="1" stop-color="#a82016"/>
+    </linearGradient>
+    <linearGradient id="chili-red-2" x2="0" y2="1">
+      <stop stop-color="#f46347"/>
+      <stop offset=".55" stop-color="#da3424"/>
+      <stop offset="1" stop-color="#ad2217"/>
+    </linearGradient>
+  </defs>
+  <!-- Contact Shadows -->
+  <ellipse cx="38" cy="56" rx="28" ry="4.5" fill="#6b4a2e" opacity=".2"/>
+  <ellipse cx="82" cy="56" rx="29" ry="4.5" fill="#6b4a2e" opacity=".2"/>
+
+  <!-- Chili Pepper 1 (Left, curving left-down) -->
+  <path d="M47 16q4-7 11-8" fill="none" stroke="#4d7a3c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M38 22c5-6 12-5 15 1 2 9-4 22-17 29-11 6-22 6-27 2-3-2 1-5 6-6 9-2 18-11 23-26z" fill="url(#chili-red-1)" stroke="#821e16" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M39 21q6-5 13 0l-2 6q-5-3-11 1z" fill="#679b4b" stroke="#426b32" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M41 31q-6 12-18 17" fill="none" stroke="#ff9d8a" stroke-width="2.4" stroke-linecap="round" opacity=".82"/>
+
+  <!-- Chili Pepper 2 (Right, curving right-down) -->
+  <path d="M72 15q-4-7-11-8" fill="none" stroke="#4d7a3c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M81 22c-5-6-12-5-15 1-2 9 4 22 17 29 11 6 22 6 27 2 3-2-1-5-6-6-9-2-18-11-23-26z" fill="url(#chili-red-2)" stroke="#821e16" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M80 21q-6-5-13 0l2 6q5-3 11 1z" fill="#679b4b" stroke="#426b32" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M77 30q6 12 18 17" fill="none" stroke="#ff9d8a" stroke-width="2.4" stroke-linecap="round" opacity=".82"/>
+</svg>

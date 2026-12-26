@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 48">
+  <defs>
+    <linearGradient id="kb-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5ebf0"/>
+      <stop offset="1" stop-color="#c3ced6"/>
+    </linearGradient>
+    <linearGradient id="kb-key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4e5d68"/>
+      <stop offset="1" stop-color="#38444d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Desk contact shadow -->
+  <path d="M12 39h160l6 6H6z" fill="#6e5134" opacity=".2"/>
+
+  <!-- Perspective slim aluminum chassis -->
+  <path d="M14 6h156q5 0 6 5l4 26q1 5-5 5H9q-6 0-5-5l4-26q1-5 6-5z" fill="url(#kb-frame)" stroke="#53626d" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Front beveled edge -->
+  <path d="M6 38h172q0 4-4 4H10q-4 0-4-4z" fill="#9ca9b3"/>
+  <path d="M16 9h152" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Row 1 keys -->
+  <rect x="16" y="10" width="11" height="5.5" rx="1.4" fill="#d96752" stroke="#8a382b" stroke-width=".8"/>
+  <g fill="url(#kb-key)">
+    <rect x="30" y="10" width="10" height="5.5" rx="1.4"/><rect x="43" y="10" width="10" height="5.5" rx="1.4"/>
+    <rect x="56" y="10" width="10" height="5.5" rx="1.4"/><rect x="69" y="10" width="10" height="5.5" rx="1.4"/>
+    <rect x="82" y="10" width="10" height="5.5" rx="1.4"/><rect x="95" y="10" width="10" height="5.5" rx="1.4"/>
+    <rect x="108" y="10" width="10" height="5.5" rx="1.4"/><rect x="121" y="10" width="10" height="5.5" rx="1.4"/>
+    <rect x="134" y="10" width="10" height="5.5" rx="1.4"/><rect x="147" y="10" width="21" height="5.5" rx="1.4"/>
+  </g>
+
+  <!-- Row 2 keys -->
+  <g fill="url(#kb-key)">
+    <rect x="14" y="17.5" width="16" height="5.8" rx="1.4"/><rect x="33" y="17.5" width="10" height="5.8" rx="1.4"/>
+    <rect x="46" y="17.5" width="10" height="5.8" rx="1.4"/><rect x="59" y="17.5" width="10" height="5.8" rx="1.4"/>
+    <rect x="72" y="17.5" width="10" height="5.8" rx="1.4"/><rect x="85" y="17.5" width="10" height="5.8" rx="1.4"/>
+    <rect x="98" y="17.5" width="10" height="5.8" rx="1.4"/><rect x="111" y="17.5" width="10" height="5.8" rx="1.4"/>
+    <rect x="124" y="17.5" width="10" height="5.8" rx="1.4"/><rect x="137" y="17.5" width="10" height="5.8" rx="1.4"/>
+  </g>
+  <rect x="150" y="17.5" width="20" height="5.8" rx="1.4" fill="#468196" stroke="#2c5766" stroke-width=".8"/>
+
+  <!-- Row 3 keys -->
+  <g fill="url(#kb-key)">
+    <rect x="12" y="25" width="20" height="5.8" rx="1.4"/><rect x="35" y="25" width="10.5" height="5.8" rx="1.4"/>
+    <rect x="48.5" y="25" width="10.5" height="5.8" rx="1.4"/><rect x="62" y="25" width="10.5" height="5.8" rx="1.4"/>
+    <rect x="75.5" y="25" width="10.5" height="5.8" rx="1.4"/><rect x="89" y="25" width="10.5" height="5.8" rx="1.4"/>
+    <rect x="102.5" y="25" width="10.5" height="5.8" rx="1.4"/><rect x="116" y="25" width="10.5" height="5.8" rx="1.4"/>
+    <rect x="129.5" y="25" width="10.5" height="5.8" rx="1.4"/><rect x="143" y="25" width="29" height="5.8" rx="1.4"/>
+  </g>
+
+  <!-- Row 4 keys + wide spacebar -->
+  <g fill="url(#kb-key)">
+    <rect x="10" y="32.5" width="14" height="5.5" rx="1.4"/><rect x="27" y="32.5" width="14" height="5.5" rx="1.4"/>
+    <rect x="44" y="32.5" width="84" height="5.5" rx="1.6"/>
+    <rect x="131" y="32.5" width="13" height="5.5" rx="1.4"/><rect x="147" y="32.5" width="12" height="5.5" rx="1.4"/>
+    <rect x="162" y="32.5" width="12" height="5.5" rx="1.4"/>
+  </g>
+</svg>

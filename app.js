@@ -7,13 +7,18 @@ const QUIZ_VISIBLE_PAIRS = 5;
 const TOPIC_PIGMENTS = {
     "goc-hoc-tap": "#1E4E68",
     "room": "#8C5332",
-    "quan-tra-sua": "#B86D29",
-    "cong-vien": "#1F6E58",
-    "nha-bep": "#C73E2B",
-    "sieu-thi": "#2B6B7A",
-    "phong-tam": "#3D5A80",
-    "duong-pho": "#9E4738",
     "phong-khach": "#7A4E6D",
+    "nha-bep": "#C73E2B",
+    "phong-tam": "#3D5A80",
+    "quan-tra-sua": "#B86D29",
+    "nha-hang": "#B5432A",
+    "sieu-thi": "#2B6B7A",
+    "cua-hang-quan-ao": "#A64B63",
+    "cong-vien": "#1F6E58",
+    "duong-pho": "#9E4738",
+    "van-phong": "#4B5D52",
+    "benh-vien": "#2C7873",
+    "san-bay": "#36558F",
 };
 
 const FALLBACK_PIGMENTS = [
@@ -26,9 +31,14 @@ const FALLBACK_PIGMENTS = [
     "#3D5A80",
     "#9E4738",
     "#7A4E6D",
+    "#A64B63",
+    "#B5432A",
+    "#2C7873",
+    "#36558F",
+    "#4B5D52",
 ];
 
-const HANZI_NUMERALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
+const HANZI_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
 
 const dom = {
     overallProgressPill: document.querySelector("#overall-progress-pill"),
@@ -302,7 +312,17 @@ function getTopicColor(slug, index = 0) {
 }
 
 function getHanziNumeral(index) {
-    return HANZI_NUMERALS[index] || String(index + 1);
+    const n = index + 1;
+    if (!Number.isInteger(n) || n <= 0) return String(n);
+    if (n < 10) return HANZI_DIGITS[n];
+    if (n === 10) return "十";
+    if (n < 20) return `十${HANZI_DIGITS[n - 10]}`;
+    if (n < 100) {
+        const tens = Math.floor(n / 10);
+        const ones = n % 10;
+        return `${HANZI_DIGITS[tens]}十${ones ? HANZI_DIGITS[ones] : ""}`;
+    }
+    return String(n);
 }
 
 function imagePath(fileName, base = appState.currentImageBase) {
@@ -710,6 +730,8 @@ function openHandbookModal(triggerEl = null) {
     dom.topicsModal.hidden = false;
     document.body.classList.add("modal-open");
     requestAnimationFrame(() => {
+        const activeCard = dom.handbookGrid.querySelector('.handbook-card[aria-current="page"]');
+        activeCard?.scrollIntoView?.({ block: "nearest" });
         dom.closeHandbookBtn.focus();
     });
 }

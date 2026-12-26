@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 66">
+  <ellipse cx="47" cy="60" rx="38" ry="4" fill="#706150" opacity=".22"/>
+
+  <!-- Rounded national identity card body -->
+  <rect x="8" y="8" width="78" height="50" rx="7" fill="#eef6f9" stroke="#3f6578" stroke-width="2.1"/>
+  <!-- Soft sky-cerulean decorative wave background -->
+  <path d="M9 14q0-5 5-5h66q5 0 5 5v9q-24 6-42 0T9 23Z" fill="#cce6f0"/>
+  <path d="M9 48q24-6 42 0t34 0v4q0 5-5 5H14q-5 0-5-5Z" fill="#d8edf5"/>
+  <!-- Header color strip -->
+  <rect x="14" y="13" width="38" height="4.5" rx="2.2" fill="#45829e"/>
+  <circle cx="77" cy="15.5" r="3" fill="#e6a947"/>
+
+  <!-- Holder portrait photo frame on right (classic ID card layout) -->
+  <rect x="57" y="22" width="22" height="27" rx="3" fill="#d3e9f2" stroke="#5b889c" stroke-width="1.5"/>
+  <circle cx="68" cy="31" r="4.8" fill="#467285"/>
+  <path d="M60 47q1-8 8-8t8 8Z" fill="#467285"/>
+
+  <!-- Personal details lines on left -->
+  <path d="M15 26h26" stroke="#3a5969" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M15 33h34" stroke="#6c8e9e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M15 39h22" stroke="#6c8e9e" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M15 47h36" stroke="#45829e" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Tiny golden security seal / hologram -->
+  <circle cx="46" cy="26" r="3.2" fill="#f0c75e" stroke="#b5892d" stroke-width="1.1"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 222">
+  <defs>
+    <linearGradient id="bed-board" x2="0" y2="1">
+      <stop stop-color="#f7fbfc"/>
+      <stop offset="1" stop-color="#d8e8ec"/>
+    </linearGradient>
+    <linearGradient id="bed-blanket" x2="0" y2="1">
+      <stop stop-color="#9ad4cb"/>
+      <stop offset=".6" stop-color="#7bc0b6"/>
+      <stop offset="1" stop-color="#64aba1"/>
+    </linearGradient>
+    <linearGradient id="bed-frame" x2="0" y2="1">
+      <stop stop-color="#e9f2f5"/>
+      <stop offset="1" stop-color="#c3d5dc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floor shadow -->
+  <ellipse cx="141" cy="212" rx="126" ry="7.5" fill="#6f8790" opacity=".18"/>
+
+  <!-- Back structural legs & lockable hospital caster wheels -->
+  <g>
+    <rect x="30" y="168" width="10" height="32" rx="2" fill="#b4c8d1" stroke="#627c87" stroke-width="1.7"/>
+    <circle cx="35" cy="205" r="9.5" fill="#52656e" stroke="#39484f" stroke-width="1.6"/>
+    <circle cx="35" cy="205" r="3.4" fill="#d3e0e5"/>
+
+    <rect x="242" y="168" width="10" height="32" rx="2" fill="#b4c8d1" stroke="#627c87" stroke-width="1.7"/>
+    <circle cx="247" cy="205" r="9.5" fill="#52656e" stroke="#39484f" stroke-width="1.6"/>
+    <circle cx="247" cy="205" r="3.4" fill="#d3e0e5"/>
+  </g>
+  <!-- Under-bed support crossbeam -->
+  <rect x="40" y="176" width="202" height="9" rx="3" fill="#c7d8df" stroke="#6d8691" stroke-width="1.5"/>
+
+  <!-- Left tall headboard (patient head side) -->
+  <path d="M16 42q0-18 18-18h14q10 0 10 10v138H16z" fill="url(#bed-board)" stroke="#627e8a" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M23 48q0-11 11-11h11v66H23z" fill="#7dc0d4" stroke="#568fa3" stroke-width="1.4"/>
+  <!-- Headboard cutout handle -->
+  <rect x="28" y="47" width="12" height="5" rx="2.5" fill="#eef7fa" stroke="#568fa3" stroke-width="1.1"/>
+
+  <!-- Soft plump white hospital pillow -->
+  <path d="M52 104q4-24 32-24h26q18 0 20 18v14H52z" fill="#ffffff" stroke="#7d99a4" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M64 91q14-6 36-3" fill="none" stroke="#dbe9ee" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Crisp white hospital mattress & sheet -->
+  <rect x="44" y="106" width="204" height="44" rx="8" fill="#ffffff" stroke="#6c8793" stroke-width="2"/>
+  <path d="M54 114h184" stroke="#eef6f8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Folded calm seafoam-teal hospital blanket -->
+  <path d="M114 104h128q8 0 8 8v42H114z" fill="url(#bed-blanket)" stroke="#4c8c83" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- Crisp folded-back white sheet cuff over blanket -->
+  <path d="M108 104h22v50h-22q-4 0-4-4v-42q0-4 4-4z" fill="#f5fbfb" stroke="#6b8e8c" stroke-width="1.6"/>
+  <!-- Blanket quilting lines -->
+  <path d="M142 117h94M142 131h94M142 144h94" stroke="#bce3dc" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- Main steel bed platform deck -->
+  <rect x="16" y="148" width="250" height="24" rx="5" fill="url(#bed-frame)" stroke="#627c87" stroke-width="2"/>
+  <path d="M24 154h234" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Right lower footboard -->
+  <path d="M236 74q0-12 12-12h6q12 0 12 12v98h-30z" fill="url(#bed-board)" stroke="#627e8a" stroke-width="2.1" stroke-linejoin="round"/>
+  <rect x="242" y="76" width="18" height="48" rx="4" fill="#7dc0d4" stroke="#568fa3" stroke-width="1.4"/>
+
+  <!-- Chrome protective side safety rail -->
+  <g>
+    <path d="M68 96h126q8 0 8 8v44H60v-44q0-8 8-8z" fill="none" stroke="#607b87" stroke-width="6.2" stroke-linejoin="round"/>
+    <path d="M68 96h126q8 0 8 8v44H60v-44q0-8 8-8z" fill="none" stroke="#eef6f9" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Vertical safety rail bars -->
+    <path d="M96 98v50M131 98v50M166 98v50" stroke="#607b87" stroke-width="4.6"/>
+    <path d="M96 98v50M131 98v50M166 98v50" stroke="#e5f0f4" stroke-width="2"/>
+    <!-- Horizontal mid rail bar -->
+    <path d="M62 122h138" stroke="#607b87" stroke-width="4.4"/>
+    <path d="M62 122h138" stroke="#e8f3f6" stroke-width="1.9"/>
+  </g>
+</svg>

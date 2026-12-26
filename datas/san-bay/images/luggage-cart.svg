@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 196">
+  <ellipse cx="108" cy="187" rx="84" ry="7" fill="#525d63" opacity=".24"/>
+
+  <!-- Far rear wheel for realistic 3-wheel airport trolley depth -->
+  <circle cx="62" cy="172" r="12" fill="#47555c" stroke="#29343a" stroke-width="2"/>
+  <circle cx="62" cy="172" r="4.8" fill="#a8b8c0"/>
+
+  <!-- Tubular brushed-steel upright handle & main slanted chassis frame -->
+  <path d="M28 24q0-10 10-10h24q9 0 11 10l24 114q2 9 11 9h78" fill="none" stroke="#4e636e" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 24q0-10 10-10h24q9 0 11 10l24 114q2 9 11 9h78" fill="none" stroke="#c7d5db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Secondary upright strut & lower triangular chassis support -->
+  <path d="M36 22l26 125h124" fill="none" stroke="#4e636e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 22l26 125h124" fill="none" stroke="#c7d5db" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Upper small carry-on wire basket behind handle -->
+  <path d="M40 42h44l10 38H52Z" fill="#e1edf2" fill-opacity=".75" stroke="#455b66" stroke-width="2.4" stroke-linejoin="round"/>
+  <g stroke="#6c8490" stroke-width="1.8" stroke-linecap="round">
+    <path d="M44 55h42M48 68h42"/>
+    <path d="M56 42l8 38M70 42l8 38"/>
+  </g>
+
+  <!-- Signature angled airport ad / bumper shield panel on upper front -->
+  <path d="M74 48l34 10 12 52-34-8Z" fill="#3a7b91" stroke="#24505e" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M84 64l18 5m-16 8l14 4" stroke="#f5cb5c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 88l12 3" stroke="#cdeaf2" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Flat heavy-duty horizontal baggage deck with raised front bumper rail -->
+  <path d="M58 136h126q8 0 10 8l2 9H58Z" fill="#cfdbe0" stroke="#425763" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M64 142h120" stroke="#f2f7f9" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Protective dark rubber side bumper strip -->
+  <rect x="64" y="147" width="128" height="6" rx="3" fill="#405059"/>
+  <!-- Front raised baggage stop hoop -->
+  <path d="M174 136l6-22q2-6 7-5t4 8l-5 21" fill="none" stroke="#4e636e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 136l6-22q2-6 7-5t4 8l-5 21" fill="none" stroke="#c7d5db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="180" y="142" width="14" height="10" rx="4" fill="#d9584a" stroke="#8c3228" stroke-width="1.6"/>
+
+  <!-- Crimson ergonomic push-brake handle bar -->
+  <rect x="16" y="10" width="54" height="13" rx="6.5" fill="#d9584a" stroke="#8c3228" stroke-width="2"/>
+  <path d="M24 14.5h36" stroke="#ffada3" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Front & near-rear sturdy caster wheels -->
+  <g>
+    <path d="M50 147v22M172 152v18" stroke="#455a66" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="50" cy="174" r="14" fill="#3a474f" stroke="#222b30" stroke-width="2.2"/>
+    <circle cx="50" cy="174" r="6" fill="#d4dfe3" stroke="#485a63" stroke-width="1.6"/>
+    <circle cx="50" cy="174" r="2.2" fill="#485a63"/>
+
+    <circle cx="172" cy="174" r="14" fill="#3a474f" stroke="#222b30" stroke-width="2.2"/>
+    <circle cx="172" cy="174" r="6" fill="#d4dfe3" stroke="#485a63" stroke-width="1.6"/>
+    <circle cx="172" cy="174" r="2.2" fill="#485a63"/>
+  </g>
+</svg>

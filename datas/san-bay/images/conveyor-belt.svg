@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 116">
+  <ellipse cx="124" cy="108" rx="116" ry="6.5" fill="#4f5c63" opacity=".24"/>
+
+  <!-- Wall baggage-claim chute archway behind the conveyor carousel -->
+  <rect x="74" y="6" width="100" height="44" rx="5" fill="#708794" stroke="#394d57" stroke-width="2"/>
+  <rect x="82" y="13" width="84" height="33" rx="3" fill="#2c3a42"/>
+  <!-- Hanging vertical rubber curtain strips inside chute -->
+  <g fill="#45555e" stroke="#222e36" stroke-width="1.2">
+    <rect x="86" y="14" width="13" height="29" rx="1"/>
+    <rect x="102" y="14" width="13" height="29" rx="1"/>
+    <rect x="118" y="14" width="13" height="29" rx="1"/>
+    <rect x="134" y="14" width="13" height="29" rx="1"/>
+    <rect x="150" y="14" width="12" height="29" rx="1"/>
+  </g>
+  <!-- Small amber carousel number light bar above chute -->
+  <rect x="102" y="8" width="44" height="5" rx="2.5" fill="#f3c554"/>
+
+  <!-- Outer stainless steel base skirt of looping conveyor belt -->
+  <path d="M12 68q0-18 28-20h168q28 2 28 20v18q0 19-28 20H40q-28-1-28-20Z" fill="#b4c4cc" stroke="#3d525e" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M14 82q0 16 26 17h168q26-1 26-17v5q0 16-26 17H40q-26-1-26-17Z" fill="#8296a1"/>
+  <!-- Chrome vertical seam ticks on base skirt -->
+  <g stroke="#647985" stroke-width="1.5" opacity=".7">
+    <path d="M52 88v16M92 90v15M132 90v15M172 90v15M208 88v15"/>
+  </g>
+
+  <!-- Looping dark rubber slatted conveyor track (oval ring) -->
+  <path d="M12 66q0-20 30-22h164q30 2 30 22t-30 22H42q-30-2-30-22Z" fill="#46545e" stroke="#28333b" stroke-width="2.2"/>
+  <!-- Conveyor rubber slat segmentation lines -->
+  <g stroke="#637480" stroke-width="2" stroke-linecap="round">
+    <path d="M26 54l8 5M22 66h12M26 78l8-5"/>
+    <path d="M50 45v12M68 45v12M86 45v12M104 45v12M122 45v12M140 45v12M158 45v12M176 45v12M194 45v12"/>
+    <path d="M50 75v12M68 75v12M86 75v12M104 75v12M122 75v12M140 75v12M158 75v12M176 75v12M194 75v12"/>
+    <path d="M222 54l-8 5M226 66h-12M222 78l-8-5"/>
+  </g>
+  <!-- Glowing yellow directional chevrons on front track -->
+  <g fill="none" stroke="#f3c554" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 78l5 3-5 3"/>
+    <path d="M122 78l5 3-5 3"/>
+    <path d="M170 78l5 3-5 3"/>
+  </g>
+
+  <!-- Central brushed-metal oval island bumper -->
+  <rect x="44" y="55" width="160" height="22" rx="11" fill="#d5e1e6" stroke="#455c66" stroke-width="2"/>
+  <rect x="52" y="60" width="144" height="12" rx="6" fill="#eef4f7" stroke="#99b0bd" stroke-width="1.3"/>
+  <path d="M72 66h104" stroke="#708996" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+</svg>

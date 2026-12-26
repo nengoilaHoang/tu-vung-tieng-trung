@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 90">
+  <defs>
+    <linearGradient id="soup-bowl" x2="1" y2="0">
+      <stop stop-color="#96bda6"/>
+      <stop offset=".55" stop-color="#759e88"/>
+      <stop offset="1" stop-color="#587e6a"/>
+    </linearGradient>
+    <radialGradient id="soup-broth" cx=".46" cy=".42" r=".6">
+      <stop stop-color="#f7d687"/>
+      <stop offset=".68" stop-color="#e5b453"/>
+      <stop offset="1" stop-color="#cc9335"/>
+    </radialGradient>
+  </defs>
+  <!-- Rising Warm Steam -->
+  <path d="M46 21q-4-6 1-12M64 17q4-6-1-12M82 21q-3-6 2-12" fill="none" stroke="#c4b5a2" stroke-width="2.2" stroke-linecap="round" opacity=".68"/>
+  <!-- Contact Shadow -->
+  <ellipse cx="63" cy="83" rx="33" ry="5" fill="#6b4a2e" opacity=".24"/>
+  <!-- Ceramic Bowl Foot Ring -->
+  <path d="M42 74h42l-3 8q0 3-18 3t-18-3z" fill="#688d79" stroke="#3e5c4c" stroke-width="1.7"/>
+  <!-- Celadon-Jade Soup Bowl Body -->
+  <path d="M11 38h104q-3 40-52 40T11 38z" fill="url(#soup-bowl)" stroke="#3e5c4c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M18 52q45 10 90 0" fill="none" stroke="#b6d6c3" stroke-width="2.4" opacity=".68"/>
+  <path d="M23 58q6 10 15 13" fill="none" stroke="#eaf6ee" stroke-width="2.4" stroke-linecap="round" opacity=".74"/>
+  <!-- Wide Soup Bowl Rim -->
+  <ellipse cx="63" cy="38" rx="52" ry="17" fill="#e7f0e9" stroke="#3e5c4c" stroke-width="2"/>
+  <!-- Golden Soup Broth -->
+  <ellipse cx="63" cy="39" rx="45" ry="13.5" fill="url(#soup-broth)" stroke="#b67e28" stroke-width="1.3"/>
+  <!-- Egg Drop Ribbons -->
+  <path d="M31 41q11-5 21 1t22-2 19 2" fill="none" stroke="#fff2bf" stroke-width="3.4" stroke-linecap="round" opacity=".88"/>
+  <!-- Red Tomato Wedges & White Radish/Tofu Cubes -->
+  <path d="M36 35q7-5 14 0-6 6-14 0z" fill="#d94532" stroke="#96271a" stroke-width="1.2"/>
+  <path d="M74 36q7-5 14 1-7 5-14-1z" fill="#d94532" stroke="#96271a" stroke-width="1.2"/>
+  <rect x="57" y="34" width="10" height="7" rx="2" fill="#fbf6e9" stroke="#bfa98b" stroke-width="1.1"/>
+  <rect x="46" y="42" width="9" height="6" rx="1.8" fill="#fbf6e9" stroke="#bfa98b" stroke-width="1.1"/>
+  <!-- Chopped Green Scallion Rings -->
+  <g fill="#5b9c48" stroke="#3a6b2e" stroke-width=".9">
+    <ellipse cx="63" cy="45" rx="3.5" ry="2"/>
+    <ellipse cx="75" cy="44" rx="3.2" ry="1.8"/>
+    <ellipse cx="52" cy="34" rx="3" ry="1.7"/>
+    <ellipse cx="86" cy="41" rx="2.8" ry="1.7"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 110">
+  <!-- Soft contrail wisps behind aircraft -->
+  <path d="M8 92q24-6 44-12" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M22 98q18-4 32-8" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+
+  <!-- Far/upper wing (behind fuselage) -->
+  <path d="M120 44L92 14q-4-4 3-5l22-1 40 28Z" fill="#d7e4e8" stroke="#3c5d6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98 13l18 1 28 21" fill="none" stroke="#3e8fa3" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Rear horizontal stabilizer -->
+  <path d="M38 69L14 60q-3-1-1-4l12-3 28 8Z" fill="#d7e4e8" stroke="#3c5d6b" stroke-width="1.9" stroke-linejoin="round"/>
+
+  <!-- Vertical tail fin -->
+  <path d="M32 66L16 32q-2-5 4-6l16-2q5 0 8 4l26 30Z" fill="#3e8fa3" stroke="#285966" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M26 30l12-1 22 28-14 2Z" fill="#e6b64c"/>
+  <path d="M23 36l6-1 13 19" fill="none" stroke="#9ad4e3" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main streamlined fuselage (angled climbing gracefully right-upward) -->
+  <path d="M32 70L188 30q28-7 44 1 6 3 6 7 0 6-14 11L52 84q-16 3-24-3-4-4 4-11Z" fill="#f7f9fa" stroke="#33515e" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Belly soft cool-gray contour -->
+  <path d="M40 78L222 42q8-2 12-5-1 5-12 10L52 83q-10 2-16-2Z" fill="#d7e2e6"/>
+  <!-- Airline livery stripe along fuselage -->
+  <path d="M46 72L210 34l8 3L50 76Z" fill="#3e8fa3"/>
+  <path d="M48 76L208 38l4 2L52 79Z" fill="#e6b64c"/>
+
+  <!-- Cockpit windshield -->
+  <path d="M196 31l15-3q8-1 13 4l-14 4q-10 2-14-5Z" fill="#324e5c" stroke="#223640" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M202 32l11-2" stroke="#9dd3e3" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Cabin passenger windows -->
+  <g fill="#518499" stroke="#2b4b59" stroke-width="1.1">
+    <circle cx="182" cy="39" r="3"/>
+    <circle cx="170" cy="42" r="3"/>
+    <circle cx="158" cy="45" r="3"/>
+    <circle cx="146" cy="48" r="3"/>
+    <circle cx="134" cy="51" r="3"/>
+    <circle cx="122" cy="54" r="3"/>
+    <circle cx="110" cy="57" r="3"/>
+    <circle cx="98" cy="60" r="3"/>
+    <circle cx="86" cy="63" r="3"/>
+    <circle cx="74" cy="66" r="3"/>
+  </g>
+  <!-- Cabin door outline -->
+  <rect x="188" y="34" width="6" height="11" rx="2.5" transform="rotate(-14 191 39)" fill="none" stroke="#6f8a94" stroke-width="1.2"/>
+
+  <!-- Near/lower swept wing (foreground) -->
+  <path d="M150 57L98 96q-5 4-11 2l-13-4 44-42Z" fill="#ebf1f3" stroke="#33515e" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M134 61L88 94l-8-2 42-37Z" fill="#d3e0e5"/>
+  <!-- Winglet tip -->
+  <path d="M84 96l-10-3 4-11 6 2Z" fill="#3e8fa3" stroke="#285966" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Under-wing jet engine nacelle -->
+  <path d="M118 68l22-5q6-1 8 4t-4 8l-22 5q-6 1-8-4t4-8Z" fill="#dce5e8" stroke="#33515e" stroke-width="1.9"/>
+  <ellipse cx="144" cy="67" rx="4.5" ry="6.2" transform="rotate(-14 144 67)" fill="#3b5059" stroke="#24333a" stroke-width="1.4"/>
+  <path d="M123 70l14-3" stroke="#3e8fa3" stroke-width="2" stroke-linecap="round"/>
+</svg>

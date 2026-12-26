@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 70">
+  <defs>
+    <linearGradient id="lensDark" x2="1" y2="1">
+      <stop stop-color="#4e6570"/>
+      <stop offset=".5" stop-color="#30414a"/>
+      <stop offset="1" stop-color="#212d34"/>
+    </linearGradient>
+    <linearGradient id="frameTort" x2="0" y2="1">
+      <stop stop-color="#6e4c36"/>
+      <stop offset="1" stop-color="#472f20"/>
+    </linearGradient>
+  </defs>
+  <!-- Tabletop shadow -->
+  <ellipse cx="64" cy="62" rx="52" ry="5" fill="#7c5d3f" opacity=".18"/>
+  <!-- Folded temple arms extending behind frames -->
+  <path d="M16 32l18-17q5-5 13-3l14 4-3 6-13-3q-4-1-7 2L22 36Z" fill="#593c2a" stroke="#362317" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M112 32L94 15q-5-5-13-3l-14 4 3 6 13-3q4-1 7 2l16 15Z" fill="#593c2a" stroke="#362317" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Front sunglasses rim & nose bridge -->
+  <path d="M8 29q2-4 10-4h34q6 0 8 6h8q2-6 8-6h34q8 0 10 4l-2 10q-3 19-21 19-17 0-23-12l-4-9h-12l-4 9q-6 12-23 12-18 0-21-19Z" fill="url(#frameTort)" stroke="#332015" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Left tinted dark lens -->
+  <path d="M14 31q1-2 6-2h30q4 0 4 4l-2 9q-4 12-18 12-14 0-18-12Z" fill="url(#lensDark)" stroke="#241710" stroke-width="1.4"/>
+  <!-- Right tinted dark lens -->
+  <path d="M74 33q0-4 4-4h30q5 0 6 2l-2 11q-4 12-18 12-14 0-18-12Z" fill="url(#lensDark)" stroke="#241710" stroke-width="1.4"/>
+  <!-- Glossy diagonal reflection highlights on lenses -->
+  <path d="M21 44l14-12M28 48l12-10M81 44l14-12M88 48l12-10" stroke="#c8e1eb" stroke-width="2.6" stroke-linecap="round" opacity=".58"/>
+  <!-- Small gold temple rivets -->
+  <circle cx="13" cy="30" r="1.7" fill="#ebd088"/>
+  <circle cx="115" cy="30" r="1.7" fill="#ebd088"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 62">
+  <defs>
+    <linearGradient id="pill-white" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8eff2"/>
+    </linearGradient>
+    <linearGradient id="pill-mint" x2="0" y2="1">
+      <stop stop-color="#d5f2ea"/>
+      <stop offset="1" stop-color="#9fd9ca"/>
+    </linearGradient>
+    <linearGradient id="pill-cream" x2="0" y2="1">
+      <stop stop-color="#fff4cc"/>
+      <stop offset="1" stop-color="#f0d98e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pill 1 (top-left, crisp white round scored tablet) -->
+  <g>
+    <ellipse cx="29" cy="31" rx="18" ry="12" fill="#6f878f" opacity=".16"/>
+    <!-- 3D cylindrical side wall -->
+    <path d="M12 21v6c0 6.5 7.6 11.5 17 11.5s17-5 17-11.5v-6z" fill="#cbd9df" stroke="#68808c" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Top face -->
+    <ellipse cx="29" cy="21" rx="17" ry="11.5" fill="url(#pill-white)" stroke="#68808c" stroke-width="1.8"/>
+    <!-- Center dosage score groove -->
+    <path d="M17 17l24 8" stroke="#93aab5" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M18 15.6l24 8" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pill 2 (top-right, soft mint round scored tablet) -->
+  <g>
+    <ellipse cx="67" cy="32" rx="18" ry="12" fill="#6f878f" opacity=".16"/>
+    <path d="M50 22v6c0 6.5 7.6 11.5 17 11.5s17-5 17-11.5v-6z" fill="#7ebdab" stroke="#468274" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="67" cy="22" rx="17" ry="11.5" fill="url(#pill-mint)" stroke="#468274" stroke-width="1.8"/>
+    <path d="M56 26l22-8" stroke="#4f8f80" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M57 27.4l22-8" stroke="#e8faf5" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pill 3 (front-center, warm soft yellow round scored tablet) -->
+  <g>
+    <ellipse cx="48" cy="52" rx="19" ry="9" fill="#6f878f" opacity=".18"/>
+    <path d="M30 40v6.5c0 6.8 8 11.8 18 11.8s18-5 18-11.8V40z" fill="#d9be6c" stroke="#967a32" stroke-width="1.7" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="40" rx="18" ry="11.8" fill="url(#pill-cream)" stroke="#967a32" stroke-width="1.8"/>
+    <path d="M35 40h26" stroke="#a68a3e" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M35 38.6h26" stroke="#fffbe8" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 148">
+  <defs>
+    <linearGradient id="wb-frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9d3da"/>
+      <stop offset=".5" stop-color="#b0bcc5"/>
+      <stop offset="1" stop-color="#96a4af"/>
+    </linearGradient>
+    <linearGradient id="wb-surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f6f8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall shadow -->
+  <rect x="12" y="13" width="208" height="126" rx="6" fill="#7c6e5c" opacity=".18"/>
+
+  <!-- Brushed aluminum outer frame -->
+  <rect x="6" y="7" width="212" height="126" rx="6" fill="url(#wb-frame)" stroke="#5b6a75" stroke-width="2.1"/>
+  <!-- Corner caps -->
+  <rect x="6" y="7" width="12" height="12" rx="3" fill="#788894" stroke="#53626d" stroke-width="1.3"/>
+  <rect x="206" y="7" width="12" height="12" rx="3" fill="#788894" stroke="#53626d" stroke-width="1.3"/>
+  <rect x="6" y="121" width="12" height="12" rx="3" fill="#788894" stroke="#53626d" stroke-width="1.3"/>
+  <rect x="206" y="121" width="12" height="12" rx="3" fill="#788894" stroke="#53626d" stroke-width="1.3"/>
+
+  <!-- White glossy writing board surface -->
+  <rect x="15" y="16" width="194" height="108" rx="2" fill="url(#wb-surface)" stroke="#8fa0ac" stroke-width="1.3"/>
+  <!-- Subtle glass sheen -->
+  <path d="M26 20h34L34 86H20z" fill="#dcebf4" opacity=".28"/>
+
+  <!-- Drawn office bar chart & trend arrow on left -->
+  <path d="M32 104V44M32 104h74" fill="none" stroke="#556673" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="42" y="80" width="12" height="23" rx="1.5" fill="#63a8b8"/>
+  <rect x="60" y="66" width="12" height="37" rx="1.5" fill="#e59a54"/>
+  <rect x="78" y="52" width="12" height="51" rx="1.5" fill="#51899c"/>
+  <path d="M40 72 62 56l14 6 20-20" fill="none" stroke="#d46353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 42h6v6" fill="none" stroke="#d46353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bullet plan notes & pinned magnet on right -->
+  <rect x="122" y="34" width="66" height="6" rx="3" fill="#466c7c" opacity=".82"/>
+  <circle cx="126" cy="52" r="2.8" fill="#d46353"/>
+  <path d="M135 52h52" stroke="#7a8b96" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="126" cy="66" r="2.8" fill="#51899c"/>
+  <path d="M135 66h44" stroke="#7a8b96" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="126" cy="80" r="2.8" fill="#e59a54"/>
+  <path d="M135 80h48" stroke="#7a8b96" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Small colorful magnets holding a mini card -->
+  <rect x="128" y="92" width="54" height="20" rx="2" fill="#fff5d6" stroke="#d4be81" stroke-width="1.2"/>
+  <circle cx="155" cy="92" r="3.6" fill="#d96452" stroke="#8a382c" stroke-width="1.1"/>
+
+  <!-- Bottom aluminum marker tray -->
+  <path d="M38 131h148q4 0 4 4v4q0 4-4 4H38q-4 0-4-4v-4q0-4 4-4z" fill="#9eaab3" stroke="#53626d" stroke-width="1.8"/>
+  <path d="M42 135h140" stroke="#e4ebf0" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Markers & felt eraser sitting on tray -->
+  <rect x="52" y="126" width="28" height="6" rx="2.5" fill="#3a6b82" stroke="#224352" stroke-width="1.2"/>
+  <rect x="74" y="126" width="6" height="6" rx="1.5" fill="#f0f4f7"/>
+  <rect x="88" y="126" width="28" height="6" rx="2.5" fill="#cf5a48" stroke="#803124" stroke-width="1.2"/>
+  <rect x="110" y="126" width="6" height="6" rx="1.5" fill="#f0f4f7"/>
+  <rect x="142" y="123" width="26" height="9" rx="2.5" fill="#4f5f6b" stroke="#2b363e" stroke-width="1.3"/>
+  <rect x="144" y="129" width="22" height="3" rx="1" fill="#e0a95b"/>
+</svg>

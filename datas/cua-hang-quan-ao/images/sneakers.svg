@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 92">
+  <defs>
+    <linearGradient id="sneakerUpper" x2="0" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9eef0"/>
+    </linearGradient>
+    <linearGradient id="sneakerTeal" x2="0" y2="1">
+      <stop stop-color="#5c9ea3"/>
+      <stop offset="1" stop-color="#417a80"/>
+    </linearGradient>
+  </defs>
+  <!-- Bench shadow under pair of sneakers -->
+  <ellipse cx="67" cy="84" rx="58" ry="6" fill="#70543a" opacity=".2"/>
+  <!-- Back Sneaker (left-rear) -->
+  <g>
+    <path d="M12 46l5-24q3-4 9-1 7 7 17 4l9-9 25 22q12 4 17 11 2 6-3 8H14q-4 0-4-5Z" fill="url(#sneakerUpper)" stroke="#4c5f66" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12 44l4-18 14 7-5 15Z" fill="url(#sneakerTeal)" stroke="#385b60" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M27 45q16-12 36-7l-4 7q-16-4-32 4Z" fill="#e57c63"/>
+    <!-- Laces -->
+    <path d="M51 23l7-3M56 28l7-3M61 33l7-3" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M51 23l7-3M56 28l7-3M61 33l7-3" stroke="#4c5f66" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- Chunky athletic midsole -->
+    <path d="M10 49h85q3 4 0 8H14q-4 0-4-4Z" fill="#f7f9fa" stroke="#4c5f66" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 55h82" stroke="#5c9ea3" stroke-width="2.4"/>
+  </g>
+  <!-- Front Sneaker (right-foreground, full profile) -->
+  <g>
+    <path d="M36 72l5-25q3-4 9-1 8 7 18 4l9-9 27 23q13 4 18 11 2 6-3 8H38q-4 0-4-5Z" fill="url(#sneakerUpper)" stroke="#42555c" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Teal heel counter & toe cap -->
+    <path d="M36 69l4-18 15 7-5 15Z" fill="url(#sneakerTeal)" stroke="#32555a" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M104 64q12 3 16 10l-16 2Z" fill="url(#sneakerTeal)" stroke="#32555a" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Coral sporty side swoosh stripe -->
+    <path d="M52 70q17-12 38-7l-4 7q-17-4-34 4Z" fill="#e57c63"/>
+    <!-- Crisp laces -->
+    <path d="M77 48l7-3M82 53l7-3M87 58l7-3" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M77 48l7-3M82 53l7-3M87 58l7-3" stroke="#42555c" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- Cushioned white & coral outsole -->
+    <path d="M34 74h89q3 4 0 8H38q-4 0-4-4Z" fill="#ffffff" stroke="#42555c" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M36 80h86" stroke="#e57c63" stroke-width="2.4"/>
+  </g>
+</svg>
