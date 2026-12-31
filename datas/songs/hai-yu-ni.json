@@ -1,0 +1,2233 @@
+{
+  "slug": "hai-yu-ni",
+  "title": "Hải Dữ Nhĩ",
+  "titleHanzi": "海屿你",
+  "titlePinyin": "Hǎi Yǔ Nǐ",
+  "titleMeaningVi": "Biển cả, hòn đảo nhỏ và em (chơi chữ đồng âm «海与你»: Biển và em)",
+  "artist": "马也_Crabbit / Cole先生",
+  "credits": {
+    "lyricist": "Fanko 冯思源",
+    "composer": "Fanko 冯思源",
+    "arranger": "罗洋 (卡其漠)",
+    "producer": "马也_Crabbit"
+  },
+  "year": 2022,
+  "genre": "C-Pop Ballad",
+  "bpm": 75,
+  "durationSec": 218,
+  "level": "HSK 3–6",
+  "mood": "Da diết · Tiếc nuối · Cố chấp",
+  "accentColor": "#1E4E68",
+  "cover": "hai-yu-ni.svg",
+  "aliases": [
+    "海岛你",
+    "海屿妳",
+    "Hải Đảo Nhĩ",
+    "Hải Dữ Nhĩ"
+  ],
+  "aliasNote": {
+    "mistakenTitle": "海岛你",
+    "titleVi": "Mẹo phân biệt tên bài: 《海屿你》 vs «海岛你»",
+    "bodyVi": "Nhiều bạn nhớ nhầm tên bài là «海岛你» (Hải Đảo Nhĩ), nhưng tên gốc chính xác là 《海屿你》 (Hǎi Yǔ Nǐ). Chữ 屿 (yǔ — Hán Việt: dữ) nghĩa là hòn đảo nhỏ, gần nghĩa và dễ nhầm với 岛 (dǎo — đảo). Đặc biệt, 屿 (yǔ) đồng âm chơi chữ với 与 (yǔ — cùng với, và), tạo nên hai tầng nghĩa lãng mạn: vừa là «Biển, hòn đảo nhỏ và em», vừa là «Biển cả cùng em»."
+  },
+  "summaryVi": "Bản ballad nổi tiếng năm 2022 kể về một mối tình nhiều lần tan hợp, dần rạn vỡ trước áp lực hiện thực và những lời giải thích muộn màng. Lời bài hát giàu hình ảnh ẩn dụ (đóa hoa tàn, xiềng xích hiện thực, vòng xoáy ký ức), kết hợp nhiều thành ngữ bốn chữ và cấu trúc câu biểu cảm rất đáng học cho người Việt.",
+  "singingGuideVi": [
+    "Khi nghe TTS tập đọc, hãy bám chuẩn thanh điệu gốc — đặc biệt là biến điệu thanh 3 (很洒脱 → hén sǎtuō, 懵懂 → méngdǒng, 也死了 → yé sǐ le) và biến điệu 一/不 (一场梦 → yì cháng mèng, 不会 → bú huì).",
+    "Các câu điệp khúc dài 10–15 chữ nên lấy hơi nhẹ ở vị trí dấu «/» trong mục Mẹo hát để giữ câu tròn trịa, không bị hụt hơi.",
+    "Phân biệt hai cách đọc của chữ 着 trong bài: trợ từ động thái thanh nhẹ «zhe» (拍打着、隐藏着、连着) và âm «zhuó» trong từ «执着» (zhízhuó).",
+    "Giữ rõ nhóm phụ âm đầu uốn lưỡi zh / ch / sh / r (示弱 shìruò, 执着 zhízhuó, 如此 rúcǐ) vì khi hát ballad người Việt dễ đọc trẹt sang âm thường."
+  ],
+  "referenceLinks": [
+    {
+      "label": "Tìm nghe bản gốc trên YouTube",
+      "url": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%B1%BF%E4%BD%A0+%E9%A9%AC%E4%B9%9F_Crabbit",
+      "kind": "youtube"
+    },
+    {
+      "label": "Tìm beat / Karaoke 《海屿你》",
+      "url": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%B1%BF%E4%BD%A0+KTV+%E4%BC%B4%E5%A5%8F",
+      "kind": "search"
+    }
+  ],
+  "sections": [
+    {
+      "id": "verse-1",
+      "type": "verse",
+      "label": "Verse 1",
+      "labelVi": "Khổ 1 · Mở đầu",
+      "emotionVi": "Trầm lắng, tự sự, kìm nén cái tôi"
+    },
+    {
+      "id": "pre-chorus-1",
+      "type": "pre-chorus",
+      "label": "Pre-Chorus 1",
+      "labelVi": "Tiền điệp khúc 1",
+      "emotionVi": "Hoài niệm dịu êm rồi rạn vỡ trước hiện thực"
+    },
+    {
+      "id": "chorus-1",
+      "type": "chorus",
+      "label": "Chorus 1",
+      "labelVi": "Điệp khúc 1",
+      "emotionVi": "Cao trào, day dứt, tha thiết níu kéo"
+    },
+    {
+      "id": "pre-chorus-2",
+      "type": "pre-chorus",
+      "label": "Pre-Chorus 2",
+      "labelVi": "Tiền điệp khúc 2",
+      "emotionVi": "Ký ức dội về, giọng hát dày và sâu hơn"
+    },
+    {
+      "id": "chorus-2",
+      "type": "chorus",
+      "label": "Chorus 2",
+      "labelVi": "Điệp khúc 2",
+      "emotionVi": "Nghẹn ngào, cảm xúc đẩy lên cao hơn lần đầu"
+    },
+    {
+      "id": "bridge",
+      "type": "bridge",
+      "label": "Bridge",
+      "labelVi": "Đoạn chuyển · Độc thoại",
+      "emotionVi": "Giấu nỗi đau, bộc bạch chân thành nhất"
+    },
+    {
+      "id": "final-chorus",
+      "type": "chorus",
+      "label": "Final Chorus",
+      "labelVi": "Điệp khúc cuối",
+      "emotionVi": "Bùng nổ hết mình rồi lắng lại đầy nuối tiếc"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "sectionId": "verse-1",
+      "hanzi": "从不主动示弱",
+      "pinyin": "Cóng bù zhǔdòng shìruò",
+      "meaningVi": "Chưa từng chủ động tỏ ra yếu mềm",
+      "literalVi": "Từ trước tới nay không chủ động phô bày sự yếu đuối",
+      "phrasing": "从不 / 主动示弱",
+      "singingTip": "Hát nhẹ như lời tự sự mở màn. «不» đứng trước thanh 3 «zhǔ» giữ nguyên thanh 4 (bù); uốn lưỡi rõ cụm «zhǔ» và «shìruò».",
+      "startSec": 16.27,
+      "endSec": 18.79,
+      "tokens": [
+        { "text": "从不", "vocabId": "cong-bu" },
+        { "text": "主动", "vocabId": "zhu-dong" },
+        { "text": "示弱", "vocabId": "shi-ruo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l02",
+      "sectionId": "verse-1",
+      "hanzi": "我们的过去 分分合合太多",
+      "pinyin": "Wǒmen de guòqù fēnfēn-héhé tài duō",
+      "meaningVi": "Quá khứ của đôi ta có quá nhiều lần tan rồi lại hợp",
+      "literalVi": "Quá khứ của chúng ta chia lìa rồi hợp lại quá nhiều",
+      "phrasing": "我们的过去 / 分分合合 / 太多",
+      "singingTip": "Lấy hơi nhanh sau «过去». Bốn chữ «分分合合» hát đều nhịp (thanh 1–1 rồi thanh 2–2), chữ «多» ngân nhẹ rơi xuống.",
+      "startSec": 18.79,
+      "endSec": 23.23,
+      "tokens": [
+        { "text": "过去", "vocabId": "guo-qu" },
+        { "text": "分分合合", "vocabId": "fen-fen-he-he" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l03",
+      "sectionId": "verse-1",
+      "hanzi": "伤人的话难说 却觉得很洒脱",
+      "pinyin": "Shāngrén de huà nánshuō, què juéde hěn sǎtuō",
+      "meaningVi": "Lời làm đau lòng nhau vốn khó thốt ra, vậy mà ta lại tưởng mình rất ung dung",
+      "literalVi": "Lời làm tổn thương người khó nói, lại cảm thấy rất phóng khoáng",
+      "phrasing": "伤人的话难说 / 却觉得 / 很洒脱",
+      "singingTip": "Biến điệu thanh 3: «很洒» đọc như «hén sǎ» (3+3 → 2+3). Nhấn nhẹ ở «却» để thể hiện sự đối lập mỉa mai.",
+      "startSec": 23.23,
+      "endSec": 28.02,
+      "tokens": [
+        { "text": "伤人", "vocabId": "shang-ren" },
+        { "text": "却", "vocabId": "que" },
+        { "text": "洒脱", "vocabId": "sa-tuo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l04",
+      "sectionId": "verse-1",
+      "hanzi": "曾经的那些 发生过的开心和难过",
+      "pinyin": "Céngjīng de nàxiē, fāshēngguò de kāixīn hé nánguò",
+      "meaningVi": "Những chuyện thuở trước, cả niềm vui lẫn nỗi buồn từng đi qua",
+      "literalVi": "Những điều đã từng đó, niềm vui và nỗi buồn đã từng xảy ra",
+      "phrasing": "曾经的那些 / 发生过的 / 开心和难过",
+      "singingTip": "Câu dài 14 chữ: ngắt hơi rõ sau «那些», cụm «发生过的» hát lướt gọn (过 đọc thanh nhẹ guo trong câu hát), ngân nhẹ chữ «过» cuối câu.",
+      "startSec": 28.02,
+      "endSec": 33.4,
+      "tokens": [
+        { "text": "曾经", "vocabId": "ceng-jing" },
+        { "text": "发生", "vocabId": "fa-sheng" },
+        { "text": "开心", "vocabId": "kai-xin" },
+        { "text": "难过", "vocabId": "nan-guo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l05",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "就像开败的花 浪也拍打着沙",
+      "pinyin": "Jiù xiàng kāibài de huā, làng yě pāidǎzhe shā",
+      "meaningVi": "Như đóa hoa đã tàn úa, từng con sóng cũng vỗ về bãi cát",
+      "literalVi": "Giống như bông hoa nở rồi tàn, sóng cũng đang vỗ vào cát",
+      "phrasing": "就像开败的花 / 浪也拍打着沙",
+      "singingTip": "Gieo vần «-a» (花 huā – 沙 shā) mở khẩu hình rộng. Chú ý «着» đọc thanh nhẹ «zhe», không đọc thành «zhuó».",
+      "startSec": 33.4,
+      "endSec": 37.49,
+      "tokens": [
+        { "text": "开败的花", "vocabId": "kai-bai-de-hua" },
+        { "text": "拍打", "vocabId": "pai-da" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l06",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "我却对你情有独钟",
+      "pinyin": "Wǒ què duì nǐ qíng yǒu dú zhōng",
+      "meaningVi": "Thế nhưng anh chỉ dành trọn trái tim cho mình em",
+      "literalVi": "Anh lại đối với em tình cảm chỉ dành riêng một mối",
+      "phrasing": "我却对你 / 情有独钟",
+      "singingTip": "Tròn môi rõ ở chữ «独» (dú) và âm mũi sau «钟» (zhōng, ngân vang trên chữ cuối để nối sang câu sau).",
+      "startSec": 37.49,
+      "endSec": 40.85,
+      "tokens": [
+        { "text": "却", "vocabId": "que" },
+        { "text": "情有独钟", "vocabId": "qing-you-du-zhong" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l07",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "我陪你留下 说最浪漫的话",
+      "pinyin": "Wǒ péi nǐ liúxià, shuō zuì làngmàn de huà",
+      "meaningVi": "Anh ở lại bên em, nói những lời ngọt ngào lãng mạn nhất",
+      "literalVi": "Anh ở bên em lưu lại, nói những lời lãng mạn nhất",
+      "phrasing": "我陪你留下 / 说最浪漫的话",
+      "singingTip": "Phụ âm bật hơi «p» trong «陪» (péi) cần mềm mại không bị phì hơi; giữ vần «-a» liền mạch giữa «下» (xià) và «话» (huà).",
+      "startSec": 40.85,
+      "endSec": 45.36,
+      "tokens": [
+        { "text": "陪", "vocabId": "pei" },
+        { "text": "留下", "vocabId": "liu-xia" },
+        { "text": "浪漫", "vocabId": "lang-man" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l08",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "即便是青春的懵懂",
+      "pinyin": "Jíbiàn shì qīngchūn de měngdǒng",
+      "meaningVi": "Dẫu đó chỉ là những rung động ngây ngô của tuổi trẻ",
+      "literalVi": "Cho dù là sự ngây dại của thanh xuân",
+      "phrasing": "即便是 / 青春的懵懂",
+      "singingTip": "Biến điệu thanh 3: «懵懂» (3+3) đọc thành «méngdǒng». Bật hơi nhẹ chữ «青» (qīng) và «春» (chūn).",
+      "startSec": 45.36,
+      "endSec": 49.03,
+      "tokens": [
+        { "text": "即便是", "vocabId": "ji-bian-shi" },
+        { "text": "青春的懵懂", "vocabId": "qing-chun-de-meng-dong" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l09",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "但是我们渐行渐远",
+      "pinyin": "Dànshì wǒmen jiàn xíng jiàn yuǎn",
+      "meaningVi": "Nhưng rồi đôi ta lại càng đi càng xa nhau",
+      "literalVi": "Nhưng chúng ta dần đi dần xa",
+      "phrasing": "但是我们 / 渐行渐远",
+      "singingTip": "Nhịp bắt đầu dồn lên chuẩn bị vào điệp khúc. Giữ rõ nguyên âm tròn môi «yuǎn» (远) ở cuối câu.",
+      "startSec": 49.03,
+      "endSec": 52.54,
+      "tokens": [
+        { "text": "渐行渐远", "vocabId": "jian-xing-jian-yuan" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l10",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "逐渐带上现实的枷锁",
+      "pinyin": "Zhújiàn dàishàng xiànshí de jiāsuǒ",
+      "meaningVi": "Dần dần mang trên vai xiềng xích của hiện thực",
+      "literalVi": "Dần dần đeo lên gông cùm của hiện thực",
+      "phrasing": "逐渐带上 / 现实的枷锁",
+      "singingTip": "Âm «逐» (zhú) uốn lưỡi tròn môi; «枷锁» (jiāsuǒ) dứt khoát. (Trong văn viết chuẩn cũng thường viết «戴上现实的枷锁», đồng âm hoàn toàn).",
+      "startSec": 52.54,
+      "endSec": 56.12,
+      "tokens": [
+        { "text": "逐渐", "vocabId": "zhu-jian" },
+        { "text": "现实的枷锁", "vocabId": "xian-shi-de-jia-suo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l11",
+      "sectionId": "pre-chorus-1",
+      "hanzi": "信任在短短解释后崩塌",
+      "pinyin": "Xìnrèn zài duǎnduǎn jiěshì hòu bēngtā",
+      "meaningVi": "Niềm tin sụp đổ ngay sau vài lời giải thích ngắn ngủi",
+      "literalVi": "Sự tin tưởng sau lời giải thích ngắn ngủi đã sụp đổ",
+      "phrasing": "信任 / 在短短解释后 / 崩塌",
+      "singingTip": "Ba thanh 3 gần nhau «短短解» tách nhịp thành «duánduǎn / jiěshì». Nhấn mạnh hai âm tiết «崩塌» (bēngtā) rồi hít hơi sâu vào điệp khúc!",
+      "startSec": 56.12,
+      "endSec": 60.64,
+      "tokens": [
+        { "text": "信任", "vocabId": "xin-ren" },
+        { "text": "短短", "vocabId": "duan-duan" },
+        { "text": "解释", "vocabId": "jie-shi" },
+        { "text": "崩塌", "vocabId": "beng-ta" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l12",
+      "sectionId": "chorus-1",
+      "hanzi": "我不知为何 疯狂对你执着",
+      "pinyin": "Wǒ bùzhī wèihé, fēngkuáng duì nǐ zhízhuó",
+      "meaningVi": "Anh chẳng hiểu vì sao lại điên cuồng cố chấp với em đến thế",
+      "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
+      "phrasing": "我不知为何 / 疯狂对你执着",
+      "singingTip": "Mở đầu điệp khúc đầy nội lực! Chú ý chữ «着» trong «执着» đọc là «zhuó» (uốn lưỡi, mở khẩu hình «o»), tuyệt đối không đọc «zhe».",
+      "startSec": 60.64,
+      "endSec": 65.07,
+      "tokens": [
+        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
+        { "text": "疯狂", "vocabId": "feng-kuang" },
+        { "text": "执着", "vocabId": "zhi-zhuo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l13",
+      "sectionId": "chorus-1",
+      "hanzi": "我们之间的故事还不多",
+      "pinyin": "Wǒmen zhījiān de gùshi hái bù duō",
+      "meaningVi": "Câu chuyện giữa đôi ta vốn vẫn còn chưa nhiều",
+      "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
+      "phrasing": "我们之间的故事 / 还不多",
+      "singingTip": "«故事» có chữ «事» đọc thanh nhẹ (gùshi); «不多» giữ thanh 4 «bù» vì đứng trước thanh 1 «duō».",
+      "startSec": 65.07,
+      "endSec": 68.57,
+      "tokens": [
+        { "text": "之间", "vocabId": "zhi-jian" },
+        { "text": "故事", "vocabId": "gu-shi" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l14",
+      "sectionId": "chorus-1",
+      "hanzi": "这回忆的漩涡 快要把我吞没",
+      "pinyin": "Zhè huíyì de xuánwō, kuàiyào bǎ wǒ tūnmò",
+      "meaningVi": "Vòng xoáy ký ức này sắp sửa nhấn chìm anh mất rồi",
+      "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
+      "phrasing": "这回忆的漩涡 / 快要把我吞没",
+      "singingTip": "Hai điểm dễ nhầm: «把我» (3+3) biến điệu thành «bá wǒ»; chữ «没» trong «吞没» đọc là «mò» (nhấn chìm), KHÔNG đọc «méi».",
+      "startSec": 68.57,
+      "endSec": 73.23,
+      "tokens": [
+        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
+        { "text": "吞没", "vocabId": "tun-mo" }
+      ],
+      "grammarIds": [
+        "kuai-yao-ba-tun-mo"
+      ]
+    },
+    {
+      "id": "l15",
+      "sectionId": "chorus-1",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Câu móc (hook) nổi tiếng nhất bài: bật hơi mềm ở «求» (qiú), đẩy cao độ sáng và ngân dài đầy van nài ở chữ «我».",
+      "startSec": 73.23,
+      "endSec": 76.24,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l16",
+      "sectionId": "chorus-1",
+      "hanzi": "因为我欠你太多",
+      "pinyin": "Yīnwèi wǒ qiàn nǐ tài duō",
+      "meaningVi": "Bởi vì anh nợ em quá nhiều",
+      "literalVi": "Vì anh còn mắc nợ em quá nhiều",
+      "phrasing": "因为我 / 欠你太多",
+      "singingTip": "Bật hơi rõ chữ «欠» (qiàn) để nhấn cảm giác day dứt, sau đó thả nhẹ hơi ở «太多» (tài duō).",
+      "startSec": 76.24,
+      "endSec": 79.86,
+      "tokens": [
+        { "text": "欠", "vocabId": "qian" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l17",
+      "sectionId": "chorus-1",
+      "hanzi": "手松开的沉默 连着我这颗心也死了",
+      "pinyin": "Shǒu sōngkāi de chénmò, liánzhe wǒ zhè kē xīn yě sǐ le",
+      "meaningVi": "Sự im lặng lúc buông tay khiến trái tim anh đây cũng chết lặng theo",
+      "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
+      "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
+      "singingTip": "Câu dài nhất điệp khúc — lấy hơi nhanh giữa hai vế! Biến điệu thanh 3: «也死» đọc «yé sǐ»; chữ «着» trong «连着» đọc thanh nhẹ «zhe».",
+      "startSec": 79.86,
+      "endSec": 85.79,
+      "tokens": [
+        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
+        { "text": "颗", "vocabId": "ke" }
+      ],
+      "grammarIds": [
+        "lian-zhe-ye"
+      ]
+    },
+    {
+      "id": "l18",
+      "sectionId": "chorus-1",
+      "hanzi": "对于你是解脱 而我如此落魄",
+      "pinyin": "Duìyú nǐ shì jiětuō, ér wǒ rúcǐ luòpò",
+      "meaningVi": "Với em đó là sự giải thoát, còn anh lại tiều tụy lạc lõng nhường này",
+      "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
+      "phrasing": "对于你是解脱 / 而我 / 如此落魄",
+      "singingTip": "Phân biệt hai âm uốn lưỡi «而» (ér) và «如» (rú) với âm mặt lưỡi «此» (cǐ). Chữ «魄» đọc rõ là «pò» (bật hơi nhẹ).",
+      "startSec": 85.79,
+      "endSec": 90.56,
+      "tokens": [
+        { "text": "解脱", "vocabId": "jie-tuo" },
+        { "text": "如此", "vocabId": "ru-ci" },
+        { "text": "落魄", "vocabId": "luo-po" }
+      ],
+      "grammarIds": [
+        "dui-yu-er"
+      ]
+    },
+    {
+      "id": "l19",
+      "sectionId": "chorus-1",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Lần lặp kết điệp khúc 1: hát lắng và mềm hơn câu 15 một chút, để giọng ngân tan vào đoạn nhạc dạo giữa bài.",
+      "startSec": 90.56,
+      "endSec": 94.29,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l20",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "开败的花 浪也拍打着沙",
+      "pinyin": "Kāibài de huā, làng yě pāidǎzhe shā",
+      "meaningVi": "Đóa hoa đã phai tàn, sóng biển vẫn vỗ lên bờ cát",
+      "literalVi": "Bông hoa nở tàn, sóng cũng vỗ vào cát",
+      "phrasing": "开败的花 / 浪也拍打着沙",
+      "singingTip": "So với lần 1, câu này lược bỏ «就像» nên vào thẳng chữ «开» rất gọn — để ý nhịp đệm vào sớm hơn 2 phách.",
+      "startSec": 96.56,
+      "endSec": 100.91,
+      "tokens": [
+        { "text": "开败的花", "vocabId": "kai-bai-de-hua" },
+        { "text": "拍打", "vocabId": "pai-da" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l21",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "我却对你情有独钟",
+      "pinyin": "Wǒ què duì nǐ qíng yǒu dú zhōng",
+      "meaningVi": "Thế nhưng anh chỉ dành trọn trái tim cho mình em",
+      "literalVi": "Anh lại đối với em tình hữu độc chung",
+      "phrasing": "我却对你 / 情有独钟",
+      "singingTip": "Giữ hơi ấm hơn ở lần hát thứ hai; mở rõ nguyên âm «o» trong «钟» (zhōng) tránh bị nghẹt mũi.",
+      "startSec": 100.91,
+      "endSec": 104.22,
+      "tokens": [
+        { "text": "却", "vocabId": "que" },
+        { "text": "情有独钟", "vocabId": "qing-you-du-zhong" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l22",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "我陪你留下 说最浪漫的话",
+      "pinyin": "Wǒ péi nǐ liúxià, shuō zuì làngmàn de huà",
+      "meaningVi": "Anh ở lại bên em, nói những lời ngọt ngào lãng mạn nhất",
+      "literalVi": "Anh ở bên em lưu lại, nói những lời lãng mạn nhất",
+      "phrasing": "我陪你留下 / 说最浪漫的话",
+      "singingTip": "Nối mượt từ «留下» sang «说»; đẩy âm sắc nhẹ nhàng như đang hồi tưởng lại kỷ niệm đẹp nhất.",
+      "startSec": 104.22,
+      "endSec": 108.77,
+      "tokens": [
+        { "text": "陪", "vocabId": "pei" },
+        { "text": "留下", "vocabId": "liu-xia" },
+        { "text": "浪漫", "vocabId": "lang-man" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l23",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "即便是青春的懵懂",
+      "pinyin": "Jíbiàn shì qīngchūn de měngdǒng",
+      "meaningVi": "Dẫu đó chỉ là những rung động ngây ngô của tuổi trẻ",
+      "literalVi": "Cho dù là sự ngây dại của thanh xuân",
+      "phrasing": "即便是 / 青春的懵懂",
+      "singingTip": "Nhớ biến điệu «懵懂» → «méngdǒng». Bắt đầu tăng dần âm lượng ở cuối câu để chuyển sang mạch buồn.",
+      "startSec": 108.77,
+      "endSec": 112.41,
+      "tokens": [
+        { "text": "即便是", "vocabId": "ji-bian-shi" },
+        { "text": "青春的懵懂", "vocabId": "qing-chun-de-meng-dong" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l24",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "但是我们渐行渐远",
+      "pinyin": "Dànshì wǒmen jiàn xíng jiàn yuǎn",
+      "meaningVi": "Nhưng rồi đôi ta lại càng đi càng xa nhau",
+      "literalVi": "Nhưng chúng ta dần đi dần xa",
+      "phrasing": "但是我们 / 渐行渐远",
+      "singingTip": "Nhấn rõ hai chữ «渐» (jiàn) và thả chữ «远» (yuǎn) nhẹ dần như khoảng cách đang nới rộng.",
+      "startSec": 112.41,
+      "endSec": 115.98,
+      "tokens": [
+        { "text": "渐行渐远", "vocabId": "jian-xing-jian-yuan" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l25",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "逐渐带上现实的枷锁",
+      "pinyin": "Zhújiàn dàishàng xiànshí de jiāsuǒ",
+      "meaningVi": "Dần dần mang trên vai xiềng xích của hiện thực",
+      "literalVi": "Dần dần đeo lên gông cùm của hiện thực",
+      "phrasing": "逐渐带上 / 现实的枷锁",
+      "singingTip": "Đẩy chắc hơi ở cụm «现实的枷锁» để tạo sức nặng tâm lý trước khi vỡ òa ở câu tiếp theo.",
+      "startSec": 115.98,
+      "endSec": 119.57,
+      "tokens": [
+        { "text": "逐渐", "vocabId": "zhu-jian" },
+        { "text": "现实的枷锁", "vocabId": "xian-shi-de-jia-suo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l26",
+      "sectionId": "pre-chorus-2",
+      "hanzi": "信任在短短解释后崩塌",
+      "pinyin": "Xìnrèn zài duǎnduǎn jiěshì hòu bēngtā",
+      "meaningVi": "Niềm tin sụp đổ ngay sau vài lời giải thích ngắn ngủi",
+      "literalVi": "Sự tin tưởng sau lời giải thích ngắn ngủi đã sụp đổ",
+      "phrasing": "信任 / 在短短解释后 / 崩塌",
+      "singingTip": "Giữ biến điệu «duánduǎn jiěshì»; dứt khoát ở «崩塌» rồi lấy một hơi sâu cho điệp khúc 2.",
+      "startSec": 119.57,
+      "endSec": 124.09,
+      "tokens": [
+        { "text": "信任", "vocabId": "xin-ren" },
+        { "text": "短短", "vocabId": "duan-duan" },
+        { "text": "解释", "vocabId": "jie-shi" },
+        { "text": "崩塌", "vocabId": "beng-ta" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l27",
+      "sectionId": "chorus-2",
+      "hanzi": "我不知为何 疯狂对你执着",
+      "pinyin": "Wǒ bùzhī wèihé, fēngkuáng duì nǐ zhízhuó",
+      "meaningVi": "Anh chẳng hiểu vì sao lại điên cuồng cố chấp với em đến thế",
+      "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
+      "phrasing": "我不知为何 / 疯狂对你执着",
+      "singingTip": "Điệp khúc 2 có trống và phối khí dày hơn — tăng lực đẩy bụng nhưng giữ rõ hai âm uốn lưỡi «zhízhuó».",
+      "startSec": 124.09,
+      "endSec": 128.43,
+      "tokens": [
+        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
+        { "text": "疯狂", "vocabId": "feng-kuang" },
+        { "text": "执着", "vocabId": "zhi-zhuo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l28",
+      "sectionId": "chorus-2",
+      "hanzi": "我们之间的故事还不多",
+      "pinyin": "Wǒmen zhījiān de gùshi hái bù duō",
+      "meaningVi": "Câu chuyện giữa đôi ta vốn vẫn còn chưa nhiều",
+      "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
+      "phrasing": "我们之间的故事 / 还不多",
+      "singingTip": "Hát liền mạch, đừng ngắt cứng giữa «之间» và «的»; ngân chữ «多» nối sang «这回忆».",
+      "startSec": 128.43,
+      "endSec": 132.03,
+      "tokens": [
+        { "text": "之间", "vocabId": "zhi-jian" },
+        { "text": "故事", "vocabId": "gu-shi" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l29",
+      "sectionId": "chorus-2",
+      "hanzi": "这回忆的漩涡 快要把我吞没",
+      "pinyin": "Zhè huíyì de xuánwō, kuàiyào bǎ wǒ tūnmò",
+      "meaningVi": "Vòng xoáy ký ức này sắp sửa nhấn chìm anh mất rồi",
+      "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
+      "phrasing": "这回忆的漩涡 / 快要把我吞没",
+      "singingTip": "Giữ chắc «xuánwō» (tròn môi ở «xuán» và «wō»), biến điệu «bá wǒ» và đọc đúng «tūnmò».",
+      "startSec": 132.03,
+      "endSec": 136.63,
+      "tokens": [
+        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
+        { "text": "吞没", "vocabId": "tun-mo" }
+      ],
+      "grammarIds": [
+        "kuai-yao-ba-tun-mo"
+      ]
+    },
+    {
+      "id": "l30",
+      "sectionId": "chorus-2",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Lên nốt cao mở họng thoải mái ở «别离开», giữ chữ «我» ngân ổn định thay vì gồng cổ.",
+      "startSec": 136.63,
+      "endSec": 139.68,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l31",
+      "sectionId": "chorus-2",
+      "hanzi": "因为我欠你太多",
+      "pinyin": "Yīnwèi wǒ qiàn nǐ tài duō",
+      "meaningVi": "Bởi vì anh nợ em quá nhiều",
+      "literalVi": "Vì anh còn mắc nợ em quá nhiều",
+      "phrasing": "因为我 / 欠你太多",
+      "singingTip": "Hát có chút nấc nhẹ ở «欠你» để truyền trọn cảm giác hối lỗi, sau đó mở vang ở «太多».",
+      "startSec": 139.68,
+      "endSec": 143.33,
+      "tokens": [
+        { "text": "欠", "vocabId": "qian" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l32",
+      "sectionId": "chorus-2",
+      "hanzi": "手松开的沉默 连着我这颗心也死了",
+      "pinyin": "Shǒu sōngkāi de chénmò, liánzhe wǒ zhè kē xīn yě sǐ le",
+      "meaningVi": "Sự im lặng lúc buông tay khiến trái tim anh đây cũng chết lặng theo",
+      "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
+      "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
+      "singingTip": "Tách nhịp gọn sau «沉默», lướt nhẹ «连着» (liánzhe) và giữ biến điệu «yé sǐ le».",
+      "startSec": 143.33,
+      "endSec": 149.2,
+      "tokens": [
+        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
+        { "text": "颗", "vocabId": "ke" }
+      ],
+      "grammarIds": [
+        "lian-zhe-ye"
+      ]
+    },
+    {
+      "id": "l33",
+      "sectionId": "chorus-2",
+      "hanzi": "对于你是解脱 而我如此落魄",
+      "pinyin": "Duìyú nǐ shì jiětuō, ér wǒ rúcǐ luòpò",
+      "meaningVi": "Với em đó là sự giải thoát, còn anh lại tiều tụy lạc lõng nhường này",
+      "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
+      "phrasing": "对于你是解脱 / 而我 / 如此落魄",
+      "singingTip": "Hát rõ tương phản hai vế: vế đầu nhẹ bẫng (解脱), vế sau nặng trĩu (如此落魄).",
+      "startSec": 149.2,
+      "endSec": 153.95,
+      "tokens": [
+        { "text": "解脱", "vocabId": "jie-tuo" },
+        { "text": "如此", "vocabId": "ru-ci" },
+        { "text": "落魄", "vocabId": "luo-po" }
+      ],
+      "grammarIds": [
+        "dui-yu-er"
+      ]
+    },
+    {
+      "id": "l34",
+      "sectionId": "chorus-2",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Kết điệp khúc 2, hạ dần lực giọng để nhường không gian cho đoạn Bridge độc thoại.",
+      "startSec": 153.95,
+      "endSec": 157.52,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l35",
+      "sectionId": "bridge",
+      "hanzi": "我拼了命的隐藏着痛",
+      "pinyin": "Wǒ pīn le mìng de yǐncángzhe tòng",
+      "meaningVi": "Anh liều mạng che giấu đi nỗi đau trong lòng",
+      "literalVi": "Anh dốc hết tính mạng mà ẩn giấu nỗi đau",
+      "phrasing": "我拼了命的 / 隐藏着痛",
+      "singingTip": "Bật hơi chắc ở «拼» (pīn) và «痛» (tòng). Lời bài hát gốc dùng «的», còn ngữ pháp viết chuẩn trước động từ dùng «地» (đều đọc «de»).",
+      "startSec": 159.69,
+      "endSec": 163.0,
+      "tokens": [
+        { "text": "拼了命的", "vocabId": "pin-le-ming" },
+        { "text": "隐藏", "vocabId": "yin-cang" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l36",
+      "sectionId": "bridge",
+      "hanzi": "努力微笑 想让你回头",
+      "pinyin": "Nǔlì wēixiào, xiǎng ràng nǐ huítóu",
+      "meaningVi": "Cố gắng mỉm cười chỉ mong em quay đầu lại",
+      "literalVi": "Nỗ lực mỉm cười, muốn khiến em quay đầu",
+      "phrasing": "努力微笑 / 想让你回头",
+      "singingTip": "Chú ý phụ âm «r» uốn lưỡi ở «让» (ràng) và âm bật hơi nhẹ «t» trong «回头» (huítóu). Giọng hơi mỉm nhưng vẫn chứa nỗi buồn.",
+      "startSec": 163.0,
+      "endSec": 167.38,
+      "tokens": [
+        { "text": "努力", "vocabId": "nu-li" },
+        { "text": "微笑", "vocabId": "wei-xiao" },
+        { "text": "回头", "vocabId": "hui-tou" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l37",
+      "sectionId": "bridge",
+      "hanzi": "被泪水打湿的是一场梦",
+      "pinyin": "Bèi lèishuǐ dǎshī de shì yì cháng mèng",
+      "meaningVi": "Thứ bị nước mắt thấm ướt hóa ra chỉ là một giấc mộng",
+      "literalVi": "Cái bị nước mắt làm ướt là một trận mộng",
+      "phrasing": "被泪水打湿的 / 是一场梦",
+      "singingTip": "Chuẩn phổ thông đọc «一场梦» là «yì cháng mèng» (场 thanh 2, 一 biến điệu thanh 4). Uốn lưỡi rõ «水» (shuǐ) và «湿» (shī).",
+      "startSec": 167.38,
+      "endSec": 171.62,
+      "tokens": [
+        { "text": "泪水", "vocabId": "lei-shui" },
+        { "text": "打湿", "vocabId": "da-shi" },
+        { "text": "一场梦", "vocabId": "yi-chang-meng" }
+      ],
+      "grammarIds": [
+        "bei-da-shi"
+      ]
+    },
+    {
+      "id": "l38",
+      "sectionId": "bridge",
+      "hanzi": "我在掩饰我的执着",
+      "pinyin": "Wǒ zài yǎnshì wǒ de zhízhuó",
+      "meaningVi": "Anh đang cố che đậy sự cố chấp của riêng mình",
+      "literalVi": "Anh đang che giấu sự chấp trước của anh",
+      "phrasing": "我在掩饰 / 我的执着",
+      "singingTip": "Giữ rõ âm uốn lưỡi «shì» trong «掩饰» và «zhízhuó» cuối câu — nhịp dồn mạnh dần dẫn tới hai câu độc bạch.",
+      "startSec": 171.62,
+      "endSec": 174.67,
+      "tokens": [
+        { "text": "掩饰", "vocabId": "yan-shi" },
+        { "text": "执着", "vocabId": "zhi-zhuo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l39",
+      "sectionId": "bridge",
+      "hanzi": "爱还会不会回来",
+      "pinyin": "Ài hái huì bú huì huílái",
+      "meaningVi": "Tình yêu liệu có quay trở lại nữa không",
+      "literalVi": "Yêu vẫn có thể không có thể quay về",
+      "phrasing": "爱 / 还会不会 / 回来",
+      "singingTip": "Biến điệu của «不»: đứng trước thanh 4 «会» (huì) nên «不会» đọc là «bú huì»! Hát như một câu hỏi bỏ ngỏ đầy mong manh.",
+      "startSec": 174.67,
+      "endSec": 177.2,
+      "tokens": [
+        { "text": "会不会", "vocabId": "hui-bu-hui" },
+        { "text": "回来", "vocabId": "hui-lai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l40",
+      "sectionId": "bridge",
+      "hanzi": "这是我的独白",
+      "pinyin": "Zhè shì wǒ de dúbái",
+      "meaningVi": "Đây là lời độc thoại tự đáy lòng anh",
+      "literalVi": "Đây là lời tự bạch của anh",
+      "phrasing": "这是 / 我的独白",
+      "singingTip": "Hát rõ từng chữ, hơi dâng cao ở «独白» (dúbái) rồi nín nhẹ 1 nhịp trước khi bùng nổ sang Điệp khúc cuối!",
+      "startSec": 177.2,
+      "endSec": 179.45,
+      "tokens": [
+        { "text": "独白", "vocabId": "du-bai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l41",
+      "sectionId": "final-chorus",
+      "hanzi": "我不知为何 疯狂对你执着",
+      "pinyin": "Wǒ bùzhī wèihé, fēngkuáng duì nǐ zhízhuó",
+      "meaningVi": "Anh chẳng hiểu vì sao lại điên cuồng cố chấp với em đến thế",
+      "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
+      "phrasing": "我不知为何 / 疯狂对你执着",
+      "singingTip": "Điệp khúc cuối — cao trào lớn nhất toàn bài! Bung giọng đầy đặn nhưng vẫn giữ sạch phụ âm «zhízhuó».",
+      "startSec": 179.45,
+      "endSec": 183.95,
+      "tokens": [
+        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
+        { "text": "疯狂", "vocabId": "feng-kuang" },
+        { "text": "执着", "vocabId": "zhi-zhuo" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l42",
+      "sectionId": "final-chorus",
+      "hanzi": "我们之间的故事还不多",
+      "pinyin": "Wǒmen zhījiān de gùshi hái bù duō",
+      "meaningVi": "Câu chuyện giữa đôi ta vốn vẫn còn chưa nhiều",
+      "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
+      "phrasing": "我们之间的故事 / 还不多",
+      "singingTip": "Giữ cột hơi vững suốt câu, ngân sáng chữ «多» để không bị tụt hơi sang câu sau.",
+      "startSec": 183.95,
+      "endSec": 187.49,
+      "tokens": [
+        { "text": "之间", "vocabId": "zhi-jian" },
+        { "text": "故事", "vocabId": "gu-shi" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l43",
+      "sectionId": "final-chorus",
+      "hanzi": "这回忆的漩涡 快要把我吞没",
+      "pinyin": "Zhè huíyì de xuánwō, kuàiyào bǎ wǒ tūnmò",
+      "meaningVi": "Vòng xoáy ký ức này sắp sửa nhấn chìm anh mất rồi",
+      "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
+      "phrasing": "这回忆的漩涡 / 快要把我吞没",
+      "singingTip": "Nhấn cảm xúc dồn dập ở «快要把我» (biến điệu «bá wǒ») và giữ đúng «吞没» (tūnmò).",
+      "startSec": 187.49,
+      "endSec": 192.09,
+      "tokens": [
+        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
+        { "text": "吞没", "vocabId": "tun-mo" }
+      ],
+      "grammarIds": [
+        "kuai-yao-ba-tun-mo"
+      ]
+    },
+    {
+      "id": "l44",
+      "sectionId": "final-chorus",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Đỉnh cảm xúc nhất toàn bài — có thể ngân rung nhẹ chữ «我» cuối câu rồi lấy hơi gọn.",
+      "startSec": 192.09,
+      "endSec": 195.13,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l45",
+      "sectionId": "final-chorus",
+      "hanzi": "因为我欠你太多",
+      "pinyin": "Yīnwèi wǒ qiàn nǐ tài duō",
+      "meaningVi": "Bởi vì anh nợ em quá nhiều",
+      "literalVi": "Vì anh còn mắc nợ em quá nhiều",
+      "phrasing": "因为我 / 欠你太多",
+      "singingTip": "Nhả chữ «欠» thật tình cảm, thả nhẹ hơi khi rơi xuống «太多».",
+      "startSec": 195.13,
+      "endSec": 198.77,
+      "tokens": [
+        { "text": "欠", "vocabId": "qian" }
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "l46",
+      "sectionId": "final-chorus",
+      "hanzi": "手松开的沉默 连着我这颗心也死了",
+      "pinyin": "Shǒu sōngkāi de chénmò, liánzhe wǒ zhè kē xīn yě sǐ le",
+      "meaningVi": "Sự im lặng lúc buông tay khiến trái tim anh đây cũng chết lặng theo",
+      "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
+      "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
+      "singingTip": "Giữ nhịp rõ, không vội ở cụm «连着我这颗心» và nhớ biến điệu «yé sǐ le».",
+      "startSec": 198.77,
+      "endSec": 204.64,
+      "tokens": [
+        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
+        { "text": "颗", "vocabId": "ke" }
+      ],
+      "grammarIds": [
+        "lian-zhe-ye"
+      ]
+    },
+    {
+      "id": "l47",
+      "sectionId": "final-chorus",
+      "hanzi": "对于你是解脱 而我如此落魄",
+      "pinyin": "Duìyú nǐ shì jiětuō, ér wǒ rúcǐ luòpò",
+      "meaningVi": "Với em đó là sự giải thoát, còn anh lại tiều tụy lạc lõng nhường này",
+      "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
+      "phrasing": "对于你是解脱 / 而我 / 如此落魄",
+      "singingTip": "Chậm lại một chút ở «而我如此落魄» để tạo dư âm thấm thía trước câu chốt cuối cùng.",
+      "startSec": 204.64,
+      "endSec": 209.47,
+      "tokens": [
+        { "text": "解脱", "vocabId": "jie-tuo" },
+        { "text": "如此", "vocabId": "ru-ci" },
+        { "text": "落魄", "vocabId": "luo-po" }
+      ],
+      "grammarIds": [
+        "dui-yu-er"
+      ]
+    },
+    {
+      "id": "l48",
+      "sectionId": "final-chorus",
+      "hanzi": "求你别离开我",
+      "pinyin": "Qiú nǐ bié líkāi wǒ",
+      "meaningVi": "Xin em đừng rời bỏ anh",
+      "literalVi": "Cầu xin em đừng rời xa anh",
+      "phrasing": "求你 / 别离开我",
+      "singingTip": "Câu kết toàn bài: thu gọn âm lượng, dùng giọng hơi mềm mỏng (breathy) và tắt dần tự nhiên như tiếng thở dài.",
+      "startSec": 209.47,
+      "endSec": 214.33,
+      "tokens": [
+        { "text": "求", "vocabId": "qiu" },
+        { "text": "离开", "vocabId": "li-kai" }
+      ],
+      "grammarIds": []
+    }
+  ],
+  "vocab": [
+    {
+      "id": "cong-bu",
+      "hanzi": "从不",
+      "pinyin": "cóng bù",
+      "hanViet": "tùng bất",
+      "meaningVi": "Chưa từng, không bao giờ",
+      "category": "grammar",
+      "pos": "Phó từ / Cấu trúc",
+      "hsk": "HSK 4",
+      "explanationVi": "Dạng rút gọn trang trọng và giàu nhịp điệu hơn của «从来不» (cónglái bù), đứng trực tiếp trước động từ hoặc tính từ («从不 + V») để khẳng định tuyệt đối chưa bao giờ làm gì. Mở đầu bài bằng «从不主动示弱» lập tức khắc họa cá tính cố chấp, sĩ diện của nhân vật.",
+      "toneNoteVi": "«不» đọc thanh 4 «bù» khi đi trước thanh 1/2/3 (như «从不主动»), chỉ đổi thành «bú» khi đứng trước thanh 4 (như «从不去» cóng bú qù).",
+      "example": {
+        "hanzi": "他工作很认真，从不迟到。",
+        "pinyin": "Tā gōngzuò hěn rènzhēn, cóng bù chídào.",
+        "meaningVi": "Anh ấy làm việc rất nghiêm túc, chưa bao giờ đi muộn."
+      },
+      "lineIds": [
+        "l01"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "zhu-dong",
+      "hanzi": "主动",
+      "pinyin": "zhǔdòng",
+      "hanViet": "chủ động",
+      "meaningVi": "Chủ động, tự giác làm trước",
+      "category": "word",
+      "pos": "Tính từ / Phó từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Trái nghĩa với «被动» (bèidòng — bị động). Dùng được cả làm tính từ lẫn phó từ bổ nghĩa cho động từ như trong câu «主动示弱» (chủ động xuống nước trước). Nghĩa trùng khớp 100% với từ Hán Việt «chủ động» nên rất dễ nhớ.",
+      "toneNoteVi": "Âm «zhǔ» uốn lưỡi thanh 3 xuống sâu rồi bật nhanh lên thanh 4 «dòng» (3+4, đọc nửa thanh 3).",
+      "example": {
+        "hanzi": "吵架以后，他总是先主动道歉。",
+        "pinyin": "Chǎojià yǐhòu, tā zǒngshì xiān zhǔdòng dàoqiàn.",
+        "meaningVi": "Sau khi cãi nhau, anh ấy luôn là người chủ động xin lỗi trước."
+      },
+      "lineIds": [
+        "l01"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "shi-ruo",
+      "hanzi": "示弱",
+      "pinyin": "shìruò",
+      "hanViet": "thị nhược",
+      "meaningVi": "Tỏ ra yếu thế, chịu thua, hạ mình trước",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Ghép từ «示» (bày tỏ, cho thấy) và «弱» (yếu đuối). Thường xuất hiện trong cụm «不甘示弱» (không cam chịu thua kém) hoặc ngữ cảnh tình cảm diễn tả hai người cái tôi cao, không ai chịu mềm lòng nhượng bộ trước.",
+      "toneNoteVi": "Hai thanh 4 liên tiếp (shì-ruò), cả hai đều là phụ âm đầu uốn lưỡi «sh» và «r».",
+      "example": {
+        "hanzi": "面对这么大的压力，她也没有轻易示弱。",
+        "pinyin": "Miànduì zhème dà de yālì, tā yě méiyǒu qīngyì shìruò.",
+        "meaningVi": "Đối mặt với áp lực lớn như vậy, cô ấy cũng không dễ dàng chịu khuất phục."
+      },
+      "lineIds": [
+        "l01"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "guo-qu",
+      "hanzi": "过去",
+      "pinyin": "guòqù",
+      "hanViet": "quá khứ",
+      "meaningVi": "Quá khứ, chuyện đã qua",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Trong câu «我们的过去», từ này là danh từ chỉ quãng thời gian đã trôi qua (đọc rõ thanh 4–4 «guòqù»). Phân biệt với động từ «过去» (guòqu — đi qua bên đó, thanh nhẹ ở chữ thứ hai).",
+      "toneNoteVi": "Khi là danh từ «quá khứ», đọc đầy đủ «guòqù»; lưu ý âm «qù» tròn môi với nguyên âm «ü».",
+      "example": {
+        "hanzi": "过去的事情就让它过去吧。",
+        "pinyin": "Guòqù de shìqing jiù ràng tā guòqù ba.",
+        "meaningVi": "Chuyện quá khứ thì cứ để nó trôi qua đi."
+      },
+      "lineIds": [
+        "l02"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "fen-fen-he-he",
+      "hanzi": "分分合合",
+      "pinyin": "fēnfēn-héhé",
+      "hanViet": "phân phân hợp hợp",
+      "meaningVi": "Tan rồi lại hợp, chia tay rồi quay lại nhiều lần",
+      "category": "idiom",
+      "pos": "Cụm 4 chữ (AABB)",
+      "hsk": "Ngoài HSK",
+      "explanationVi": "Dạng láy AABB của cặp từ trái nghĩa «分» (chia lìa) và «合» (sum họp), nhấn mạnh sự lặp đi lặp lại đầy mệt mỏi của một mối tình không ổn định. Có thể làm chủ ngữ, vị ngữ hoặc định ngữ trong câu.",
+      "toneNoteVi": "Nhịp điệu rất bắt tai: hai thanh 1 cao bằng (fēnfēn) nối hai thanh 2 đi lên (héhé).",
+      "example": {
+        "hanzi": "他们谈了五年恋爱，中间分分合合好几次。",
+        "pinyin": "Tāmen tán le wǔ nián liàn'ài, zhōngjiān fēnfēn-héhé hǎo jǐ cì.",
+        "meaningVi": "Họ yêu nhau năm năm, giữa chừng tan hợp không biết bao nhiêu lần."
+      },
+      "lineIds": [
+        "l02"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "shang-ren",
+      "hanzi": "伤人",
+      "pinyin": "shāngrén",
+      "hanViet": "thương nhân",
+      "meaningVi": "Làm tổn thương người khác, gây đau lòng",
+      "category": "word",
+      "pos": "Tính từ / Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Ngoài nghĩa đen «gây thương tích», trong giao tiếp và nhạc tình cảm rất hay dùng cụm «伤人的话» (những lời nói làm tổn thương nhau). Mẹo nhớ: «伤» giống trong «伤心» (đau lòng).",
+      "toneNoteVi": "«伤» âm mũi sau uốn lưỡi (shāng), nối liền «人» (rén) uốn lưỡi thanh 2.",
+      "example": {
+        "hanzi": "生气的时候千万别说太伤人的话。",
+        "pinyin": "Shēngqì de shíhou qiānwàn bié shuō tài shāngrén de huà.",
+        "meaningVi": "Lúc tức giận tuyệt đối đừng nói những lời quá làm tổn thương người khác."
+      },
+      "lineIds": [
+        "l03"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "que",
+      "hanzi": "却",
+      "pinyin": "què",
+      "hanViet": "khước",
+      "meaningVi": "Nhưng lại, thế mà lại (chuyển ý bất ngờ)",
+      "category": "grammar",
+      "pos": "Phó từ chuyển ý",
+      "hsk": "HSK 4",
+      "explanationVi": "Phó từ biểu thị sự tương phản ngoài dự đoán. Điểm ngữ pháp cực kỳ quan trọng: «却» BẮT BUỘC đứng SAU chủ ngữ và TRƯỚC động từ/tính từ (như «我却对你情有独钟»), khác với «但是» đứng trước chủ ngữ. Thường kết hợp thành «虽然…但是…却…».",
+      "toneNoteVi": "Âm «q» bật hơi tròn môi (vần «üe»), rơi nhanh thanh 4 «què».",
+      "example": {
+        "hanzi": "外面下着大雨，他却坚持要走路回家。",
+        "pinyin": "Wàimiàn xiàzhe dàyǔ, tā què jiānchí yào zǒulù huíjiā.",
+        "meaningVi": "Bên ngoài trời đang mưa to, thế mà anh ấy vẫn khăng khăng đi bộ về nhà."
+      },
+      "lineIds": [
+        "l03",
+        "l06",
+        "l21"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "sa-tuo",
+      "hanzi": "洒脱",
+      "pinyin": "sǎtuō",
+      "hanViet": "sái thoát",
+      "meaningVi": "Phóng khoáng, ung dung, tỏ vẻ không vướng bận",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Diễn tả phong thái tự tại, không câu nệ hay lụy tình. Trong bài mang sắc thái hơi tự mỉa mai: khi chia tay còn tưởng mình mạnh mẽ «洒脱» lắm, nào ngờ sau đó lại rơi vào vòng xoáy day dứt.",
+      "toneNoteVi": "Trong câu hát «很洒脱», hai thanh 3 «很洒» biến điệu thành «hén sǎtuō».",
+      "example": {
+        "hanzi": "她笑起来非常自然洒脱，让人觉得很舒服。",
+        "pinyin": "Tā xiào qǐlái fēicháng zìrán sǎtuō, ràng rén juéde hěn shūfu.",
+        "meaningVi": "Cô ấy cười lên vô cùng tự nhiên phóng khoáng, khiến người ta thấy rất dễ chịu."
+      },
+      "lineIds": [
+        "l03"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "ceng-jing",
+      "hanzi": "曾经",
+      "pinyin": "céngjīng",
+      "hanViet": "tằng kinh",
+      "meaningVi": "Đã từng, thuở trước",
+      "category": "word",
+      "pos": "Phó từ / Danh từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Chỉ hành động hoặc trạng thái từng xảy ra trong quá khứ (nhưng hiện tại không còn nữa), thường đi kèm «过» ở động từ. Trong nhạc pop Hoa ngữ, «曾经的…» còn dùng như định ngữ chỉ «những điều thuở xưa» đầy hoài niệm.",
+      "toneNoteVi": "«曾» bật hơi mặt lưỡi đầu lưỡi «c» (céng), tránh đọc nhầm thành «zēng» (họ Tăng).",
+      "example": {
+        "hanzi": "我们曾经一起在海边看过日出。",
+        "pinyin": "Wǒmen céngjīng yìqǐ zài hǎibiān kànguò rìchū.",
+        "meaningVi": "Chúng tôi đã từng cùng nhau ngắm bình minh bên bờ biển."
+      },
+      "lineIds": [
+        "l04"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "fa-sheng",
+      "hanzi": "发生",
+      "pinyin": "fāshēng",
+      "hanViet": "phát sinh",
+      "meaningVi": "Xảy ra, diễn ra",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Dùng cho sự việc, chuyện vui buồn hay biến cố đã diễn ra (thường đi với «过» như «发生过的…» — những chuyện từng xảy ra). Lưu ý không dùng «发生» cho người mà chỉ dùng cho sự việc, tình huống.",
+      "toneNoteVi": "Hai thanh 1 cao và ngang bằng nhau (fāshēng); «生» uốn lưỡi âm mũi sau.",
+      "example": {
+        "hanzi": "不管发生什么事，我都会站在你这边。",
+        "pinyin": "Bùguǎn fāshēng shénme shì, wǒ dōu huì zhàn zài nǐ zhèbiān.",
+        "meaningVi": "Cho dù xảy ra chuyện gì, tôi cũng sẽ đứng về phía bạn."
+      },
+      "lineIds": [
+        "l04"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "kai-xin",
+      "hanzi": "开心",
+      "pinyin": "kāixīn",
+      "hanViet": "khai tâm",
+      "meaningVi": "Vui vẻ, hân hoan, mở lòng",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Nghĩa gốc «mở lòng ra» (开: mở, 心: tim), dùng cực kỳ phổ biến trong khẩu ngữ hằng ngày để nói niềm vui nhẹ nhõm, tự nhiên hơn «高兴» một chút. Trong bài đối xứng trực tiếp với «难过» (buồn bã).",
+      "toneNoteVi": "Hai thanh 1 liên tiếp (kāixīn), bật hơi rõ ở chữ «开» (k).",
+      "example": {
+        "hanzi": "今天能和老朋友见面，我真的很开心。",
+        "pinyin": "Jīntiān néng hé lǎo péngyou jiànmiàn, wǒ zhēn de hěn kāixīn.",
+        "meaningVi": "Hôm nay được gặp lại bạn cũ, tôi thật sự rất vui."
+      },
+      "lineIds": [
+        "l04"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "nan-guo",
+      "hanzi": "难过",
+      "pinyin": "nánguò",
+      "hanViet": "nan quá",
+      "meaningVi": "Buồn bã, đau lòng, khó chịu trong lòng",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Diễn tả cảm giác buồn bã hoặc khó trải qua. Khi đứng trong cụm «开心和难过» ở lời bài hát, hai tính từ này được danh từ hóa thành «những niềm vui và nỗi buồn».",
+      "toneNoteVi": "Thanh 2 lên giọng «nán» rồi rơi dứt khoát thanh 4 «guò».",
+      "example": {
+        "hanzi": "别难过了，下次一定会有更好的机会。",
+        "pinyin": "Bié nánguò le, xiàcì yídìng huì yǒu gèng hǎo de jīhuì.",
+        "meaningVi": "Đừng buồn nữa, lần sau chắc chắn sẽ có cơ hội tốt hơn."
+      },
+      "lineIds": [
+        "l04"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "kai-bai-de-hua",
+      "hanzi": "开败的花",
+      "pinyin": "kāibài de huā",
+      "hanViet": "khai bại đích hoa",
+      "meaningVi": "Đóa hoa đã nở rồi phai tàn",
+      "category": "poetic",
+      "pos": "Hình ảnh thơ",
+      "hsk": "Ngoài HSK",
+      "explanationVi": "«开败» là bổ ngữ kết quả rất đắt giá: «开» (nở rộ) + «败» (héo úa, tàn tạ), tức là bông hoa đã đi qua thời khắc đẹp nhất rồi tàn phai. Đây là ẩn dụ cho tình yêu của hai người từng rực rỡ nhưng cuối cùng lụi tàn theo thời gian.",
+      "toneNoteVi": "«开» (kāi) bật hơi thanh 1, «败» (bài) thanh 4, «花» (huā) mở khẩu hình rộng tạo vần đẹp.",
+      "example": {
+        "hanzi": "秋风吹过，阳台上只剩下几朵开败的花。",
+        "pinyin": "Qiūfēng chuīguò, yángtái shàng zhǐ shèngxià jǐ duǒ kāibài de huā.",
+        "meaningVi": "Gió thu thổi qua, ngoài ban công chỉ còn lại vài bông hoa đã tàn."
+      },
+      "lineIds": [
+        "l05",
+        "l20"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "pai-da",
+      "hanzi": "拍打",
+      "pinyin": "pāidǎ",
+      "hanViet": "phách đả",
+      "meaningVi": "Vỗ nhẹ liên tiếp, đập vào (sóng vỗ bờ)",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Chỉ động tác vỗ nhịp nhàng nhiều lần — rất hay đi với hình ảnh biển cả «海浪拍打着沙滩» (sóng biển vỗ lên bãi cát), tạo nên không gian biển và hòn đảo đúng với tên bài 《海屿你》.",
+      "toneNoteVi": "«拍» bật hơi thanh 1 (pāi), «打» thanh 3 (dǎ); khi kèm «着» đọc nhẹ «pāidǎzhe».",
+      "example": {
+        "hanzi": "傍晚时分，海浪轻轻拍打着海岸。",
+        "pinyin": "Bàngwǎn shífēn, hǎilàng qīngqīng pāidǎzhe hǎi'àn.",
+        "meaningVi": "Lúc chập tối, sóng biển khẽ khàng vỗ vào bờ."
+      },
+      "lineIds": [
+        "l05",
+        "l20"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "qing-you-du-zhong",
+      "hanzi": "情有独钟",
+      "pinyin": "qíng yǒu dú zhōng",
+      "hanViet": "tình hữu độc chung",
+      "meaningVi": "Dành trọn tình cảm đặc biệt cho duy nhất một người (hoặc một điều)",
+      "category": "idiom",
+      "pos": "Thành ngữ",
+      "hsk": "HSK 6",
+      "explanationVi": "Thành ngữ kinh điển dùng rất nhiều trong cả tình yêu lẫn sở thích cá nhân («对 + ai/cái gì + 情有独钟»). «独» là duy nhất, «钟» (trong 钟情) là dồn hết tình cảm vào một chỗ. Mẹo nhớ: ghép «tình cảm có duy nhất một mối gửi gắm».",
+      "toneNoteVi": "Bốn thanh điệu lên xuống mềm mại: thanh 2 – 3 – 2 – 1 (qíng-yǒu-dú-zhōng).",
+      "example": {
+        "hanzi": "她对越南滴漏咖啡情有独钟，每天早上都要喝一杯。",
+        "pinyin": "Tā duì Yuènán dīlòu kāfēi qíng yǒu dú zhōng, měitiān zǎoshang dōu yào hē yì bēi.",
+        "meaningVi": "Cô ấy đặc biệt mê cà phê phin Việt Nam, sáng nào cũng phải uống một ly."
+      },
+      "lineIds": [
+        "l06",
+        "l21"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "pei",
+      "hanzi": "陪",
+      "pinyin": "péi",
+      "hanViet": "bồi",
+      "meaningVi": "Ở bên cạnh, đồng hành cùng ai",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Cấu trúc cực kỳ quen thuộc trong tiếng Trung là «陪 + ai + làm gì» (như «我陪你留下» — anh ở lại cùng em, «陪你看电影» — đi xem phim cùng em). Sắc thái ấm áp, giàu sự sẻ chia hơn «跟…一起».",
+      "toneNoteVi": "Phụ âm «p» bật hơi thanh 2 đi lên (péi), tránh đọc thành không bật hơi «b».",
+      "example": {
+        "hanzi": "周末有空的话，我陪你去逛书店吧。",
+        "pinyin": "Zhōumò yǒukòng de huà, wǒ péi nǐ qù guàng shūdiàn ba.",
+        "meaningVi": "Cuối tuần nếu rảnh, anh đi dạo hiệu sách cùng em nhé."
+      },
+      "lineIds": [
+        "l07",
+        "l22"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "liu-xia",
+      "hanzi": "留下",
+      "pinyin": "liúxià",
+      "hanViet": "lưu hạ",
+      "meaningVi": "Ở lại; để lại (kỷ niệm, lời nhắn)",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Có hai nghĩa thông dụng: (1) ở lại một nơi hoặc bên cạnh ai («陪你留下»); (2) để lại dấu ấn/kỷ niệm («留下美好的回忆»). Bổ ngữ xu hướng «下» diễn tả trạng thái giữ yên tại chỗ.",
+      "toneNoteVi": "Vần «iu» là viết tắt của «iou», khi hát thanh 2 «liú» mở hơi nhẹ ở chữ «o» để giọng tròn hơn.",
+      "example": {
+        "hanzi": "这段旅行给我留下了非常深刻的印象。",
+        "pinyin": "Zhè duàn lǚxíng gěi wǒ liúxià le fēicháng shēnkè de yìnxiàng.",
+        "meaningVi": "Chuyến du lịch này đã để lại cho tôi ấn tượng vô cùng sâu sắc."
+      },
+      "lineIds": [
+        "l07",
+        "l22"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "lang-man",
+      "hanzi": "浪漫",
+      "pinyin": "làngmàn",
+      "hanViet": "lãng mạn",
+      "meaningVi": "Lãng mạn, giàu chất thơ và ngọt ngào",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Từ phiên âm kết hợp ý nghĩa từ «romantic», đồng thời giống hệt từ Hán Việt «lãng mạn». Trong bài đi với «最浪漫的话» (những lời ngọt ngào lãng mạn nhất) gợi nhớ giai đoạn mới yêu.",
+      "toneNoteVi": "Hai thanh 4 liên tiếp (làngmàn); chú ý phân biệt âm cuối «-ng» (làng) với «-n» (màn).",
+      "example": {
+        "hanzi": "在海边听着音乐散步，真的特别浪漫。",
+        "pinyin": "Zài hǎibiān tīngzhe yīnyuè sànbù, zhēn de tèbié làngmàn.",
+        "meaningVi": "Vừa nghe nhạc vừa tản bộ bên bờ biển, thật sự vô cùng lãng mạn."
+      },
+      "lineIds": [
+        "l07",
+        "l22"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "ji-bian-shi",
+      "hanzi": "即便是",
+      "pinyin": "jíbiàn shì",
+      "hanViet": "tức tiện thị",
+      "meaningVi": "Cho dù là, ngay cả khi là",
+      "category": "grammar",
+      "pos": "Liên từ nhượng bộ",
+      "hsk": "HSK 5",
+      "explanationVi": "Liên từ nhượng bộ mang sắc thái văn viết, sâu lắng hơn «就算是» trong khẩu ngữ. Cấu trúc đầy đủ là «即便是 A，也 B» (Cho dù là A thì cũng B). Trong bài, vế «即便是青春的懵懂» bổ sung nhượng bộ cho câu trước: anh vẫn muốn ở bên em, dẫu đó chỉ là nông nổi tuổi trẻ.",
+      "toneNoteVi": "Nhịp thanh 2 – 4 – 4 (jí-biàn-shì), uốn lưỡi rõ chữ «是» (shì).",
+      "example": {
+        "hanzi": "即便是很小的进步，也值得我们庆祝。",
+        "pinyin": "Jíbiàn shì hěn xiǎo de jìnbù, yě zhídé wǒmen qìngzhù.",
+        "meaningVi": "Cho dù chỉ là một tiến bộ rất nhỏ, cũng xứng đáng để chúng ta ăn mừng."
+      },
+      "lineIds": [
+        "l08",
+        "l23"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "qing-chun-de-meng-dong",
+      "hanzi": "青春的懵懂",
+      "pinyin": "qīngchūn de měngdǒng",
+      "hanViet": "thanh xuân đích mông đổng",
+      "meaningVi": "Sự ngây ngô, vụng dại của tuổi thanh xuân",
+      "category": "poetic",
+      "pos": "Hình ảnh thơ",
+      "hsk": "HSK 6",
+      "explanationVi": "«青春» (thanh xuân — tuổi trẻ) kết hợp «懵懂» (mông đổng — ngây thơ, chưa hiểu hết sự đời, mang bộ Tâm 忄 ở cả hai chữ). Hình ảnh gợi sự trong trẻo nhưng cũng báo hiệu sự non nớt khiến tình yêu dễ bị tổn thương trước thực tế.",
+      "toneNoteVi": "Bắt buộc biến điệu thanh 3 ở «懵懂» (3+3 → đọc thành «méngdǒng»).",
+      "example": {
+        "hanzi": "回想起青春的懵懂时光，嘴角总会不自觉上扬。",
+        "pinyin": "Huíxiǎng qǐ qīngchūn de měngdǒng shíguāng, zuǐjiǎo zǒng huì bù zìjué shàngyáng.",
+        "meaningVi": "Nhớ lại quãng thời gian ngây ngô của tuổi thanh xuân, khóe môi lại bất giác mỉm cười."
+      },
+      "lineIds": [
+        "l08",
+        "l23"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "jian-xing-jian-yuan",
+      "hanzi": "渐行渐远",
+      "pinyin": "jiàn xíng jiàn yuǎn",
+      "hanViet": "tiệm hành tiệm viễn",
+      "meaningVi": "Càng đi càng xa nhau, dần dần xa cách",
+      "category": "idiom",
+      "pos": "Thành ngữ",
+      "hsk": "HSK 6",
+      "explanationVi": "Cấu trúc cổ «渐 A 渐 B» (càng A càng B): «行» là bước đi, «远» là xa xôi. Dùng cực hay để miêu tả hai người vốn từng rất thân thiết nhưng vì khác hướng đi hoặc thiếu thấu hiểu mà dần trở thành người xa lạ.",
+      "toneNoteVi": "Thanh 4 – 2 – 4 – 3 (jiàn-xíng-jiàn-yuǎn); tròn môi vần «üan» ở chữ «远» (yuǎn).",
+      "example": {
+        "hanzi": "毕业以后大家各奔东西，曾经最好的朋友也渐行渐远了。",
+        "pinyin": "Bìyè yǐhòu dàjiā gèbēn-dōngxī, céngjīng zuì hǎo de péngyou yě jiàn xíng jiàn yuǎn le.",
+        "meaningVi": "Sau khi tốt nghiệp mỗi người một phương, những người bạn thân nhất năm xưa cũng dần xa cách."
+      },
+      "lineIds": [
+        "l09",
+        "l24"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "zhu-jian",
+      "hanzi": "逐渐",
+      "pinyin": "zhújiàn",
+      "hanViet": "trục tiệm",
+      "meaningVi": "Dần dần, từng bước một",
+      "category": "grammar",
+      "pos": "Phó từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Phó từ chỉ sự biến đổi diễn ra từ từ theo thời gian (đứng trước động từ/tính từ). So với «慢慢» (khẩu ngữ, chậm rãi), «逐渐» thiên về sắc thái khách quan và văn viết hơn — diễn tả quá trình thực tế bào mòn tình yêu mà cả hai khó nhận ra ngay lập tức.",
+      "toneNoteVi": "«逐» uốn lưỡi thanh 2 (zhú), nối sang thanh 4 «jiàn» gọn gàng.",
+      "example": {
+        "hanzi": "来这里生活一年后，我逐渐习惯了这里的气候。",
+        "pinyin": "Lái zhèlǐ shēnghuó yì nián hòu, wǒ zhújiàn xíguàn le zhèlǐ de qìhòu.",
+        "meaningVi": "Sau một năm sống ở đây, tôi dần dần quen với khí hậu nơi này."
+      },
+      "lineIds": [
+        "l10",
+        "l25"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "xian-shi-de-jia-suo",
+      "hanzi": "现实的枷锁",
+      "pinyin": "xiànshí de jiāsuǒ",
+      "hanViet": "hiện thực đích gia tỏa",
+      "meaningVi": "Xiềng xích của hiện thực, áp lực cơm áo đời thường",
+      "category": "poetic",
+      "pos": "Hình ảnh thơ",
+      "hsk": "HSK 6",
+      "explanationVi": "«现实» (hiện thực) kết hợp «枷锁» (gông cùm xiềng xích thời xưa, nghĩa bóng chỉ mọi trói buộc về công việc, tiền bạc, gia đình). Lưu ý chính tả hay gặp: bản lời hát chính thức viết «带上现实的枷锁» (mang theo), nhưng nhiều văn bản chuẩn viết «戴上» (đeo lên — đồng âm «dàishàng»).",
+      "toneNoteVi": "«现» thanh 4, «实» uốn lưỡi thanh 2 (shí); «枷锁» thanh 1 – 3 (jiāsuǒ).",
+      "example": {
+        "hanzi": "很多年轻人想追逐梦想，却常常被现实的枷锁困住。",
+        "pinyin": "Hěnduō niánqīngrén xiǎng zhuīzhú mèngxiǎng, què chángcháng bèi xiànshí de jiāsuǒ kùnzhù.",
+        "meaningVi": "Nhiều bạn trẻ muốn theo đuổi ước mơ, nhưng lại thường bị xiềng xích của hiện thực trói buộc."
+      },
+      "lineIds": [
+        "l10",
+        "l25"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "xin-ren",
+      "hanzi": "信任",
+      "pinyin": "xìnrèn",
+      "hanViet": "tín nhiệm",
+      "meaningVi": "Niềm tin, sự tin tưởng",
+      "category": "word",
+      "pos": "Danh từ / Động từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Khác với «相信» (tin vào một lời nói/sự thật), «信任» mang mức độ sâu sắc hơn — là sự tin cậy gửi gắm trọn vẹn vào nhân cách một con người. Vì vậy khi «信任崩塌» (niềm tin sụp đổ), mối quan hệ gần như không thể cứu vãn.",
+      "toneNoteVi": "Hai thanh 4 liên tiếp (xìnrèn); uốn lưỡi rõ chữ «任» (rèn).",
+      "example": {
+        "hanzi": "人与人之间的信任需要很久才能建立。",
+        "pinyin": "Rén yǔ rén zhījiān de xìnrèn xūyào hěnjiǔ cáinéng jiànlì.",
+        "meaningVi": "Niềm tin giữa người với người cần rất lâu mới có thể xây dựng được."
+      },
+      "lineIds": [
+        "l11",
+        "l26"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "duan-duan",
+      "hanzi": "短短",
+      "pinyin": "duǎnduǎn",
+      "hanViet": "đoản đoản",
+      "meaningVi": "Ngắn ngủi, chỉ vỏn vẹn vài (lời / ngày / phút)",
+      "category": "word",
+      "pos": "Tính từ láy",
+      "hsk": "HSK 5",
+      "explanationVi": "Dạng láy của «短» (ngắn) dùng làm định ngữ nhấn mạnh sự ít ỏi, chớp nhoáng đến bất ngờ (thường đi với thời gian hoặc lời nói như «短短几天», «短短解释»). Trong bài tạo độ tương phản đau lòng: niềm tin xây bao lâu nhưng sụp đổ chỉ sau vài câu giải thích ngắn ngủi.",
+      "toneNoteVi": "Hai thanh 3 giống nhau biến điệu thành «duánduǎn» (2+3).",
+      "example": {
+        "hanzi": "短短半年时间，他的中文水平提高得很快。",
+        "pinyin": "Duǎnduǎn bànnián shíjiān, tā de Zhōngwén shuǐpíng tígāo de hěn kuài.",
+        "meaningVi": "Chỉ vỏn vẹn nửa năm ngắn ngủi, trình độ tiếng Trung của anh ấy đã tiến bộ rất nhanh."
+      },
+      "lineIds": [
+        "l11",
+        "l26"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "jie-shi",
+      "hanzi": "解释",
+      "pinyin": "jiěshì",
+      "hanViet": "giải thích",
+      "meaningVi": "Giải thích, phân trần, thanh minh",
+      "category": "word",
+      "pos": "Động từ / Danh từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Dùng được cả làm động từ («我来解释») lẫn danh từ («短短解释» — lời giải thích ngắn ngủi). Rất dễ nhớ nhờ trùng hoàn toàn âm nghĩa Hán Việt «giải thích».",
+      "toneNoteVi": "«解» thanh 3 (jiě) xuống nhẹ rồi nối ngay lên thanh 4 uốn lưỡi «释» (shì).",
+      "example": {
+        "hanzi": "你先听我解释，事情不是你想的那样。",
+        "pinyin": "Nǐ xiān tīng wǒ jiěshì, shìqing bú shì nǐ xiǎng de nàyàng.",
+        "meaningVi": "Cậu nghe mình giải thích trước đã, mọi chuyện không như cậu nghĩ đâu."
+      },
+      "lineIds": [
+        "l11",
+        "l26"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "beng-ta",
+      "hanzi": "崩塌",
+      "pinyin": "bēngtā",
+      "hanViet": "băng tháp",
+      "meaningVi": "Sụp đổ hoàn toàn, tan vỡ",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Nghĩa đen là núi lở, công trình đổ sập («崩» bộ Sơn 山, «塌» bộ Thổ 土). Nghĩa bóng cực mạnh dùng cho niềm tin, thế giới quan hay tinh thần («信任崩塌», «信念崩塌»), mạnh hơn nhiều so với «破裂» (rạn nứt).",
+      "toneNoteVi": "Hai thanh 1 cao và dứt khoát (bēngtā); chú ý âm mũi sau «-ng» ở «崩» và bật hơi «t» ở «塌».",
+      "example": {
+        "hanzi": "听到这个坏消息，他感觉自己的世界瞬间崩塌了。",
+        "pinyin": "Tīngdào zhège huài xiāoxi, tā gǎnjué zìjǐ de shìjiè shùnjiān bēngtā le.",
+        "meaningVi": "Nghe tin xấu này, anh ấy cảm thấy thế giới của mình lập tức sụp đổ."
+      },
+      "lineIds": [
+        "l11",
+        "l26"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "bu-zhi-wei-he",
+      "hanzi": "不知为何",
+      "pinyin": "bùzhī wèihé",
+      "hanViet": "bất tri vị hà",
+      "meaningVi": "Chẳng hiểu vì sao, không biết vì lẽ gì",
+      "category": "grammar",
+      "pos": "Cấu trúc văn viết",
+      "hsk": "HSK 5",
+      "explanationVi": "Cách diễn đạt giàu chất thơ và trang trọng của «不知道为什么» («知» = 知道, «为何» = 为什么). Cực kỳ hay xuất hiện trong lời nhạc, tản văn và phim cổ trang khi nhân vật tự hỏi chính cảm xúc khó lý giải của mình.",
+      "toneNoteVi": "«不» trước thanh 1 «知» giữ nguyên thanh 4 (bùzhī); nhịp 4–1–4–2 rất uyển chuyển.",
+      "example": {
+        "hanzi": "今天不知为何，我一直想起老家的那棵老槐树。",
+        "pinyin": "Jīntiān bùzhī wèihé, wǒ yìzhí xiǎngqǐ lǎojiā de nà kē lǎo huáishù.",
+        "meaningVi": "Hôm nay chẳng hiểu vì sao, tôi cứ nhớ mãi cây hòe già ở quê nhà."
+      },
+      "lineIds": [
+        "l12",
+        "l27",
+        "l41"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "feng-kuang",
+      "hanzi": "疯狂",
+      "pinyin": "fēngkuáng",
+      "hanViet": "phong cuồng",
+      "meaningVi": "Điên cuồng, mãnh liệt đến mất kiểm soát",
+      "category": "word",
+      "pos": "Tính từ / Phó từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Ngoài nghĩa «điên rồ», trong đời sống và âm nhạc còn dùng làm phó từ chỉ mức độ cực đoan («疯狂想念» — nhớ nhung điên cuồng, «疯狂对你执着» — cố chấp một cách cuồng si). Cả hai chữ đều mang bộ Nạch (疒).",
+      "toneNoteVi": "«狂» bật hơi «k» với âm mũi sau «-uang» thanh 2 (kuáng).",
+      "example": {
+        "hanzi": "那段时间，为了准备考试他每天都在疯狂刷题。",
+        "pinyin": "Nà duàn shíjiān, wèile zhǔnbèi kǎoshì tā měitiān dōu zài fēngkuáng shuātí.",
+        "meaningVi": "Khoảng thời gian đó, để chuẩn bị cho kỳ thi ngày nào cậu ấy cũng luyện đề điên cuồng."
+      },
+      "lineIds": [
+        "l12",
+        "l27",
+        "l41"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "zhi-zhuo",
+      "hanzi": "执着",
+      "pinyin": "zhízhuó",
+      "hanViet": "chấp trước",
+      "meaningVi": "Cố chấp, kiên định không buông bỏ",
+      "category": "word",
+      "pos": "Tính từ / Danh từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Từ khóa cảm xúc xuyên suốt bài hát (xuất hiện ở cả Điệp khúc lẫn Bridge). Nghĩa tích cực là «kiên trì theo đuổi đam mê», còn trong tình yêu thường diễn tả sự si mê, ngoan cố không chịu buông tay («对你执着», «掩饰我的执着»).",
+      "toneNoteVi": "CỰC DỄ NHẦM: chữ «着» ở đây đọc là «zhuó» (thanh 2, âm uốn lưỡi), KHÔNG đọc «zhe» hay «zháo»!",
+      "example": {
+        "hanzi": "他对音乐非常执着，坚持创作了十多年。",
+        "pinyin": "Tā duì yīnyuè fēicháng zhízhuó, jiānchí chuàngzuò le shí duō nián.",
+        "meaningVi": "Anh ấy vô cùng kiên định với âm nhạc, bền bỉ sáng tác suốt hơn mười năm."
+      },
+      "lineIds": [
+        "l12",
+        "l27",
+        "l38",
+        "l41"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "zhi-jian",
+      "hanzi": "之间",
+      "pinyin": "zhījiān",
+      "hanViet": "chi gian",
+      "meaningVi": "Giữa, ở khoảng giữa (hai người / hai mốc)",
+      "category": "word",
+      "pos": "Phương vị từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Đứng SAU danh từ chỉ phạm vi («我们之间» — giữa chúng ta, «朋友之间» — giữa bạn bè với nhau, «两点到三点之间» — trong khoảng 2 đến 3 giờ). Khác với tiếng Việt đặt chữ «giữa» lên đầu cụm!",
+      "toneNoteVi": "Hai thanh 1 cao ngang nhau (zhījiān); «之» uốn lưỡi.",
+      "example": {
+        "hanzi": "好朋友之间有什么话可以直接说出来。",
+        "pinyin": "Hǎo péngyou zhījiān yǒu shénme huà kěyǐ zhíjiē shuō chūlái.",
+        "meaningVi": "Giữa bạn thân với nhau có chuyện gì cứ nói thẳng ra."
+      },
+      "lineIds": [
+        "l13",
+        "l28",
+        "l42"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "gu-shi",
+      "hanzi": "故事",
+      "pinyin": "gùshi",
+      "hanViet": "cố sự",
+      "meaningVi": "Câu chuyện; kỷ niệm chung",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Ngoài nghĩa «truyện kể», trong lời nhạc Hoa ngữ «我们之间的故事» còn mang nghĩa những kỷ niệm, trang đời hai người viết chung cùng nhau. Câu «故事还不多» chất chứa sự tiếc nuối vì mới đi cùng nhau chưa được bao lâu.",
+      "toneNoteVi": "Chữ «事» thường đọc thanh nhẹ «shi» (gùshi), nhưng khi hát theo giai điệu có thể ngân kéo nhẹ.",
+      "example": {
+        "hanzi": "这首老歌背后藏着一个很感人的故事。",
+        "pinyin": "Zhè shǒu lǎogē bèihòu cángzhe yígè hěn gǎnrén de gùshi.",
+        "meaningVi": "Đằng sau ca khúc cũ này ẩn chứa một câu chuyện rất cảm động."
+      },
+      "lineIds": [
+        "l13",
+        "l28",
+        "l42"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "hui-yi-de-xuan-wo",
+      "hanzi": "回忆的漩涡",
+      "pinyin": "huíyì de xuánwō",
+      "hanViet": "hồi ức đích tuyền qua",
+      "meaningVi": "Vòng xoáy ký ức",
+      "category": "poetic",
+      "pos": "Hình ảnh thơ",
+      "hsk": "HSK 6",
+      "explanationVi": "«回忆» (hồi ức, kỷ niệm) + «漩涡» (xoáy nước — cả hai chữ đều mang bộ Thủy 氵). Hình ảnh gắn liền với chủ đề biển cả của bài hát: nỗi nhớ như dòng nước xoáy càng vùng vẫy càng bị kéo chìm sâu.",
+      "toneNoteVi": "«漩» tròn môi vần «üan» thanh 2 (xuán), nối thanh 1 «wō» (xoáy nước).",
+      "example": {
+        "hanzi": "一听到熟悉的旋律，人就容易掉进回忆的漩涡里。",
+        "pinyin": "Yì tīngdào shúxī de xuánlǜ, rén jiù róngyì diàojìn huíyì de xuánwō lǐ.",
+        "meaningVi": "Hễ nghe thấy giai điệu quen thuộc là người ta lại dễ rơi vào vòng xoáy ký ức."
+      },
+      "lineIds": [
+        "l14",
+        "l29",
+        "l43"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "kuai-yao-ba-tun-mo",
+      "hanzi": "快要把…吞没",
+      "pinyin": "kuàiyào bǎ… tūnmò",
+      "hanViet": "khoái yếu bả… thôn một",
+      "meaningVi": "Sắp sửa nhấn chìm / nuốt chửng ai đó",
+      "category": "grammar",
+      "pos": "Cấu trúc câu chữ 把",
+      "hsk": "HSK 4",
+      "explanationVi": "Kết hợp cấu trúc sắp xảy ra «快要…» với câu chữ «把» («A + 把 + B + Động từ tác động mạnh»). Đưa «我» lên trước động từ «吞没» để nhấn mạnh sự bất lực: ký ức sắp cuốn phăng hoàn toàn nhân vật trữ tình.",
+      "toneNoteVi": "Trong câu hát «快要把我吞没», «把我» biến điệu 3+3 thành «bá wǒ»; «没» đọc «mò».",
+      "example": {
+        "hanzi": "突如其来的孤独感快要把他淹没了。",
+        "pinyin": "Tūrú-qílái de gūdúgǎn kuàiyào bǎ tā yānmò le.",
+        "meaningVi": "Cảm giác cô đơn ập tới bất ngờ sắp sửa nhấn chìm anh ấy."
+      },
+      "lineIds": [
+        "l14",
+        "l29",
+        "l43"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "tun-mo",
+      "hanzi": "吞没",
+      "pinyin": "tūnmò",
+      "hanViet": "thôn một",
+      "meaningVi": "Nuốt chửng, nhấn chìm hoàn toàn",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 6",
+      "explanationVi": "«吞» là nuốt chửng, «没» (mò) là chìm ngập xuống dưới mặt nước. Hay dùng cho thiên tai (sóng dữ, bóng tối) hoặc ẩn dụ cảm xúc mãnh liệt (nỗi buồn, ký ức) lấn át toàn bộ lý trí.",
+      "toneNoteVi": "ĐẶC BIỆT LƯU Ý: «没» mang nghĩa «chìm ngập» đọc là «mò» (thanh 4), tuyệt đối KHÔNG đọc là «méi»!",
+      "example": {
+        "hanzi": "夜色很快吞没了远处的海岛。",
+        "pinyin": "Yèsè hěn kuài tūnmò le yuǎnchù de hǎidǎo.",
+        "meaningVi": "Màn đêm nhanh chóng nuốt chửng hòn đảo xa xa."
+      },
+      "lineIds": [
+        "l14",
+        "l29",
+        "l43"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "qiu",
+      "hanzi": "求",
+      "pinyin": "qiú",
+      "hanViet": "cầu",
+      "meaningVi": "Cầu xin, van nài, mong mỏi",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Trong khẩu ngữ và tình ca, «求你 + làm gì / 别 làm gì» (cầu xin em...) thể hiện sự hạ mình hoàn toàn — đối lập dữ dội với câu mở bài «从不主动示弱» (chưa từng chủ động yếu mềm), cho thấy nhân vật đã yêu đến mức vứt bỏ mọi sĩ diện.",
+      "toneNoteVi": "Bật hơi thanh 2 «qiú» (đầy đủ âm «qiou», ngân mượt ở chữ «o» khi lên nốt cao).",
+      "example": {
+        "hanzi": "求你再给我一次机会，我一定会改。",
+        "pinyin": "Qiú nǐ zài gěi wǒ yí cì jīhuì, wǒ yídìng huì gǎi.",
+        "meaningVi": "Xin bạn cho tôi thêm một cơ hội nữa, tôi nhất định sẽ thay đổi."
+      },
+      "lineIds": [
+        "l15",
+        "l19",
+        "l30",
+        "l34",
+        "l44",
+        "l48"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "li-kai",
+      "hanzi": "离开",
+      "pinyin": "líkāi",
+      "hanViet": "ly khai",
+      "meaningVi": "Rời xa, rời khỏi, chia lìa",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Động từ mang trực tiếp tân ngữ phía sau mà không cần giới từ («离开北京» — rời Bắc Kinh, «离开我» — rời bỏ anh). Mẹo nhớ: «离» như trong «分离» (chia lìa), «开» là tách mở ra.",
+      "toneNoteVi": "Thanh 2 lên «lí» nối thanh 1 bật hơi «kāi» rất sáng giọng.",
+      "example": {
+        "hanzi": "离开家乡去外地工作，一开始真的很想家。",
+        "pinyin": "Líkāi jiāxiāng qù wàidì gōngzuò, yì kāishǐ zhēn de hěn xiǎngjiā.",
+        "meaningVi": "Rời xa quê hương đi làm xa, ban đầu thật sự rất nhớ nhà."
+      },
+      "lineIds": [
+        "l15",
+        "l19",
+        "l30",
+        "l34",
+        "l44",
+        "l48"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "qian",
+      "hanzi": "欠",
+      "pinyin": "qiàn",
+      "hanViet": "khiếm",
+      "meaningVi": "Nợ (nợ tình cảm, nợ lời hứa, nợ tiền)",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Cấu trúc «欠 + ai + thứ gì» («欠你钱» — nợ bạn tiền, «欠你一个道歉» — nợ bạn một lời xin lỗi, «欠你太多» — nợ em quá nhiều). Dùng rất tự nhiên cho cả vật chất lẫn ân tình, lời hứa chưa kịp thực hiện.",
+      "toneNoteVi": "Bật hơi mạnh ở phụ âm «q» (qiàn), thanh 4 hạ dứt khoát.",
+      "example": {
+        "hanzi": "这些年你一直照顾我，我欠你一个人情。",
+        "pinyin": "Zhèxiē nián nǐ yìzhí zhàogù wǒ, wǒ qiàn nǐ yígè rénqíng.",
+        "meaningVi": "Mấy năm nay cậu luôn chăm sóc mình, mình nợ cậu một ân tình."
+      },
+      "lineIds": [
+        "l16",
+        "l31",
+        "l45"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "shou-song-kai-de-chen-mo",
+      "hanzi": "手松开的沉默",
+      "pinyin": "shǒu sōngkāi de chénmò",
+      "hanViet": "thủ tùng khai đích trầm mặc",
+      "meaningVi": "Sự im lặng lúc đôi tay buông lơi",
+      "category": "poetic",
+      "pos": "Hình ảnh thơ",
+      "hsk": "HSK 5",
+      "explanationVi": "Gồm «手» (tay), «松开» (buông ra, nới lỏng) và «沉默» (trầm mặc, im lặng). Một khung hình điện ảnh đắt giá: không cãi vã ồn ào, chỉ có bàn tay lặng lẽ buông ra giữa sự im lặng đến nghẹt thở.",
+      "toneNoteVi": "«手» uốn lưỡi thanh 3 (shǒu), «松» không uốn lưỡi (sōng), «沉默» bật hơi «ch» (chénmò).",
+      "example": {
+        "hanzi": "告别那一刻，手松开的沉默比争吵更让人心痛。",
+        "pinyin": "Gàobié nà yíkè, shǒu sōngkāi de chénmò bǐ zhēngchǎo gèng ràng rén xīntòng.",
+        "meaningVi": "Khoảnh khắc chia tay ấy, sự im lặng lúc buông tay còn đau lòng hơn cả cãi vã."
+      },
+      "lineIds": [
+        "l17",
+        "l32",
+        "l46"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "lian-zhe-ye",
+      "hanzi": "连着…也…",
+      "pinyin": "liánzhe… yě…",
+      "hanViet": "liên trước… dã…",
+      "meaningVi": "Kéo theo cả… cũng…, đến cả… cũng…",
+      "category": "grammar",
+      "pos": "Cấu trúc nhấn mạnh",
+      "hsk": "HSK 5",
+      "explanationVi": "Biến thể giàu hình ảnh của cấu trúc «连…也/都…» (đến cả… cũng…), thêm «着» để nhấn mạnh sự liên đới dây chuyền: bàn tay buông ra kéo theo cả trái tim cũng chết lặng theo.",
+      "toneNoteVi": "«着» đọc thanh nhẹ «zhe» (liánzhe); trong câu hát chú ý «也死了» biến điệu thành «yé sǐ le».",
+      "example": {
+        "hanzi": "雨下个不停，连着我的心情也低落起来。",
+        "pinyin": "Yǔ xià gè bùtíng, liánzhe wǒ de xīnqíng yě dīluò qǐlái.",
+        "meaningVi": "Mưa rơi không ngớt, kéo theo tâm trạng của tôi cũng chùng xuống."
+      },
+      "lineIds": [
+        "l17",
+        "l32",
+        "l46"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "ke",
+      "hanzi": "颗",
+      "pinyin": "kē",
+      "hanViet": "khỏa",
+      "meaningVi": "Lượng từ cho trái tim và các vật tròn nhỏ (sao, hạt, ngọc)",
+      "category": "word",
+      "pos": "Lượng từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Dùng cho vật tròn nhỏ như «一颗星星» (một ngôi sao), «一颗糖» (một viên kẹo), và đặc biệt chuẩn xác với trái tim («一颗心» / «这颗心» — trái tim này). Đừng nhầm với «棵» (cùng đọc kē, bộ Mộc 木, dùng cho cây cối!).",
+      "toneNoteVi": "Bật hơi thanh 1 «kē», nguyên âm «e» đọc sâu trong họng.",
+      "example": {
+        "hanzi": "她一直怀着一颗善良而真诚的心。",
+        "pinyin": "Tā yìzhí huáizhe yì kē shànliáng ér zhēnchéng de xīn.",
+        "meaningVi": "Cô ấy luôn giữ một trái tim lương thiện và chân thành."
+      },
+      "lineIds": [
+        "l17",
+        "l32",
+        "l46"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "dui-yu-er",
+      "hanzi": "对于…而…",
+      "pinyin": "duìyú… ér…",
+      "hanViet": "đối vu… nhi…",
+      "meaningVi": "Đối với (A) thì…, còn (B) lại…",
+      "category": "grammar",
+      "pos": "Cấu trúc tương phản",
+      "hsk": "HSK 5",
+      "explanationVi": "Giới từ «对于» dẫn ra đối tượng đang xét («对于你» — đối với em), liên từ «而» nối vế thứ hai tạo sự đối lập sắc nét («而我如此落魄» — còn anh lại suy sụp đến thế). Cấu trúc cực hay dùng cả trong viết luận HSK 5–6 lẫn lời ca.",
+      "toneNoteVi": "«于» tròn môi «yú»; «而» uốn lưỡi đặc trưng «ér» thanh 2.",
+      "example": {
+        "hanzi": "对于他来说这是小事，而对我来说却意义重大。",
+        "pinyin": "Duìyú tā láishuō zhè shì xiǎoshì, ér duì wǒ láishuō què yìyì zhòngdà.",
+        "meaningVi": "Đối với anh ấy đây chỉ là chuyện nhỏ, còn đối với tôi lại mang ý nghĩa lớn lao."
+      },
+      "lineIds": [
+        "l18",
+        "l33",
+        "l47"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "jie-tuo",
+      "hanzi": "解脱",
+      "pinyin": "jiětuō",
+      "hanViet": "giải thoát",
+      "meaningVi": "Giải thoát, thoát khỏi gánh nặng hay khổ đau",
+      "category": "word",
+      "pos": "Danh từ / Động từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Gồm «解» (cởi trói) và «脱» (thoát khỏi). Dùng cho cảm giác nhẹ nhõm khi rời khỏi một ràng buộc hay mối quan hệ ngột ngạt. Trong câu hát đối lập trực tiếp với «落魄» để khắc họa nỗi đau lệch pha khi chia tay.",
+      "toneNoteVi": "«解» thanh 3 (jiě), «脱» bật hơi tròn môi thanh 1 (tuō).",
+      "example": {
+        "hanzi": "终于把这件事说清楚了，她觉得像是一种解脱。",
+        "pinyin": "Zhōngyú bǎ zhè jiàn shì shuō qīngchu le, tā juéde xiàng shì yì zhǒng jiětuō.",
+        "meaningVi": "Cuối cùng cũng nói rõ được chuyện này, cô ấy thấy như một sự giải thoát."
+      },
+      "lineIds": [
+        "l18",
+        "l33",
+        "l47"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "ru-ci",
+      "hanzi": "如此",
+      "pinyin": "rúcǐ",
+      "hanViet": "như thử",
+      "meaningVi": "Như thế này, đến mức này",
+      "category": "word",
+      "pos": "Đại từ chỉ thị (văn viết)",
+      "hsk": "HSK 5",
+      "explanationVi": "Dạng trang trọng, giàu nhạc tính của «这样 / 这么» («如此落魄» = 这么落魄 — thảm hại đến nhường này). Rất phổ biến trong văn viết, thơ ca và các cụm như «原来如此» (hóa ra là thế!).",
+      "toneNoteVi": "«如» uốn lưỡi tròn môi thanh 2 (rú), «此» đầu lưỡi bật hơi thanh 3 (cǐ — âm «i» đọc kéo lưỡi sau c).",
+      "example": {
+        "hanzi": "没想到这里的夜景居然如此迷人。",
+        "pinyin": "Méi xiǎngdào zhèlǐ de yèjǐng jūrán rúcǐ mírén.",
+        "meaningVi": "Không ngờ cảnh đêm ở đây lại quyến rũ đến nhường này."
+      },
+      "lineIds": [
+        "l18",
+        "l33",
+        "l47"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "luo-po",
+      "hanzi": "落魄",
+      "pinyin": "luòpò",
+      "hanViet": "lạc phách",
+      "meaningVi": "Tiều tụy, suy sụp, lạc lõng thảm hại",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Nghĩa gốc là «mất hết tinh thần và sa sút cảnh ngộ» (còn gặp trong thành ngữ «失魂落魄» — thất thần lạc phách). Trong lời bài hát diễn tả bộ dạng chật vật, tổn thương sâu sắc của người ở lại sau chia tay.",
+      "toneNoteVi": "Cả hai chữ đều thanh 4 (luòpò); «魄» bật hơi «p» rõ ràng, gieo vần «-o» ăn khớp với «解脱» và «执着».",
+      "example": {
+        "hanzi": "虽然暂时很落魄，但他从未放弃重新开始的念头。",
+        "pinyin": "Suīrán zànshí hěn luòpò, dàn tā cóngwèi fàngqì chóngxīn kāishǐ de niàntou.",
+        "meaningVi": "Tuy tạm thời rất chật vật sa sút, nhưng anh ấy chưa từng từ bỏ ý định làm lại từ đầu."
+      },
+      "lineIds": [
+        "l18",
+        "l33",
+        "l47"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "pin-le-ming",
+      "hanzi": "拼了命的",
+      "pinyin": "pīn le mìng de",
+      "hanViet": "bính liễu mệnh đích",
+      "meaningVi": "Liều mạng, dốc hết sức lực mà (làm gì)",
+      "category": "grammar",
+      "pos": "Cụm phó từ / Khẩu ngữ",
+      "hsk": "HSK 5",
+      "explanationVi": "Nghĩa sát là «đem cả tính mạng ra mà liều» (tương đương «拼命地»). Lưu ý ngữ pháp cực hay: trong lời bài hát pop thường viết «的», còn khi viết bài văn/HSK chuẩn đứng trước động từ «隐藏» bạn nên viết trợ từ kết cấu «地» → «拼了命地隐藏» (cả hai đều đọc «de»).",
+      "toneNoteVi": "«拼» bật hơi thanh 1 (pīn), «了» và «的» đọc thanh nhẹ lướt nhanh, nhấn mạnh thanh 4 «命» (mìng).",
+      "example": {
+        "hanzi": "为了追上最后一班地铁，他拼了命地往前跑。",
+        "pinyin": "Wèile zhuīshàng zuìhòu yì bān dìtiě, tā pīn le mìng de wǎng qián pǎo.",
+        "meaningVi": "Để kịp chuyến tàu điện ngầm cuối cùng, anh ấy liều mạng chạy về phía trước."
+      },
+      "lineIds": [
+        "l35"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "yin-cang",
+      "hanzi": "隐藏",
+      "pinyin": "yǐncáng",
+      "hanViet": "ẩn tàng",
+      "meaningVi": "Che giấu, cất giấu sâu bên trong",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Cả «隐» và «藏» đều mang nghĩa giấu kín để người khác không nhìn thấy. Dùng được cho cả vật hữu hình («隐藏文件» — ẩn tệp) lẫn cảm xúc nội tâm sâu kín («隐藏着痛» — giấu kín nỗi đau).",
+      "toneNoteVi": "«隐» thanh 3 (yǐn), «藏» bật hơi đầu lưỡi «c» thanh 2 (cáng — không đọc «zàng» như trong 西藏!).",
+      "example": {
+        "hanzi": "他总是把心里的疲惫隐藏在笑容后面。",
+        "pinyin": "Tā zǒngshì bǎ xīnlǐ de píbèi yǐncáng zài xiàoróng hòumiàn.",
+        "meaningVi": "Anh ấy luôn giấu sự mệt mỏi trong lòng đằng sau nụ cười."
+      },
+      "lineIds": [
+        "l35"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "nu-li",
+      "hanzi": "努力",
+      "pinyin": "nǔlì",
+      "hanViet": "nỗ lực",
+      "meaningVi": "Cố gắng, nỗ lực hết mình",
+      "category": "word",
+      "pos": "Tính từ / Phó từ",
+      "hsk": "HSK 3",
+      "explanationVi": "Khi đứng trước động từ như «努力微笑» (cố gắng mỉm cười), «努力» nhấn mạnh sự gồng mình chống lại nỗi buồn thật sự bên trong — khác hẳn nụ cười vô tư bình thường.",
+      "toneNoteVi": "Thanh 3 «nǔ» (nửa thanh 3) nối thanh 4 «lì»; phát âm rõ âm «n» và «l» tránh lẫn lộn.",
+      "example": {
+        "hanzi": "只要每天坚持努力一点点，就会看到变化。",
+        "pinyin": "Zhǐyào měitiān jiānchí nǔlì yìdiǎndiǎn, jiù huì kàndào biànhuà.",
+        "meaningVi": "Chỉ cần mỗi ngày kiên trì cố gắng một chút thôi, bạn sẽ thấy sự thay đổi."
+      },
+      "lineIds": [
+        "l36"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "wei-xiao",
+      "hanzi": "微笑",
+      "pinyin": "wēixiào",
+      "hanViet": "vi tiếu",
+      "meaningVi": "Mỉm cười, nụ cười khẽ",
+      "category": "word",
+      "pos": "Động từ / Danh từ",
+      "hsk": "HSK 4",
+      "explanationVi": "«微» là nhỏ nhẹ, «笑» là cười → cười mỉm không thành tiếng. So với «大笑» (cười lớn), «微笑» thể hiện sự dịu dàng, lịch thiệp — hoặc như trong bài là nụ cười gượng gạo để giữ thể diện khi tim đang tan nát.",
+      "toneNoteVi": "Thanh 1 «wēi» ngân êm, nối thanh 4 «xiào» gọn gàng.",
+      "example": {
+        "hanzi": "服务员总是微笑着迎接每一位客人。",
+        "pinyin": "Fúwùyuán zǒngshì wēixiàozhe yíngjiē měi yí wèi kèrén.",
+        "meaningVi": "Nhân viên phục vụ luôn mỉm cười chào đón từng vị khách."
+      },
+      "lineIds": [
+        "l36"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "hui-tou",
+      "hanzi": "回头",
+      "pinyin": "huítóu",
+      "hanViet": "hồi đầu",
+      "meaningVi": "Quay đầu lại; quay trở về bên nhau",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Mang cả nghĩa đen (ngoái đầu nhìn lại) lẫn nghĩa bóng trong tình yêu (đổi ý quay về, cho tình cảm cơ hội thứ hai). Trong khẩu ngữ miền Bắc Trung Quốc, «回头见» còn có nghĩa «lát nữa / hôm khác gặp lại nhé»!",
+      "toneNoteVi": "Hai thanh 2 cùng đi lên (huítóu), bật hơi mềm ở chữ «头» (t).",
+      "example": {
+        "hanzi": "听到有人叫名字，她立刻回头看了一眼。",
+        "pinyin": "Tīngdào yǒurén jiào míngzi, tā lìkè huítóu kàn le yì yǎn.",
+        "meaningVi": "Nghe có người gọi tên, cô ấy lập tức quay đầu nhìn lại một cái."
+      },
+      "lineIds": [
+        "l36"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "bei-da-shi",
+      "hanzi": "被…打湿",
+      "pinyin": "bèi… dǎshī",
+      "hanViet": "bị… đả thấp",
+      "meaningVi": "Bị (mưa, nước mắt…) làm ướt đẫm",
+      "category": "grammar",
+      "pos": "Câu bị động chữ 被",
+      "hsk": "HSK 4",
+      "explanationVi": "Cấu trúc câu bị động chuẩn: «被 + tác nhân + Động từ + kết quả». Trong câu «被泪水打湿的是一场梦», cả cụm «被泪水打湿的» được biến thành chủ ngữ («thứ bị nước mắt làm ướt chính là một giấc mộng»), cực kỳ giàu chất thơ.",
+      "toneNoteVi": "«被» thanh 4 (bèi), «打湿» thanh 3 – 1 (dǎshī, uốn lưỡi «sh»).",
+      "example": {
+        "hanzi": "没带伞，我的外套全被雨水打湿了。",
+        "pinyin": "Méi dài sǎn, wǒ de wàitào quán bèi yǔshuǐ dǎshī le.",
+        "meaningVi": "Không mang ô nên áo khoác của tôi bị nước mưa làm ướt hết cả rồi."
+      },
+      "lineIds": [
+        "l37"
+      ],
+      "clozeEligible": false
+    },
+    {
+      "id": "lei-shui",
+      "hanzi": "泪水",
+      "pinyin": "lèishuǐ",
+      "hanViet": "lệ thủy",
+      "meaningVi": "Nước mắt, dòng lệ",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 5",
+      "explanationVi": "Cách gọi giàu hình ảnh và văn học hơn của «眼泪» (yǎnlèi — nước mắt). Chữ «水» gợi cảm giác nước mắt rơi nhiều, đủ để thấm ướt cả một giấc mộng.",
+      "toneNoteVi": "«泪» thanh 4 (lèi), «水» uốn lưỡi tròn môi thanh 3 (shuǐ).",
+      "example": {
+        "hanzi": "看到感人的结局，她的眼里充满了泪水。",
+        "pinyin": "Kàndào gǎnrén de jiéjú, tā de yǎnlǐ chōngmǎn le lèishuǐ.",
+        "meaningVi": "Xem đến cái kết cảm động, đôi mắt cô ấy ngập tràn nước mắt."
+      },
+      "lineIds": [
+        "l37"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "da-shi",
+      "hanzi": "打湿",
+      "pinyin": "dǎshī",
+      "hanViet": "đả thấp",
+      "meaningVi": "Làm ướt, thấm ướt",
+      "category": "word",
+      "pos": "Động từ (bổ ngữ kết quả)",
+      "hsk": "HSK 5",
+      "explanationVi": "Động từ kết quả kết hợp giữa «打» (tác động rơi vào) và «湿» (ướt). Rất hay đi với «雨水» (nước mưa), «汗水» (mồ hôi), hoặc «泪水» (nước mắt) như trong câu hát.",
+      "toneNoteVi": "Thanh 3 «dǎ» đi với thanh 1 «shī» (uốn lưỡi), giữ nửa thanh 3 gọn rồi bật sáng «shī».",
+      "example": {
+        "hanzi": "他把毛巾打湿，轻轻擦了擦脸。",
+        "pinyin": "Tā bǎ máojīn dǎshī, qīngqīng cā le cā liǎn.",
+        "meaningVi": "Anh ấy làm ướt khăn mặt rồi nhẹ nhàng lau mặt."
+      },
+      "lineIds": [
+        "l37"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "yi-chang-meng",
+      "hanzi": "一场梦",
+      "pinyin": "yì cháng mèng",
+      "hanViet": "nhất trường mộng",
+      "meaningVi": "Một giấc mộng, một cơn mơ",
+      "category": "poetic",
+      "pos": "Cụm thơ / Lượng từ",
+      "hsk": "HSK 4",
+      "explanationVi": "Lượng từ «场» (cháng) dùng cho những trải nghiệm diễn ra trọn một hồi từ đầu đến cuối như «一场雨» (một trận mưa), «一场病» (một trận ốm), «一场梦» (một giấc mơ). Ẩn dụ tình yêu đẹp nhưng thoáng qua, khi tỉnh dậy chỉ còn lại nước mắt.",
+      "toneNoteVi": "CHUẨN TỪ ĐIỂN: «场» ở nghĩa này đọc thanh 2 «cháng» (khác «chǎng» trong 一场电影), kéo theo «一» biến điệu thanh 4 → «yì cháng mèng»!",
+      "example": {
+        "hanzi": "回头看这几年的经历，感觉就像做了一场梦。",
+        "pinyin": "Huítóu kàn zhè jǐ nián de jīnglì, gǎnjué jiù xiàng zuò le yì cháng mèng.",
+        "meaningVi": "Nhìn lại trải nghiệm mấy năm qua, cảm giác cứ như vừa trải qua một giấc mơ."
+      },
+      "lineIds": [
+        "l37"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "yan-shi",
+      "hanzi": "掩饰",
+      "pinyin": "yǎnshì",
+      "hanViet": "yểm sức",
+      "meaningVi": "Che đậy, giấu giếm cảm xúc hoặc khuyết điểm",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Khác nhẹ với «隐藏» (giấu khuất đi): «掩饰» nhấn mạnh việc cố tình dùng vẻ ngoài (như nụ cười, lời nói bình thản) để che đậy sự thật hoặc cảm xúc thật («掩饰不安», «掩饰我的执着»).",
+      "toneNoteVi": "«掩» thanh 3 (yǎn), «饰» uốn lưỡi thanh 4 (shì).",
+      "example": {
+        "hanzi": "他虽然很紧张，但还是努力掩饰自己的情绪。",
+        "pinyin": "Tā suīrán hěn jǐnzhāng, dàn háishì nǔlì yǎnshì zìjǐ de qíngxù.",
+        "meaningVi": "Tuy rất hồi hộp nhưng anh ấy vẫn cố gắng che giấu cảm xúc của mình."
+      },
+      "lineIds": [
+        "l38"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "hui-bu-hui",
+      "hanzi": "会不会",
+      "pinyin": "huì bú huì",
+      "hanViet": "hội bất hội",
+      "meaningVi": "Có… hay không? Liệu có… không?",
+      "category": "grammar",
+      "pos": "Câu hỏi chính phản",
+      "hsk": "HSK 3",
+      "explanationVi": "Dạng câu hỏi chính phản «V + 不 + V» dùng động từ năng nguyện «会» để hỏi về khả năng xảy ra trong tương lai («爱还会不会回来» — tình yêu liệu có quay về nữa không). Lưu ý đã dùng «会不会» thì KHÔNG thêm «吗» ở cuối câu!",
+      "toneNoteVi": "Biến điệu của «不»: đứng trước thanh 4 «会» (huì) nên bắt buộc đọc thành thanh 2 «huì bú huì».",
+      "example": {
+        "hanzi": "今天下午会不会下雨？我要不要带伞？",
+        "pinyin": "Jīntiān xiàwǔ huì bú huì xiàyǔ? Wǒ yào bú yào dài sǎn?",
+        "meaningVi": "Chiều nay liệu có mưa không? Tôi có cần mang ô không?"
+      },
+      "lineIds": [
+        "l39"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "hui-lai",
+      "hanzi": "回来",
+      "pinyin": "huílái",
+      "hanViet": "hồi lai",
+      "meaningVi": "Quay về, trở lại",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 2",
+      "explanationVi": "«回» (quay lại) + bổ ngữ xu hướng «来» (hướng về phía người nói). Đối lập với «回去» (huíqù — đi về hướng rời xa người nói). Trong bài mang hy vọng mong manh rằng tình yêu sẽ quay trở về với mình.",
+      "toneNoteVi": "Hai thanh 2 đi lên liên tiếp (huílái); trong khẩu ngữ nhanh «来» đôi khi đọc nhẹ.",
+      "example": {
+        "hanzi": "你晚上几点回来吃饭？",
+        "pinyin": "Nǐ wǎnshang jǐ diǎn huílái chīfàn?",
+        "meaningVi": "Tối nay mấy giờ bạn về ăn cơm?"
+      },
+      "lineIds": [
+        "l39"
+      ],
+      "clozeEligible": true
+    },
+    {
+      "id": "du-bai",
+      "hanzi": "独白",
+      "pinyin": "dúbái",
+      "hanViet": "độc bạch",
+      "meaningVi": "Lời độc thoại, lời tự sự từ đáy lòng",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 6",
+      "explanationVi": "Thuật ngữ kịch nghệ và văn học chỉ lời nhân vật tự nói một mình để giãi bày nội tâm («内心独白» — độc thoại nội tâm). «独» là một mình, «白» là lời thoại. Đặt ở cuối đoạn Bridge như lời thú nhận trần trụi gửi tới người đã đi xa.",
+      "toneNoteVi": "Hai thanh 2 đi lên rõ ràng (dúbái), tạo đà tự nhiên để bùng nổ vào Điệp khúc cuối.",
+      "example": {
+        "hanzi": "电影结尾那段长达三分钟的内心独白非常打动人心。",
+        "pinyin": "Diànyǐng jiéwěi nà duàn chángdá sān fēnzhōng de nèixīn dúbái fēicháng dǎdòng rénxīn.",
+        "meaningVi": "Đoạn độc thoại nội tâm dài ba phút ở cuối phim vô cùng chạm tới lòng người."
+      },
+      "lineIds": [
+        "l40"
+      ],
+      "clozeEligible": true
+    }
+  ]
+}

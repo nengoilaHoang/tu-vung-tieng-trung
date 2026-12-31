@@ -9,9 +9,12 @@ const pages = new Map([
     ["/", "index.html"],
     ["/index.html", "index.html"],
     ["/style.css", "style.css"],
+    ["/singing.css", "singing.css"],
     ["/app.js", "app.js"],
+    ["/singing.js", "singing.js"],
     ["/data/data.json", "data/data.json"],
     ["/datas/index.json", "datas/index.json"],
+    ["/datas/songs/index.json", "datas/songs/index.json"],
 ]);
 const contentTypes = {
     ".html": "text/html; charset=utf-8",
@@ -21,6 +24,7 @@ const contentTypes = {
     ".svg": "image/svg+xml",
     ".png": "image/png",
     ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
     ".webp": "image/webp",
     ".ico": "image/x-icon",
 };
@@ -28,6 +32,8 @@ const contentTypes = {
 const safeSegment = "[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?";
 const safeFile = "[^/\\\\:*?\"<>|\\u0000-\\u001f]+";
 const legacyImagePattern = new RegExp(`^/data/images/${safeFile}\\.svg$`, "iu");
+const songJsonPattern = new RegExp(`^/datas/songs/(${safeSegment})\\.json$`, "iu");
+const songImagePattern = new RegExp(`^/datas/songs/images/(${safeFile}\\.(?:svg|png|jpg|jpeg|webp))$`, "iu");
 const lessonJsonPattern = new RegExp(`^/datas/(${safeSegment})/(data|listening)\\.json$`, "iu");
 const lessonImagePattern = new RegExp(`^/datas/(${safeSegment})/images/(${safeFile}\\.(?:svg|png|jpg|webp))$`, "iu");
 
@@ -37,6 +43,18 @@ function resolveSafeFile(urlPath) {
 
     if (legacyImagePattern.test(urlPath)) {
         return urlPath.slice(1);
+    }
+
+    const songJsonMatch = urlPath.match(songJsonPattern);
+    if (songJsonMatch) {
+        return `datas/songs/${songJsonMatch[1]}.json`;
+    }
+
+    const songImageMatch = urlPath.match(songImagePattern);
+    if (songImageMatch) {
+        const fileName = songImageMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/songs/images/${fileName}`;
     }
 
     const lessonJsonMatch = urlPath.match(lessonJsonPattern);

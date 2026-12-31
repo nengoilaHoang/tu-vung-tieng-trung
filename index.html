@@ -10,7 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="singing.css">
     <script src="app.js" defer></script>
+    <script src="singing.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -120,6 +122,15 @@
                     </svg>
                     <span lang="zh-CN">这是什么？</span>
                     <span class="mode-tab-badge" id="ask-tab-badge" hidden></span>
+                </button>
+                <button type="button" class="mode-tab" id="tab-sing" role="tab" aria-selected="false" aria-controls="sing-panel" data-mode="sing">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                    <span>Luyện hát</span>
+                    <span class="mode-tab-badge" id="sing-tab-badge" hidden></span>
                 </button>
             </div>
         </header>
@@ -772,6 +783,598 @@
                         </button>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- MODE 5: SINGING PRACTICE STUDIO (Luyện hát tiếng Trung) -->
+        <section id="sing-panel" class="sing-panel" role="tabpanel" aria-labelledby="tab-sing" hidden>
+            <div id="sing-status" class="load-status" role="status" hidden>Đang tải ca khúc luyện hát…</div>
+
+            <div id="sing-workspace" class="sing-workspace" hidden>
+                <!-- Song Picker Strip (Scalable Library) -->
+                <section id="sing-song-picker-bar" class="sing-song-picker-bar" aria-label="Thư viện ca khúc">
+                    <div class="sing-picker-meta">
+                        <span class="sing-picker-seal" aria-hidden="true" lang="zh-CN">歌</span>
+                        <span class="sing-picker-heading">Thư viện bài hát</span>
+                        <span id="sing-catalog-count" class="lesson-type">0 bài hát</span>
+                    </div>
+                    <nav id="sing-song-picker" class="sing-song-picker" aria-label="Chọn bài hát"></nav>
+                </section>
+
+                <!-- Song Hero & Alias Note -->
+                <article class="sing-hero-card" aria-labelledby="sing-title-hanzi">
+                    <div class="sing-hero-cover">
+                        <img id="sing-cover-img" alt="Ảnh bìa ca khúc">
+                        <span class="sing-hero-seal" aria-hidden="true" lang="zh-CN">歌</span>
+                    </div>
+
+                    <div class="sing-hero-main">
+                        <div class="sing-hero-meta">
+                            <span id="sing-level-tag" class="sing-level-tag">HSK 3–5</span>
+                            <span id="sing-tempo-tag" class="sing-tempo-tag"></span>
+                            <span id="sing-mastery-pill" class="sing-mastery-pill">Đã thuộc 0 / 0 từ</span>
+                        </div>
+
+                        <div class="sing-hero-title-row">
+                            <h2 id="sing-title-hanzi" class="sing-title-hanzi" lang="zh-CN"></h2>
+                            <div class="sing-title-sub">
+                                <span id="sing-title-pinyin" class="sing-title-pinyin" lang="zh-Latn-pinyin"></span>
+                                <span class="sing-title-dot" aria-hidden="true">·</span>
+                                <span id="sing-title-vi" class="sing-title-vi"></span>
+                            </div>
+                        </div>
+
+                        <p id="sing-title-meaning" class="sing-title-meaning"></p>
+                        <p id="sing-credits" class="sing-credits"></p>
+                        <p id="sing-summary-vi" class="sing-summary-vi"></p>
+
+                        <aside id="sing-alias-note" class="sing-alias-note" aria-labelledby="sing-alias-title" hidden>
+                            <span class="sing-alias-seal" aria-hidden="true" lang="zh-CN">释</span>
+                            <div class="sing-alias-content">
+                                <strong id="sing-alias-title" class="sing-alias-title"></strong>
+                                <p id="sing-alias-body" class="sing-alias-body"></p>
+                            </div>
+                        </aside>
+
+                        <div id="sing-ref-links" class="sing-ref-links"></div>
+                    </div>
+                </article>
+
+                <!-- Studio Sub-View Switcher -->
+                <div id="sing-subtabs" class="sing-subtabs" role="tablist" aria-label="Khu vực luyện hát">
+                    <button type="button" class="sing-subtab" id="sing-subtab-lyrics" role="tab" aria-selected="true" aria-controls="sing-view-lyrics" data-sing-view="lyrics">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                        <span>Lời bài hát &amp; Tập hát</span>
+                    </button>
+                    <button type="button" class="sing-subtab" id="sing-subtab-vocab" role="tab" aria-selected="false" aria-controls="sing-view-vocab" data-sing-view="vocab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                            <path d="M8 7h8M8 11h6"/>
+                        </svg>
+                        <span>Từ vựng &amp; Giải thích</span>
+                        <span class="sing-subtab-badge" id="sing-vocab-count-badge">0</span>
+                    </button>
+                    <button type="button" class="sing-subtab" id="sing-subtab-cloze" role="tab" aria-selected="false" aria-controls="sing-view-cloze" data-sing-view="cloze">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+                        </svg>
+                        <span>Luyện điền lời</span>
+                    </button>
+                </div>
+
+                <!-- SUB-VIEW 1: INTERACTIVE LYRIC STAGE + CONSOLE + VOCAB INSPECTOR -->
+                <section id="sing-view-lyrics" class="sing-view-lyrics" role="tabpanel" aria-labelledby="sing-subtab-lyrics">
+                    <div class="sing-lyrics-layout">
+                        <!-- Left Sticky Column: Studio Console + Vocab Inspector -->
+                        <div class="sing-studio-col">
+                            <section id="sing-console" class="sing-console" aria-label="Bảng điều khiển tập hát">
+                                <div class="sing-console-top">
+                                    <div class="sing-live-state">
+                                        <span class="soundwave" id="sing-soundwave" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span>
+                                        </span>
+                                        <div class="sing-live-meta">
+                                            <span id="sing-live-text" class="sing-live-text" role="status" aria-live="polite">Sẵn sàng luyện hát</span>
+                                            <span id="sing-audio-source-badge" class="sing-audio-source-badge">Giọng đọc TTS</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="speed-control sing-speed-control" role="group" aria-label="Tốc độ phát">
+                                        <span class="speed-label">Tốc độ</span>
+                                        <button type="button" class="speed-btn sing-speed-btn" data-rate="0.65" aria-pressed="false">0.65x</button>
+                                        <button type="button" class="speed-btn sing-speed-btn" data-rate="0.8" aria-pressed="false">0.8x</button>
+                                        <button type="button" class="speed-btn sing-speed-btn" data-rate="1" aria-pressed="true">1x</button>
+                                    </div>
+                                </div>
+
+                                <div class="sing-transport">
+                                    <button type="button" id="sing-prev-btn" class="transport-icon-btn" aria-label="Câu trước" title="Câu trước">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M19 20 9 12l10-8v16Z"/>
+                                            <path d="M5 19V5"/>
+                                        </svg>
+                                    </button>
+
+                                    <button type="button" id="sing-play-btn" class="btn-primary sing-play-cta">
+                                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M7 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 7 5.2Z"/>
+                                        </svg>
+                                        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                                            <rect x="6" y="4.5" width="4.5" height="15" rx="1.4"/>
+                                            <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.4"/>
+                                        </svg>
+                                        <span id="sing-play-label">Đọc toàn bài</span>
+                                    </button>
+
+                                    <button type="button" id="sing-stop-btn" class="transport-icon-btn" aria-label="Dừng phát" title="Dừng phát">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <rect x="6" y="6" width="12" height="12" rx="2"/>
+                                        </svg>
+                                    </button>
+
+                                    <button type="button" id="sing-next-btn" class="transport-icon-btn" aria-label="Câu tiếp theo" title="Câu tiếp theo">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 4l10 8-10 8V4Z"/>
+                                            <path d="M19 5v14"/>
+                                        </svg>
+                                    </button>
+
+                                    <button type="button" id="sing-play-section-btn" class="btn-subtle sing-play-section-btn" title="Đọc riêng đoạn đang chọn">
+                                        <span>Đọc đoạn này</span>
+                                    </button>
+                                </div>
+
+                                <p id="sing-no-speech" class="listen-no-speech sing-no-speech" hidden>
+                                    Trình duyệt chưa hỗ trợ giọng đọc tự động tiếng Trung (Web Speech API). Bạn vẫn có thể nạp tệp nhạc gốc bên dưới, học lời bài hát và luyện từ vựng đầy đủ.
+                                </p>
+
+                                <!-- A-B Loop Controls -->
+                                <div class="sing-ab-bar">
+                                    <div class="sing-ab-controls">
+                                        <button type="button" id="sing-loop-line-btn" class="toggle-chip sing-loop-btn" aria-pressed="false" title="Lặp lại vô hạn câu đang chọn">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M17 2l4 4-4 4"/>
+                                                <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                                                <path d="M7 22l-4-4 4-4"/>
+                                                <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                                            </svg>
+                                            <span>Lặp 1 câu</span>
+                                        </button>
+
+                                        <div class="sing-ab-group" role="group" aria-label="Lặp đoạn A-B">
+                                            <button type="button" id="sing-ab-set-a-btn" class="btn-subtle sing-ab-btn" title="Gán câu hiện tại làm mốc A">Đặt A</button>
+                                            <button type="button" id="sing-ab-set-b-btn" class="btn-subtle sing-ab-btn" title="Gán câu hiện tại làm mốc B">Đặt B</button>
+                                            <button type="button" id="sing-ab-toggle-btn" class="toggle-chip sing-ab-toggle" aria-pressed="false" title="Bật hoặc tắt lặp đoạn từ A tới B">Lặp A–B</button>
+                                            <button type="button" id="sing-ab-clear-btn" class="btn-subtle sing-ab-clear-btn" hidden>Xóa</button>
+                                        </div>
+                                    </div>
+                                    <span id="sing-ab-status" class="sing-ab-status">A–B: Chưa chọn</span>
+                                </div>
+
+                                <!-- Expandable Tool 1: Local Audio & LRC Sync -->
+                                <details id="sing-media-details" class="sing-tool-details">
+                                    <summary class="sing-tool-summary">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                        <span>Nhạc gốc &amp; Đồng bộ LRC (cục bộ)</span>
+                                        <svg class="sing-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    </summary>
+
+                                    <div class="sing-tool-body">
+                                        <audio id="sing-audio-el" preload="metadata" hidden></audio>
+
+                                        <div class="sing-media-file-row">
+                                            <label class="btn-subtle sing-file-btn">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                    <polyline points="17 8 12 3 7 8"/>
+                                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                                </svg>
+                                                <span>Chọn nhạc (MP3/M4A/WAV)</span>
+                                                <input id="sing-audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="sr-only">
+                                            </label>
+                                            <span id="sing-audio-filename" class="sing-file-meta">Chưa chọn tệp nhạc</span>
+                                            <button type="button" id="sing-audio-clear-btn" class="btn-subtle sing-mini-clear-btn" hidden>Gỡ nhạc</button>
+                                        </div>
+
+                                        <div id="sing-audio-scrubber-row" class="sing-audio-scrubber-row" hidden>
+                                            <input id="sing-audio-seek" class="sing-audio-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tua thời gian bài hát">
+                                            <span id="sing-audio-time" class="sing-audio-time">00:00 / 00:00</span>
+                                        </div>
+
+                                        <div class="sing-lrc-row">
+                                            <label class="btn-subtle sing-file-btn">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                                                    <polyline points="14 2 14 8 20 8"/>
+                                                    <line x1="8" y1="13" x2="16" y2="13"/>
+                                                    <line x1="8" y1="17" x2="14" y2="17"/>
+                                                </svg>
+                                                <span>Nạp tệp .LRC</span>
+                                                <input id="sing-lrc-file" type="file" accept=".lrc,.txt,text/plain" class="sr-only">
+                                            </label>
+                                            <span id="sing-lrc-status" class="sing-file-meta">Dùng mốc thời gian có sẵn</span>
+                                        </div>
+
+                                        <div class="sing-offset-row">
+                                            <span class="sing-offset-label">Độ trễ đồng bộ</span>
+                                            <div class="sing-offset-controls">
+                                                <button type="button" id="sing-offset-dec-btn" class="btn-subtle sing-offset-btn">−0.5s</button>
+                                                <span id="sing-offset-value" class="sing-offset-value">0.0s</span>
+                                                <button type="button" id="sing-offset-inc-btn" class="btn-subtle sing-offset-btn">+0.5s</button>
+                                                <button type="button" id="sing-offset-reset-btn" class="btn-subtle sing-offset-reset">Reset</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </details>
+
+                                <!-- Expandable Tool 2: Voice Shadowing Recorder -->
+                                <details id="sing-recorder-details" class="sing-tool-details">
+                                    <summary class="sing-tool-summary">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                            <line x1="12" y1="19" x2="12" y2="22"/>
+                                        </svg>
+                                        <span>Thu âm nhại giọng (Shadowing)</span>
+                                        <svg class="sing-tool-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                    </summary>
+
+                                    <div class="sing-tool-body">
+                                        <p id="sing-rec-target" class="sing-rec-target">Chọn một câu hát để tập thu âm nhại giọng.</p>
+
+                                        <div class="sing-rec-actions">
+                                            <button type="button" id="sing-rec-toggle-btn" class="btn-secondary sing-rec-toggle-btn">
+                                                <span class="sing-rec-dot" aria-hidden="true"></span>
+                                                <span id="sing-rec-toggle-label">Thu âm</span>
+                                            </button>
+                                            <button type="button" id="sing-rec-play-btn" class="btn-subtle" disabled>Nghe lại giọng bạn</button>
+                                            <button type="button" id="sing-rec-compare-btn" class="btn-accent-soft sing-rec-compare-btn" disabled>So sánh: Mẫu → Bạn</button>
+                                            <button type="button" id="sing-rec-clear-btn" class="btn-subtle sing-mini-clear-btn" hidden>Xóa bản thu</button>
+                                        </div>
+
+                                        <p id="sing-rec-status" class="sing-rec-status" role="status" aria-live="polite">
+                                            Bấm «Thu âm» để ghi lại câu hát của bạn (xử lý 100% trên trình duyệt).
+                                        </p>
+                                        <audio id="sing-rec-audio" class="sing-rec-audio" controls hidden></audio>
+                                    </div>
+                                </details>
+                            </section>
+
+                            <!-- Mobile Bottom Sheet Backdrop & Sticky/Sheet Vocab Inspector -->
+                            <div id="sing-inspector-backdrop" class="sing-inspector-backdrop" hidden></div>
+                            <aside id="sing-vocab-inspector" class="sing-vocab-inspector" aria-label="Giải thích từ vựng trong lời bài hát">
+                                <header class="sing-inspector-head">
+                                    <div class="sing-inspector-head-left">
+                                        <span class="card-seal" aria-hidden="true" lang="zh-CN">解</span>
+                                        <h3>Giải thích từ vựng</h3>
+                                    </div>
+                                    <button type="button" id="sing-inspector-close-btn" class="icon-btn sing-inspector-close-btn" aria-label="Đóng bảng giải thích" title="Đóng (Esc)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M18 6 6 18M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </header>
+
+                                <div id="sing-inspector-empty" class="sing-inspector-empty">
+                                    <p>Bấm vào bất kỳ từ gạch chân nào trong lời bài hát để xem Pinyin, âm Hán Việt, giải nghĩa sắc thái và ví dụ đời sống.</p>
+                                </div>
+
+                                <div id="sing-inspector-body" class="sing-inspector-body" hidden>
+                                    <div class="sing-insp-badges-row">
+                                        <div class="sing-insp-tags">
+                                            <span id="sing-insp-category" class="sing-cat-badge">Từ vựng</span>
+                                            <span id="sing-insp-hsk" class="sing-hsk-badge">HSK 4</span>
+                                        </div>
+                                        <button type="button" id="sing-insp-mastered-btn" class="sing-mastered-btn" aria-pressed="false">
+                                            <span aria-hidden="true">✓</span>
+                                            <span id="sing-insp-mastered-label">Đánh dấu thuộc</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="sing-insp-word-row">
+                                        <div class="sing-insp-word-main">
+                                            <h3 id="sing-insp-hanzi" class="sing-insp-hanzi" lang="zh-CN"></h3>
+                                            <div class="sing-insp-reading">
+                                                <span id="sing-insp-pinyin" class="sing-insp-pinyin" lang="zh-Latn-pinyin"></span>
+                                                <span class="sing-hanviet-pill">Hán Việt: <strong id="sing-insp-hanviet"></strong></span>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="sing-insp-speak-btn" class="match-speak-btn" aria-label="Nghe phát âm từ này" title="Nghe phát âm">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+
+                                    <p id="sing-insp-meaning" class="sing-insp-meaning"></p>
+                                    <p id="sing-insp-explanation" class="sing-insp-explanation"></p>
+                                    <p id="sing-insp-tone-note" class="sing-insp-tone-note" hidden></p>
+
+                                    <button type="button" id="sing-insp-lyric-ref" class="sing-insp-lyric-ref" hidden></button>
+
+                                    <div id="sing-insp-example" class="sing-insp-example">
+                                        <div class="sing-insp-ex-head">
+                                            <span>Ví dụ giao tiếp đời sống</span>
+                                            <button type="button" id="sing-insp-ex-speak-btn" class="match-speak-btn sing-ex-speak-btn" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <p id="sing-insp-ex-hanzi" class="sing-insp-ex-hanzi" lang="zh-CN"></p>
+                                        <p id="sing-insp-ex-pinyin" class="sing-insp-ex-pinyin" lang="zh-Latn-pinyin"></p>
+                                        <p id="sing-insp-ex-meaning" class="sing-insp-ex-meaning"></p>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+
+                        <!-- Right Column: Interactive Karaoke Lyric Sheet -->
+                        <section id="sing-lyrics-card" class="sing-lyrics-card" aria-labelledby="sing-lyrics-heading">
+                            <header class="sing-lyrics-head">
+                                <div class="sing-lyrics-title-row">
+                                    <h3 id="sing-lyrics-heading">Lời bài hát tương tác</h3>
+                                    <span class="sing-lyrics-hint">Bấm câu để tập hát · bấm từ gạch chân để tra nghĩa</span>
+                                </div>
+
+                                <nav id="sing-section-nav" class="sing-section-nav" aria-label="Nhảy nhanh tới đoạn bài hát"></nav>
+
+                                <div class="sing-toggle-bar" role="group" aria-label="Tùy chỉnh hiển thị lời bài hát">
+                                    <button type="button" id="sing-toggle-pinyin" class="toggle-chip scaffold-chip" aria-pressed="true">
+                                        <span class="chip-dot" aria-hidden="true"></span>
+                                        <span>Pinyin</span>
+                                    </button>
+                                    <button type="button" id="sing-toggle-vi" class="toggle-chip scaffold-chip" aria-pressed="true">
+                                        <span class="chip-dot" aria-hidden="true"></span>
+                                        <span>Nghĩa Việt</span>
+                                    </button>
+                                    <button type="button" id="sing-toggle-tips" class="toggle-chip scaffold-chip" aria-pressed="true">
+                                        <span class="chip-dot" aria-hidden="true"></span>
+                                        <span>Mẹo hát &amp; phát âm</span>
+                                    </button>
+                                    <button type="button" id="sing-toggle-autoscroll" class="toggle-chip scaffold-chip" aria-pressed="true">
+                                        <span class="chip-dot" aria-hidden="true"></span>
+                                        <span>Tự cuộn</span>
+                                    </button>
+                                </div>
+                            </header>
+
+                            <div id="sing-guide-box" class="sing-guide-box" hidden></div>
+                            <div id="sing-lyrics-list" class="sing-lyrics-list"></div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- SUB-VIEW 2: DEDICATED VOCABULARY & EXPLANATION -->
+                <section id="sing-view-vocab" class="sing-view-vocab" role="tabpanel" aria-labelledby="sing-subtab-vocab" hidden>
+                    <div class="sing-vocab-shell">
+                        <header class="sing-vocab-top">
+                            <div class="sing-vocab-title-wrap">
+                                <h3>Từ vựng &amp; Giải thích trong bài</h3>
+                                <span id="sing-vocab-result-count" class="lesson-type">0 mục</span>
+                            </div>
+
+                            <div class="sing-vocab-progress-wrap">
+                                <div class="progress-label">
+                                    <label for="sing-vocab-progress">Tiến độ ghi nhớ</label>
+                                    <span id="sing-vocab-progress-text">Đã thuộc 0 / 0 từ</span>
+                                </div>
+                                <progress id="sing-vocab-progress" value="0" max="1"></progress>
+                            </div>
+                        </header>
+
+                        <div class="sing-vocab-toolbar">
+                            <div class="sing-vocab-toolbar-row">
+                                <div class="sing-search-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.3-4.3"/>
+                                    </svg>
+                                    <input id="sing-vocab-search" class="sing-vocab-search" type="search" placeholder="Tìm Hán tự, Pinyin, Hán Việt hoặc nghĩa tiếng Việt…" aria-label="Tìm kiếm từ vựng trong bài hát">
+                                </div>
+
+                                <div class="sing-vocab-selects">
+                                    <select id="sing-vocab-section-filter" class="sing-select" aria-label="Lọc theo đoạn bài hát">
+                                        <option value="all">Tất cả các đoạn</option>
+                                    </select>
+                                    <select id="sing-vocab-hsk-filter" class="sing-select" aria-label="Lọc theo cấp độ HSK">
+                                        <option value="all">Mọi cấp HSK</option>
+                                        <option value="hsk1-3">HSK 1–3</option>
+                                        <option value="HSK 4">HSK 4</option>
+                                        <option value="HSK 5">HSK 5</option>
+                                        <option value="HSK 6+">HSK 6 / Ngoài HSK</option>
+                                    </select>
+                                    <button type="button" id="sing-vocab-unmastered-only" class="toggle-chip" aria-pressed="false">
+                                        <span class="chip-dot" aria-hidden="true"></span>
+                                        <span>Chưa thuộc</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="sing-vocab-cat-filters" class="sing-vocab-cat-filters" role="group" aria-label="Lọc theo loại từ">
+                                <button type="button" class="sing-filter-pill" data-cat="all" aria-pressed="true">Tất cả</button>
+                                <button type="button" class="sing-filter-pill" data-cat="word" aria-pressed="false">Từ vựng</button>
+                                <button type="button" class="sing-filter-pill" data-cat="idiom" aria-pressed="false">Thành ngữ</button>
+                                <button type="button" class="sing-filter-pill" data-cat="grammar" aria-pressed="false">Ngữ pháp</button>
+                                <button type="button" class="sing-filter-pill" data-cat="poetic" aria-pressed="false">Hình ảnh thơ</button>
+                            </div>
+                        </div>
+
+                        <div id="sing-vocab-grid" class="sing-vocab-grid"></div>
+                        <p id="sing-vocab-empty" class="sing-vocab-empty" hidden>Không tìm thấy từ vựng nào khớp với bộ lọc hiện tại.</p>
+                    </div>
+                </section>
+
+                <!-- SUB-VIEW 3: ACTIVE RECALL CLOZE PRACTICE (Luyện điền lời) -->
+                <section id="sing-view-cloze" class="sing-view-cloze" role="tabpanel" aria-labelledby="sing-subtab-cloze" hidden>
+                    <div class="sing-cloze-shell">
+                        <div class="sing-cloze-top">
+                            <div class="sing-cloze-controls">
+                                <div id="sing-cloze-scope" class="segmented-mini" role="group" aria-label="Phạm vi câu hát">
+                                    <button type="button" class="seg-btn sing-cloze-scope-btn" data-scope="all" aria-pressed="true">Cả bài</button>
+                                    <button type="button" class="seg-btn sing-cloze-scope-btn" data-scope="chorus" aria-pressed="false">Điệp khúc</button>
+                                    <button type="button" class="seg-btn sing-cloze-scope-btn" data-scope="unmastered" aria-pressed="false">Từ chưa thuộc</button>
+                                </div>
+
+                                <div id="sing-cloze-mode" class="segmented-mini" role="group" aria-label="Hình thức điền lời">
+                                    <button type="button" class="seg-btn sing-cloze-mode-btn" data-input-mode="choices" aria-pressed="true">Chọn thẻ từ</button>
+                                    <button type="button" class="seg-btn sing-cloze-mode-btn" data-input-mode="type" aria-pressed="false">Tự gõ Hán tự</button>
+                                </div>
+                            </div>
+
+                            <button type="button" id="sing-cloze-restart-btn" class="btn-subtle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                </svg>
+                                <span>Vòng mới</span>
+                            </button>
+                        </div>
+
+                        <div class="sing-cloze-stats-bar">
+                            <div class="quiz-progress-wrap">
+                                <div class="progress-label">
+                                    <span id="sing-cloze-progress-text">Câu 1 / 10</span>
+                                </div>
+                                <progress id="sing-cloze-progress" value="0" max="10"></progress>
+                            </div>
+
+                            <div class="quiz-metrics sing-cloze-metrics" aria-label="Chỉ số luyện điền lời">
+                                <div class="metric-pill metric-streak">
+                                    <span class="metric-label">Chuỗi</span>
+                                    <strong id="sing-cloze-streak">0</strong>
+                                </div>
+                                <div class="metric-pill">
+                                    <span class="metric-label">Đúng</span>
+                                    <strong id="sing-cloze-score">0</strong>
+                                </div>
+                                <div class="metric-pill">
+                                    <span class="metric-label">Chính xác</span>
+                                    <strong id="sing-cloze-accuracy">100%</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Cloze Stage -->
+                        <div id="sing-cloze-stage" class="sing-cloze-stage">
+                            <div class="sing-cloze-card">
+                                <div class="sing-cloze-card-head">
+                                    <span id="sing-cloze-section-tag" class="sing-section-badge">Chorus</span>
+                                    <div class="sing-cloze-head-tools">
+                                        <button type="button" id="sing-cloze-speak-line-btn" class="btn-subtle">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+                                                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                            </svg>
+                                            <span>Nghe câu hát</span>
+                                        </button>
+                                        <button type="button" id="sing-cloze-hint-btn" class="btn-subtle">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M9 18h6m-5 3h4"/>
+                                                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/>
+                                            </svg>
+                                            <span>Gợi ý (0/2)</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <p id="sing-cloze-prev-line" class="sing-cloze-prev-line" lang="zh-CN" hidden></p>
+                                <div id="sing-cloze-prompt-hanzi" class="sing-cloze-prompt-hanzi" lang="zh-CN"></div>
+                                <p id="sing-cloze-vi-cue" class="sing-cloze-vi-cue"></p>
+                                <div id="sing-cloze-hints" class="sing-cloze-hints ask-hints-area" hidden></div>
+
+                                <div id="sing-cloze-choices" class="sing-cloze-choices" role="group" aria-label="Chọn từ còn thiếu"></div>
+
+                                <div id="sing-cloze-type-wrap" class="sing-cloze-type-wrap" hidden>
+                                    <input
+                                        id="sing-cloze-input"
+                                        class="ask-input sing-cloze-input"
+                                        type="text"
+                                        lang="zh-CN"
+                                        autocomplete="off"
+                                        autocorrect="off"
+                                        autocapitalize="off"
+                                        spellcheck="false"
+                                        enterkeyhint="done"
+                                        placeholder="Nhập chữ Hán còn thiếu…"
+                                        aria-label="Nhập chữ Hán điền vào chỗ trống"
+                                    >
+                                    <button type="button" id="sing-cloze-submit-btn" class="btn-primary">
+                                        <span>Kiểm tra</span>
+                                    </button>
+                                </div>
+
+                                <div id="sing-cloze-feedback" class="sing-cloze-feedback" role="status" aria-live="polite" hidden>
+                                    <div class="sing-cloze-feedback-body">
+                                        <p id="sing-cloze-feedback-msg" class="sing-cloze-feedback-msg"></p>
+                                        <p id="sing-cloze-feedback-detail" class="sing-cloze-feedback-detail"></p>
+                                    </div>
+                                    <button type="button" id="sing-cloze-next-btn" class="btn-primary sing-cloze-next-btn">
+                                        <span>Câu tiếp theo →</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cloze Summary (Cinnabar Evaluation Stamp) -->
+                        <div id="sing-cloze-summary" class="quiz-summary sing-cloze-summary" hidden>
+                            <div class="summary-hero">
+                                <div class="summary-seal-wrap" aria-hidden="true">
+                                    <div class="summary-seal" id="sing-cloze-summary-seal">
+                                        <span class="summary-seal-hanzi" id="sing-cloze-summary-seal-hanzi" lang="zh-CN">知音</span>
+                                    </div>
+                                    <span class="summary-rank-pill" id="sing-cloze-summary-rank">Xuất sắc</span>
+                                </div>
+                                <p class="eyebrow">Hoàn thành luyện điền lời</p>
+                                <h2 id="sing-cloze-summary-title">Thuộc lòng giai điệu!</h2>
+                            </div>
+
+                            <div class="summary-stats sing-cloze-summary-stats">
+                                <div class="summary-stat">
+                                    <span class="summary-stat-label">Độ chính xác</span>
+                                    <strong id="sing-cloze-summary-accuracy" class="summary-stat-value">100%</strong>
+                                </div>
+                                <div class="summary-stat summary-stat-amber">
+                                    <span class="summary-stat-label">Chuỗi cao nhất</span>
+                                    <strong id="sing-cloze-summary-streak" class="summary-stat-value">0</strong>
+                                </div>
+                                <div class="summary-stat">
+                                    <span class="summary-stat-label">Số câu đúng</span>
+                                    <strong id="sing-cloze-summary-score" class="summary-stat-value">0 / 0</strong>
+                                </div>
+                            </div>
+
+                            <div class="summary-missed">
+                                <div class="summary-missed-head">
+                                    <h3>Từ cần ôn lại trong bài hát</h3>
+                                </div>
+                                <div id="sing-cloze-missed-list" class="missed-list"></div>
+                            </div>
+
+                            <div class="summary-actions">
+                                <button type="button" id="sing-cloze-review-btn" class="btn-primary" hidden>
+                                    <span>Ôn lại câu sai</span>
+                                </button>
+                                <button type="button" id="sing-cloze-replay-btn" class="btn-secondary">
+                                    <span>Luyện vòng mới</span>
+                                </button>
+                                <button type="button" id="sing-cloze-back-lyrics-btn" class="btn-subtle">
+                                    <span>Quay lại lời bài hát</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
         </section>
     </main>

@@ -67,6 +67,9 @@ const dom = {
     quizTabCount: document.querySelector("#quiz-tab-count"),
     tabAsk: document.querySelector("#tab-ask"),
     askTabBadge: document.querySelector("#ask-tab-badge"),
+    tabSing: document.querySelector("#tab-sing"),
+    singTabBadge: document.querySelector("#sing-tab-badge"),
+    singPanel: document.querySelector("#sing-panel"),
     status: document.querySelector("#load-status"),
     fileFallback: document.querySelector("#file-fallback"),
     fileInput: document.querySelector("#room-file"),
@@ -270,7 +273,10 @@ const appState = {
     currentSlug: null,
     currentImageBase: "data/images",
     currentRoom: null,
-    currentMode: "learn", // "learn" | "listen" | "quiz"
+    currentMode: "learn", // "learn" | "listen" | "quiz" | "ask" | "sing"
+    currentSongSlug: null,
+    pendingSongSlug: null,
+    singHeaderMeta: null,
     selectedItemIndex: 0,
     sceneButtons: [],
     vocabChips: [],
@@ -627,6 +633,7 @@ function readRouteFromUrl() {
 
     return {
         lesson: lesson || null,
+        song: params.get("song") || null,
         mode:
             mode === "quiz"
                 ? "quiz"
@@ -634,23 +641,35 @@ function readRouteFromUrl() {
                     ? "listen"
                     : mode === "ask" || mode === "write"
                         ? "ask"
-                        : "learn",
+                        : mode === "sing"
+                            ? "sing"
+                            : "learn",
     };
 }
 
-function syncUrl(slug, mode, replace = false) {
+function syncUrl(slug, mode, replace = false, extra = {}) {
     if (location.protocol === "file:" || !slug) return;
     try {
         const url = new URL(location.href);
         url.searchParams.set("lesson", slug);
-        if (mode === "quiz" || mode === "listen" || mode === "ask") {
+        if (mode === "quiz" || mode === "listen" || mode === "ask" || mode === "sing") {
             url.searchParams.set("mode", mode);
         } else {
             url.searchParams.delete("mode");
         }
+        const songSlug = extra.songSlug ?? appState.currentSongSlug;
+        if (mode === "sing" && songSlug) {
+            url.searchParams.set("song", songSlug);
+        } else {
+            url.searchParams.delete("song");
+        }
         url.hash = "";
         const method = replace ? "replaceState" : "pushState";
-        history[method]({ lesson: slug, mode }, "", url.toString());
+        history[method](
+            { lesson: slug, mode, song: mode === "sing" ? songSlug : null },
+            "",
+            url.toString()
+        );
     } catch {
         // Ignore history restrictions.
     }
@@ -735,7 +754,7 @@ function renderLessonMenu() {
         const isCurrent = meta.slug === appState.currentSlug;
         const pigment = getTopicColor(meta.slug, idx);
 
-        if (isCurrent) {
+        if (isCurrent && appState.currentMode !== "sing") {
             document.documentElement.style.setProperty("--topic-accent", pigment);
             dom.topicIndexSeal.textContent = getHanziNumeral(idx);
         }
@@ -807,8 +826,9 @@ function renderLessonMenu() {
         button.append(thumb, body, bar);
 
         button.addEventListener("click", () => {
-            if (meta.slug !== appState.currentSlug) {
-                selectLesson(meta.slug, appState.currentMode, { updateUrl: true });
+            const targetMode = appState.currentMode === "sing" ? "learn" : appState.currentMode;
+            if (meta.slug !== appState.currentSlug || appState.currentMode === "sing") {
+                selectLesson(meta.slug, targetMode, { updateUrl: true });
             }
         });
 
@@ -816,7 +836,7 @@ function renderLessonMenu() {
     });
 
     dom.lessonMenu.replaceChildren(fragment);
-    dom.lessonMenuSection.hidden = false;
+    dom.lessonMenuSection.hidden = appState.currentMode === "sing";
     updateOverallProgress();
     renderHandbookGrid();
     requestAnimationFrame(updateRibbonArrowStates);
@@ -939,8 +959,11 @@ function renderHandbookGrid() {
 
         card.addEventListener("click", () => {
             closeHandbookModal({ restoreFocus: false });
+            const targetMode = appState.currentMode === "sing" ? "learn" : appState.currentMode;
             if (meta.slug !== appState.currentSlug) {
-                selectLesson(meta.slug, appState.currentMode, { updateUrl: true });
+                selectLesson(meta.slug, targetMode, { updateUrl: true });
+            } else if (appState.currentMode === "sing") {
+                setMode("learn", { updateUrl: true });
             }
         });
 
@@ -984,7 +1007,52 @@ function updateActiveLessonTabProgress() {
 
 /* ---------- Mode Switching ---------- */
 
-function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false } = {}) {
+function restoreTopicHeader() {
+    const room = appState.currentRoom;
+    if (room) {
+        dom.roomTitle.textContent = room.title;
+        dom.roomTitleHanzi.textContent = room.titleHanzi ?? "";
+        dom.roomTitlePinyin.textContent = room.titlePinyin ?? "";
+        dom.roomTitleReading.hidden = !dom.roomTitleHanzi.textContent;
+    }
+    const lessons = appState.catalog?.lessons || [];
+    const idx = lessons.findIndex((l) => l.slug === appState.currentSlug);
+    if (idx !== -1) {
+        const pigment = getTopicColor(appState.currentSlug, idx);
+        document.documentElement.style.setProperty("--topic-accent", pigment);
+        dom.topicIndexSeal.textContent = getHanziNumeral(idx);
+    }
+}
+
+function applySingHeader(meta = null) {
+    dom.topicIndexSeal.textContent = "歌";
+    dom.modeEyebrow.textContent = "Luyện hát tiếng Trung qua ca khúc";
+    dom.roomTitle.textContent = "Luyện hát tiếng Trung";
+    dom.introText.textContent =
+        "Nghe từng câu, bấm vào từ vựng để xem giải thích & Hán Việt, lặp đoạn A–B, thu âm nhại giọng và luyện điền lời.";
+
+    const headerMeta = meta || appState.singHeaderMeta;
+    if (headerMeta) {
+        const rawHanzi = headerMeta.titleHanzi || "";
+        const formattedHanzi = rawHanzi
+            ? rawHanzi.startsWith("《")
+                ? rawHanzi
+                : `《${rawHanzi}》`
+            : "";
+        dom.roomTitleHanzi.textContent = formattedHanzi;
+        dom.roomTitlePinyin.textContent = headerMeta.titlePinyin || "";
+        dom.roomTitleReading.hidden = !formattedHanzi;
+        if (headerMeta.accentColor) {
+            document.documentElement.style.setProperty("--topic-accent", headerMeta.accentColor);
+        }
+    } else {
+        dom.roomTitleHanzi.textContent = "";
+        dom.roomTitlePinyin.textContent = "";
+        dom.roomTitleReading.hidden = true;
+    }
+}
+
+function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, songSlug = null } = {}) {
     const normalized =
         mode === "quiz"
             ? "quiz"
@@ -992,7 +1060,9 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false }
                 ? "listen"
                 : mode === "ask" || mode === "write"
                     ? "ask"
-                    : "learn";
+                    : mode === "sing" && dom.singPanel
+                        ? "sing"
+                        : "learn";
     const prevMode = appState.currentMode;
     appState.currentMode = normalized;
 
@@ -1000,21 +1070,60 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false }
     const isListen = normalized === "listen";
     const isQuiz = normalized === "quiz";
     const isAsk = normalized === "ask";
+    const isSing = normalized === "sing";
 
     if (prevMode === "listen" && !isListen) {
         stopListeningPlayback({ resetIndex: false });
+    }
+    if (prevMode === "sing" && !isSing) {
+        window.GocTiengTrungSing?.onLeave?.();
+    }
+    if (prevMode !== normalized && speechSupported) {
+        try {
+            window.speechSynthesis.cancel();
+        } catch {
+            // Ignore speech cancel errors.
+        }
+    }
+
+    document.body.classList.toggle("is-sing-mode", isSing);
+    if (dom.lessonMenuSection) {
+        dom.lessonMenuSection.hidden = isSing || !(appState.catalog?.lessons?.length);
+    }
+
+    if (prevMode === "sing" && !isSing) {
+        restoreTopicHeader();
     }
 
     dom.tabLearn.setAttribute("aria-selected", String(isLearn));
     dom.tabListen.setAttribute("aria-selected", String(isListen));
     dom.tabQuiz.setAttribute("aria-selected", String(isQuiz));
     dom.tabAsk.setAttribute("aria-selected", String(isAsk));
+    dom.tabSing?.setAttribute("aria-selected", String(isSing));
     dom.lessonPanel.hidden = !isLearn;
     dom.listenPanel.hidden = !isListen;
     dom.quizPanel.hidden = !isQuiz;
     dom.askPanel.hidden = !isAsk;
+    if (dom.singPanel) {
+        dom.singPanel.hidden = !isSing;
+    }
 
-    if (isQuiz) {
+    if (isSing) {
+        stopQuizTimer();
+        stopListeningPlayback({ resetIndex: false });
+        if (songSlug) {
+            appState.pendingSongSlug = songSlug;
+        }
+        applySingHeader();
+        if (updateUrl && appState.currentSlug) {
+            syncUrl(appState.currentSlug, normalized, false, {
+                songSlug: appState.currentSongSlug || songSlug,
+            });
+        }
+        window.GocTiengTrungSing?.onEnter?.({
+            songSlug: songSlug || appState.currentSongSlug || undefined,
+        });
+    } else if (isQuiz) {
         dom.modeEyebrow.textContent = "Kiểm tra ghép cặp từ";
         dom.introText.textContent =
             "Ghép đúng 5 cặp Nghĩa tiếng Việt ↔ Chữ Hán để nạp thêm từ mới cho tới hết bài.";
@@ -1049,13 +1158,23 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false }
             "Bấm trực tiếp vào từng vật trong tranh để xem số lượng, lượng từ, chữ Hán, Pinyin và nghe phát âm.";
     }
 
-    if (updateUrl && appState.currentSlug) {
-        syncUrl(appState.currentSlug, normalized, false);
+    if (!isSing && updateUrl && appState.currentSlug) {
+        syncUrl(appState.currentSlug, normalized, false, { songSlug: null });
     }
     updateDocumentTitle();
 }
 
 function updateDocumentTitle() {
+    if (appState.currentMode === "sing") {
+        const songHanzi = appState.singHeaderMeta?.titleHanzi;
+        const formatted = songHanzi
+            ? songHanzi.startsWith("《")
+                ? songHanzi
+                : `《${songHanzi}》`
+            : "Luyện hát tiếng Trung";
+        document.title = `Luyện hát: ${formatted} · Góc tiếng Trung`;
+        return;
+    }
     if (!appState.currentRoom) return;
     const prefix =
         appState.currentMode === "quiz"
@@ -3643,7 +3762,7 @@ async function fetchLessonData(meta) {
     return data;
 }
 
-async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl = false } = {}) {
+async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl = false, songSlug = null } = {}) {
     const meta = appState.catalog?.lessons?.find((l) => l.slug === slug);
     if (!meta) return;
 
@@ -3653,6 +3772,9 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
     try {
         clearAllQuizTimers();
         stopListeningPlayback({ resetIndex: true, silentStatus: true });
+        if (appState.currentMode === "sing" && mode !== "sing") {
+            window.GocTiengTrungSing?.onLeave?.();
+        }
         listenState.slug = null;
         listenState.data = null;
 
@@ -3664,10 +3786,12 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
         updateListenTabBadge();
         updateAskTabBadge();
         renderLessonMenu();
-        setMode(mode, { updateUrl: false, resetQuiz: true, resetAsk: true });
+        setMode(mode, { updateUrl: false, resetQuiz: true, resetAsk: true, songSlug });
 
         if (updateUrl) {
-            syncUrl(meta.slug, appState.currentMode, replaceUrl);
+            syncUrl(meta.slug, appState.currentMode, replaceUrl, {
+                songSlug: appState.currentMode === "sing" ? (appState.currentSongSlug || songSlug) : null,
+            });
         }
 
         // Smoothly bring active ribbon pill into view.
@@ -3707,7 +3831,11 @@ async function initApp() {
                     ? catalog.defaultLesson
                     : catalog.lessons[0].slug;
 
-        await selectLesson(targetSlug, route.mode, { updateUrl: true, replaceUrl: true });
+        await selectLesson(targetSlug, route.mode, {
+            updateUrl: true,
+            replaceUrl: true,
+            songSlug: route.song,
+        });
         return;
     } catch {
         // Graceful fallback to legacy single lesson in data/data.json
@@ -3716,7 +3844,7 @@ async function initApp() {
             if (!legacyRes.ok) throw new Error(`HTTP ${legacyRes.status}`);
             const room = await legacyRes.json();
             renderRoom(room, { slug: "default", imageBase: "data/images" });
-            setMode(route.mode, { updateUrl: false, resetQuiz: true });
+            setMode(route.mode, { updateUrl: false, resetQuiz: true, songSlug: route.song });
         } catch {
             dom.status.textContent = "Chưa tải được dữ liệu bài học. Hãy mở bằng mo-web.cmd hoặc chọn tệp data.json bên dưới.";
             dom.status.hidden = false;
@@ -3773,6 +3901,12 @@ dom.tabQuiz.addEventListener("click", () => {
 dom.tabAsk.addEventListener("click", () => {
     if (appState.currentMode !== "ask") {
         setMode("ask", { updateUrl: true, resetAsk: askState.phase === "finished" || !askState.pool.length });
+    }
+});
+
+dom.tabSing?.addEventListener("click", () => {
+    if (appState.currentMode !== "sing") {
+        setMode("sing", { updateUrl: true });
     }
 });
 
@@ -3890,6 +4024,7 @@ dom.listenBlindBtn.addEventListener("click", () => {
 
 window.addEventListener("pagehide", () => {
     stopListeningPlayback({ resetIndex: false, silentStatus: true });
+    window.GocTiengTrungSing?.onLeave?.();
 });
 
 // Learn controls
@@ -4150,9 +4285,11 @@ window.addEventListener("popstate", () => {
     const hasSlug = route.lesson && appState.catalog.lessons.some((l) => l.slug === route.lesson);
     const targetSlug = hasSlug ? route.lesson : appState.currentSlug;
     if (targetSlug && targetSlug !== appState.currentSlug) {
-        selectLesson(targetSlug, route.mode, { updateUrl: false });
+        selectLesson(targetSlug, route.mode, { updateUrl: false, songSlug: route.song });
     } else if (route.mode !== appState.currentMode) {
-        setMode(route.mode, { updateUrl: false });
+        setMode(route.mode, { updateUrl: false, songSlug: route.song });
+    } else if (route.mode === "sing" && route.song && route.song !== appState.currentSongSlug) {
+        window.GocTiengTrungSing?.loadSong?.(route.song, { updateUrl: false });
     }
 });
 
@@ -4163,5 +4300,48 @@ new ResizeObserver(() => {
         ? "Vuốt hoặc cuộn ngang để xem cả hình, rồi bấm vào vật để mở thẻ từ."
         : "Bấm trực tiếp vào vật trong hình để mở thẻ từ.";
 }).observe(dom.roomScroll);
+
+// Public bridge for modular singing.js
+window.GocTiengTrungApp = {
+    speechSupported,
+    getChineseVoice() {
+        if (!speechSupported) return null;
+        if (!cachedZhVoice) cachedZhVoice = pickChineseVoice();
+        return cachedZhVoice;
+    },
+    speakChinese,
+    isSingMode() {
+        return appState.currentMode === "sing";
+    },
+    getRequestedSongSlug() {
+        return appState.pendingSongSlug || appState.currentSongSlug || readRouteFromUrl().song || null;
+    },
+    setSingTabBadge(text) {
+        if (!dom.singTabBadge) return;
+        const val = typeof text === "string" ? text.trim() : "";
+        dom.singTabBadge.textContent = val;
+        dom.singTabBadge.hidden = !val;
+    },
+    updateSingHeader({ titleVi, titleHanzi, titlePinyin, accentColor, songSlug, updateUrl = false, replaceUrl = false } = {}) {
+        if (songSlug) {
+            appState.currentSongSlug = songSlug;
+            appState.pendingSongSlug = null;
+        }
+        appState.singHeaderMeta = {
+            titleVi: titleVi || "",
+            titleHanzi: titleHanzi || "",
+            titlePinyin: titlePinyin || "",
+            accentColor: accentColor || "",
+            songSlug: songSlug || appState.currentSongSlug || "",
+        };
+        if (appState.currentMode === "sing") {
+            applySingHeader(appState.singHeaderMeta);
+            updateDocumentTitle();
+            if (updateUrl && appState.currentSlug && appState.currentSongSlug) {
+                syncUrl(appState.currentSlug, "sing", replaceUrl, { songSlug: appState.currentSongSlug });
+            }
+        }
+    },
+};
 
 initApp();

@@ -1,0 +1,27 @@
+{
+  "defaultSong": "hai-yu-ni",
+  "songs": [
+    {
+      "slug": "hai-yu-ni",
+      "title": "Hải Dữ Nhĩ",
+      "titleHanzi": "海屿你",
+      "titlePinyin": "Hǎi Yǔ Nǐ",
+      "artist": "马也_Crabbit / Cole先生",
+      "year": 2022,
+      "level": "HSK 3–6",
+      "bpm": 75,
+      "mood": "C-Pop Ballad · Da diết, tiếc nuối",
+      "cover": "hai-yu-ni.svg",
+      "accentColor": "#1E4E68",
+      "lineCount": 48,
+      "vocabCount": 58,
+      "file": "datas/songs/hai-yu-ni.json",
+      "aliases": [
+        "海岛你",
+        "海屿妳",
+        "Hải Đảo Nhĩ",
+        "Hải Dữ Nhĩ"
+      ]
+    }
+  ]
+}
