@@ -563,7 +563,7 @@ body.is-sing-mode #lesson-menu-summary {
 
 .sing-lyrics-layout {
     display: grid;
-    grid-template-columns: minmax(336px, 0.88fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(340px, 432px) minmax(0, 1fr);
     align-items: start;
     gap: 18px;
 }
@@ -571,15 +571,21 @@ body.is-sing-mode #lesson-menu-summary {
 .sing-studio-col {
     position: sticky;
     top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #C4B49A transparent;
+    padding-bottom: 6px;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* Audio & TTS Practice Console */
+/* Audio & Real Music Practice Console */
 .sing-console {
     overflow: hidden;
+    flex: none;
 }
 
 .sing-console.is-playing {
@@ -593,7 +599,7 @@ body.is-sing-mode #lesson-menu-summary {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 10px;
-    padding: 10px 13px;
+    padding: 9px 12px;
     background: linear-gradient(180deg, #2B241F 0%, #1F1A17 100%);
     color: var(--paper-bright);
     border-bottom: 2px solid var(--amber);
@@ -604,7 +610,7 @@ body.is-sing-mode #lesson-menu-summary {
     align-items: center;
     gap: 9px;
     min-width: 0;
-    flex: 1 1 160px;
+    flex: 1 1 150px;
 }
 
 .sing-live-meta {
@@ -641,12 +647,188 @@ body.is-sing-mode #lesson-menu-summary {
     flex: none;
 }
 
+/* Source / Track Switcher */
+.sing-source-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.sing-source-tracks {
+    display: contents;
+}
+
+.sing-source-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 31px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper-bright);
+    color: var(--ink-soft);
+    font-size: 0.77rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 #DDD0BA;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.sing-source-btn:hover:not(.is-active):not([aria-pressed="true"]) {
+    border-color: var(--porcelain-border);
+    background: var(--porcelain-soft);
+    color: var(--porcelain-dark);
+}
+
+.sing-source-btn.is-active,
+.sing-source-btn[aria-pressed="true"] {
+    background: var(--porcelain);
+    border-color: var(--porcelain-dark);
+    color: var(--paper-bright);
+    box-shadow: 0 2px 0 var(--porcelain-dark);
+}
+
+.sing-source-btn:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 1px;
+}
+
+/* Compact Visible 16:9 YouTube Music Stage */
+.sing-yt-stage {
+    padding: 9px 12px 4px;
+    background: var(--paper-bright);
+}
+
+.sing-yt-player-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 404px;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 168px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1F1A17;
+    border: 1.5px solid #2E2620;
+    box-shadow: inset 0 0 0 1px rgba(252, 248, 240, 0.08), 0 4px 14px rgba(31, 26, 23, 0.16);
+}
+
+.sing-yt-player,
+#sing-yt-player-wrap iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+.sing-yt-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    background: linear-gradient(160deg, rgba(31, 26, 23, 0.92), rgba(21, 57, 77, 0.9));
+    color: #F6EFE2;
+    font-size: 0.79rem;
+    font-weight: 620;
+    text-align: center;
+    pointer-events: none;
+}
+
+.sing-yt-spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(244, 196, 107, 0.28);
+    border-top-color: #F4C46B;
+    animation: sing-spin 800ms linear infinite;
+}
+
+@keyframes sing-spin {
+    to { transform: rotate(360deg); }
+}
+
+.sing-yt-error {
+    margin-top: 8px;
+    padding: 10px 11px;
+    border-radius: 11px;
+    background: var(--err-bg);
+    border: 1.5px solid var(--err-border);
+    color: var(--err);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sing-yt-error-msg {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.44;
+}
+
+.sing-yt-error-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sing-yt-error-actions .btn-subtle,
+.sing-yt-error-actions .btn-accent-soft {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+}
+
+.sing-yt-ext-link {
+    text-decoration: none;
+}
+
+/* Unified Music Timeline Scrubber */
+.sing-scrubber-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px 3px;
+}
+
+.sing-time-label {
+    min-width: 36px;
+    font-size: 0.75rem;
+    font-weight: 720;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#sing-time-total {
+    text-align: right;
+    color: var(--muted);
+}
+
+.sing-seek-slider {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--vermilion);
+    cursor: pointer;
+}
+
 .sing-transport {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 7px;
-    padding: 11px 13px 10px;
+    padding: 8px 12px 10px;
 }
 
 .sing-play-cta {
@@ -745,6 +927,18 @@ body.is-sing-mode #lesson-menu-summary {
     font-variant-numeric: tabular-nums;
 }
 
+/* Inline Quick Lyric Sync Offset Strip */
+.sing-offset-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px 12px;
+    border-top: 1px dashed var(--line);
+    background: rgba(252, 248, 240, 0.72);
+}
+
 /* Expandable Local Media & Voice Shadowing Accordions */
 .sing-tool-details {
     border-top: 1px solid var(--line);
@@ -759,8 +953,8 @@ body.is-sing-mode #lesson-menu-summary {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 13px;
-    font-size: 0.82rem;
+    padding: 9px 12px;
+    font-size: 0.81rem;
     font-weight: 700;
     color: var(--ink-soft);
     cursor: pointer;
@@ -799,7 +993,66 @@ body.is-sing-mode #lesson-menu-summary {
     display: flex;
     flex-direction: column;
     gap: 9px;
-    padding: 4px 13px 13px;
+    padding: 4px 12px 12px;
+}
+
+/* Custom YouTube URL Input Box */
+.sing-yt-custom-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.sing-yt-custom-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sing-yt-custom-input {
+    flex: 1 1 160px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8rem;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.sing-yt-custom-input:focus {
+    outline: none;
+    border-color: var(--porcelain);
+    background: #FFFDF8;
+    box-shadow: 0 0 0 3px rgba(30, 78, 104, 0.14);
+}
+
+.sing-yt-custom-btn {
+    min-height: 35px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.sing-yt-custom-status {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.42;
+}
+
+.sing-yt-custom-status.is-error {
+    color: var(--err);
+    font-weight: 640;
+}
+
+.sing-yt-custom-status.is-ok {
+    color: var(--jade-dark);
+    font-weight: 640;
 }
 
 .sing-media-file-row,
@@ -1824,13 +2077,55 @@ body.is-sing-mode #lesson-menu-summary {
 .sing-line-actions {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 4px;
     flex: none;
 }
 
+.sing-line-tts-btn {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid var(--porcelain-border);
+    background: var(--porcelain-soft);
+    color: var(--porcelain-dark);
+    transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease, transform 90ms ease;
+}
+
+.sing-line-tts-btn svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.sing-line-tts-btn:hover {
+    background: var(--porcelain);
+    border-color: var(--porcelain-dark);
+    color: var(--paper-bright);
+}
+
+.sing-line-tts-btn:active {
+    transform: translateY(1px);
+}
+
+.sing-line-tts-btn:focus-visible {
+    outline: 2px solid var(--porcelain);
+    outline-offset: 1px;
+}
+
+.sing-line-tts-btn.is-speaking {
+    background: var(--vermilion);
+    border-color: var(--vermilion-dark);
+    color: var(--paper-bright);
+    box-shadow: 0 0 0 2px rgba(199, 62, 43, 0.22);
+}
+
 .sing-mini-ab-btn {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 24px;
     display: grid;
     place-items: center;
     padding: 0;
@@ -2613,7 +2908,7 @@ body.is-sing-mode #lesson-menu-summary {
 
 @media (max-width: 1080px) {
     .sing-lyrics-layout {
-        grid-template-columns: minmax(308px, 0.86fr) minmax(0, 1.14fr);
+        grid-template-columns: minmax(316px, 386px) minmax(0, 1fr);
         gap: 14px;
     }
     .sing-hero-card {
@@ -2632,6 +2927,12 @@ body.is-sing-mode #lesson-menu-summary {
     }
     .sing-studio-col {
         position: static;
+        max-height: none;
+        overflow: visible;
+        padding-bottom: 0;
+    }
+    .sing-yt-player-wrap {
+        max-width: 520px;
     }
 
     /* Mobile / Tablet Bottom Sheet Vocab Inspector */
@@ -2754,6 +3055,21 @@ body.is-sing-mode #lesson-menu-summary {
         padding: 9px 11px;
         gap: 7px;
     }
+    .sing-source-tabs {
+        padding: 7px 10px;
+    }
+    .sing-source-btn {
+        min-height: 30px;
+        padding: 3px 9px;
+        font-size: 0.75rem;
+    }
+    .sing-yt-stage {
+        padding: 8px 10px 4px;
+    }
+    .sing-scrubber-bar {
+        padding: 7px 10px 3px;
+        gap: 7px;
+    }
     .sing-speed-control {
         width: 100%;
         justify-content: space-between;
@@ -2762,7 +3078,7 @@ body.is-sing-mode #lesson-menu-summary {
         flex: 1;
     }
     .sing-transport {
-        padding: 10px 11px 9px;
+        padding: 9px 10px 9px;
         gap: 6px;
     }
     .sing-play-cta {
@@ -2776,8 +3092,9 @@ body.is-sing-mode #lesson-menu-summary {
     .sing-play-section-btn {
         flex: 1 1 100%;
     }
-    .sing-ab-bar {
-        padding: 8px 11px 10px;
+    .sing-ab-bar,
+    .sing-offset-strip {
+        padding: 8px 10px 9px;
     }
     .sing-lyrics-head {
         padding: 11px 12px;
@@ -2802,7 +3119,13 @@ body.is-sing-mode #lesson-menu-summary {
     }
     .sing-line-actions {
         flex-direction: row;
+        align-items: center;
+        gap: 4px;
         position: static;
+    }
+    .sing-mini-ab-btn {
+        width: 28px;
+        height: 28px;
     }
     .sing-vocab-shell,
     .sing-cloze-shell {
@@ -2827,11 +3150,14 @@ body.is-sing-mode #lesson-menu-summary {
     .sing-song-pill,
     .sing-ref-link,
     .sing-subtab,
+    .sing-source-btn,
+    .sing-yt-spinner,
     .sing-tool-chevron,
     .sing-rec-toggle-btn.is-recording .sing-rec-dot,
     .sing-vocab-inspector,
     .sing-inspector-backdrop,
     .sing-line,
+    .sing-line-tts-btn,
     .sing-token,
     .sing-vocab-card,
     .sing-cloze-choice-btn,

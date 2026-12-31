@@ -5,8 +5,11 @@
     const SONG_IMAGE_BASE = "datas/songs/images";
     const STORAGE_KEY = "gocTiengTrung.singing.v1";
     const SVG_NS = "http://www.w3.org/2000/svg";
-    const ALLOWED_RATES = [0.65, 0.8, 1];
+    const ALLOWED_RATES = [0.75, 0.85, 1];
     const CLOZE_MAX_QUESTIONS = 10;
+    const YT_API_URL = "https://www.youtube.com/iframe_api";
+    const YT_API_TIMEOUT_MS = 10000;
+    const YT_SYNC_INTERVAL_MS = 150;
 
     const CATEGORY_LABELS = {
         word: "Từ vựng",
@@ -24,7 +27,7 @@
         outro: "Kết bài",
     };
 
-    /* ---------- DOM References (per docs/singing-ux-spec.md §4.2) ---------- */
+    /* ---------- DOM References (per docs/singing-ux-spec.md §4.2 & §7.2) ---------- */
 
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -76,12 +79,37 @@
         viewVocab: $("#sing-view-vocab"),
         viewCloze: $("#sing-view-cloze"),
 
-        // Audio/TTS Console
+        // Real Music & TTS Console (§7.2)
         console: $("#sing-console"),
         soundwave: $("#sing-soundwave"),
         liveText: $("#sing-live-text"),
         audioSourceBadge: $("#sing-audio-source-badge"),
         speedBtns: $$(".sing-speed-btn", singPanel),
+
+        // Source / Track Tabs
+        sourceTabs: $("#sing-source-tabs"),
+        sourceTracks: $("#sing-source-tracks"),
+        sourceLocalBtn: $("#sing-source-local-btn"),
+        sourceTtsBtn: $("#sing-source-tts-btn"),
+
+        // YouTube Stage
+        ytStage: $("#sing-yt-stage"),
+        ytPlayerWrap: $("#sing-yt-player-wrap"),
+        ytPlayerHost: $("#sing-yt-player"),
+        ytLoading: $("#sing-yt-loading"),
+        ytError: $("#sing-yt-error"),
+        ytErrorMsg: $("#sing-yt-error-msg"),
+        ytRetryBtn: $("#sing-yt-retry-btn"),
+        ytOpenExternal: $("#sing-yt-open-external"),
+        ytSwitchTtsBtn: $("#sing-yt-switch-tts-btn"),
+
+        // Unified Main Scrubber
+        scrubberBar: $("#sing-scrubber-bar"),
+        timeCurrent: $("#sing-time-current"),
+        seekSlider: $("#sing-seek-slider"),
+        timeTotal: $("#sing-time-total"),
+
+        // Transport
         prevBtn: $("#sing-prev-btn"),
         playBtn: $("#sing-play-btn"),
         playLabel: $("#sing-play-label"),
@@ -98,21 +126,25 @@
         abClearBtn: $("#sing-ab-clear-btn"),
         abStatus: $("#sing-ab-status"),
 
-        // Local Audio & LRC
-        mediaDetails: $("#sing-media-details"),
-        audioEl: $("#sing-audio-el"),
-        audioFile: $("#sing-audio-file"),
-        audioFilename: $("#sing-audio-filename"),
-        audioClearBtn: $("#sing-audio-clear-btn"),
-        audioScrubberRow: $("#sing-audio-scrubber-row"),
-        audioSeek: $("#sing-audio-seek"),
-        audioTime: $("#sing-audio-time"),
-        lrcFile: $("#sing-lrc-file"),
-        lrcStatus: $("#sing-lrc-status"),
+        // Sync Offset Strip
         offsetDecBtn: $("#sing-offset-dec-btn"),
         offsetValue: $("#sing-offset-value"),
         offsetIncBtn: $("#sing-offset-inc-btn"),
         offsetResetBtn: $("#sing-offset-reset-btn"),
+
+        // Custom YouTube + Local Audio & LRC Details
+        mediaDetails: $("#sing-media-details"),
+        ytCustomBox: $("#sing-yt-custom-box"),
+        ytCustomInput: $("#sing-yt-custom-input"),
+        ytCustomLoadBtn: $("#sing-yt-custom-load-btn"),
+        ytCustomResetBtn: $("#sing-yt-custom-reset-btn"),
+        ytCustomStatus: $("#sing-yt-custom-status"),
+        audioEl: $("#sing-audio-el"),
+        audioFile: $("#sing-audio-file"),
+        audioFilename: $("#sing-audio-filename"),
+        audioClearBtn: $("#sing-audio-clear-btn"),
+        lrcFile: $("#sing-lrc-file"),
+        lrcStatus: $("#sing-lrc-status"),
 
         // Voice Shadowing Recorder
         recorderDetails: $("#sing-recorder-details"),
@@ -214,6 +246,9 @@
 
     function normalizeRate(value) {
         const num = Number(value);
+        // Migrate legacy TTS-era rates cleanly per §7.3 #3
+        if (Math.abs(num - 0.65) < 0.01) return 0.75;
+        if (Math.abs(num - 0.8) < 0.01) return 0.85;
         return ALLOWED_RATES.includes(num) ? num : 1;
     }
 
@@ -267,6 +302,8 @@
             return {
                 masteredVocabIds: [],
                 lastLineId: null,
+                lastTrackId: null,
+                customYoutubeId: null,
                 syncOffsetSec: 0,
                 clozeBestAccuracy: null,
                 clozeCompletions: 0,
@@ -276,6 +313,8 @@
             state.store.songs[slug] = {
                 masteredVocabIds: [],
                 lastLineId: null,
+                lastTrackId: null,
+                customYoutubeId: null,
                 syncOffsetSec: 0,
                 clozeBestAccuracy: null,
                 clozeCompletions: 0,
@@ -283,6 +322,8 @@
         }
         const rec = state.store.songs[slug];
         if (!Array.isArray(rec.masteredVocabIds)) rec.masteredVocabIds = [];
+        if (typeof rec.lastTrackId !== "string") rec.lastTrackId = null;
+        if (typeof rec.customYoutubeId !== "string") rec.customYoutubeId = null;
         if (typeof rec.syncOffsetSec !== "number" || !Number.isFinite(rec.syncOffsetSec)) {
             rec.syncOffsetSec = 0;
         }
@@ -314,14 +355,36 @@
         selectedVocabId: null,
         mobileSheetOpen: false,
 
-        // Playback (TTS or local audio)
+        // Unified Audio Source State (§7.1–§7.3)
+        sourceMode: "tts", // "track" | "custom-yt" | "local" | "tts"
+        activeTrackId: null,
+        customYoutubeId: null,
+
+        // YouTube IFrame API Engine
+        ytApiPromise: null,
+        ytPlayer: null,
+        ytReady: false,
+        ytMountToken: 0,
+        ytPlayerInstanceId: 0,
+        ytCandidateIds: [],
+        ytCandidateIndex: 0,
+        ytCurrentVideoId: null,
+        ytPendingAction: null, // { type: "play" | "seek", timeSec?, autoPlay?, clipEndSec? }
+        ytSyncTimerId: null,
+        ytHasError: false,
+        ytLastDuration: 0,
+        lastSeekAt: 0,
+
+        // Playback (Real Music or TTS)
         isPlaying: false,
         isPaused: false,
         finished: false,
         playScope: null, // "all" | "section" | "single" | "ab" | null
         playSectionId: null,
+        playSectionEndSec: null,
         playbackToken: 0,
         nextTimerId: null,
+        seeking: false,
 
         // Looping
         loopLine: false,
@@ -329,11 +392,11 @@
         abEnd: null,
         abEnabled: false,
 
-        // Local audio & LRC
+        // Local & Direct Audio + LRC
         hasLocalAudio: false,
         audioObjectUrl: null,
         audioFilename: "",
-        audioSeeking: false,
+        directAudioTrackId: null,
         lrcLoadedName: null,
 
         // Shadowing Recorder
@@ -349,6 +412,7 @@
         recTimerId: null,
         recObjectUrl: null,
         recCompareToken: 0,
+        recCompareClipEnd: null,
 
         // Vocab Explorer filters
         vocabSearchQuery: "",
@@ -358,22 +422,22 @@
         vocabUnmasteredOnly: false,
 
         // Cloze Active Recall
-        clozeScope: "all", // "all" | "chorus" | "unmastered"
+        clozeScope: "all",
         clozePool: [],
         clozeIndex: 0,
-        clozePhase: "answering", // "answering" | "resolved" | "finished" | "empty"
+        clozePhase: "answering",
         clozeIsReview: false,
         clozeHintsUsed: 0,
         clozeScore: 0,
         clozeWrongCount: 0,
         clozeStreak: 0,
         clozeBestStreak: 0,
-        clozeMissed: [], // array of question objects
+        clozeMissed: [],
         clozeCurrentChoices: [],
         clozeIsComposing: false,
         clozeLastCompEndAt: 0,
 
-        // Rendered line DOM cache
+        // Rendered DOM caches
         lineElements: [],
         sectionPillElements: new Map(),
     };
@@ -423,13 +487,40 @@
         }
     }
 
-    function speakSnippet(text, triggerEl = null) {
+    function pauseRealMusicOnly() {
+        stopYtSyncTimer();
+        state.recCompareClipEnd = null;
+        if (state.ytPlayer && state.ytReady) {
+            try {
+                state.ytPlayer.pauseVideo();
+            } catch {
+                // Ignore YT pause errors.
+            }
+        }
+        if (dom.audioEl && !dom.audioEl.paused) {
+            try {
+                dom.audioEl.pause();
+            } catch {
+                // Ignore audio pause errors.
+            }
+        }
+        if (isRealMusicEngine()) {
+            state.isPlaying = false;
+            state.isPaused = true;
+            syncLineVisualStates();
+            syncConsoleControls();
+        }
+    }
+
+    function speakSnippet(text, triggerEl = null, { pauseMusic = true } = {}) {
         if (!isSpeechSupported() || !text) return;
         const cleanText = String(text).replace(/[…·•]+/g, " ").trim();
         if (!cleanText) return;
 
-        // If continuous TTS reading is running, pause it so utterances don't fight.
-        if (state.isPlaying && !state.hasLocalAudio) {
+        // Avoid overlapping real music or continuous TTS playback
+        if (pauseMusic && isRealMusicEngine() && state.isPlaying) {
+            pauseRealMusicOnly();
+        } else if (state.isPlaying && getActiveEngine() === "tts") {
             pausePlayback();
         }
 
@@ -523,6 +614,35 @@
             .trim();
     }
 
+    function parseYouTubeVideoId(raw) {
+        if (typeof raw !== "string") return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+        try {
+            const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+            const url = new URL(withProto);
+            const host = url.hostname.toLowerCase().replace(/^www\./, "");
+
+            if (host === "youtu.be") {
+                const seg = url.pathname.split("/").filter(Boolean)[0] || "";
+                return /^[A-Za-z0-9_-]{11}$/.test(seg) ? seg : null;
+            }
+            if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
+                const vParam = url.searchParams.get("v");
+                if (vParam && /^[A-Za-z0-9_-]{11}$/.test(vParam)) return vParam;
+                const segs = url.pathname.split("/").filter(Boolean);
+                if (segs.length >= 2 && ["embed", "shorts", "live", "v"].includes(segs[0])) {
+                    return /^[A-Za-z0-9_-]{11}$/.test(segs[1]) ? segs[1] : null;
+                }
+            }
+        } catch {
+            return null;
+        }
+        return null;
+    }
+
     function createSpeakerSvg() {
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", "0 0 24 24");
@@ -601,6 +721,812 @@
             return parsed.protocol === "https:" || parsed.protocol === "http:";
         } catch {
             return false;
+        }
+    }
+
+    /* ---------- Audio Source & Timing Helpers (§7.1) ---------- */
+
+    function getSongTracks() {
+        const tracks = state.song?.media?.tracks;
+        return Array.isArray(tracks) ? tracks.filter((t) => t && t.id && t.sourceType) : [];
+    }
+
+    function getActiveTrack() {
+        if (state.sourceMode !== "track" || !state.activeTrackId) return null;
+        return getSongTracks().find((t) => t.id === state.activeTrackId) || null;
+    }
+
+    function getActiveEngine() {
+        if (state.sourceMode === "custom-yt" && state.customYoutubeId) return "youtube";
+        if (state.sourceMode === "track") {
+            const track = getActiveTrack();
+            if (track?.sourceType === "youtube" && track.youtubeId) return "youtube";
+            if (track?.sourceType === "audio" && track.audioUrl) return "audio";
+        }
+        if (state.sourceMode === "local") {
+            return state.hasLocalAudio ? "audio" : "local-empty";
+        }
+        return "tts";
+    }
+
+    function isRealMusicEngine() {
+        const eng = getActiveEngine();
+        return eng === "youtube" || eng === "audio";
+    }
+
+    function getTotalOffsetSec() {
+        const trackOffset =
+            state.sourceMode === "track" ? Number(getActiveTrack()?.offsetSec) || 0 : 0;
+        const userOffset = getSongProgress(state.currentSlug).syncOffsetSec || 0;
+        return trackOffset + userOffset;
+    }
+
+    function getEffectiveTiming(index) {
+        const timing = state.lineTimings[index];
+        if (!timing || !Number.isFinite(timing.startSec)) {
+            return { startSec: 0, endSec: 0, valid: false };
+        }
+        const totalOffset = getTotalOffsetSec();
+        const playerStart = Math.max(0, timing.startSec + totalOffset);
+        const rawEnd = Number.isFinite(timing.endSec) ? timing.endSec : timing.startSec + 4;
+        const playerEnd = Math.max(playerStart + 0.4, rawEnd + totalOffset);
+        return { startSec: playerStart, endSec: playerEnd, valid: true };
+    }
+
+    function getExpectedDurationSec() {
+        if (getActiveEngine() === "youtube") {
+            if (state.ytPlayer && state.ytReady) {
+                try {
+                    const d = state.ytPlayer.getDuration();
+                    if (Number.isFinite(d) && d > 0) return d;
+                } catch {
+                    // Fallback below.
+                }
+            }
+            if (state.ytLastDuration > 0) return state.ytLastDuration;
+            const trackDur = Number(getActiveTrack()?.durationSec);
+            if (Number.isFinite(trackDur) && trackDur > 0) return trackDur;
+        }
+        if (getActiveEngine() === "audio" && dom.audioEl) {
+            if (Number.isFinite(dom.audioEl.duration) && dom.audioEl.duration > 0) {
+                return dom.audioEl.duration;
+            }
+        }
+        const songDur = Number(state.song?.durationSec);
+        return Number.isFinite(songDur) && songDur > 0 ? songDur : 0;
+    }
+
+    function getSourceBadgeText() {
+        if (state.sourceMode === "custom-yt") return "YouTube tùy chọn";
+        if (state.sourceMode === "track") {
+            const tr = getActiveTrack();
+            return tr?.shortLabel || tr?.label || "Nhạc thật";
+        }
+        if (state.sourceMode === "local") {
+            return state.hasLocalAudio ? "Nhạc cục bộ" : "Chưa chọn file";
+        }
+        return "Giọng đọc TTS";
+    }
+
+    /* ---------- YouTube IFrame Player API Engine (§7.3 #1–#4) ---------- */
+
+    function loadYouTubeApi() {
+        if (typeof window === "undefined") {
+            return Promise.reject(new Error("Trình duyệt không khả dụng."));
+        }
+        if (window.YT && typeof window.YT.Player === "function") {
+            return Promise.resolve(window.YT);
+        }
+        if (state.ytApiPromise) return state.ytApiPromise;
+
+        state.ytApiPromise = new Promise((resolve, reject) => {
+            let settled = false;
+            const done = (ok, val) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timeoutId);
+                if (ok) {
+                    resolve(val);
+                } else {
+                    state.ytApiPromise = null;
+                    reject(val);
+                }
+            };
+
+            const timeoutId = setTimeout(() => {
+                done(false, new Error("Không kết nối được YouTube IFrame API (hết 10 giây)."));
+            }, YT_API_TIMEOUT_MS);
+
+            const prevCallback = window.onYouTubeIframeAPIReady;
+            window.onYouTubeIframeAPIReady = () => {
+                try {
+                    if (typeof prevCallback === "function") prevCallback();
+                } catch {
+                    // Ignore third-party callback error.
+                }
+                if (window.YT && typeof window.YT.Player === "function") {
+                    done(true, window.YT);
+                }
+            };
+
+            const existingScript = document.querySelector(`script[src^="${YT_API_URL}"]`);
+            if (!existingScript) {
+                const script = document.createElement("script");
+                script.src = YT_API_URL;
+                script.async = true;
+                script.onerror = () => {
+                    done(false, new Error("Không tải được script YouTube (kiểm tra kết nối mạng)."));
+                };
+                document.head.append(script);
+            } else if (window.YT && typeof window.YT.Player === "function") {
+                done(true, window.YT);
+            }
+        });
+
+        return state.ytApiPromise;
+    }
+
+    function stopYtSyncTimer() {
+        if (state.ytSyncTimerId) {
+            clearInterval(state.ytSyncTimerId);
+            state.ytSyncTimerId = null;
+        }
+    }
+
+    function startYtSyncTimer() {
+        stopYtSyncTimer();
+        state.ytSyncTimerId = setInterval(() => {
+            if (!state.ytPlayer || !state.ytReady || getActiveEngine() !== "youtube") {
+                stopYtSyncTimer();
+                return;
+            }
+            try {
+                const cur = state.ytPlayer.getCurrentTime();
+                const dur = state.ytPlayer.getDuration() || getExpectedDurationSec();
+                if (Number.isFinite(dur) && dur > 0) state.ytLastDuration = dur;
+                if (Number.isFinite(cur)) {
+                    tickRealMusicSync(
+                        cur,
+                        dur,
+                        (sec) => {
+                            try {
+                                state.ytPlayer.seekTo(sec, true);
+                            } catch {
+                                // Ignore seek errors.
+                            }
+                        },
+                        () => {
+                            try {
+                                state.ytPlayer.pauseVideo();
+                            } catch {
+                                // Ignore pause errors.
+                            }
+                        }
+                    );
+                }
+            } catch {
+                // Ignore transient player polling errors.
+            }
+        }, YT_SYNC_INTERVAL_MS);
+    }
+
+    function applyYouTubeRate(rate) {
+        if (!state.ytPlayer || !state.ytReady) return;
+        try {
+            const available =
+                typeof state.ytPlayer.getAvailablePlaybackRates === "function"
+                    ? state.ytPlayer.getAvailablePlaybackRates()
+                    : [];
+            state.ytPlayer.setPlaybackRate(rate);
+            if (Array.isArray(available) && available.length > 0 && !available.includes(rate)) {
+                const actual =
+                    typeof state.ytPlayer.getPlaybackRate === "function"
+                        ? state.ytPlayer.getPlaybackRate()
+                        : rate;
+                if (Math.abs(actual - rate) > 0.06) {
+                    const closest = available.reduce(
+                        (best, r) => (Math.abs(r - rate) < Math.abs(best - rate) ? r : best),
+                        available[0]
+                    );
+                    state.ytPlayer.setPlaybackRate(closest);
+                }
+            }
+        } catch {
+            // Ignore rate errors before metadata loaded.
+        }
+    }
+
+    function showYouTubeError(message, videoId = null) {
+        state.ytHasError = true;
+        state.isPlaying = false;
+        stopYtSyncTimer();
+        setHidden(dom.ytLoading, true);
+        setText(dom.ytErrorMsg, message);
+        if (dom.ytOpenExternal) {
+            const refId = videoId || state.ytCurrentVideoId || state.ytCandidateIds[0];
+            dom.ytOpenExternal.href = refId
+                ? `https://www.youtube.com/watch?v=${encodeURIComponent(refId)}`
+                : "https://www.youtube.com/";
+        }
+        setHidden(dom.ytError, false);
+        setText(dom.liveText, "Không phát được video YouTube — thử lại hoặc chuyển Đọc mẫu (TTS).");
+        syncConsoleControls();
+        syncLineVisualStates();
+    }
+
+    function ensureYouTubeMountElement() {
+        if (!dom.ytPlayerWrap) return null;
+        let el = document.getElementById("sing-yt-player");
+        if (!el) {
+            el = document.createElement("div");
+            el.id = "sing-yt-player";
+            el.className = "sing-yt-player";
+            dom.ytPlayerWrap.prepend(el);
+        }
+        return el;
+    }
+
+    function describeYouTubeErrorCode(code) {
+        if (code === 101 || code === 150 || code === 153) {
+            return "Chủ video trên YouTube tắt quyền phát nhúng trên trang ngoài. Bạn có thể mở trực tiếp trên YouTube, dán link bản khác, nạp MP3 hoặc dùng Đọc mẫu (TTS).";
+        }
+        if (code === 100) {
+            return "Video YouTube không còn khả dụng hoặc đã chuyển riêng tư.";
+        }
+        if (code === 2) {
+            return "Mã video YouTube không hợp lệ.";
+        }
+        return "Không phát được nhạc từ YouTube (kiểm tra mạng hoặc trình chặn quảng cáo/cookie).";
+    }
+
+    function seekYouTubeSafe(targetSec, { autoPlay = false } = {}) {
+        if (!state.ytPlayer || !state.ytReady) return;
+        const safeSec = Math.max(0, Number.isFinite(targetSec) ? targetSec : 0);
+        state.lastSeekAt = Date.now();
+        applyYouTubeRate(state.store.prefs.ttsRate);
+        try {
+            const pState =
+                typeof state.ytPlayer.getPlayerState === "function"
+                    ? state.ytPlayer.getPlayerState()
+                    : -1;
+            const isUnstartedCuedOrEnded =
+                !Number.isFinite(pState) || pState === -1 || pState === 0 || pState === 5;
+
+            if (autoPlay && isUnstartedCuedOrEnded && state.ytCurrentVideoId) {
+                state.ytPlayer.loadVideoById({
+                    videoId: state.ytCurrentVideoId,
+                    startSeconds: safeSec,
+                });
+            } else if (!autoPlay && isUnstartedCuedOrEnded && state.ytCurrentVideoId) {
+                state.ytPlayer.cueVideoById({
+                    videoId: state.ytCurrentVideoId,
+                    startSeconds: safeSec,
+                });
+            } else {
+                state.ytPlayer.seekTo(safeSec, true);
+                if (autoPlay && pState !== 1) {
+                    state.ytPlayer.playVideo();
+                }
+            }
+        } catch {
+            // Ignore seek errors.
+        }
+    }
+
+    function executeYouTubePendingAction() {
+        const pending = state.ytPendingAction;
+        state.ytPendingAction = null;
+        if (!pending || !state.ytPlayer || !state.ytReady) return;
+
+        applyYouTubeRate(state.store.prefs.ttsRate);
+        if (pending.type === "seek") {
+            if (Number.isFinite(pending.clipEndSec)) {
+                state.recCompareClipEnd = pending.clipEndSec;
+            }
+            seekYouTubeSafe(pending.timeSec || 0, { autoPlay: Boolean(pending.autoPlay) });
+        } else if (pending.type === "play") {
+            try {
+                state.ytPlayer.playVideo();
+            } catch {
+                // Ignore play error.
+            }
+        }
+    }
+
+    async function mountOrCueYouTubeVideo(candidateIds, { autoPlay = false, seekSec = null, forceReload = false } = {}) {
+        const cleanIds = (candidateIds || []).filter((id) => typeof id === "string" && id.trim().length > 0);
+        if (!cleanIds.length) {
+            showYouTubeError("Chưa có video YouTube hợp lệ cho bài hát này.");
+            return;
+        }
+
+        const prevVideoId = state.ytCurrentVideoId;
+        const hadError = state.ytHasError;
+        state.ytCandidateIds = cleanIds;
+        state.ytCandidateIndex = 0;
+        state.ytCurrentVideoId = cleanIds[0];
+        state.ytHasError = false;
+        state.ytLastDuration = Number(getActiveTrack()?.durationSec) || Number(state.song?.durationSec) || 0;
+
+        // Ensure visible YouTube stage BEFORE mounting (comply with YouTube embed policy)
+        setHidden(dom.ytStage, false);
+        setHidden(dom.ytError, true);
+        if (dom.ytOpenExternal) {
+            dom.ytOpenExternal.href = `https://www.youtube.com/watch?v=${encodeURIComponent(cleanIds[0])}`;
+        }
+
+        // Reuse already-ready YT.Player cleanly without invalidating its event handler instanceId!
+        if (state.ytPlayer && state.ytReady) {
+            setHidden(dom.ytLoading, true);
+            const sameVideo = prevVideoId === cleanIds[0] && !hadError && !forceReload;
+            try {
+                if (sameVideo) {
+                    const cur = state.ytPlayer.getCurrentTime?.() || 0;
+                    const dur = state.ytPlayer.getDuration?.() || state.ytLastDuration;
+                    updateScrubberDisplay(Number.isFinite(seekSec) ? seekSec : cur, dur);
+                    if (Number.isFinite(seekSec)) {
+                        seekYouTubeSafe(seekSec, { autoPlay });
+                    } else if (autoPlay) {
+                        state.ytPlayer.playVideo();
+                    }
+                } else {
+                    updateScrubberDisplay(seekSec || 0, state.ytLastDuration);
+                    const payload = {
+                        videoId: cleanIds[0],
+                        startSeconds: Number.isFinite(seekSec) ? Math.max(0, seekSec) : 0,
+                    };
+                    if (autoPlay) {
+                        state.ytPlayer.loadVideoById(payload);
+                    } else {
+                        state.ytPlayer.cueVideoById(payload);
+                    }
+                }
+                applyYouTubeRate(state.store.prefs.ttsRate);
+                setText(
+                    dom.liveText,
+                    `Sẵn sàng · ${getSourceBadgeText()} — bấm Phát nhạc hoặc chạm câu hát`
+                );
+                syncConsoleControls();
+                return;
+            } catch {
+                // Fall through to recreate if player became detached.
+            }
+        }
+
+        const mountToken = ++state.ytMountToken;
+        updateScrubberDisplay(seekSec || 0, state.ytLastDuration);
+
+        if (autoPlay || Number.isFinite(seekSec)) {
+            state.ytPendingAction = Number.isFinite(seekSec)
+                ? { type: "seek", timeSec: seekSec, autoPlay }
+                : { type: "play" };
+        }
+
+        setHidden(dom.ytLoading, false);
+        setText(dom.liveText, "Đang kết nối trình phát nhạc YouTube…");
+        syncConsoleControls();
+
+        try {
+            const YT = await loadYouTubeApi();
+            if (mountToken !== state.ytMountToken || getActiveEngine() !== "youtube") return;
+
+            if (state.ytPlayer) {
+                try {
+                    state.ytPlayer.destroy();
+                } catch {
+                    // Ignore destroy errors.
+                }
+                state.ytPlayer = null;
+                state.ytReady = false;
+            }
+
+            const mountEl = ensureYouTubeMountElement();
+            if (!mountEl) return;
+
+            const instanceId = ++state.ytPlayerInstanceId;
+            const playerVars = {
+                autoplay: 0,
+                controls: 1,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                enablejsapi: 1,
+            };
+            if (location.protocol !== "file:" && location.origin && location.origin !== "null") {
+                playerVars.origin = location.origin;
+            }
+
+            state.ytPlayer = new YT.Player(mountEl.id, {
+                width: "100%",
+                height: "100%",
+                videoId: cleanIds[0],
+                playerVars,
+                events: {
+                    onReady() {
+                        if (instanceId !== state.ytPlayerInstanceId) return;
+                        state.ytReady = true;
+                        state.ytHasError = false;
+                        setHidden(dom.ytLoading, true);
+                        setHidden(dom.ytError, true);
+                        applyYouTubeRate(state.store.prefs.ttsRate);
+                        try {
+                            const dur = state.ytPlayer.getDuration();
+                            if (Number.isFinite(dur) && dur > 0) {
+                                state.ytLastDuration = dur;
+                                updateScrubberDisplay(0, dur);
+                            }
+                        } catch {
+                            // Ignore getDuration before metadata ready.
+                        }
+                        if (getActiveEngine() === "youtube") {
+                            setText(
+                                dom.liveText,
+                                `Sẵn sàng · ${getSourceBadgeText()} — bấm Phát nhạc hoặc chạm câu hát`
+                            );
+                            executeYouTubePendingAction();
+                        }
+                        syncConsoleControls();
+                    },
+                    onStateChange(event) {
+                        if (instanceId !== state.ytPlayerInstanceId || getActiveEngine() !== "youtube") {
+                            return;
+                        }
+                        const YTState = window.YT?.PlayerState || {
+                            ENDED: 0,
+                            PLAYING: 1,
+                            PAUSED: 2,
+                            BUFFERING: 3,
+                            CUED: 5,
+                        };
+                        const s = event.data;
+
+                        if (s === YTState.PLAYING) {
+                            cancelSpeech();
+                            state.isPlaying = true;
+                            state.isPaused = false;
+                            state.finished = false;
+                            state.ytHasError = false;
+                            setHidden(dom.ytLoading, true);
+                            setHidden(dom.ytError, true);
+                            applyYouTubeRate(state.store.prefs.ttsRate);
+                            try {
+                                const dur = state.ytPlayer.getDuration();
+                                if (Number.isFinite(dur) && dur > 0) state.ytLastDuration = dur;
+                            } catch {
+                                // Ignore.
+                            }
+                            const total = state.song?.lines?.length || 0;
+                            setText(
+                                dom.liveText,
+                                `Đang phát ${getSourceBadgeText()} · Câu ${state.currentLineIndex + 1} / ${total}`
+                            );
+                            startYtSyncTimer();
+                            syncLineVisualStates();
+                            syncConsoleControls();
+                        } else if (s === YTState.PAUSED) {
+                            stopYtSyncTimer();
+                            state.isPlaying = false;
+                            state.isPaused = true;
+                            const total = state.song?.lines?.length || 0;
+                            setText(
+                                dom.liveText,
+                                `Tạm dừng · Câu ${state.currentLineIndex + 1} / ${total}`
+                            );
+                            syncLineVisualStates();
+                            syncConsoleControls();
+                        } else if (s === YTState.ENDED) {
+                            stopYtSyncTimer();
+                            if (state.loopLine) {
+                                const t = getEffectiveTiming(state.currentLineIndex);
+                                if (t.valid) {
+                                    seekYouTubeSafe(t.startSec, { autoPlay: true });
+                                    return;
+                                }
+                            }
+                            if (state.abEnabled && state.abStart !== null && state.abEnd !== null) {
+                                const aIdx = Math.min(state.abStart, state.abEnd);
+                                const startT = getEffectiveTiming(aIdx);
+                                if (startT.valid) {
+                                    seekYouTubeSafe(startT.startSec, { autoPlay: true });
+                                    return;
+                                }
+                            }
+                            state.isPlaying = false;
+                            state.isPaused = false;
+                            state.finished = true;
+                            state.playScope = null;
+                            state.playSectionEndSec = null;
+                            setText(dom.liveText, "✓ Đã phát hết ca khúc!");
+                            syncLineVisualStates();
+                            syncConsoleControls();
+                        } else if (s === YTState.BUFFERING) {
+                            setText(dom.liveText, "Đang đệm nhạc từ YouTube…");
+                        } else if (s === YTState.CUED) {
+                            setHidden(dom.ytLoading, true);
+                            state.isPlaying = false;
+                            try {
+                                const dur = state.ytPlayer.getDuration();
+                                if (Number.isFinite(dur) && dur > 0) {
+                                    state.ytLastDuration = dur;
+                                    updateScrubberDisplay(0, dur);
+                                }
+                            } catch {
+                                // Ignore.
+                            }
+                            syncConsoleControls();
+                        }
+                    },
+                    onError(event) {
+                        if (instanceId !== state.ytPlayerInstanceId || getActiveEngine() !== "youtube") {
+                            return;
+                        }
+                        const code = event?.data;
+                        // Smart auto-failover across fallbackYoutubeIds[] (§7.3 #1)
+                        if (state.ytCandidateIndex + 1 < state.ytCandidateIds.length) {
+                            state.ytCandidateIndex += 1;
+                            const nextId = state.ytCandidateIds[state.ytCandidateIndex];
+                            state.ytCurrentVideoId = nextId;
+                            if (dom.ytOpenExternal) {
+                                dom.ytOpenExternal.href = `https://www.youtube.com/watch?v=${encodeURIComponent(nextId)}`;
+                            }
+                            setText(
+                                dom.liveText,
+                                "Video chính không phát được — đang tự chuyển bản dự phòng…"
+                            );
+                            try {
+                                if (state.isPlaying || state.ytPendingAction) {
+                                    state.ytPlayer.loadVideoById(nextId);
+                                } else {
+                                    state.ytPlayer.cueVideoById(nextId);
+                                }
+                                return;
+                            } catch {
+                                // Fall through to error UI.
+                            }
+                        }
+                        showYouTubeError(describeYouTubeErrorCode(code), state.ytCurrentVideoId);
+                    },
+                },
+            });
+        } catch (err) {
+            if (mountToken !== state.ytMountToken) return;
+            showYouTubeError(
+                err?.message || "Không thể kết nối trình phát YouTube lúc này.",
+                cleanIds[0]
+            );
+        }
+    }
+
+    /* ---------- Source Switching & Unified Scrubber ---------- */
+
+    function updateScrubberDisplay(curSec, durSec) {
+        const safeDur = Number.isFinite(durSec) && durSec > 0 ? durSec : 0;
+        const safeCur = Number.isFinite(curSec) && curSec >= 0 ? Math.min(curSec, safeDur || curSec) : 0;
+        if (!state.seeking && dom.seekSlider) {
+            dom.seekSlider.max = String(Math.max(1, safeDur));
+            dom.seekSlider.value = String(safeCur);
+        }
+        setText(dom.timeCurrent, formatClock(safeCur));
+        setText(dom.timeTotal, formatClock(safeDur));
+    }
+
+    function renderSourceTabs() {
+        const tracks = getSongTracks();
+        if (dom.sourceTracks) {
+            const frag = document.createDocumentFragment();
+            for (const track of tracks) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sing-source-btn";
+                btn.dataset.sourceMode = "track";
+                btn.dataset.trackId = track.id;
+                btn.dataset.trackKind = track.kind || "original";
+                btn.title = track.label || track.shortLabel || track.id;
+                btn.textContent = track.shortLabel || track.label || track.id;
+                const isActive = state.sourceMode === "track" && state.activeTrackId === track.id;
+                btn.classList.toggle("is-active", isActive);
+                btn.setAttribute("aria-pressed", String(isActive));
+                btn.addEventListener("click", () => switchAudioSource("track", { trackId: track.id }));
+                frag.append(btn);
+            }
+            dom.sourceTracks.replaceChildren(frag);
+        }
+
+        const isLocal = state.sourceMode === "local";
+        const isTts = state.sourceMode === "tts";
+        if (dom.sourceLocalBtn) {
+            dom.sourceLocalBtn.classList.toggle("is-active", isLocal);
+            dom.sourceLocalBtn.setAttribute("aria-pressed", String(isLocal));
+        }
+        if (dom.sourceTtsBtn) {
+            dom.sourceTtsBtn.classList.toggle("is-active", isTts);
+            dom.sourceTtsBtn.setAttribute("aria-pressed", String(isTts));
+        }
+
+        // Custom YouTube box visibility
+        const allowCustom = state.song?.media?.allowCustomYoutube !== false;
+        setHidden(dom.ytCustomBox, !allowCustom);
+        setHidden(dom.ytCustomResetBtn, state.sourceMode !== "custom-yt");
+    }
+
+    function switchAudioSource(mode, { trackId = null, customYoutubeId = null, autoPlay = false, savePref = true } = {}) {
+        stopPlayback({ resetIndex: false, silent: true });
+
+        if (mode === "track") {
+            const tracks = getSongTracks();
+            const track =
+                tracks.find((t) => t.id === trackId) ||
+                tracks.find((t) => t.id === state.song?.media?.defaultTrackId) ||
+                tracks[0];
+            if (!track) {
+                switchAudioSource("tts", { savePref: false });
+                return;
+            }
+            state.sourceMode = "track";
+            state.activeTrackId = track.id;
+            if (savePref && state.currentSlug) {
+                const prog = getSongProgress(state.currentSlug);
+                prog.lastTrackId = track.id;
+                saveStore();
+            }
+
+            if (track.sourceType === "youtube" && track.youtubeId) {
+                const candidates = [
+                    track.youtubeId,
+                    ...(Array.isArray(track.fallbackYoutubeIds) ? track.fallbackYoutubeIds : []),
+                ];
+                setHidden(dom.ytStage, false);
+                setHidden(dom.scrubberBar, false);
+                mountOrCueYouTubeVideo(candidates, { autoPlay });
+            } else if (track.sourceType === "audio" && track.audioUrl && dom.audioEl) {
+                setHidden(dom.ytStage, true);
+                setHidden(dom.scrubberBar, false);
+                state.directAudioTrackId = track.id;
+                dom.audioEl.src = track.audioUrl;
+                dom.audioEl.playbackRate = state.store.prefs.ttsRate;
+                dom.audioEl.load();
+                updateScrubberDisplay(0, track.durationSec || state.song?.durationSec || 0);
+                if (autoPlay) playHtmlAudio();
+            }
+        } else if (mode === "custom-yt" && customYoutubeId) {
+            state.sourceMode = "custom-yt";
+            state.customYoutubeId = customYoutubeId;
+            if (savePref && state.currentSlug) {
+                const prog = getSongProgress(state.currentSlug);
+                prog.customYoutubeId = customYoutubeId;
+                saveStore();
+            }
+            setHidden(dom.ytStage, false);
+            setHidden(dom.scrubberBar, false);
+            mountOrCueYouTubeVideo([customYoutubeId], { autoPlay });
+        } else if (mode === "local") {
+            state.sourceMode = "local";
+            setHidden(dom.ytStage, true);
+            setHidden(dom.scrubberBar, !state.hasLocalAudio);
+            if (state.hasLocalAudio && state.audioObjectUrl && dom.audioEl) {
+                if (dom.audioEl.src !== state.audioObjectUrl) {
+                    dom.audioEl.src = state.audioObjectUrl;
+                    dom.audioEl.playbackRate = state.store.prefs.ttsRate;
+                    dom.audioEl.load();
+                }
+                const dur = Number.isFinite(dom.audioEl.duration) ? dom.audioEl.duration : 0;
+                updateScrubberDisplay(dom.audioEl.currentTime || 0, dur);
+                setText(dom.liveText, `Nhạc cục bộ: ${state.audioFilename} — bấm Phát nhạc!`);
+            } else {
+                if (dom.mediaDetails) dom.mediaDetails.open = true;
+                setText(dom.liveText, "Hãy chọn tệp MP3 / WAV / M4A từ máy ở mục bên dưới.");
+            }
+        } else {
+            state.sourceMode = "tts";
+            setHidden(dom.ytStage, true);
+            setHidden(dom.scrubberBar, true);
+            const total = state.song?.lines?.length || 0;
+            setText(
+                dom.liveText,
+                `Chế độ Đọc mẫu (TTS) · Câu ${state.currentLineIndex + 1} / ${total}`
+            );
+        }
+
+        renderSourceTabs();
+        syncConsoleControls();
+        syncLineVisualStates();
+    }
+
+    function tickRealMusicSync(curSec, durSec, seekFn, pauseFn) {
+        if (!state.song) return;
+        // Skip brief stale playback timestamps while YouTube/audio is settling a manual seek
+        if (Date.now() - state.lastSeekAt < 450) return;
+        updateScrubberDisplay(curSec, durSec);
+
+        // Shadowing compare clip end -> pause music and play user's recording (§7.3 #6)
+        if (state.recCompareClipEnd !== null && curSec >= state.recCompareClipEnd) {
+            const compareToken = state.recCompareToken;
+            state.recCompareClipEnd = null;
+            pauseFn();
+            setTimeout(() => {
+                if (compareToken !== state.recCompareToken) return;
+                playUserRecordingAfterCompare();
+            }, 240);
+            return;
+        }
+
+        // Single-line loop on real music
+        if (state.loopLine && state.isPlaying) {
+            const t = getEffectiveTiming(state.currentLineIndex);
+            if (t.valid && t.endSec > t.startSec + 0.3 && curSec >= t.endSec) {
+                state.lastSeekAt = Date.now();
+                seekFn(t.startSec);
+                return;
+            }
+        }
+
+        // A-B range loop on real music
+        if (
+            state.abEnabled &&
+            state.abStart !== null &&
+            state.abEnd !== null &&
+            state.isPlaying
+        ) {
+            const aIdx = Math.min(state.abStart, state.abEnd);
+            const bIdx = Math.max(state.abStart, state.abEnd);
+            const startT = getEffectiveTiming(aIdx);
+            const endT = getEffectiveTiming(bIdx);
+            if (startT.valid && endT.valid && endT.endSec > startT.startSec + 0.3 && curSec >= endT.endSec) {
+                state.lastSeekAt = Date.now();
+                seekFn(startT.startSec);
+                return;
+            }
+        }
+
+        // Section playback boundary
+        if (
+            state.playScope === "section" &&
+            state.playSectionEndSec !== null &&
+            curSec >= state.playSectionEndSec
+        ) {
+            const secLabel = state.sectionById.get(state.playSectionId)?.label || "đoạn";
+            state.playScope = null;
+            state.playSectionId = null;
+            state.playSectionEndSec = null;
+            pauseFn();
+            setText(dom.liveText, `✓ Đã phát xong ${secLabel}!`);
+            return;
+        }
+
+        // Karaoke line highlight synced to lyricTime = playerTime - totalOffsetSec (§7.1)
+        const lyricTime = curSec - getTotalOffsetSec();
+        let matchedIndex = -1;
+        for (let i = 0; i < state.lineTimings.length; i += 1) {
+            const timing = state.lineTimings[i];
+            if (!timing || !Number.isFinite(timing.startSec)) continue;
+            if (lyricTime >= timing.startSec - 0.12) {
+                matchedIndex = i;
+            } else {
+                break;
+            }
+        }
+
+        if (matchedIndex === -1) {
+            if (state.isPlaying) {
+                setText(dom.liveText, `Đang phát ${getSourceBadgeText()} · Nhạc dạo đầu…`);
+            }
+            return;
+        }
+
+        if (matchedIndex !== state.currentLineIndex) {
+            state.currentLineIndex = matchedIndex;
+            const total = state.song.lines.length;
+            setText(
+                dom.liveText,
+                `Đang phát ${getSourceBadgeText()} · Câu ${matchedIndex + 1} / ${total}`
+            );
+            syncLineVisualStates();
+            if (state.store.prefs.autoScroll) {
+                state.lineElements[matchedIndex]?.scrollIntoView?.({
+                    behavior: "smooth",
+                    block: "center",
+                });
+            }
         }
     }
 
@@ -784,7 +1710,6 @@
         setText(dom.summaryVi, song.summaryVi || "");
         setHidden(dom.summaryVi, !song.summaryVi);
 
-        // Alias note (e.g. 《海屿你》 vs 海岛你)
         if (song.aliasNote && (song.aliasNote.titleVi || song.aliasNote.bodyVi)) {
             setText(dom.aliasTitle, song.aliasNote.titleVi || "Lưu ý tên bài hát");
             setText(dom.aliasBody, song.aliasNote.bodyVi || "");
@@ -793,7 +1718,6 @@
             setHidden(dom.aliasNote, true);
         }
 
-        // Reference links
         if (dom.refLinks) {
             const links = Array.isArray(song.referenceLinks)
                 ? song.referenceLinks.filter((l) => l && l.label && isSafeExternalUrl(l.url))
@@ -815,7 +1739,6 @@
             setHidden(dom.refLinks, links.length === 0);
         }
 
-        // Singing Guide Box
         if (dom.guideBox) {
             const guides = Array.isArray(song.singingGuideVi) ? song.singingGuideVi.filter(Boolean) : [];
             if (guides.length) {
@@ -898,7 +1821,6 @@
 
         const occupied = [];
 
-        // Pass 1: explicit occurrence tokens first (longest first if tie)
         const explicitTokens = validTokens
             .filter((t) => Number.isInteger(t.occurrence) && t.occurrence >= 0)
             .sort((a, b) => b.text.length - a.text.length);
@@ -915,7 +1837,6 @@
             }
         }
 
-        // Pass 2: remaining tokens, longest-first so longer idioms/phrases win over substrings
         const implicitTokens = validTokens
             .filter((t) => !(Number.isInteger(t.occurrence) && t.occurrence >= 0))
             .sort((a, b) => b.text.length - a.text.length);
@@ -1014,10 +1935,10 @@
     function renderLyricsSheet(song) {
         if (!dom.lyricsList) return;
         const masteredSet = getMasteredSet();
+        const speechOk = isSpeechSupported();
         const frag = document.createDocumentFragment();
         const lineElements = new Array(song.lines.length);
 
-        // Group lines by sectionId preserving song.sections order (plus any orphan lines safely)
         const linesBySection = new Map();
         for (const sec of song.sections) {
             linesBySection.set(sec.id, []);
@@ -1067,7 +1988,7 @@
             secPlayBtn.className = "sing-section-play-btn";
             secPlayBtn.dataset.action = "play-section";
             secPlayBtn.dataset.sectionId = sec.id;
-            secPlayBtn.textContent = "▶ Đọc đoạn";
+            secPlayBtn.textContent = "▶ Phát đoạn";
             secPlayBtn.addEventListener("click", () => playSection(sec.id));
 
             head.append(headLeft, secPlayBtn);
@@ -1088,8 +2009,8 @@
                 playBtn.className = "sing-line-play-btn";
                 playBtn.dataset.action = "play-line";
                 playBtn.dataset.lineIndex = String(idx);
-                playBtn.setAttribute("aria-label", `Nghe câu ${idx + 1}`);
-                playBtn.title = `Nghe câu ${idx + 1}`;
+                playBtn.setAttribute("aria-label", `Phát nhạc từ câu ${idx + 1}`);
+                playBtn.title = `Phát nhạc từ câu ${idx + 1}`;
                 playBtn.append(createMiniPlaySvg());
                 playBtn.addEventListener("click", (event) => {
                     event.stopPropagation();
@@ -1153,7 +2074,6 @@
                     body.append(tipP);
                 }
 
-                // Discontinuous grammar chips if line.grammarIds is non-empty
                 const gIds = Array.isArray(line.grammarIds)
                     ? line.grammarIds.filter((id) => state.vocabById.has(id))
                     : [];
@@ -1180,8 +2100,26 @@
                     body.append(gRow);
                 }
 
+                // Line Actions: secondary TTS 🔊 + A + B (§7.2 C)
                 const actions = document.createElement("div");
                 actions.className = "sing-line-actions";
+
+                if (speechOk) {
+                    const ttsBtn = document.createElement("button");
+                    ttsBtn.type = "button";
+                    ttsBtn.className = "sing-line-tts-btn";
+                    ttsBtn.dataset.action = "tts-line";
+                    ttsBtn.dataset.lineIndex = String(idx);
+                    ttsBtn.title = `Nghe đọc phát âm câu ${idx + 1} (TTS)`;
+                    ttsBtn.setAttribute("aria-label", `Nghe đọc phát âm câu ${idx + 1}`);
+                    ttsBtn.append(createSpeakerSvg());
+                    ttsBtn.addEventListener("click", (event) => {
+                        event.stopPropagation();
+                        selectLine(idx, { scroll: false });
+                        speakSnippet(line.hanzi, ttsBtn, { pauseMusic: true });
+                    });
+                    actions.append(ttsBtn);
+                }
 
                 const setABtn = document.createElement("button");
                 setABtn.type = "button";
@@ -1213,13 +2151,7 @@
 
                 article.append(gutter, body, actions);
                 article.addEventListener("click", () => {
-                    if (state.hasLocalAudio && state.isPlaying) {
-                        seekLocalAudioToLine(idx, { autoPlay: true });
-                    } else if (state.isPlaying && !state.hasLocalAudio && idx !== state.currentLineIndex) {
-                        playTtsLine(idx, state.playScope || "single");
-                    } else {
-                        selectLine(idx, { scroll: false });
-                    }
+                    handleLineSurfaceClick(idx);
                 });
 
                 lineElements[idx] = article;
@@ -1255,6 +2187,8 @@
         const hasRange = state.abStart !== null && state.abEnd !== null;
         const rangeStart = hasRange ? Math.min(state.abStart, state.abEnd) : -1;
         const rangeEnd = hasRange ? Math.max(state.abStart, state.abEnd) : -1;
+        const engine = getActiveEngine();
+        const canPlayLine = engine === "youtube" || engine === "audio" || (engine === "tts" && isSpeechSupported());
 
         state.lineElements.forEach((el, idx) => {
             if (!el) return;
@@ -1273,11 +2207,17 @@
             const playBtn = el.querySelector(".sing-line-play-btn");
             if (playBtn) {
                 playBtn.classList.toggle("is-playing", isPlayingThis);
-                playBtn.disabled = !state.hasLocalAudio && !isSpeechSupported();
-                playBtn.setAttribute(
-                    "aria-label",
-                    isPlayingThis ? `Tạm dừng câu ${idx + 1}` : `Nghe câu ${idx + 1}`
-                );
+                playBtn.disabled = !canPlayLine;
+                const actionLabel =
+                    engine === "tts"
+                        ? isPlayingThis
+                            ? `Tạm dừng đọc câu ${idx + 1}`
+                            : `Đọc câu ${idx + 1}`
+                        : isPlayingThis
+                            ? `Tạm dừng nhạc tại câu ${idx + 1}`
+                            : `Phát nhạc từ câu ${idx + 1}`;
+                playBtn.setAttribute("aria-label", actionLabel);
+                playBtn.title = actionLabel;
                 playBtn.replaceChildren(isPlayingThis ? createMiniStopSvg() : createMiniPlaySvg());
             }
 
@@ -1308,6 +2248,12 @@
                 btnB.classList.toggle("is-active", isEnd);
                 btnB.setAttribute("aria-pressed", String(isEnd));
             }
+        });
+
+        // Sync section play button wording (Nhạc thật vs TTS)
+        const secLabel = engine === "tts" ? "▶ Đọc đoạn" : "▶ Phát đoạn";
+        $$(".sing-section-play-btn", dom.lyricsList || singPanel).forEach((btn) => {
+            btn.textContent = secLabel;
         });
 
         for (const [secId, pill] of state.sectionPillElements.entries()) {
@@ -1343,7 +2289,7 @@
         }
     }
 
-    /* ---------- Audio & TTS Playback Engine ---------- */
+    /* ---------- Unified Playback Controls (YouTube / Audio / TTS) ---------- */
 
     function clearNextTimer() {
         if (state.nextTimerId) {
@@ -1352,31 +2298,30 @@
         }
     }
 
-    function getEffectiveTiming(index) {
-        const timing = state.lineTimings[index];
-        const offset = getSongProgress(state.currentSlug).syncOffsetSec || 0;
-        if (!timing) return { startSec: 0, endSec: 0, valid: false };
-        const startSec = Number.isFinite(timing.startSec) ? Math.max(0, timing.startSec + offset) : null;
-        const endSec = Number.isFinite(timing.endSec) ? Math.max(0, timing.endSec + offset) : null;
-        return {
-            startSec: startSec ?? 0,
-            endSec: endSec ?? (startSec !== null ? startSec + 4 : 0),
-            valid: startSec !== null,
-        };
-    }
-
     function stopPlayback({ resetIndex = false, silent = false } = {}) {
         state.playbackToken += 1;
         state.recCompareToken += 1;
+        state.recCompareClipEnd = null;
+        state.ytPendingAction = null;
         clearNextTimer();
+        stopYtSyncTimer();
         cancelSpeech();
 
-        if (dom.audioEl && state.hasLocalAudio) {
+        if (state.ytPlayer && state.ytReady) {
+            try {
+                state.ytPlayer.pauseVideo();
+                if (resetIndex) state.ytPlayer.seekTo(0, true);
+            } catch {
+                // Ignore YT stop errors.
+            }
+        }
+
+        if (dom.audioEl) {
             try {
                 dom.audioEl.pause();
                 if (resetIndex) dom.audioEl.currentTime = 0;
             } catch {
-                // Ignore audio errors.
+                // Ignore audio stop errors.
             }
         }
 
@@ -1384,10 +2329,14 @@
         state.isPaused = false;
         state.playScope = null;
         state.playSectionId = null;
+        state.playSectionEndSec = null;
 
         if (resetIndex) {
             state.currentLineIndex = 0;
             state.finished = false;
+            if (isRealMusicEngine()) {
+                updateScrubberDisplay(0, getExpectedDurationSec());
+            }
         }
 
         if (!silent && state.song) {
@@ -1400,10 +2349,20 @@
 
     function pausePlayback() {
         state.playbackToken += 1;
+        state.recCompareClipEnd = null;
         clearNextTimer();
+        stopYtSyncTimer();
         cancelSpeech();
 
-        if (dom.audioEl && state.hasLocalAudio && !dom.audioEl.paused) {
+        if (state.ytPlayer && state.ytReady) {
+            try {
+                state.ytPlayer.pauseVideo();
+            } catch {
+                // Ignore pause errors.
+            }
+        }
+
+        if (dom.audioEl && !dom.audioEl.paused) {
             try {
                 dom.audioEl.pause();
             } catch {
@@ -1419,15 +2378,141 @@
         syncConsoleControls();
     }
 
-    function handleLinePlayClick(index) {
-        if (state.isPlaying && state.currentLineIndex === index) {
-            pausePlayback();
+    function seekRealMusicToLine(index, { autoPlay = true, sectionId = null } = {}) {
+        const lines = state.song?.lines || [];
+        if (!lines.length) return;
+        const clamped = Math.max(0, Math.min(lines.length - 1, index));
+        state.currentLineIndex = clamped;
+        state.finished = false;
+        state.recCompareClipEnd = null;
+
+        if (sectionId) {
+            state.playScope = "section";
+            state.playSectionId = sectionId;
+            let lastInSec = clamped;
+            lines.forEach((l, i) => {
+                if (l.sectionId === sectionId) lastInSec = i;
+            });
+            const endT = getEffectiveTiming(lastInSec);
+            state.playSectionEndSec = endT.valid ? endT.endSec : null;
+        } else {
+            state.playScope = null;
+            state.playSectionId = null;
+            state.playSectionEndSec = null;
+        }
+
+        if (state.currentSlug) {
+            const prog = getSongProgress(state.currentSlug);
+            prog.lastLineId = lines[clamped].id;
+            saveStore();
+        }
+
+        const timing = getEffectiveTiming(clamped);
+        const targetSec = timing.valid ? timing.startSec : 0;
+        const engine = getActiveEngine();
+        state.lastSeekAt = Date.now();
+
+        if (engine === "youtube") {
+            cancelSpeech();
+            if (state.ytPlayer && state.ytReady) {
+                updateScrubberDisplay(targetSec, getExpectedDurationSec());
+                seekYouTubeSafe(targetSec, { autoPlay });
+            } else {
+                state.ytPendingAction = { type: "seek", timeSec: targetSec, autoPlay };
+                if (state.ytHasError && state.ytCandidateIds.length) {
+                    mountOrCueYouTubeVideo(state.ytCandidateIds, { autoPlay, seekSec: targetSec });
+                }
+            }
+            syncLineVisualStates();
+            syncConsoleControls();
             return;
         }
-        if (state.hasLocalAudio) {
-            seekLocalAudioToLine(index, { autoPlay: true });
+
+        if (engine === "audio" && dom.audioEl) {
+            try {
+                dom.audioEl.currentTime = targetSec;
+                updateScrubberDisplay(targetSec, getExpectedDurationSec());
+            } catch {
+                // Ignore seek before metadata ready.
+            }
+            syncLineVisualStates();
+            if (autoPlay) {
+                playHtmlAudio();
+            } else {
+                syncConsoleControls();
+            }
+        }
+    }
+
+    function playHtmlAudio() {
+        if (!dom.audioEl) return;
+        cancelSpeech();
+        clearNextTimer();
+        dom.audioEl.playbackRate = state.store.prefs.ttsRate;
+        const playPromise = dom.audioEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+                state.isPlaying = false;
+                setText(dom.liveText, "Trình duyệt chặn phát tự động — hãy bấm Phát nhạc lại.");
+                syncConsoleControls();
+            });
+        }
+    }
+
+    function getCurrentRealMusicTime() {
+        const engine = getActiveEngine();
+        if (engine === "youtube" && state.ytPlayer && state.ytReady) {
+            try {
+                const t = state.ytPlayer.getCurrentTime();
+                return Number.isFinite(t) ? t : null;
+            } catch {
+                return null;
+            }
+        }
+        if (engine === "audio" && dom.audioEl) {
+            const t = dom.audioEl.currentTime;
+            return Number.isFinite(t) ? t : null;
+        }
+        return null;
+    }
+
+    function handleLinePlayClick(index) {
+        const engine = getActiveEngine();
+        if (engine === "youtube" || engine === "audio") {
+            if (state.isPlaying && state.currentLineIndex === index) {
+                const curSec = getCurrentRealMusicTime();
+                const timing = getEffectiveTiming(index);
+                const inWindow =
+                    curSec !== null &&
+                    timing.valid &&
+                    curSec >= timing.startSec - 1 &&
+                    curSec <= timing.endSec + 1;
+                if (inWindow) {
+                    pausePlayback();
+                    return;
+                }
+            }
+            seekRealMusicToLine(index, { autoPlay: true });
+        } else if (engine === "local-empty") {
+            if (dom.mediaDetails) dom.mediaDetails.open = true;
+            setText(dom.liveText, "Hãy chọn tệp MP3/WAV/M4A bên dưới hoặc chuyển sang Nhạc gốc / TTS.");
         } else {
+            if (state.isPlaying && state.currentLineIndex === index) {
+                pausePlayback();
+                return;
+            }
             playTtsLine(index, "single");
+        }
+    }
+
+    function handleLineSurfaceClick(index) {
+        const engine = getActiveEngine();
+        if (engine === "youtube" || engine === "audio") {
+            seekRealMusicToLine(index, { autoPlay: true });
+        } else if (engine === "tts" && state.isPlaying && index !== state.currentLineIndex) {
+            playTtsLine(index, state.playScope || "single");
+        } else {
+            selectLine(index, { scroll: false });
         }
     }
 
@@ -1437,10 +2522,12 @@
         const firstIdx = song.lines.findIndex((l) => l.sectionId === sectionId);
         if (firstIdx === -1) return;
 
-        if (state.hasLocalAudio) {
-            state.playScope = "section";
-            state.playSectionId = sectionId;
-            seekLocalAudioToLine(firstIdx, { autoPlay: true });
+        const engine = getActiveEngine();
+        if (engine === "youtube" || engine === "audio") {
+            seekRealMusicToLine(firstIdx, { autoPlay: true, sectionId });
+        } else if (engine === "local-empty") {
+            if (dom.mediaDetails) dom.mediaDetails.open = true;
+            setText(dom.liveText, "Hãy chọn tệp nhạc cục bộ trước khi phát đoạn này.");
         } else {
             state.playSectionId = sectionId;
             playTtsLine(firstIdx, "section");
@@ -1473,14 +2560,11 @@
         const modeTag = state.loopLine
             ? " · Lặp 1 câu"
             : scope === "ab" && state.abEnabled
-                ? ` · Lặp A–B`
+                ? " · Lặp A–B"
                 : scope === "section" && secLabel
                     ? ` · ${secLabel}`
                     : "";
-        setText(
-            dom.liveText,
-            `Đang đọc câu ${clamped + 1} / ${lines.length} (${rate}x${modeTag})…`
-        );
+        setText(dom.liveText, `Đang đọc câu ${clamped + 1} / ${lines.length} (${rate}x${modeTag})…`);
 
         syncLineVisualStates();
         syncConsoleControls();
@@ -1500,7 +2584,6 @@
             utt.onend = () => {
                 if (token !== state.playbackToken) return;
 
-                // Single-line loop takes priority when enabled
                 if (state.loopLine) {
                     state.nextTimerId = setTimeout(() => {
                         state.nextTimerId = null;
@@ -1510,7 +2593,6 @@
                     return;
                 }
 
-                // A-B loop range
                 if (
                     state.abEnabled &&
                     state.abStart !== null &&
@@ -1529,7 +2611,6 @@
                     return;
                 }
 
-                // Section sequential playback
                 if (scope === "section") {
                     const nextLine = lines[clamped + 1];
                     if (nextLine && nextLine.sectionId === state.playSectionId) {
@@ -1543,16 +2624,12 @@
                     state.isPlaying = false;
                     state.isPaused = false;
                     state.playScope = null;
-                    setText(
-                        dom.liveText,
-                        `✓ Đã đọc xong ${secLabel || "đoạn"} (tới câu ${clamped + 1})`
-                    );
+                    setText(dom.liveText, `✓ Đã đọc xong ${secLabel || "đoạn"} (tới câu ${clamped + 1})`);
                     syncLineVisualStates();
                     syncConsoleControls();
                     return;
                 }
 
-                // Full song sequential playback
                 if (scope === "all") {
                     if (clamped + 1 < lines.length) {
                         state.nextTimerId = setTimeout(() => {
@@ -1572,7 +2649,6 @@
                     return;
                 }
 
-                // Single line finished
                 state.isPlaying = false;
                 state.isPaused = false;
                 state.playScope = null;
@@ -1601,42 +2677,6 @@
             setText(dom.liveText, "Trình duyệt chưa thể phát âm thanh lúc này.");
             syncLineVisualStates();
             syncConsoleControls();
-        }
-    }
-
-    function seekLocalAudioToLine(index, { autoPlay = false } = {}) {
-        if (!dom.audioEl || !state.hasLocalAudio || !state.song) return;
-        const lines = state.song.lines;
-        const clamped = Math.max(0, Math.min(lines.length - 1, index));
-        state.currentLineIndex = clamped;
-        const timing = getEffectiveTiming(clamped);
-        if (timing.valid) {
-            try {
-                dom.audioEl.currentTime = timing.startSec;
-            } catch {
-                // Ignore seek before metadata ready.
-            }
-        }
-        syncLineVisualStates();
-        if (autoPlay) {
-            playLocalAudio();
-        } else {
-            syncConsoleControls();
-        }
-    }
-
-    function playLocalAudio() {
-        if (!dom.audioEl || !state.hasLocalAudio) return;
-        cancelSpeech();
-        clearNextTimer();
-        dom.audioEl.playbackRate = state.store.prefs.ttsRate;
-        const playPromise = dom.audioEl.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(() => {
-                state.isPlaying = false;
-                setText(dom.liveText, "Trình duyệt chặn phát tự động — hãy bấm Phát lại.");
-                syncConsoleControls();
-            });
         }
     }
 
@@ -1677,7 +2717,6 @@
             return;
         }
 
-        // Smart default: if A or B isn't set yet, pick the active line's entire section!
         if (state.abStart === null || state.abEnd === null) {
             const activeSectionId = lines[state.currentLineIndex]?.sectionId;
             let first = -1;
@@ -1710,11 +2749,15 @@
         const lines = state.song?.lines || [];
         const total = lines.length;
         const rate = state.store.prefs.ttsRate;
-        const canPlay = state.hasLocalAudio || isSpeechSupported();
+        const engine = getActiveEngine();
+        const canPlay =
+            engine === "youtube" ||
+            engine === "audio" ||
+            (engine === "tts" && isSpeechSupported());
 
         dom.console?.classList.toggle("is-playing", state.isPlaying);
         dom.soundwave?.classList.toggle("is-active", state.isPlaying);
-        setText(dom.audioSourceBadge, state.hasLocalAudio ? "Nhạc gốc" : "Giọng đọc TTS");
+        setText(dom.audioSourceBadge, getSourceBadgeText());
 
         dom.speedBtns.forEach((btn) => {
             const btnRate = Number(btn.dataset.rate);
@@ -1732,12 +2775,16 @@
             ? "Tạm dừng"
             : state.isPaused
                 ? "Tiếp tục"
-                : state.hasLocalAudio
-                    ? "Phát nhạc"
-                    : state.abEnabled && state.abStart !== null && state.abEnd !== null
+                : engine === "tts"
+                    ? state.abEnabled && state.abStart !== null && state.abEnd !== null
                         ? "Lặp đoạn A–B"
-                        : "Đọc cả bài";
+                        : "Đọc toàn bài"
+                    : state.abEnabled && state.abStart !== null && state.abEnd !== null
+                        ? "Lặp nhạc A–B"
+                        : "Phát nhạc";
         setText(dom.playLabel, playLabelText);
+
+        setButtonText(dom.playSectionBtn, engine === "tts" ? "Đọc đoạn này" : "Phát đoạn này");
 
         if (dom.stopBtn) {
             dom.stopBtn.disabled =
@@ -1747,7 +2794,7 @@
         if (dom.nextBtn) dom.nextBtn.disabled = total <= 1 || state.currentLineIndex >= total - 1;
         if (dom.playSectionBtn) dom.playSectionBtn.disabled = !canPlay || total === 0;
 
-        setHidden(dom.noSpeech, isSpeechSupported() || state.hasLocalAudio);
+        setHidden(dom.noSpeech, isSpeechSupported() || engine !== "tts");
 
         // Loop & A-B states
         dom.loopLineBtn?.setAttribute("aria-pressed", String(state.loopLine));
@@ -1770,7 +2817,6 @@
             setText(dom.abStatus, "A–B: Chưa chọn");
         }
 
-        // Sync offset label
         const offset = getSongProgress(state.currentSlug).syncOffsetSec || 0;
         setText(dom.offsetValue, formatOffset(offset));
     }
@@ -1824,7 +2870,6 @@
             if (!timestamps.length) continue;
             const text = rawLine.replace(tagRegex, "").trim();
             if (!text) continue;
-            // Skip pure metadata/credit lines if they only look like "作词：..."
             for (const time of timestamps) {
                 entries.push({
                     timeSec: Math.max(0, time - lrcOffsetMs / 1000),
@@ -1856,7 +2901,6 @@
             const targetNorm = normalizeHanziCompare(songLines[i].hanzi);
             if (!targetNorm) continue;
 
-            // Search ahead in parsed LRC for matching lyric text
             let foundIdx = -1;
             for (let j = searchIdx; j < parsed.length; j += 1) {
                 const cand = parsed[j].norm;
@@ -1877,8 +2921,6 @@
             }
         }
 
-        // Fallback: if text matching matched very few lines (e.g. Traditional vs Simplified),
-        // map sequentially from non-metadata LRC lines when counts are close.
         if (matchedCount < Math.min(4, Math.ceil(songLines.length * 0.25))) {
             const lyricEntries = parsed.filter(
                 (e) => !/^(作词|作曲|编曲|制作人|演唱|词|曲|和声|混音|母带)\s*[:：]/.test(e.text)
@@ -1896,7 +2938,6 @@
             return;
         }
 
-        // Fill timing array, preserving existing timings where unmatched
         for (let i = 0; i < songLines.length; i += 1) {
             const start = matchedStarts[i] ?? state.lineTimings[i]?.startSec ?? null;
             let nextStart = null;
@@ -1912,15 +2953,14 @@
         }
 
         state.lrcLoadedName = fileName;
-        setText(
-            dom.lrcStatus,
-            `Đã khớp ${matchedCount} / ${songLines.length} câu từ "${fileName}"`
-        );
+        setText(dom.lrcStatus, `Đã khớp ${matchedCount} / ${songLines.length} câu từ "${fileName}"`);
     }
 
-    function clearLocalAudio() {
-        stopPlayback({ resetIndex: false, silent: true });
-        if (dom.audioEl) {
+    function clearLocalAudio({ fallbackToDefault = false } = {}) {
+        if (state.sourceMode === "local") {
+            stopPlayback({ resetIndex: false, silent: true });
+        }
+        if (dom.audioEl && state.sourceMode === "local") {
             dom.audioEl.removeAttribute("src");
             try {
                 dom.audioEl.load();
@@ -1937,79 +2977,45 @@
         if (dom.audioFile) dom.audioFile.value = "";
         setText(dom.audioFilename, "Chưa chọn tệp nhạc");
         setHidden(dom.audioClearBtn, true);
-        setHidden(dom.audioScrubberRow, true);
-        setText(dom.audioTime, "00:00 / 00:00");
-        if (dom.audioSeek) {
-            dom.audioSeek.value = "0";
-            dom.audioSeek.max = "100";
+
+        if (fallbackToDefault && state.sourceMode === "local") {
+            const tracks = getSongTracks();
+            if (tracks.length) {
+                switchAudioSource("track", { trackId: state.song?.media?.defaultTrackId || tracks[0].id });
+            } else {
+                switchAudioSource("tts");
+            }
+        } else {
+            syncConsoleControls();
+            syncLineVisualStates();
         }
-        syncConsoleControls();
-        syncLineVisualStates();
     }
 
-    function handleLocalAudioTimeUpdate() {
-        if (!dom.audioEl || !state.hasLocalAudio || !state.song) return;
+    function handleHtmlAudioTimeUpdate() {
+        if (!dom.audioEl || getActiveEngine() !== "audio" || !state.song) return;
         const cur = dom.audioEl.currentTime || 0;
-        const dur = Number.isFinite(dom.audioEl.duration) ? dom.audioEl.duration : 0;
+        const dur = Number.isFinite(dom.audioEl.duration)
+            ? dom.audioEl.duration
+            : getExpectedDurationSec();
 
-        if (!state.audioSeeking && dom.audioSeek && dur > 0) {
-            dom.audioSeek.max = String(dur);
-            dom.audioSeek.value = String(cur);
-        }
-        setText(dom.audioTime, `${formatClock(cur)} / ${formatClock(dur)}`);
-
-        // Enforce single-line loop
-        if (state.loopLine && !dom.audioEl.paused) {
-            const t = getEffectiveTiming(state.currentLineIndex);
-            if (t.valid && t.endSec > t.startSec + 0.3 && cur >= t.endSec) {
-                dom.audioEl.currentTime = t.startSec;
-                return;
+        tickRealMusicSync(
+            cur,
+            dur,
+            (sec) => {
+                try {
+                    dom.audioEl.currentTime = sec;
+                } catch {
+                    // Ignore seek errors.
+                }
+            },
+            () => {
+                try {
+                    dom.audioEl.pause();
+                } catch {
+                    // Ignore pause errors.
+                }
             }
-        }
-
-        // Enforce A-B range loop
-        if (
-            state.abEnabled &&
-            state.abStart !== null &&
-            state.abEnd !== null &&
-            !dom.audioEl.paused
-        ) {
-            const aIdx = Math.min(state.abStart, state.abEnd);
-            const bIdx = Math.max(state.abStart, state.abEnd);
-            const startT = getEffectiveTiming(aIdx);
-            const endT = getEffectiveTiming(bIdx);
-            if (startT.valid && endT.valid && endT.endSec > startT.startSec + 0.3 && cur >= endT.endSec) {
-                dom.audioEl.currentTime = startT.startSec;
-                return;
-            }
-        }
-
-        // Synchronize active lyric line to current playback time
-        const offset = getSongProgress(state.currentSlug).syncOffsetSec || 0;
-        const songTime = cur - offset;
-        let matchedIndex = -1;
-        for (let i = 0; i < state.lineTimings.length; i += 1) {
-            const timing = state.lineTimings[i];
-            if (timing && Number.isFinite(timing.startSec) && songTime >= timing.startSec - 0.15) {
-                matchedIndex = i;
-            }
-        }
-
-        if (matchedIndex !== -1 && matchedIndex !== state.currentLineIndex) {
-            state.currentLineIndex = matchedIndex;
-            const total = state.song.lines.length;
-            setText(
-                dom.liveText,
-                `Đang phát nhạc · Câu ${matchedIndex + 1} / ${total}`
-            );
-            syncLineVisualStates();
-            if (state.store.prefs.autoScroll) {
-                state.lineElements[matchedIndex]?.scrollIntoView?.({
-                    behavior: "smooth",
-                    block: "nearest",
-                });
-            }
-        }
+        );
     }
 
     function adjustSyncOffset(deltaSec, reset = false) {
@@ -2048,6 +3054,11 @@
 
     function syncRecorderControls() {
         const hasRec = Boolean(state.recObjectUrl);
+        const canCompare =
+            hasRec &&
+            !state.isRecording &&
+            (isRealMusicEngine() || isSpeechSupported());
+
         dom.recToggleBtn?.classList.toggle("is-recording", state.isRecording);
         dom.recorderDetails?.classList.toggle("is-recording", state.isRecording);
         setText(dom.recToggleLabel, state.isRecording ? "Dừng thu" : "Thu âm");
@@ -2056,9 +3067,7 @@
             dom.recToggleBtn.disabled = !state.recorderSupported;
         }
         if (dom.recPlayBtn) dom.recPlayBtn.disabled = !hasRec || state.isRecording;
-        if (dom.recCompareBtn) {
-            dom.recCompareBtn.disabled = !hasRec || state.isRecording || !isSpeechSupported();
-        }
+        if (dom.recCompareBtn) dom.recCompareBtn.disabled = !canCompare;
         setHidden(dom.recClearBtn, !hasRec || state.isRecording);
         setHidden(dom.recAudio, !hasRec);
     }
@@ -2108,6 +3117,7 @@
 
     function clearRecording() {
         state.recCompareToken += 1;
+        state.recCompareClipEnd = null;
         stopRecording({ discard: true });
         if (dom.recAudio) {
             try {
@@ -2124,8 +3134,8 @@
         setText(
             dom.recStatus,
             state.recorderSupported
-                ? "Bấm «Thu âm» để ghi lại giọng đọc/hát câu đang chọn."
-                : "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể luyện nghe và hát theo giọng TTS."
+                ? "Bấm «Thu âm» để ghi lại câu hát của bạn (xử lý 100% trên trình duyệt)."
+                : "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể hát theo nhạc thật và nghe đọc mẫu TTS."
         );
         syncRecorderControls();
     }
@@ -2134,13 +3144,12 @@
         if (!state.recorderSupported) {
             setText(
                 dom.recStatus,
-                "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể luyện đọc theo TTS."
+                "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể luyện hát theo nhạc thật."
             );
             syncRecorderControls();
             return;
         }
 
-        // Stop any active playback so mic stays clean
         stopPlayback({ resetIndex: false, silent: false });
         if (dom.recAudio && !dom.recAudio.paused) {
             try {
@@ -2161,7 +3170,7 @@
                 "audio/mp4",
                 "audio/ogg;codecs=opus",
             ];
-            let options = undefined;
+            let options;
             if (typeof MediaRecorder.isTypeSupported === "function") {
                 const supported = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m));
                 if (supported) options = { mimeType: supported };
@@ -2215,7 +3224,7 @@
             };
 
             recorder.start();
-            setText(dom.recStatus, "● Đang thu âm… 00:00 (bấm «Dừng thu» khi đọc xong)");
+            setText(dom.recStatus, "● Đang thu âm… 00:00 (bấm «Dừng thu» khi hát xong)");
             syncRecorderControls();
 
             clearRecorderTimer();
@@ -2224,7 +3233,7 @@
                 const elapsed = Math.floor((Date.now() - state.recStartedAt) / 1000);
                 setText(
                     dom.recStatus,
-                    `● Đang thu âm… ${formatClock(elapsed)} (bấm «Dừng thu» khi đọc xong)`
+                    `● Đang thu âm… ${formatClock(elapsed)} (bấm «Dừng thu» khi hát xong)`
                 );
             }, 400);
         } catch (err) {
@@ -2248,16 +3257,38 @@
         }
     }
 
+    function playUserRecordingAfterCompare() {
+        if (!dom.recAudio || !state.recObjectUrl) return;
+        setText(dom.recStatus, "2/2 Đang phát lại bản thu của bạn…");
+        dom.recAudio.currentTime = 0;
+        dom.recAudio.play().catch(() => {
+            setText(dom.recStatus, "Bấm nút Play trên trình phát bên dưới để nghe bản thu.");
+        });
+    }
+
     function compareModelThenUser() {
         const line = state.song?.lines?.[state.currentLineIndex];
         if (!line || !state.recObjectUrl || !dom.recAudio) return;
 
         stopPlayback({ resetIndex: false, silent: true });
         const token = ++state.recCompareToken;
+        const timing = getEffectiveTiming(state.currentLineIndex);
+        const engine = getActiveEngine();
+
+        // §7.3 #6: Play exact real-music slice for the active line when available, then auto-play user recording!
+        if (
+            timing.valid &&
+            ((engine === "youtube" && state.ytPlayer && state.ytReady && !state.ytHasError) ||
+                engine === "audio")
+        ) {
+            setText(dom.recStatus, "1/2 Đang phát đoạn nhạc mẫu câu này…");
+            state.recCompareClipEnd = timing.endSec;
+            seekRealMusicToLine(state.currentLineIndex, { autoPlay: true });
+            return;
+        }
 
         if (!isSpeechSupported()) {
-            dom.recAudio.currentTime = 0;
-            dom.recAudio.play().catch(() => {});
+            playUserRecordingAfterCompare();
             return;
         }
 
@@ -2272,18 +3303,13 @@
 
             const playMine = () => {
                 if (token !== state.recCompareToken) return;
-                setText(dom.recStatus, "2/2 Đang phát lại bản thu của bạn…");
-                dom.recAudio.currentTime = 0;
-                dom.recAudio.play().catch(() => {
-                    setText(dom.recStatus, "Bấm nút Play trên trình phát bên dưới để nghe bản thu.");
-                });
+                playUserRecordingAfterCompare();
             };
             utt.onend = () => setTimeout(playMine, 320);
             utt.onerror = playMine;
             window.speechSynthesis.speak(utt);
         } catch {
-            dom.recAudio.currentTime = 0;
-            dom.recAudio.play().catch(() => {});
+            playUserRecordingAfterCompare();
         }
     }
 
@@ -2303,12 +3329,10 @@
 
         const isMastered = set.has(vocabId);
 
-        // Update all lyric tokens referencing this vocabId
         $$(`.sing-token[data-vocab-id="${CSS.escape(vocabId)}"]`, dom.lyricsList || singPanel).forEach(
             (el) => el.classList.toggle("is-mastered", isMastered)
         );
 
-        // Update Inspector if currently viewing this vocab
         if (state.selectedVocabId === vocabId) {
             syncInspectorMasteryButton(isMastered);
         }
@@ -2352,7 +3376,6 @@
         state.selectedVocabId = vocabId;
         const isMastered = getMasteredSet().has(vocabId);
 
-        // Sync .is-selected on lyric tokens
         $$(".sing-token.is-selected", dom.lyricsList || singPanel).forEach((el) =>
             el.classList.remove("is-selected")
         );
@@ -2386,7 +3409,6 @@
 
         setHidden(dom.inspSpeakBtn, !isSpeechSupported());
 
-        // Lyric citation jump button
         const firstLineId = Array.isArray(vocab.lineIds) ? vocab.lineIds[0] : null;
         const refLine = firstLineId ? state.lineById.get(firstLineId) : null;
         const refIdx = firstLineId ? state.lineIndexById.get(firstLineId) : -1;
@@ -2400,7 +3422,6 @@
             }
         }
 
-        // Daily example
         if (vocab.example && vocab.example.hanzi) {
             setText(dom.inspExHanzi, vocab.example.hanzi);
             setText(dom.inspExPinyin, vocab.example.pinyin || "");
@@ -2423,7 +3444,7 @@
         const frag = document.createDocumentFragment();
         const allOpt = document.createElement("option");
         allOpt.value = "all";
-        allOpt.textContent = "Tất cả đoạn";
+        allOpt.textContent = "Tất cả các đoạn";
         frag.append(allOpt);
 
         for (const sec of song.sections) {
@@ -2460,7 +3481,6 @@
         const hskFilter = state.vocabHskFilter;
         const unmasteredOnly = state.vocabUnmasteredOnly;
 
-        // Build map of sectionId -> Set of lineIds
         const sectionLineIds =
             secFilter !== "all"
                 ? new Set(song.lines.filter((l) => l.sectionId === secFilter).map((l) => l.id))
@@ -2499,7 +3519,6 @@
             card.dataset.category = v.category || "word";
             if (isMastered) card.classList.add("is-mastered");
 
-            // Card Top Badges + Mastery Toggle
             const top = document.createElement("div");
             top.className = "sing-vc-top";
 
@@ -2529,7 +3548,6 @@
 
             top.append(badges, masterBtn);
 
-            // Word Head (Hanzi + Speak + Pinyin + Hán Việt)
             const head = document.createElement("div");
             head.className = "sing-vc-word-row";
 
@@ -2574,7 +3592,6 @@
                 head.append(speakBtn);
             }
 
-            // Meaning & Explanation
             const meaning = document.createElement("p");
             meaning.className = "sing-vc-meaning";
             meaning.textContent = v.meaningVi || "";
@@ -2592,7 +3609,6 @@
                 card.append(toneP);
             }
 
-            // Example box
             if (v.example && v.example.hanzi) {
                 const exBox = document.createElement("div");
                 exBox.className = "sing-vc-example";
@@ -2630,7 +3646,6 @@
                 card.append(exBox);
             }
 
-            // Jump to lyric line footer
             const firstLineId = Array.isArray(v.lineIds) ? v.lineIds[0] : null;
             const refLine = firstLineId ? state.lineById.get(firstLineId) : null;
             const refIdx = firstLineId ? state.lineIndexById.get(firstLineId) : -1;
@@ -2725,7 +3740,6 @@
                 v.hanzi !== question.tokenText
         );
 
-        // Prefer distractors with same category or similar length for pedagogical quality
         const sameCat = shuffle(
             candidates.filter(
                 (v) => v.category === target.category && Math.abs(Array.from(v.hanzi).length - targetLen) <= 1
@@ -2815,7 +3829,7 @@
                         ? "Bạn đã đánh dấu thuộc toàn bộ từ điền lời của bài này!"
                         : "Chưa có câu hỏi phù hợp cho bộ lọc này.";
             }
-            setText(dom.clozeViCue, "Hãy chọn phạm vi «Toàn bài» hoặc «Điệp khúc» để tiếp tục luyện.");
+            setText(dom.clozeViCue, "Hãy chọn phạm vi «Cả bài» hoặc «Điệp khúc» để tiếp tục luyện.");
             setHidden(dom.clozeChoices, true);
             setHidden(dom.clozeTypeWrap, true);
             setHidden(dom.clozeHintBtn, true);
@@ -3206,6 +4220,10 @@
         if (normalized !== "lyrics") {
             closeMobileInspectorSheet();
         }
+        // §7.3 #5: pause music/TTS when entering cloze so it doesn't clash with cloze cues
+        if (normalized === "cloze" && state.isPlaying) {
+            pausePlayback();
+        }
 
         const isLyrics = normalized === "lyrics";
         const isVocab = normalized === "vocab";
@@ -3231,7 +4249,7 @@
     async function loadSong(slug, { updateUrl = true, replaceUrl = false } = {}) {
         const reqId = ++state.loadRequestId;
         stopPlayback({ resetIndex: false, silent: true });
-        clearLocalAudio();
+        clearLocalAudio({ fallbackToDefault: false });
         clearRecording();
         closeMobileInspectorSheet();
 
@@ -3257,7 +4275,6 @@
             state.store.lastSong = entry.slug;
             saveStore();
 
-            // Index lookup maps
             state.sectionById = new Map((song.sections || []).map((s) => [s.id, s]));
             state.vocabById = new Map((song.vocab || []).map((v) => [v.id, v]));
             state.lineById = new Map();
@@ -3269,18 +4286,22 @@
 
             initDefaultTimings(song);
 
-            // Reset A-B & loop for the new song
             state.loopLine = false;
             state.abStart = null;
             state.abEnd = null;
             state.abEnabled = false;
 
-            // Restore last line index
             const prog = getSongProgress(entry.slug);
             const savedIdx = prog.lastLineId ? state.lineIndexById.get(prog.lastLineId) : 0;
             state.currentLineIndex = Number.isInteger(savedIdx) && savedIdx >= 0 ? savedIdx : 0;
+            state.customYoutubeId = prog.customYoutubeId || null;
 
-            // Reset vocab explorer filters
+            if (dom.ytCustomInput) dom.ytCustomInput.value = "";
+            setText(
+                dom.ytCustomStatus,
+                "Hỗ trợ youtube.com/watch?v=..., youtu.be/... hoặc mã Video ID 11 ký tự"
+            );
+
             state.vocabSearchQuery = "";
             state.vocabCategoryFilter = "all";
             state.vocabHskFilter = "all";
@@ -3292,11 +4313,9 @@
                 btn.setAttribute("aria-pressed", String(btn.dataset.cat === "all"));
             });
 
-            // Reset cloze pool so it regenerates for this song
             state.clozePool = [];
             state.clozeScope = "all";
 
-            // Render UI
             renderSongPicker();
             renderHero(song);
             renderSectionNav(song);
@@ -3304,7 +4323,6 @@
             populateVocabSectionFilter(song);
             renderVocabExplorer();
 
-            // Select first featured vocab in inspector (without opening mobile bottom sheet!)
             const firstVocabId =
                 song.lines[state.currentLineIndex]?.tokens?.[0]?.vocabId || song.vocab[0]?.id || null;
             if (firstVocabId) {
@@ -3313,13 +4331,33 @@
                 inspectVocab(null);
             }
 
-            syncConsoleControls();
+            // Unhide workspace BEFORE mounting YouTube IFrame so iframe mounts in a visible container!
+            setHidden(dom.status, true);
+            setHidden(dom.workspace, false);
+            setSubView(state.subView);
+
+            // Pick initial audio source: Real Music default track (or saved track / custom YT), fallback to TTS
+            const tracks = getSongTracks();
+            if (tracks.length > 0) {
+                const preferredTrackId =
+                    (prog.lastTrackId && tracks.some((t) => t.id === prog.lastTrackId)
+                        ? prog.lastTrackId
+                        : null) ||
+                    song.media?.defaultTrackId ||
+                    tracks[0].id;
+                switchAudioSource("track", { trackId: preferredTrackId, autoPlay: false, savePref: false });
+            } else if (state.customYoutubeId) {
+                switchAudioSource("custom-yt", {
+                    customYoutubeId: state.customYoutubeId,
+                    autoPlay: false,
+                    savePref: false,
+                });
+            } else {
+                switchAudioSource("tts", { savePref: false });
+            }
+
             syncRecorderControls();
             updateRecorderTarget();
-            setText(
-                dom.liveText,
-                `Sẵn sàng · Câu ${state.currentLineIndex + 1} / ${song.lines.length}`
-            );
 
             getBridge()?.updateSingHeader?.({
                 titleVi: song.title,
@@ -3330,10 +4368,6 @@
                 updateUrl,
                 replaceUrl,
             });
-
-            setHidden(dom.status, true);
-            setHidden(dom.workspace, false);
-            setSubView(state.subView);
         } catch (err) {
             if (reqId !== state.loadRequestId) return;
             setHidden(dom.workspace, true);
@@ -3385,34 +4419,179 @@
 
     /* ---------- Event Wiring ---------- */
 
-    // Sub-view tab switching
+    // Sub-view tabs
     dom.subtabLyrics?.addEventListener("click", () => setSubView("lyrics"));
     dom.subtabVocab?.addEventListener("click", () => setSubView("vocab"));
     dom.subtabCloze?.addEventListener("click", () => setSubView("cloze"));
 
-    // Main Audio/TTS Console controls
+    // Static audio source buttons
+    dom.sourceLocalBtn?.addEventListener("click", () => switchAudioSource("local"));
+    dom.sourceTtsBtn?.addEventListener("click", () => switchAudioSource("tts"));
+
+    // YouTube error fallback controls
+    dom.ytRetryBtn?.addEventListener("click", () => {
+        if (state.ytCandidateIds.length) {
+            mountOrCueYouTubeVideo(state.ytCandidateIds, { autoPlay: false, forceReload: true });
+        } else {
+            const tracks = getSongTracks();
+            if (tracks.length) {
+                switchAudioSource("track", { trackId: state.activeTrackId || tracks[0].id });
+            }
+        }
+    });
+
+    dom.ytSwitchTtsBtn?.addEventListener("click", () => {
+        switchAudioSource("tts");
+    });
+
+    // Custom YouTube URL loader
+    function setCustomYoutubeStatus(msg, tone = "neutral") {
+        setText(dom.ytCustomStatus, msg);
+        if (dom.ytCustomStatus) {
+            dom.ytCustomStatus.classList.toggle("is-error", tone === "error");
+            dom.ytCustomStatus.classList.toggle("is-ok", tone === "ok");
+        }
+    }
+
+    function handleCustomYoutubeSubmit() {
+        if (!dom.ytCustomInput) return;
+        const raw = dom.ytCustomInput.value || "";
+        const id = parseYouTubeVideoId(raw);
+        if (!id) {
+            setCustomYoutubeStatus(
+                "Link hoặc Video ID chưa đúng (cần dạng youtube.com/watch?v=..., youtu.be/... hoặc mã 11 ký tự).",
+                "error"
+            );
+            return;
+        }
+        setCustomYoutubeStatus(`✓ Đã nạp video tùy chọn (ID: ${id})`, "ok");
+        switchAudioSource("custom-yt", { customYoutubeId: id, autoPlay: true });
+    }
+
+    dom.ytCustomLoadBtn?.addEventListener("click", handleCustomYoutubeSubmit);
+    dom.ytCustomInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            handleCustomYoutubeSubmit();
+        }
+    });
+
+    dom.ytCustomResetBtn?.addEventListener("click", () => {
+        state.customYoutubeId = null;
+        if (state.currentSlug) {
+            const prog = getSongProgress(state.currentSlug);
+            prog.customYoutubeId = null;
+            saveStore();
+        }
+        if (dom.ytCustomInput) dom.ytCustomInput.value = "";
+        setCustomYoutubeStatus("Đã quay lại bản nhạc mặc định của bài hát.", "neutral");
+        const tracks = getSongTracks();
+        if (tracks.length) {
+            switchAudioSource("track", { trackId: state.song?.media?.defaultTrackId || tracks[0].id });
+        } else {
+            switchAudioSource("tts");
+        }
+    });
+
+    // Unified Main Scrubber
+    dom.seekSlider?.addEventListener("pointerdown", () => {
+        state.seeking = true;
+    });
+    dom.seekSlider?.addEventListener("pointerup", () => {
+        state.seeking = false;
+    });
+    dom.seekSlider?.addEventListener("input", () => {
+        const val = Number(dom.seekSlider.value);
+        if (!Number.isFinite(val)) return;
+        state.lastSeekAt = Date.now();
+        const dur = getExpectedDurationSec();
+        setText(dom.timeCurrent, formatClock(val));
+        setText(dom.timeTotal, formatClock(dur));
+
+        const engine = getActiveEngine();
+        if (engine === "youtube" && state.ytPlayer && state.ytReady) {
+            try {
+                const pState = state.ytPlayer.getPlayerState?.();
+                if (pState === 1 || pState === 2 || pState === 3) {
+                    state.ytPlayer.seekTo(val, true);
+                }
+            } catch {
+                // Ignore seek error.
+            }
+        } else if (engine === "audio" && dom.audioEl) {
+            try {
+                dom.audioEl.currentTime = val;
+            } catch {
+                // Ignore seek error.
+            }
+        }
+    });
+    dom.seekSlider?.addEventListener("change", () => {
+        state.seeking = false;
+        const val = Number(dom.seekSlider?.value);
+        if (getActiveEngine() === "youtube" && state.ytPlayer && state.ytReady && Number.isFinite(val)) {
+            const pState = state.ytPlayer.getPlayerState?.();
+            if (!Number.isFinite(pState) || pState === -1 || pState === 0 || pState === 5) {
+                seekYouTubeSafe(val, { autoPlay: state.isPlaying });
+            }
+        }
+    });
+
+    // Main Transport Controls
     dom.playBtn?.addEventListener("click", () => {
         if (!state.song?.lines?.length) return;
         if (state.isPlaying) {
             pausePlayback();
             return;
         }
-        if (state.hasLocalAudio) {
-            if (
-                state.abEnabled &&
-                state.abStart !== null &&
-                state.abEnd !== null
-            ) {
+
+        const engine = getActiveEngine();
+
+        if (engine === "youtube") {
+            if (state.abEnabled && state.abStart !== null && state.abEnd !== null) {
                 const aIdx = Math.min(state.abStart, state.abEnd);
                 const bIdx = Math.max(state.abStart, state.abEnd);
                 if (state.currentLineIndex < aIdx || state.currentLineIndex > bIdx) {
-                    seekLocalAudioToLine(aIdx, { autoPlay: true });
+                    seekRealMusicToLine(aIdx, { autoPlay: true });
                     return;
                 }
             }
-            playLocalAudio();
+            if (state.ytPlayer && state.ytReady) {
+                applyYouTubeRate(state.store.prefs.ttsRate);
+                try {
+                    state.ytPlayer.playVideo();
+                } catch {
+                    // Ignore play errors.
+                }
+            } else {
+                state.ytPendingAction = { type: "play" };
+                if (state.ytHasError && state.ytCandidateIds.length) {
+                    mountOrCueYouTubeVideo(state.ytCandidateIds, { autoPlay: true });
+                }
+            }
             return;
         }
+
+        if (engine === "audio") {
+            if (state.abEnabled && state.abStart !== null && state.abEnd !== null) {
+                const aIdx = Math.min(state.abStart, state.abEnd);
+                const bIdx = Math.max(state.abStart, state.abEnd);
+                if (state.currentLineIndex < aIdx || state.currentLineIndex > bIdx) {
+                    seekRealMusicToLine(aIdx, { autoPlay: true });
+                    return;
+                }
+            }
+            playHtmlAudio();
+            return;
+        }
+
+        if (engine === "local-empty") {
+            if (dom.mediaDetails) dom.mediaDetails.open = true;
+            setText(dom.liveText, "Hãy chọn tệp nhạc MP3/WAV/M4A bên dưới để phát.");
+            return;
+        }
+
+        // TTS fallback mode
         if (state.abEnabled && state.abStart !== null && state.abEnd !== null) {
             const aIdx = Math.min(state.abStart, state.abEnd);
             const bIdx = Math.max(state.abStart, state.abEnd);
@@ -3435,8 +4614,9 @@
         const total = state.song?.lines?.length || 0;
         if (!total) return;
         const prevIdx = Math.max(0, state.currentLineIndex - 1);
-        if (state.hasLocalAudio) {
-            seekLocalAudioToLine(prevIdx, { autoPlay: state.isPlaying });
+        const engine = getActiveEngine();
+        if (engine === "youtube" || engine === "audio") {
+            seekRealMusicToLine(prevIdx, { autoPlay: state.isPlaying });
         } else if (state.isPlaying) {
             playTtsLine(prevIdx, state.playScope || "single");
         } else {
@@ -3448,8 +4628,9 @@
         const total = state.song?.lines?.length || 0;
         if (!total) return;
         const nextIdx = Math.min(total - 1, state.currentLineIndex + 1);
-        if (state.hasLocalAudio) {
-            seekLocalAudioToLine(nextIdx, { autoPlay: state.isPlaying });
+        const engine = getActiveEngine();
+        if (engine === "youtube" || engine === "audio") {
+            seekRealMusicToLine(nextIdx, { autoPlay: state.isPlaying });
         } else if (state.isPlaying) {
             playTtsLine(nextIdx, state.playScope || "single");
         } else {
@@ -3469,11 +4650,15 @@
             if (state.store.prefs.ttsRate === rate) return;
             state.store.prefs.ttsRate = rate;
             saveStore();
-            if (dom.audioEl && state.hasLocalAudio) {
+
+            const engine = getActiveEngine();
+            if (engine === "youtube") {
+                applyYouTubeRate(rate);
+            } else if (engine === "audio" && dom.audioEl) {
                 dom.audioEl.playbackRate = rate;
             }
             syncConsoleControls();
-            if (state.isPlaying && !state.hasLocalAudio) {
+            if (state.isPlaying && engine === "tts") {
                 playTtsLine(state.currentLineIndex, state.playScope || "single");
             }
         });
@@ -3513,40 +4698,38 @@
 
         setText(dom.audioFilename, file.name);
         setHidden(dom.audioClearBtn, false);
-        setHidden(dom.audioScrubberRow, false);
-        setText(dom.liveText, `Đã nạp nhạc gốc: ${file.name} — bấm Phát để hát theo!`);
-        syncConsoleControls();
-        syncLineVisualStates();
+        switchAudioSource("local", { savePref: false });
+        setText(dom.liveText, `Đã nạp nhạc cục bộ: ${file.name} — bấm Phát nhạc!`);
     });
 
     dom.audioClearBtn?.addEventListener("click", () => {
-        clearLocalAudio();
-        setText(dom.liveText, "Đã gỡ tệp nhạc gốc — quay lại chế độ giọng đọc TTS.");
+        clearLocalAudio({ fallbackToDefault: true });
     });
 
     dom.audioEl?.addEventListener("loadedmetadata", () => {
+        if (getActiveEngine() !== "audio") return;
         const dur = Number.isFinite(dom.audioEl.duration) ? dom.audioEl.duration : 0;
-        if (dom.audioSeek) {
-            dom.audioSeek.max = String(Math.max(1, dur));
-            dom.audioSeek.value = "0";
-        }
-        setText(dom.audioTime, `00:00 / ${formatClock(dur)}`);
+        updateScrubberDisplay(dom.audioEl.currentTime || 0, dur);
     });
 
-    dom.audioEl?.addEventListener("timeupdate", handleLocalAudioTimeUpdate);
+    dom.audioEl?.addEventListener("timeupdate", handleHtmlAudioTimeUpdate);
 
     dom.audioEl?.addEventListener("play", () => {
+        if (getActiveEngine() !== "audio") return;
         state.isPlaying = true;
         state.isPaused = false;
         state.finished = false;
         const total = state.song?.lines?.length || 0;
-        setText(dom.liveText, `Đang phát nhạc · Câu ${state.currentLineIndex + 1} / ${total}`);
+        setText(
+            dom.liveText,
+            `Đang phát ${getSourceBadgeText()} · Câu ${state.currentLineIndex + 1} / ${total}`
+        );
         syncLineVisualStates();
         syncConsoleControls();
     });
 
     dom.audioEl?.addEventListener("pause", () => {
-        if (!state.hasLocalAudio) return;
+        if (getActiveEngine() !== "audio") return;
         state.isPlaying = false;
         state.isPaused = !dom.audioEl.ended;
         syncLineVisualStates();
@@ -3554,38 +4737,22 @@
     });
 
     dom.audioEl?.addEventListener("ended", () => {
+        if (getActiveEngine() !== "audio") return;
         state.isPlaying = false;
         state.isPaused = false;
         state.finished = true;
+        state.playScope = null;
+        state.playSectionEndSec = null;
         setText(dom.liveText, "✓ Đã phát hết bản nhạc!");
         syncLineVisualStates();
         syncConsoleControls();
     });
 
     dom.audioEl?.addEventListener("error", () => {
-        if (!state.hasLocalAudio) return;
+        if (getActiveEngine() !== "audio") return;
         state.isPlaying = false;
         setText(dom.liveText, "Không đọc được tệp âm thanh này — hãy thử tệp MP3/WAV/M4A khác.");
         syncConsoleControls();
-    });
-
-    dom.audioSeek?.addEventListener("pointerdown", () => {
-        state.audioSeeking = true;
-    });
-    dom.audioSeek?.addEventListener("pointerup", () => {
-        state.audioSeeking = false;
-    });
-    dom.audioSeek?.addEventListener("input", () => {
-        if (!dom.audioEl || !state.hasLocalAudio) return;
-        const val = Number(dom.audioSeek.value);
-        if (Number.isFinite(val)) {
-            dom.audioEl.currentTime = val;
-            const dur = Number.isFinite(dom.audioEl.duration) ? dom.audioEl.duration : 0;
-            setText(dom.audioTime, `${formatClock(val)} / ${formatClock(dur)}`);
-        }
-    });
-    dom.audioSeek?.addEventListener("change", () => {
-        state.audioSeeking = false;
     });
 
     dom.lrcFile?.addEventListener("change", async () => {
@@ -3794,11 +4961,35 @@
         onLeave,
         loadSong,
         getState() {
+            let ytCurrentTime = 0;
+            let ytDuration = state.ytLastDuration;
+            let ytPlayerState = null;
+            if (state.ytPlayer && state.ytReady) {
+                try {
+                    ytCurrentTime = state.ytPlayer.getCurrentTime() || 0;
+                    ytDuration = state.ytPlayer.getDuration() || ytDuration;
+                    ytPlayerState = state.ytPlayer.getPlayerState();
+                } catch {
+                    // Ignore transient YT state read error.
+                }
+            }
             return {
                 mounted: true,
                 active: state.active,
                 currentSlug: state.currentSlug,
                 subView: state.subView,
+                sourceMode: state.sourceMode,
+                activeEngine: getActiveEngine(),
+                activeTrackId: state.activeTrackId,
+                customYoutubeId: state.customYoutubeId,
+                ytReady: state.ytReady,
+                ytHasError: state.ytHasError,
+                ytCurrentVideoId: state.ytCurrentVideoId,
+                ytDuration,
+                ytCurrentTime,
+                ytPlayerState,
+                ttsRate: state.store.prefs.ttsRate,
+                totalOffsetSec: getTotalOffsetSec(),
                 currentLineIndex: state.currentLineIndex,
                 selectedVocabId: state.selectedVocabId,
                 isPlaying: state.isPlaying,
@@ -3822,7 +5013,7 @@
     if (!state.recorderSupported) {
         setText(
             dom.recStatus,
-            "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể luyện nghe và hát theo giọng TTS."
+            "Trình duyệt hiện tại chưa hỗ trợ thu âm (MediaRecorder). Bạn vẫn có thể luyện hát theo nhạc thật và nghe đọc TTS."
         );
     }
 
@@ -3830,7 +5021,6 @@
         if (getBridge()?.isSingMode?.()) {
             onEnter();
         } else {
-            // Silently prefetch song catalog so the "Luyện hát" tab badge displays right away
             ensureCatalog().catch(() => {});
         }
     }

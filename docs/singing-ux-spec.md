@@ -574,3 +574,143 @@ Bổ sung an toàn (giữ nguyên kiểm tra `rootDir + sep` chống path traver
   - Mọi `role="tab"`, `aria-selected`, `aria-pressed`, `aria-live="polite"`, `lang="zh-CN"`, `lang="zh-Latn-pinyin"` chuẩn chỉnh.
   - Phím `Escape` đóng Mobile Vocab Inspector Sheet nếu đang mở.
   - Tôn trọng `@media (prefers-reduced-motion: reduce)` cho hiệu ứng sóng âm, nhịp thu âm và transition.
+
+---
+
+## 7. Real Music Player Upgrade (Nhạc Thật qua YouTube IFrame API + TTS Phụ Trợ)
+
+> **Mục tiêu nâng cấp:** Chuyển chế độ phát chính của **Luyện hát** sang **nhạc thật** (giọng ca sĩ hát & bản Beat/Karaoke qua **YouTube IFrame Player API**, kèm nạp tệp nhạc cục bộ MP3/WAV/M4A + LRC và dán link YouTube tùy chọn) — hoạt động 100% trên cả `serve.js` cục bộ lẫn GitHub Pages mà không cần commit tệp MP3 bản quyền. **Giọng đọc TTS tiếng Trung (`🔊`)** trở thành công cụ phụ trợ phát âm trên từng câu hát, thẻ từ vựng, ví dụ và chế độ dự phòng khi ngoại tuyến.
+
+### 7.1 JSON Schema Additions (`datas/songs/<slug>.json` — `@song-data`)
+
+Thêm đối tượng tùy chọn `media` ở cấp gốc của `datas/songs/<slug>.json` (giữ nguyên toàn bộ trường ở §3.2 để tương thích ngược hoàn toàn):
+
+```json
+{
+  "media": {
+    "defaultTrackId": "original-yt",
+    "allowCustomYoutube": true,
+    "tracks": [
+      {
+        "id": "original-yt",
+        "kind": "original",
+        "label": "Nhạc gốc (Ca sĩ hát)",
+        "shortLabel": "Nhạc gốc",
+        "sourceType": "youtube",
+        "youtubeId": "XXXXXXXXXXX",
+        "fallbackYoutubeIds": ["YYYYYYYYYYY", "ZZZZZZZZZZZ"],
+        "durationSec": 218,
+        "offsetSec": 0
+      },
+      {
+        "id": "karaoke-yt",
+        "kind": "karaoke",
+        "label": "Beat / Karaoke (Không lời)",
+        "shortLabel": "Beat / Karaoke",
+        "sourceType": "youtube",
+        "youtubeId": "AAAAAAAAAAA",
+        "fallbackYoutubeIds": ["BBBBBBBBBBB"],
+        "durationSec": 218,
+        "offsetSec": 0
+      }
+    ]
+  }
+}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `media` | `object` | No | Cấu hình nguồn nhạc thật của bài hát. Nếu vắng mặt, UI tự dùng chế độ TTS + nạp file cục bộ. |
+| `media.defaultTrackId` | `string` | Yes (when `media` present) | `id` của track mở mặc định trong `media.tracks[]` (ưu tiên track `kind: "original"`). |
+| `media.allowCustomYoutube` | `boolean` | No (default `true`) | Cho phép người học dán link YouTube / Video ID tùy chọn để hát cùng bản cover/karaoke bất kỳ. |
+| `media.tracks` | `MediaTrack[]` | Yes (when `media` present) | Danh sách nguồn nhạc thật có sẵn (ít nhất 1 phần tử). Chỉ đưa các track đã xác minh phát/nhúng được. |
+| `tracks[].id` | `string` | Yes | Định danh duy nhất trong bài (vd `"original-yt"`, `"karaoke-yt"`). |
+| `tracks[].kind` | `"original" \| "karaoke" \| "cover"` | Yes | Loại bản thu để gắn nhãn & biểu tượng. |
+| `tracks[].label` | `string` | Yes | Nhãn đầy đủ hiển thị trong tooltip / trạng thái. |
+| `tracks[].shortLabel` | `string` | No | Nhãn gọn trên tab chuyển track (vd `"Nhạc gốc"`, `"Beat / Karaoke"`); fallback về `label`. |
+| `tracks[].sourceType` | `"youtube" \| "audio"` | Yes | `"youtube"` dùng YouTube IFrame API; `"audio"` dùng `<audio>` trực tiếp từ `audioUrl`. |
+| `tracks[].youtubeId` | `string` | Yes if `sourceType === "youtube"` | YouTube Video ID 11 ký tự đã xác minh nhúng được (tránh MV chính thức khóa embed Error 101/150). |
+| `tracks[].fallbackYoutubeIds` | `string[]` | No | Danh sách Video ID dự phòng theo thứ tự ưu tiên; tự động chuyển khi YouTube báo lỗi `onError`. |
+| `tracks[].audioUrl` | `string` | Yes if `sourceType === "audio"` | Đường dẫn tệp nhạc tương đối (vd `"datas/songs/audio/hai-yu-ni.mp3"`). |
+| `tracks[].lrcUrl` | `string` | No | Đường dẫn tệp `.lrc` tùy chọn (vd `"datas/songs/lrc/hai-yu-ni.lrc"`). |
+| `tracks[].durationSec` | `number` | Yes | Thời lượng thực tế tính bằng giây khớp đúng với nguồn nhạc của track. |
+| `tracks[].offsetSec` | `number` | No (default `0`) | Độ lệch mặc định (giây) giữa mốc `lines[].startSec` và thời gian thực trong video/audio của track đó. |
+
+#### Quy ước dấu đồng bộ thời gian (`offsetSec` & `userSyncOffsetSec`) — BẮT BUỘC thống nhất
+- Gọi `totalOffsetSec = (activeTrack?.offsetSec || 0) + userSyncOffsetSec`.
+- **Mốc phát thực tế trên player của câu `i`:** `playerStart = Math.max(0, line.startSec + totalOffsetSec)`, `playerEnd = Math.max(playerStart + 0.4, line.endSec + totalOffsetSec)`.
+- **Tra câu đang hát từ `playerTime = player.getCurrentTime()`:** tính `lyricTime = playerTime - totalOffsetSec`, chọn câu thỏa `startSec <= lyricTime < endSec` (nếu nằm ở khoảng dạo giữa 2 câu, giữ câu gần nhất trước đó nhưng không đánh dấu sai lệch).
+- Ý nghĩa trực quan cho người học: nếu nhạc YouTube có đoạn dạo đầu **dài hơn** 2 giây so với lời → bấm `+0.5s` 4 lần (`+2.0s`) để đẩy mốc lời khớp theo nhạc.
+
+### 7.2 Music-First Console DOM & CSS Hook Contract (`@ui-builder` ↔ `@feature-dev`)
+
+Cập nhật khu vực `#sing-console` trong `index.html` và bổ sung style vào `singing.css` (tuyệt đối giữ nguyên các ID sẵn có cho A–B loop, local audio/LRC file input, shadowing recorder, vocab inspector, vocab tab, cloze tab):
+
+#### A. Nguồn nhạc, YouTube Player & Scrubber (trong `#sing-console`)
+| Element ID / Class | Tag / Attributes | Purpose & Contract |
+| --- | --- | --- |
+| `#sing-source-tabs` | `<div role="group" aria-label="Nguồn âm thanh">` | Dải pill chuyển nguồn ngay dưới `.sing-console-top`: JS render các nút `.sing-source-btn[data-source-mode="track"][data-track-id="..."]` từ `song.media.tracks[]` **trước**, sau đó giữ 2 nút tĩnh `#sing-source-local-btn` (`data-source-mode="local"`, `"Nhạc cục bộ"`) và `#sing-source-tts-btn` (`data-source-mode="tts"`, `"Đọc mẫu (TTS)"`). Nút đang chọn gắn `aria-pressed="true"` + `.is-active`. |
+| `#sing-source-tracks` | `<div class="sing-source-tracks">` | Container con bên trong `#sing-source-tabs` để JS `replaceChildren()` các nút track của bài hát mà không ghi đè `#sing-source-local-btn` và `#sing-source-tts-btn`. |
+| `#sing-yt-stage` | `<div class="sing-yt-stage">` | Khung chứa trình phát YouTube thật. **Hiển thị rõ ràng** khi nguồn đang chọn là YouTube (tuân thủ chính sách nhúng YouTube — tuyệt đối KHÔNG `display: none` hay `opacity: 0` khi đang phát YouTube); chỉ đặt `hidden` khi người học chuyển sang nguồn `local` hoặc `tts`. |
+| `#sing-yt-player-wrap` | `<div class="sing-yt-player-wrap">` | Khung tỉ lệ cố định `aspect-ratio: 16 / 9`, viền sơn mài tối (`#1F1A17`) + bo góc `12px`, `min-height: 168px` (đảm bảo luôn >= 200×113px trên mọi màn hình). |
+| `#sing-yt-player` | `<div class="sing-yt-player">` | Mount target cho `new YT.Player("sing-yt-player", ...)`. CSS đặt `width: 100%; height: 100%` và `#sing-yt-player-wrap iframe { width: 100%; height: 100%; display: block; border: 0; }`. |
+| `#sing-yt-loading` | `<div class="sing-yt-loading">` | Lớp phủ nhẹ hiển thị `"Đang kết nối trình phát nhạc YouTube…"` khi API đang khởi tạo (`hidden` ngay khi `onReady`, `pointer-events: none`). |
+| `#sing-yt-error` | `<div class="sing-yt-error" role="alert" hidden>` | Hộp thông báo lỗi / ngoại tuyến chỉ hiện khi YouTube không tải được hoặc toàn bộ `youtubeId` + `fallbackYoutubeIds` đều lỗi. Chứa `#sing-yt-error-msg`, nút `#sing-yt-retry-btn` (`"Thử lại"`), liên kết `<a id="sing-yt-open-external" target="_blank" rel="noopener noreferrer">Mở trên YouTube ↗</a>`, và nút `#sing-yt-switch-tts-btn` (`"Dùng Đọc mẫu (TTS)"`). |
+| `#sing-scrubber-bar` | `<div class="sing-scrubber-bar">` | Thanh tua nhạc chính luôn hiện khi nguồn là `youtube` hoặc `local` (ẩn khi nguồn là `tts`). Chứa `<span id="sing-time-current">00:00</span>`, `<input id="sing-seek-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tua thời gian bài hát">`, và `<span id="sing-time-total">00:00</span>`. |
+| `.sing-speed-btn` | `<button>` ×3 | Cập nhật 3 mức tốc độ thân thiện với nhạc thật + YouTube IFrame API: **`data-rate="0.75"` (`0.75x`)**, **`data-rate="0.85"` (`0.85x`)**, **`data-rate="1"` (`1x`, mặc định `aria-pressed="true"`)**. |
+| `#sing-play-label` | `<span>` | Mặc định `"Phát nhạc"` (khi đang phát: `"Tạm dừng"`; khi ở nguồn TTS: `"Đọc toàn bài"` / `"Tạm dừng"`). |
+| `#sing-play-section-btn` | `<button>` | Mặc định `"Phát đoạn này"` (khi ở nguồn TTS: `"Đọc đoạn này"`). |
+| `.sing-offset-strip` | `<div class="sing-offset-strip">` | Đưa cụm chỉnh độ trễ đồng bộ (`#sing-offset-dec-btn` `−0.5s`, `#sing-offset-value` `0.0s`, `#sing-offset-inc-btn` `+0.5s`, `#sing-offset-reset-btn` `Reset`) ra hiển thị trực tiếp ngay dưới thanh A–B để người học chỉnh lệch lời chỉ trong 1 chạm khi đang hát theo nhạc thật! |
+
+#### B. Dán Link YouTube Tùy Chọn & Nạp Nhạc Cục Bộ (trong `<details id="sing-media-details">`)
+Đổi tiêu đề `<summary>` thành **"Đổi video YouTube / Nạp nhạc MP3 & LRC"**, thêm khối dán link YouTube ngay đầu `.sing-tool-body`:
+
+| Element ID | Tag / Attributes | Purpose |
+| --- | --- | --- |
+| `#sing-yt-custom-box` | `<div class="sing-yt-custom-box">` | Khối nhập URL/ID YouTube tùy chọn (`hidden` nếu `song.media?.allowCustomYoutube === false`) |
+| `#sing-yt-custom-input` | `<input type="text">` | `placeholder="Dán link YouTube hoặc Video ID…"`, `aria-label="Dán link YouTube hoặc Video ID"` |
+| `#sing-yt-custom-load-btn` | `<button>` | `.btn-accent-soft`, nhãn `"Nạp video"` |
+| `#sing-yt-custom-reset-btn` | `<button>` | `.btn-subtle`, nhãn `"Về nhạc gốc"`, `hidden` khi chưa dùng link tùy chọn |
+| `#sing-yt-custom-status` | `<span>` | Phản hồi hợp lệ / lỗi link (vd `"Hỗ trợ youtube.com/watch?v=..., youtu.be/... hoặc ID 11 ký tự"`) |
+
+*(Lưu ý: bỏ thanh tua trùng lặp `#sing-audio-scrubber-row` / `#sing-audio-seek` / `#sing-audio-time` bên trong `<details>` vì đã hợp nhất lên `#sing-scrubber-bar` chính ở ngoài console; giữ nguyên `#sing-audio-el`, `#sing-audio-file`, `#sing-audio-filename`, `#sing-audio-clear-btn`, `#sing-lrc-file`, `#sing-lrc-status`.)*
+
+#### C. Nút Hành Động Kép Trên Mỗi Câu Hát (`.sing-line`)
+- **Chính (`▶` `.sing-line-play-btn`, `data-action="play-line"`, và khi bấm vùng trống của `.sing-line`):**
+  - Ở chế độ nhạc thật (`youtube` / `local`): tua và phát **nhạc thật** ngay tại `startSec + totalOffsetSec` của câu đó!
+  - Ở chế độ `tts`: đọc câu đó bằng giọng đọc tiếng Trung TTS.
+- **Phụ trợ phát âm (`🔊` `.sing-line-tts-btn`, `data-action="tts-line"`):**
+  - Đặt trong `.sing-line-actions` ngay trước 2 nút `A` / `B` (luôn nhìn thấy gọn gàng cả trên desktop lẫn mobile touch, kích thước `28×28px`, dùng SVG loa sắc nét đồng bộ `.match-speak-btn`).
+  - Khi bấm: tự động tạm dừng nhạc thật (nếu đang phát để tránh chồng tiếng) và đọc rõ câu Hán tự bằng Chinese TTS theo tốc độ hiện tại (gắn `.is-speaking` khi đang đọc).
+- Cập nhật `.sing-lyrics-hint`: `"Bấm ▶ hoặc chạm câu để phát nhạc đúng dòng · bấm 🔊 để nghe đọc phát âm · bấm từ gạch chân để tra nghĩa"`.
+
+### 7.3 Engine Behavior & Edge Cases (`singing.js` & `app.js` — `@feature-dev`)
+
+1. **YouTube IFrame API Loader (Singleton, Safe, Non-Blocking):**
+   - Tải `<script src="https://www.youtube.com/iframe_api">` duy nhất 1 lần khi vào `sing` mode và bài hát có track YouTube; bảo toàn `window.onYouTubeIframeAPIReady` nếu đã có; gắn timeout bảo vệ (`10000ms`) để môi trường mất mạng hiện `#sing-yt-error` mượt mà thay vì treo.
+   - Cấu hình `YT.Player`: `playerVars: { autoplay: 0, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1, ...(location.protocol !== "file:" ? { origin: location.origin } : {}) }`.
+   - **Auto-Failover thông minh:** Khi `onError` xảy ra (Error `2`, `5`, `100`, `101`, `150`, `153`), tự động thử tuần tự `fallbackYoutubeIds[]`. Chỉ hiển thị `#sing-yt-error` sau khi mọi ID dự phòng đều thất bại.
+2. **Real-Time Karaoke Sync Loop (`150ms` timer khi `YT.PlayerState.PLAYING`):**
+   - Cập nhật `#sing-seek-slider` (trừ khi người dùng đang kéo), `#sing-time-current`, `#sing-time-total`, `#sing-soundwave.is-active`.
+   - Kiểm tra **Lặp 1 câu** (`playerTime >= activeLineEnd` → `seekTo(activeLineStart, true)`), **Lặp A–B** (`playerTime >= lineBEnd` → `seekTo(lineAStart, true)`), và **Phát 1 đoạn** (nếu người học bấm `#sing-play-section-btn` thì dừng hoặc lặp nhẹ khi hết đoạn đó).
+   - Xác định câu đang hát theo `lyricTime = playerTime - totalOffsetSec`, cập nhật `.is-active` / `.is-playing` trên `.sing-line`, và `scrollIntoView({ behavior: "smooth", block: "center" })` khi `#sing-toggle-autoscroll` bật.
+3. **Speed Control (`0.75x`, `0.85x`, `1x`):**
+   - Đồng bộ `ALLOWED_RATES = [0.75, 0.85, 1]` (tự migrate giá trị cũ từ `localStorage`: `0.65 → 0.75`, `0.8 → 0.85`).
+   - Áp dụng `player.setPlaybackRate(rate)` cho YouTube (nếu `getAvailablePlaybackRates()` không chứa `0.85`, vẫn gọi thử `setPlaybackRate(rate)` và chỉ fallback về mức gần nhất nếu player không chấp nhận), `audioEl.playbackRate = rate` cho nhạc cục bộ, và `utterance.rate = rate` cho TTS.
+4. **Custom YouTube URL Parser:**
+   - Trích xuất Video ID 11 ký tự (`^[A-Za-z0-9_-]{11}$`) từ: `youtube.com/watch?v=ID`, `youtu.be/ID`, `youtube.com/embed/ID`, `youtube.com/shorts/ID`, `music.youtube.com/watch?v=ID`, hoặc chuỗi ID trực tiếp. Nạp qua `player.loadVideoById(id)` (hoặc khởi tạo player nếu đang ở nguồn khác) và chuyển nguồn sang custom YouTube.
+5. **Clean Audio Teardown (`onLeave` & Sub-View Switching):**
+   - `window.GocTiengTrungSing.onLeave()` (được `app.js` gọi khi chuyển sang tab `learn`/`listen`/`quiz`/`ask` hoặc `pagehide`): gọi `ytPlayer.pauseVideo()` (trong `try/catch`), dừng sync timer, pause `<audio>`, `speechSynthesis.cancel()`, dừng `MediaRecorder`.
+   - Khi chuyển sang sub-view `cloze`: tự động tạm dừng nhạc YouTube/Audio để không đè tiếng gợi ý của bài tập điền lời.
+6. **Shadowing Compare (`#sing-rec-compare-btn`):**
+   - Khi đang ở chế độ nhạc thật (`youtube` / `local`) và câu hiện tại có `startSec`/`endSec` hợp lệ: phát đúng lát cắt câu hát đó bằng nhạc thật rồi tự động tạm dừng và phát tiếp bản thu giọng của người học! Nếu đang ở chế độ TTS hoặc YouTube chưa sẵn sàng, đọc mẫu bằng TTS rồi phát bản thu.
+7. **Storage (`gocTiengTrung.singing.v1`):**
+   - Lưu thêm `songs[slug].lastTrackId` và `songs[slug].customYoutubeId` (tùy chọn) bên cạnh `masteredVocabIds`, `lastLineId`, `syncOffsetSec`, `clozeBestAccuracy`, `clozeCompletions`.
+
+### 7.4 `serve.js` Route & MIME Additions (`@feature-dev`)
+Mở rộng `serve.js` để hỗ trợ sẵn tệp audio/LRC tự host cho các bài hát tương lai (giữ nguyên kiểm tra `..` và `rootDir + sep`):
+- Bổ sung vào `contentTypes`: `".mp3": "audio/mpeg"`, `".m4a": "audio/mp4"`, `".wav": "audio/wav"`, `".ogg": "audio/ogg"`, `".lrc": "text/plain; charset=utf-8"`.
+- Bổ sung 2 pattern an toàn:
+  - `^/datas/songs/audio/(${safeFile}\.(?:mp3|m4a|wav|ogg))$` → `datas/songs/audio/${fileName}`
+  - `^/datas/songs/lrc/(${safeFile}\.lrc)$` → `datas/songs/lrc/${fileName}`
+

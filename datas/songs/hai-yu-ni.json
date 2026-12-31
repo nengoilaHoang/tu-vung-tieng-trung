@@ -14,11 +14,42 @@
   "year": 2022,
   "genre": "C-Pop Ballad",
   "bpm": 75,
-  "durationSec": 218,
+  "durationSec": 296,
   "level": "HSK 3–6",
   "mood": "Da diết · Tiếc nuối · Cố chấp",
   "accentColor": "#1E4E68",
   "cover": "hai-yu-ni.svg",
+  "media": {
+    "defaultTrackId": "original-yt",
+    "allowCustomYoutube": true,
+    "tracks": [
+      {
+        "id": "original-yt",
+        "kind": "original",
+        "label": "Nhạc gốc (Ca sĩ hát · 马也_Crabbit)",
+        "shortLabel": "Nhạc gốc",
+        "sourceType": "youtube",
+        "youtubeId": "OmfG5jX1f3g",
+        "fallbackYoutubeIds": [],
+        "durationSec": 296,
+        "offsetSec": 0
+      },
+      {
+        "id": "karaoke-yt",
+        "kind": "karaoke",
+        "label": "Beat / Karaoke (Không lời · 伴奏)",
+        "shortLabel": "Beat / Karaoke",
+        "sourceType": "youtube",
+        "youtubeId": "qUUCnZvcuK4",
+        "fallbackYoutubeIds": [
+          "Mks-0DfiVp4",
+          "tSNL1DeabI4"
+        ],
+        "durationSec": 296,
+        "offsetSec": 0
+      }
+    ]
+  },
   "aliases": [
     "海岛你",
     "海屿妳",
@@ -32,20 +63,20 @@
   },
   "summaryVi": "Bản ballad nổi tiếng năm 2022 kể về một mối tình nhiều lần tan hợp, dần rạn vỡ trước áp lực hiện thực và những lời giải thích muộn màng. Lời bài hát giàu hình ảnh ẩn dụ (đóa hoa tàn, xiềng xích hiện thực, vòng xoáy ký ức), kết hợp nhiều thành ngữ bốn chữ và cấu trúc câu biểu cảm rất đáng học cho người Việt.",
   "singingGuideVi": [
-    "Khi nghe TTS tập đọc, hãy bám chuẩn thanh điệu gốc — đặc biệt là biến điệu thanh 3 (很洒脱 → hén sǎtuō, 懵懂 → méngdǒng, 也死了 → yé sǐ le) và biến điệu 一/不 (一场梦 → yì cháng mèng, 不会 → bú huì).",
+    "Bấm Phát nhạc hoặc chạm thẳng vào từng câu để hát theo nhạc thật (0.75x / 0.85x khi mới tập). Khi gặp chữ khó đọc, bấm biểu tượng loa 🔊 ngay trên dòng để nghe giọng TTS đọc chuẩn thanh điệu gốc (đặc biệt biến điệu thanh 3: 很洒脱 → hén sǎtuō, 懵懂 → méngdǒng, 也死了 → yé sǐ le và 一/不: 一场梦 → yì cháng mèng, 不会 → bú huì).",
     "Các câu điệp khúc dài 10–15 chữ nên lấy hơi nhẹ ở vị trí dấu «/» trong mục Mẹo hát để giữ câu tròn trịa, không bị hụt hơi.",
     "Phân biệt hai cách đọc của chữ 着 trong bài: trợ từ động thái thanh nhẹ «zhe» (拍打着、隐藏着、连着) và âm «zhuó» trong từ «执着» (zhízhuó).",
     "Giữ rõ nhóm phụ âm đầu uốn lưỡi zh / ch / sh / r (示弱 shìruò, 执着 zhízhuó, 如此 rúcǐ) vì khi hát ballad người Việt dễ đọc trẹt sang âm thường."
   ],
   "referenceLinks": [
     {
-      "label": "Tìm nghe bản gốc trên YouTube",
-      "url": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%B1%BF%E4%BD%A0+%E9%A9%AC%E4%B9%9F_Crabbit",
+      "label": "Mở bản gốc trên YouTube",
+      "url": "https://www.youtube.com/watch?v=OmfG5jX1f3g",
       "kind": "youtube"
     },
     {
-      "label": "Tìm beat / Karaoke 《海屿你》",
-      "url": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%B1%BF%E4%BD%A0+KTV+%E4%BC%B4%E5%A5%8F",
+      "label": "Mở Beat / Karaoke trên YouTube",
+      "url": "https://www.youtube.com/watch?v=qUUCnZvcuK4",
       "kind": "search"
     }
   ],
@@ -110,12 +141,21 @@
       "literalVi": "Từ trước tới nay không chủ động phô bày sự yếu đuối",
       "phrasing": "从不 / 主动示弱",
       "singingTip": "Hát nhẹ như lời tự sự mở màn. «不» đứng trước thanh 3 «zhǔ» giữ nguyên thanh 4 (bù); uốn lưỡi rõ cụm «zhǔ» và «shìruò».",
-      "startSec": 16.27,
-      "endSec": 18.79,
+      "startSec": 13.4,
+      "endSec": 17.75,
       "tokens": [
-        { "text": "从不", "vocabId": "cong-bu" },
-        { "text": "主动", "vocabId": "zhu-dong" },
-        { "text": "示弱", "vocabId": "shi-ruo" }
+        {
+          "text": "从不",
+          "vocabId": "cong-bu"
+        },
+        {
+          "text": "主动",
+          "vocabId": "zhu-dong"
+        },
+        {
+          "text": "示弱",
+          "vocabId": "shi-ruo"
+        }
       ],
       "grammarIds": []
     },
@@ -128,11 +168,17 @@
       "literalVi": "Quá khứ của chúng ta chia lìa rồi hợp lại quá nhiều",
       "phrasing": "我们的过去 / 分分合合 / 太多",
       "singingTip": "Lấy hơi nhanh sau «过去». Bốn chữ «分分合合» hát đều nhịp (thanh 1–1 rồi thanh 2–2), chữ «多» ngân nhẹ rơi xuống.",
-      "startSec": 18.79,
-      "endSec": 23.23,
+      "startSec": 17.75,
+      "endSec": 24.1,
       "tokens": [
-        { "text": "过去", "vocabId": "guo-qu" },
-        { "text": "分分合合", "vocabId": "fen-fen-he-he" }
+        {
+          "text": "过去",
+          "vocabId": "guo-qu"
+        },
+        {
+          "text": "分分合合",
+          "vocabId": "fen-fen-he-he"
+        }
       ],
       "grammarIds": []
     },
@@ -145,12 +191,21 @@
       "literalVi": "Lời làm tổn thương người khó nói, lại cảm thấy rất phóng khoáng",
       "phrasing": "伤人的话难说 / 却觉得 / 很洒脱",
       "singingTip": "Biến điệu thanh 3: «很洒» đọc như «hén sǎ» (3+3 → 2+3). Nhấn nhẹ ở «却» để thể hiện sự đối lập mỉa mai.",
-      "startSec": 23.23,
-      "endSec": 28.02,
+      "startSec": 24.1,
+      "endSec": 30.55,
       "tokens": [
-        { "text": "伤人", "vocabId": "shang-ren" },
-        { "text": "却", "vocabId": "que" },
-        { "text": "洒脱", "vocabId": "sa-tuo" }
+        {
+          "text": "伤人",
+          "vocabId": "shang-ren"
+        },
+        {
+          "text": "却",
+          "vocabId": "que"
+        },
+        {
+          "text": "洒脱",
+          "vocabId": "sa-tuo"
+        }
       ],
       "grammarIds": []
     },
@@ -163,13 +218,25 @@
       "literalVi": "Những điều đã từng đó, niềm vui và nỗi buồn đã từng xảy ra",
       "phrasing": "曾经的那些 / 发生过的 / 开心和难过",
       "singingTip": "Câu dài 14 chữ: ngắt hơi rõ sau «那些», cụm «发生过的» hát lướt gọn (过 đọc thanh nhẹ guo trong câu hát), ngân nhẹ chữ «过» cuối câu.",
-      "startSec": 28.02,
-      "endSec": 33.4,
+      "startSec": 30.55,
+      "endSec": 37.1,
       "tokens": [
-        { "text": "曾经", "vocabId": "ceng-jing" },
-        { "text": "发生", "vocabId": "fa-sheng" },
-        { "text": "开心", "vocabId": "kai-xin" },
-        { "text": "难过", "vocabId": "nan-guo" }
+        {
+          "text": "曾经",
+          "vocabId": "ceng-jing"
+        },
+        {
+          "text": "发生",
+          "vocabId": "fa-sheng"
+        },
+        {
+          "text": "开心",
+          "vocabId": "kai-xin"
+        },
+        {
+          "text": "难过",
+          "vocabId": "nan-guo"
+        }
       ],
       "grammarIds": []
     },
@@ -182,11 +249,17 @@
       "literalVi": "Giống như bông hoa nở rồi tàn, sóng cũng đang vỗ vào cát",
       "phrasing": "就像开败的花 / 浪也拍打着沙",
       "singingTip": "Gieo vần «-a» (花 huā – 沙 shā) mở khẩu hình rộng. Chú ý «着» đọc thanh nhẹ «zhe», không đọc thành «zhuó».",
-      "startSec": 33.4,
-      "endSec": 37.49,
+      "startSec": 37.1,
+      "endSec": 42.72,
       "tokens": [
-        { "text": "开败的花", "vocabId": "kai-bai-de-hua" },
-        { "text": "拍打", "vocabId": "pai-da" }
+        {
+          "text": "开败的花",
+          "vocabId": "kai-bai-de-hua"
+        },
+        {
+          "text": "拍打",
+          "vocabId": "pai-da"
+        }
       ],
       "grammarIds": []
     },
@@ -199,11 +272,17 @@
       "literalVi": "Anh lại đối với em tình cảm chỉ dành riêng một mối",
       "phrasing": "我却对你 / 情有独钟",
       "singingTip": "Tròn môi rõ ở chữ «独» (dú) và âm mũi sau «钟» (zhōng, ngân vang trên chữ cuối để nối sang câu sau).",
-      "startSec": 37.49,
-      "endSec": 40.85,
+      "startSec": 42.72,
+      "endSec": 45.85,
       "tokens": [
-        { "text": "却", "vocabId": "que" },
-        { "text": "情有独钟", "vocabId": "qing-you-du-zhong" }
+        {
+          "text": "却",
+          "vocabId": "que"
+        },
+        {
+          "text": "情有独钟",
+          "vocabId": "qing-you-du-zhong"
+        }
       ],
       "grammarIds": []
     },
@@ -216,12 +295,21 @@
       "literalVi": "Anh ở bên em lưu lại, nói những lời lãng mạn nhất",
       "phrasing": "我陪你留下 / 说最浪漫的话",
       "singingTip": "Phụ âm bật hơi «p» trong «陪» (péi) cần mềm mại không bị phì hơi; giữ vần «-a» liền mạch giữa «下» (xià) và «话» (huà).",
-      "startSec": 40.85,
-      "endSec": 45.36,
+      "startSec": 45.85,
+      "endSec": 49.1,
       "tokens": [
-        { "text": "陪", "vocabId": "pei" },
-        { "text": "留下", "vocabId": "liu-xia" },
-        { "text": "浪漫", "vocabId": "lang-man" }
+        {
+          "text": "陪",
+          "vocabId": "pei"
+        },
+        {
+          "text": "留下",
+          "vocabId": "liu-xia"
+        },
+        {
+          "text": "浪漫",
+          "vocabId": "lang-man"
+        }
       ],
       "grammarIds": []
     },
@@ -234,11 +322,17 @@
       "literalVi": "Cho dù là sự ngây dại của thanh xuân",
       "phrasing": "即便是 / 青春的懵懂",
       "singingTip": "Biến điệu thanh 3: «懵懂» (3+3) đọc thành «méngdǒng». Bật hơi nhẹ chữ «青» (qīng) và «春» (chūn).",
-      "startSec": 45.36,
-      "endSec": 49.03,
+      "startSec": 49.1,
+      "endSec": 52.35,
       "tokens": [
-        { "text": "即便是", "vocabId": "ji-bian-shi" },
-        { "text": "青春的懵懂", "vocabId": "qing-chun-de-meng-dong" }
+        {
+          "text": "即便是",
+          "vocabId": "ji-bian-shi"
+        },
+        {
+          "text": "青春的懵懂",
+          "vocabId": "qing-chun-de-meng-dong"
+        }
       ],
       "grammarIds": []
     },
@@ -251,10 +345,13 @@
       "literalVi": "Nhưng chúng ta dần đi dần xa",
       "phrasing": "但是我们 / 渐行渐远",
       "singingTip": "Nhịp bắt đầu dồn lên chuẩn bị vào điệp khúc. Giữ rõ nguyên âm tròn môi «yuǎn» (远) ở cuối câu.",
-      "startSec": 49.03,
-      "endSec": 52.54,
+      "startSec": 52.35,
+      "endSec": 54.35,
       "tokens": [
-        { "text": "渐行渐远", "vocabId": "jian-xing-jian-yuan" }
+        {
+          "text": "渐行渐远",
+          "vocabId": "jian-xing-jian-yuan"
+        }
       ],
       "grammarIds": []
     },
@@ -267,11 +364,17 @@
       "literalVi": "Dần dần đeo lên gông cùm của hiện thực",
       "phrasing": "逐渐带上 / 现实的枷锁",
       "singingTip": "Âm «逐» (zhú) uốn lưỡi tròn môi; «枷锁» (jiāsuǒ) dứt khoát. (Trong văn viết chuẩn cũng thường viết «戴上现实的枷锁», đồng âm hoàn toàn).",
-      "startSec": 52.54,
-      "endSec": 56.12,
+      "startSec": 54.35,
+      "endSec": 57,
       "tokens": [
-        { "text": "逐渐", "vocabId": "zhu-jian" },
-        { "text": "现实的枷锁", "vocabId": "xian-shi-de-jia-suo" }
+        {
+          "text": "逐渐",
+          "vocabId": "zhu-jian"
+        },
+        {
+          "text": "现实的枷锁",
+          "vocabId": "xian-shi-de-jia-suo"
+        }
       ],
       "grammarIds": []
     },
@@ -284,13 +387,25 @@
       "literalVi": "Sự tin tưởng sau lời giải thích ngắn ngủi đã sụp đổ",
       "phrasing": "信任 / 在短短解释后 / 崩塌",
       "singingTip": "Ba thanh 3 gần nhau «短短解» tách nhịp thành «duánduǎn / jiěshì». Nhấn mạnh hai âm tiết «崩塌» (bēngtā) rồi hít hơi sâu vào điệp khúc!",
-      "startSec": 56.12,
-      "endSec": 60.64,
+      "startSec": 57,
+      "endSec": 64.4,
       "tokens": [
-        { "text": "信任", "vocabId": "xin-ren" },
-        { "text": "短短", "vocabId": "duan-duan" },
-        { "text": "解释", "vocabId": "jie-shi" },
-        { "text": "崩塌", "vocabId": "beng-ta" }
+        {
+          "text": "信任",
+          "vocabId": "xin-ren"
+        },
+        {
+          "text": "短短",
+          "vocabId": "duan-duan"
+        },
+        {
+          "text": "解释",
+          "vocabId": "jie-shi"
+        },
+        {
+          "text": "崩塌",
+          "vocabId": "beng-ta"
+        }
       ],
       "grammarIds": []
     },
@@ -303,12 +418,21 @@
       "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
       "phrasing": "我不知为何 / 疯狂对你执着",
       "singingTip": "Mở đầu điệp khúc đầy nội lực! Chú ý chữ «着» trong «执着» đọc là «zhuó» (uốn lưỡi, mở khẩu hình «o»), tuyệt đối không đọc «zhe».",
-      "startSec": 60.64,
-      "endSec": 65.07,
+      "startSec": 64.4,
+      "endSec": 71.25,
       "tokens": [
-        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
-        { "text": "疯狂", "vocabId": "feng-kuang" },
-        { "text": "执着", "vocabId": "zhi-zhuo" }
+        {
+          "text": "不知为何",
+          "vocabId": "bu-zhi-wei-he"
+        },
+        {
+          "text": "疯狂",
+          "vocabId": "feng-kuang"
+        },
+        {
+          "text": "执着",
+          "vocabId": "zhi-zhuo"
+        }
       ],
       "grammarIds": []
     },
@@ -321,11 +445,17 @@
       "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
       "phrasing": "我们之间的故事 / 还不多",
       "singingTip": "«故事» có chữ «事» đọc thanh nhẹ (gùshi); «不多» giữ thanh 4 «bù» vì đứng trước thanh 1 «duō».",
-      "startSec": 65.07,
-      "endSec": 68.57,
+      "startSec": 71.25,
+      "endSec": 75.35,
       "tokens": [
-        { "text": "之间", "vocabId": "zhi-jian" },
-        { "text": "故事", "vocabId": "gu-shi" }
+        {
+          "text": "之间",
+          "vocabId": "zhi-jian"
+        },
+        {
+          "text": "故事",
+          "vocabId": "gu-shi"
+        }
       ],
       "grammarIds": []
     },
@@ -338,11 +468,17 @@
       "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
       "phrasing": "这回忆的漩涡 / 快要把我吞没",
       "singingTip": "Hai điểm dễ nhầm: «把我» (3+3) biến điệu thành «bá wǒ»; chữ «没» trong «吞没» đọc là «mò» (nhấn chìm), KHÔNG đọc «méi».",
-      "startSec": 68.57,
-      "endSec": 73.23,
+      "startSec": 75.35,
+      "endSec": 81.6,
       "tokens": [
-        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
-        { "text": "吞没", "vocabId": "tun-mo" }
+        {
+          "text": "回忆的漩涡",
+          "vocabId": "hui-yi-de-xuan-wo"
+        },
+        {
+          "text": "吞没",
+          "vocabId": "tun-mo"
+        }
       ],
       "grammarIds": [
         "kuai-yao-ba-tun-mo"
@@ -357,11 +493,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Câu móc (hook) nổi tiếng nhất bài: bật hơi mềm ở «求» (qiú), đẩy cao độ sáng và ngân dài đầy van nài ở chữ «我».",
-      "startSec": 73.23,
-      "endSec": 76.24,
+      "startSec": 81.6,
+      "endSec": 88.4,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     },
@@ -374,10 +516,13 @@
       "literalVi": "Vì anh còn mắc nợ em quá nhiều",
       "phrasing": "因为我 / 欠你太多",
       "singingTip": "Bật hơi rõ chữ «欠» (qiàn) để nhấn cảm giác day dứt, sau đó thả nhẹ hơi ở «太多» (tài duō).",
-      "startSec": 76.24,
-      "endSec": 79.86,
+      "startSec": 88.4,
+      "endSec": 94.25,
       "tokens": [
-        { "text": "欠", "vocabId": "qian" }
+        {
+          "text": "欠",
+          "vocabId": "qian"
+        }
       ],
       "grammarIds": []
     },
@@ -390,11 +535,17 @@
       "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
       "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
       "singingTip": "Câu dài nhất điệp khúc — lấy hơi nhanh giữa hai vế! Biến điệu thanh 3: «也死» đọc «yé sǐ»; chữ «着» trong «连着» đọc thanh nhẹ «zhe».",
-      "startSec": 79.86,
-      "endSec": 85.79,
+      "startSec": 94.25,
+      "endSec": 101,
       "tokens": [
-        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
-        { "text": "颗", "vocabId": "ke" }
+        {
+          "text": "手松开的沉默",
+          "vocabId": "shou-song-kai-de-chen-mo"
+        },
+        {
+          "text": "颗",
+          "vocabId": "ke"
+        }
       ],
       "grammarIds": [
         "lian-zhe-ye"
@@ -409,12 +560,21 @@
       "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
       "phrasing": "对于你是解脱 / 而我 / 如此落魄",
       "singingTip": "Phân biệt hai âm uốn lưỡi «而» (ér) và «如» (rú) với âm mặt lưỡi «此» (cǐ). Chữ «魄» đọc rõ là «pò» (bật hơi nhẹ).",
-      "startSec": 85.79,
-      "endSec": 90.56,
+      "startSec": 101,
+      "endSec": 107.2,
       "tokens": [
-        { "text": "解脱", "vocabId": "jie-tuo" },
-        { "text": "如此", "vocabId": "ru-ci" },
-        { "text": "落魄", "vocabId": "luo-po" }
+        {
+          "text": "解脱",
+          "vocabId": "jie-tuo"
+        },
+        {
+          "text": "如此",
+          "vocabId": "ru-ci"
+        },
+        {
+          "text": "落魄",
+          "vocabId": "luo-po"
+        }
       ],
       "grammarIds": [
         "dui-yu-er"
@@ -429,11 +589,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Lần lặp kết điệp khúc 1: hát lắng và mềm hơn câu 15 một chút, để giọng ngân tan vào đoạn nhạc dạo giữa bài.",
-      "startSec": 90.56,
-      "endSec": 94.29,
+      "startSec": 107.2,
+      "endSec": 114,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     },
@@ -446,11 +612,17 @@
       "literalVi": "Bông hoa nở tàn, sóng cũng vỗ vào cát",
       "phrasing": "开败的花 / 浪也拍打着沙",
       "singingTip": "So với lần 1, câu này lược bỏ «就像» nên vào thẳng chữ «开» rất gọn — để ý nhịp đệm vào sớm hơn 2 phách.",
-      "startSec": 96.56,
-      "endSec": 100.91,
+      "startSec": 116.4,
+      "endSec": 119.6,
       "tokens": [
-        { "text": "开败的花", "vocabId": "kai-bai-de-hua" },
-        { "text": "拍打", "vocabId": "pai-da" }
+        {
+          "text": "开败的花",
+          "vocabId": "kai-bai-de-hua"
+        },
+        {
+          "text": "拍打",
+          "vocabId": "pai-da"
+        }
       ],
       "grammarIds": []
     },
@@ -463,11 +635,17 @@
       "literalVi": "Anh lại đối với em tình hữu độc chung",
       "phrasing": "我却对你 / 情有独钟",
       "singingTip": "Giữ hơi ấm hơn ở lần hát thứ hai; mở rõ nguyên âm «o» trong «钟» (zhōng) tránh bị nghẹt mũi.",
-      "startSec": 100.91,
-      "endSec": 104.22,
+      "startSec": 119.6,
+      "endSec": 122.7,
       "tokens": [
-        { "text": "却", "vocabId": "que" },
-        { "text": "情有独钟", "vocabId": "qing-you-du-zhong" }
+        {
+          "text": "却",
+          "vocabId": "que"
+        },
+        {
+          "text": "情有独钟",
+          "vocabId": "qing-you-du-zhong"
+        }
       ],
       "grammarIds": []
     },
@@ -480,12 +658,21 @@
       "literalVi": "Anh ở bên em lưu lại, nói những lời lãng mạn nhất",
       "phrasing": "我陪你留下 / 说最浪漫的话",
       "singingTip": "Nối mượt từ «留下» sang «说»; đẩy âm sắc nhẹ nhàng như đang hồi tưởng lại kỷ niệm đẹp nhất.",
-      "startSec": 104.22,
-      "endSec": 108.77,
+      "startSec": 122.7,
+      "endSec": 125.95,
       "tokens": [
-        { "text": "陪", "vocabId": "pei" },
-        { "text": "留下", "vocabId": "liu-xia" },
-        { "text": "浪漫", "vocabId": "lang-man" }
+        {
+          "text": "陪",
+          "vocabId": "pei"
+        },
+        {
+          "text": "留下",
+          "vocabId": "liu-xia"
+        },
+        {
+          "text": "浪漫",
+          "vocabId": "lang-man"
+        }
       ],
       "grammarIds": []
     },
@@ -498,11 +685,17 @@
       "literalVi": "Cho dù là sự ngây dại của thanh xuân",
       "phrasing": "即便是 / 青春的懵懂",
       "singingTip": "Nhớ biến điệu «懵懂» → «méngdǒng». Bắt đầu tăng dần âm lượng ở cuối câu để chuyển sang mạch buồn.",
-      "startSec": 108.77,
-      "endSec": 112.41,
+      "startSec": 125.95,
+      "endSec": 129.25,
       "tokens": [
-        { "text": "即便是", "vocabId": "ji-bian-shi" },
-        { "text": "青春的懵懂", "vocabId": "qing-chun-de-meng-dong" }
+        {
+          "text": "即便是",
+          "vocabId": "ji-bian-shi"
+        },
+        {
+          "text": "青春的懵懂",
+          "vocabId": "qing-chun-de-meng-dong"
+        }
       ],
       "grammarIds": []
     },
@@ -515,10 +708,13 @@
       "literalVi": "Nhưng chúng ta dần đi dần xa",
       "phrasing": "但是我们 / 渐行渐远",
       "singingTip": "Nhấn rõ hai chữ «渐» (jiàn) và thả chữ «远» (yuǎn) nhẹ dần như khoảng cách đang nới rộng.",
-      "startSec": 112.41,
-      "endSec": 115.98,
+      "startSec": 129.25,
+      "endSec": 131.3,
       "tokens": [
-        { "text": "渐行渐远", "vocabId": "jian-xing-jian-yuan" }
+        {
+          "text": "渐行渐远",
+          "vocabId": "jian-xing-jian-yuan"
+        }
       ],
       "grammarIds": []
     },
@@ -531,11 +727,17 @@
       "literalVi": "Dần dần đeo lên gông cùm của hiện thực",
       "phrasing": "逐渐带上 / 现实的枷锁",
       "singingTip": "Đẩy chắc hơi ở cụm «现实的枷锁» để tạo sức nặng tâm lý trước khi vỡ òa ở câu tiếp theo.",
-      "startSec": 115.98,
-      "endSec": 119.57,
+      "startSec": 131.3,
+      "endSec": 133.8,
       "tokens": [
-        { "text": "逐渐", "vocabId": "zhu-jian" },
-        { "text": "现实的枷锁", "vocabId": "xian-shi-de-jia-suo" }
+        {
+          "text": "逐渐",
+          "vocabId": "zhu-jian"
+        },
+        {
+          "text": "现实的枷锁",
+          "vocabId": "xian-shi-de-jia-suo"
+        }
       ],
       "grammarIds": []
     },
@@ -548,13 +750,25 @@
       "literalVi": "Sự tin tưởng sau lời giải thích ngắn ngủi đã sụp đổ",
       "phrasing": "信任 / 在短短解释后 / 崩塌",
       "singingTip": "Giữ biến điệu «duánduǎn jiěshì»; dứt khoát ở «崩塌» rồi lấy một hơi sâu cho điệp khúc 2.",
-      "startSec": 119.57,
-      "endSec": 124.09,
+      "startSec": 133.8,
+      "endSec": 141.3,
       "tokens": [
-        { "text": "信任", "vocabId": "xin-ren" },
-        { "text": "短短", "vocabId": "duan-duan" },
-        { "text": "解释", "vocabId": "jie-shi" },
-        { "text": "崩塌", "vocabId": "beng-ta" }
+        {
+          "text": "信任",
+          "vocabId": "xin-ren"
+        },
+        {
+          "text": "短短",
+          "vocabId": "duan-duan"
+        },
+        {
+          "text": "解释",
+          "vocabId": "jie-shi"
+        },
+        {
+          "text": "崩塌",
+          "vocabId": "beng-ta"
+        }
       ],
       "grammarIds": []
     },
@@ -567,12 +781,21 @@
       "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
       "phrasing": "我不知为何 / 疯狂对你执着",
       "singingTip": "Điệp khúc 2 có trống và phối khí dày hơn — tăng lực đẩy bụng nhưng giữ rõ hai âm uốn lưỡi «zhízhuó».",
-      "startSec": 124.09,
-      "endSec": 128.43,
+      "startSec": 141.3,
+      "endSec": 148.05,
       "tokens": [
-        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
-        { "text": "疯狂", "vocabId": "feng-kuang" },
-        { "text": "执着", "vocabId": "zhi-zhuo" }
+        {
+          "text": "不知为何",
+          "vocabId": "bu-zhi-wei-he"
+        },
+        {
+          "text": "疯狂",
+          "vocabId": "feng-kuang"
+        },
+        {
+          "text": "执着",
+          "vocabId": "zhi-zhuo"
+        }
       ],
       "grammarIds": []
     },
@@ -585,11 +808,17 @@
       "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
       "phrasing": "我们之间的故事 / 还不多",
       "singingTip": "Hát liền mạch, đừng ngắt cứng giữa «之间» và «的»; ngân chữ «多» nối sang «这回忆».",
-      "startSec": 128.43,
-      "endSec": 132.03,
+      "startSec": 148.05,
+      "endSec": 152.25,
       "tokens": [
-        { "text": "之间", "vocabId": "zhi-jian" },
-        { "text": "故事", "vocabId": "gu-shi" }
+        {
+          "text": "之间",
+          "vocabId": "zhi-jian"
+        },
+        {
+          "text": "故事",
+          "vocabId": "gu-shi"
+        }
       ],
       "grammarIds": []
     },
@@ -602,11 +831,17 @@
       "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
       "phrasing": "这回忆的漩涡 / 快要把我吞没",
       "singingTip": "Giữ chắc «xuánwō» (tròn môi ở «xuán» và «wō»), biến điệu «bá wǒ» và đọc đúng «tūnmò».",
-      "startSec": 132.03,
-      "endSec": 136.63,
+      "startSec": 152.25,
+      "endSec": 158.4,
       "tokens": [
-        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
-        { "text": "吞没", "vocabId": "tun-mo" }
+        {
+          "text": "回忆的漩涡",
+          "vocabId": "hui-yi-de-xuan-wo"
+        },
+        {
+          "text": "吞没",
+          "vocabId": "tun-mo"
+        }
       ],
       "grammarIds": [
         "kuai-yao-ba-tun-mo"
@@ -621,11 +856,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Lên nốt cao mở họng thoải mái ở «别离开», giữ chữ «我» ngân ổn định thay vì gồng cổ.",
-      "startSec": 136.63,
-      "endSec": 139.68,
+      "startSec": 158.4,
+      "endSec": 165.3,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     },
@@ -638,10 +879,13 @@
       "literalVi": "Vì anh còn mắc nợ em quá nhiều",
       "phrasing": "因为我 / 欠你太多",
       "singingTip": "Hát có chút nấc nhẹ ở «欠你» để truyền trọn cảm giác hối lỗi, sau đó mở vang ở «太多».",
-      "startSec": 139.68,
-      "endSec": 143.33,
+      "startSec": 165.3,
+      "endSec": 171.1,
       "tokens": [
-        { "text": "欠", "vocabId": "qian" }
+        {
+          "text": "欠",
+          "vocabId": "qian"
+        }
       ],
       "grammarIds": []
     },
@@ -654,11 +898,17 @@
       "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
       "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
       "singingTip": "Tách nhịp gọn sau «沉默», lướt nhẹ «连着» (liánzhe) và giữ biến điệu «yé sǐ le».",
-      "startSec": 143.33,
-      "endSec": 149.2,
+      "startSec": 171.1,
+      "endSec": 177.85,
       "tokens": [
-        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
-        { "text": "颗", "vocabId": "ke" }
+        {
+          "text": "手松开的沉默",
+          "vocabId": "shou-song-kai-de-chen-mo"
+        },
+        {
+          "text": "颗",
+          "vocabId": "ke"
+        }
       ],
       "grammarIds": [
         "lian-zhe-ye"
@@ -673,12 +923,21 @@
       "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
       "phrasing": "对于你是解脱 / 而我 / 如此落魄",
       "singingTip": "Hát rõ tương phản hai vế: vế đầu nhẹ bẫng (解脱), vế sau nặng trĩu (如此落魄).",
-      "startSec": 149.2,
-      "endSec": 153.95,
+      "startSec": 177.85,
+      "endSec": 183.95,
       "tokens": [
-        { "text": "解脱", "vocabId": "jie-tuo" },
-        { "text": "如此", "vocabId": "ru-ci" },
-        { "text": "落魄", "vocabId": "luo-po" }
+        {
+          "text": "解脱",
+          "vocabId": "jie-tuo"
+        },
+        {
+          "text": "如此",
+          "vocabId": "ru-ci"
+        },
+        {
+          "text": "落魄",
+          "vocabId": "luo-po"
+        }
       ],
       "grammarIds": [
         "dui-yu-er"
@@ -693,11 +952,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Kết điệp khúc 2, hạ dần lực giọng để nhường không gian cho đoạn Bridge độc thoại.",
-      "startSec": 153.95,
-      "endSec": 157.52,
+      "startSec": 183.95,
+      "endSec": 186.3,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     },
@@ -710,11 +975,17 @@
       "literalVi": "Anh dốc hết tính mạng mà ẩn giấu nỗi đau",
       "phrasing": "我拼了命的 / 隐藏着痛",
       "singingTip": "Bật hơi chắc ở «拼» (pīn) và «痛» (tòng). Lời bài hát gốc dùng «的», còn ngữ pháp viết chuẩn trước động từ dùng «地» (đều đọc «de»).",
-      "startSec": 159.69,
-      "endSec": 163.0,
+      "startSec": 186.3,
+      "endSec": 189.65,
       "tokens": [
-        { "text": "拼了命的", "vocabId": "pin-le-ming" },
-        { "text": "隐藏", "vocabId": "yin-cang" }
+        {
+          "text": "拼了命的",
+          "vocabId": "pin-le-ming"
+        },
+        {
+          "text": "隐藏",
+          "vocabId": "yin-cang"
+        }
       ],
       "grammarIds": []
     },
@@ -727,12 +998,21 @@
       "literalVi": "Nỗ lực mỉm cười, muốn khiến em quay đầu",
       "phrasing": "努力微笑 / 想让你回头",
       "singingTip": "Chú ý phụ âm «r» uốn lưỡi ở «让» (ràng) và âm bật hơi nhẹ «t» trong «回头» (huítóu). Giọng hơi mỉm nhưng vẫn chứa nỗi buồn.",
-      "startSec": 163.0,
-      "endSec": 167.38,
+      "startSec": 189.65,
+      "endSec": 192.7,
       "tokens": [
-        { "text": "努力", "vocabId": "nu-li" },
-        { "text": "微笑", "vocabId": "wei-xiao" },
-        { "text": "回头", "vocabId": "hui-tou" }
+        {
+          "text": "努力",
+          "vocabId": "nu-li"
+        },
+        {
+          "text": "微笑",
+          "vocabId": "wei-xiao"
+        },
+        {
+          "text": "回头",
+          "vocabId": "hui-tou"
+        }
       ],
       "grammarIds": []
     },
@@ -745,12 +1025,21 @@
       "literalVi": "Cái bị nước mắt làm ướt là một trận mộng",
       "phrasing": "被泪水打湿的 / 是一场梦",
       "singingTip": "Chuẩn phổ thông đọc «一场梦» là «yì cháng mèng» (场 thanh 2, 一 biến điệu thanh 4). Uốn lưỡi rõ «水» (shuǐ) và «湿» (shī).",
-      "startSec": 167.38,
-      "endSec": 171.62,
+      "startSec": 192.7,
+      "endSec": 195.25,
       "tokens": [
-        { "text": "泪水", "vocabId": "lei-shui" },
-        { "text": "打湿", "vocabId": "da-shi" },
-        { "text": "一场梦", "vocabId": "yi-chang-meng" }
+        {
+          "text": "泪水",
+          "vocabId": "lei-shui"
+        },
+        {
+          "text": "打湿",
+          "vocabId": "da-shi"
+        },
+        {
+          "text": "一场梦",
+          "vocabId": "yi-chang-meng"
+        }
       ],
       "grammarIds": [
         "bei-da-shi"
@@ -765,11 +1054,17 @@
       "literalVi": "Anh đang che giấu sự chấp trước của anh",
       "phrasing": "我在掩饰 / 我的执着",
       "singingTip": "Giữ rõ âm uốn lưỡi «shì» trong «掩饰» và «zhízhuó» cuối câu — nhịp dồn mạnh dần dẫn tới hai câu độc bạch.",
-      "startSec": 171.62,
-      "endSec": 174.67,
+      "startSec": 195.25,
+      "endSec": 198.9,
       "tokens": [
-        { "text": "掩饰", "vocabId": "yan-shi" },
-        { "text": "执着", "vocabId": "zhi-zhuo" }
+        {
+          "text": "掩饰",
+          "vocabId": "yan-shi"
+        },
+        {
+          "text": "执着",
+          "vocabId": "zhi-zhuo"
+        }
       ],
       "grammarIds": []
     },
@@ -782,11 +1077,17 @@
       "literalVi": "Yêu vẫn có thể không có thể quay về",
       "phrasing": "爱 / 还会不会 / 回来",
       "singingTip": "Biến điệu của «不»: đứng trước thanh 4 «会» (huì) nên «不会» đọc là «bú huì»! Hát như một câu hỏi bỏ ngỏ đầy mong manh.",
-      "startSec": 174.67,
-      "endSec": 177.2,
+      "startSec": 198.9,
+      "endSec": 203.4,
       "tokens": [
-        { "text": "会不会", "vocabId": "hui-bu-hui" },
-        { "text": "回来", "vocabId": "hui-lai" }
+        {
+          "text": "会不会",
+          "vocabId": "hui-bu-hui"
+        },
+        {
+          "text": "回来",
+          "vocabId": "hui-lai"
+        }
       ],
       "grammarIds": []
     },
@@ -799,10 +1100,13 @@
       "literalVi": "Đây là lời tự bạch của anh",
       "phrasing": "这是 / 我的独白",
       "singingTip": "Hát rõ từng chữ, hơi dâng cao ở «独白» (dúbái) rồi nín nhẹ 1 nhịp trước khi bùng nổ sang Điệp khúc cuối!",
-      "startSec": 177.2,
-      "endSec": 179.45,
+      "startSec": 203.4,
+      "endSec": 211.5,
       "tokens": [
-        { "text": "独白", "vocabId": "du-bai" }
+        {
+          "text": "独白",
+          "vocabId": "du-bai"
+        }
       ],
       "grammarIds": []
     },
@@ -815,12 +1119,21 @@
       "literalVi": "Anh không biết vì lẽ gì, điên cuồng đối với em chấp trước",
       "phrasing": "我不知为何 / 疯狂对你执着",
       "singingTip": "Điệp khúc cuối — cao trào lớn nhất toàn bài! Bung giọng đầy đặn nhưng vẫn giữ sạch phụ âm «zhízhuó».",
-      "startSec": 179.45,
-      "endSec": 183.95,
+      "startSec": 211.5,
+      "endSec": 218.5,
       "tokens": [
-        { "text": "不知为何", "vocabId": "bu-zhi-wei-he" },
-        { "text": "疯狂", "vocabId": "feng-kuang" },
-        { "text": "执着", "vocabId": "zhi-zhuo" }
+        {
+          "text": "不知为何",
+          "vocabId": "bu-zhi-wei-he"
+        },
+        {
+          "text": "疯狂",
+          "vocabId": "feng-kuang"
+        },
+        {
+          "text": "执着",
+          "vocabId": "zhi-zhuo"
+        }
       ],
       "grammarIds": []
     },
@@ -833,11 +1146,17 @@
       "literalVi": "Câu chuyện giữa hai chúng ta vẫn chưa nhiều",
       "phrasing": "我们之间的故事 / 还不多",
       "singingTip": "Giữ cột hơi vững suốt câu, ngân sáng chữ «多» để không bị tụt hơi sang câu sau.",
-      "startSec": 183.95,
-      "endSec": 187.49,
+      "startSec": 218.5,
+      "endSec": 222.65,
       "tokens": [
-        { "text": "之间", "vocabId": "zhi-jian" },
-        { "text": "故事", "vocabId": "gu-shi" }
+        {
+          "text": "之间",
+          "vocabId": "zhi-jian"
+        },
+        {
+          "text": "故事",
+          "vocabId": "gu-shi"
+        }
       ],
       "grammarIds": []
     },
@@ -850,11 +1169,17 @@
       "literalVi": "Cái vòng xoáy của hồi ức này sắp đem anh nuốt chửng",
       "phrasing": "这回忆的漩涡 / 快要把我吞没",
       "singingTip": "Nhấn cảm xúc dồn dập ở «快要把我» (biến điệu «bá wǒ») và giữ đúng «吞没» (tūnmò).",
-      "startSec": 187.49,
-      "endSec": 192.09,
+      "startSec": 222.65,
+      "endSec": 228.8,
       "tokens": [
-        { "text": "回忆的漩涡", "vocabId": "hui-yi-de-xuan-wo" },
-        { "text": "吞没", "vocabId": "tun-mo" }
+        {
+          "text": "回忆的漩涡",
+          "vocabId": "hui-yi-de-xuan-wo"
+        },
+        {
+          "text": "吞没",
+          "vocabId": "tun-mo"
+        }
       ],
       "grammarIds": [
         "kuai-yao-ba-tun-mo"
@@ -869,11 +1194,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Đỉnh cảm xúc nhất toàn bài — có thể ngân rung nhẹ chữ «我» cuối câu rồi lấy hơi gọn.",
-      "startSec": 192.09,
-      "endSec": 195.13,
+      "startSec": 228.8,
+      "endSec": 235.5,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     },
@@ -886,10 +1217,13 @@
       "literalVi": "Vì anh còn mắc nợ em quá nhiều",
       "phrasing": "因为我 / 欠你太多",
       "singingTip": "Nhả chữ «欠» thật tình cảm, thả nhẹ hơi khi rơi xuống «太多».",
-      "startSec": 195.13,
-      "endSec": 198.77,
+      "startSec": 235.5,
+      "endSec": 241,
       "tokens": [
-        { "text": "欠", "vocabId": "qian" }
+        {
+          "text": "欠",
+          "vocabId": "qian"
+        }
       ],
       "grammarIds": []
     },
@@ -902,11 +1236,17 @@
       "literalVi": "Sự trầm mặc khi tay buông ra, kéo theo trái tim này của anh cũng chết rồi",
       "phrasing": "手松开的沉默 / 连着我这颗心 / 也死了",
       "singingTip": "Giữ nhịp rõ, không vội ở cụm «连着我这颗心» và nhớ biến điệu «yé sǐ le».",
-      "startSec": 198.77,
-      "endSec": 204.64,
+      "startSec": 241,
+      "endSec": 248.1,
       "tokens": [
-        { "text": "手松开的沉默", "vocabId": "shou-song-kai-de-chen-mo" },
-        { "text": "颗", "vocabId": "ke" }
+        {
+          "text": "手松开的沉默",
+          "vocabId": "shou-song-kai-de-chen-mo"
+        },
+        {
+          "text": "颗",
+          "vocabId": "ke"
+        }
       ],
       "grammarIds": [
         "lian-zhe-ye"
@@ -921,12 +1261,21 @@
       "literalVi": "Đối với em là giải thoát, mà anh lại như thế lạc phách",
       "phrasing": "对于你是解脱 / 而我 / 如此落魄",
       "singingTip": "Chậm lại một chút ở «而我如此落魄» để tạo dư âm thấm thía trước câu chốt cuối cùng.",
-      "startSec": 204.64,
-      "endSec": 209.47,
+      "startSec": 248.1,
+      "endSec": 254.4,
       "tokens": [
-        { "text": "解脱", "vocabId": "jie-tuo" },
-        { "text": "如此", "vocabId": "ru-ci" },
-        { "text": "落魄", "vocabId": "luo-po" }
+        {
+          "text": "解脱",
+          "vocabId": "jie-tuo"
+        },
+        {
+          "text": "如此",
+          "vocabId": "ru-ci"
+        },
+        {
+          "text": "落魄",
+          "vocabId": "luo-po"
+        }
       ],
       "grammarIds": [
         "dui-yu-er"
@@ -941,11 +1290,17 @@
       "literalVi": "Cầu xin em đừng rời xa anh",
       "phrasing": "求你 / 别离开我",
       "singingTip": "Câu kết toàn bài: thu gọn âm lượng, dùng giọng hơi mềm mỏng (breathy) và tắt dần tự nhiên như tiếng thở dài.",
-      "startSec": 209.47,
-      "endSec": 214.33,
+      "startSec": 254.4,
+      "endSec": 261,
       "tokens": [
-        { "text": "求", "vocabId": "qiu" },
-        { "text": "离开", "vocabId": "li-kai" }
+        {
+          "text": "求",
+          "vocabId": "qiu"
+        },
+        {
+          "text": "离开",
+          "vocabId": "li-kai"
+        }
       ],
       "grammarIds": []
     }

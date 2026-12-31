@@ -1029,7 +1029,7 @@ function applySingHeader(meta = null) {
     dom.modeEyebrow.textContent = "Luyện hát tiếng Trung qua ca khúc";
     dom.roomTitle.textContent = "Luyện hát tiếng Trung";
     dom.introText.textContent =
-        "Nghe từng câu, bấm vào từ vựng để xem giải thích & Hán Việt, lặp đoạn A–B, thu âm nhại giọng và luyện điền lời.";
+        "Hát theo nhạc thật đồng bộ từng câu, bấm 🔊 nghe đọc phát âm, chạm từ gạch chân xem Hán Việt & giải thích, lặp đoạn A–B và luyện điền lời.";
 
     const headerMeta = meta || appState.singHeaderMeta;
     if (headerMeta) {

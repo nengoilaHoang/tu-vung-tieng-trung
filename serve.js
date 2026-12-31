@@ -27,6 +27,11 @@ const contentTypes = {
     ".jpeg": "image/jpeg",
     ".webp": "image/webp",
     ".ico": "image/x-icon",
+    ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+    ".lrc": "text/plain; charset=utf-8",
 };
 
 const safeSegment = "[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?";
@@ -34,6 +39,8 @@ const safeFile = "[^/\\\\:*?\"<>|\\u0000-\\u001f]+";
 const legacyImagePattern = new RegExp(`^/data/images/${safeFile}\\.svg$`, "iu");
 const songJsonPattern = new RegExp(`^/datas/songs/(${safeSegment})\\.json$`, "iu");
 const songImagePattern = new RegExp(`^/datas/songs/images/(${safeFile}\\.(?:svg|png|jpg|jpeg|webp))$`, "iu");
+const songAudioPattern = new RegExp(`^/datas/songs/audio/(${safeFile}\\.(?:mp3|m4a|wav|ogg))$`, "iu");
+const songLrcPattern = new RegExp(`^/datas/songs/lrc/(${safeFile}\\.lrc)$`, "iu");
 const lessonJsonPattern = new RegExp(`^/datas/(${safeSegment})/(data|listening)\\.json$`, "iu");
 const lessonImagePattern = new RegExp(`^/datas/(${safeSegment})/images/(${safeFile}\\.(?:svg|png|jpg|webp))$`, "iu");
 
@@ -55,6 +62,20 @@ function resolveSafeFile(urlPath) {
         const fileName = songImageMatch[1];
         if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
         return `datas/songs/images/${fileName}`;
+    }
+
+    const songAudioMatch = urlPath.match(songAudioPattern);
+    if (songAudioMatch) {
+        const fileName = songAudioMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/songs/audio/${fileName}`;
+    }
+
+    const songLrcMatch = urlPath.match(songLrcPattern);
+    if (songLrcMatch) {
+        const fileName = songLrcMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/songs/lrc/${fileName}`;
     }
 
     const lessonJsonMatch = urlPath.match(lessonJsonPattern);
