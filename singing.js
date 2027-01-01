@@ -811,6 +811,10 @@
     /* ---------- YouTube IFrame Player API Engine (§7.3 #1–#4) ---------- */
 
     function loadYouTubeApi() {
+        const bridge = getBridge();
+        if (typeof bridge?.loadYouTubeIframeAPI === "function") {
+            return bridge.loadYouTubeIframeAPI(YT_API_TIMEOUT_MS);
+        }
         if (typeof window === "undefined") {
             return Promise.reject(new Error("Trình duyệt không khả dụng."));
         }
@@ -1181,6 +1185,7 @@
                         const s = event.data;
 
                         if (s === YTState.PLAYING) {
+                            getBridge()?.pauseOtherMedia?.("sing");
                             cancelSpeech();
                             state.isPlaying = true;
                             state.isPaused = false;
@@ -2446,6 +2451,7 @@
 
     function playHtmlAudio() {
         if (!dom.audioEl) return;
+        getBridge()?.pauseOtherMedia?.("sing");
         cancelSpeech();
         clearNextTimer();
         dom.audioEl.playbackRate = state.store.prefs.ttsRate;
@@ -4955,10 +4961,23 @@
         }
     });
 
+    function pauseMedia() {
+        stopPlayback({ resetIndex: false, silent: true });
+        stopRecording({ discard: true });
+        if (dom.recAudio && !dom.recAudio.paused) {
+            try {
+                dom.recAudio.pause();
+            } catch {
+                // Ignore pause errors.
+            }
+        }
+    }
+
     // Public Bridge API
     window.GocTiengTrungSing = {
         onEnter,
         onLeave,
+        pauseMedia,
         loadSong,
         getState() {
             let ytCurrentTime = 0;

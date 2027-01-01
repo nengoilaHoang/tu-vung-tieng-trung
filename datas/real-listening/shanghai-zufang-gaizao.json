@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": 1,
+  "slug": "shanghai-zufang-gaizao",
+  "title": "Cải tạo căn hộ cũ Thượng Hải: Không mua nhà vẫn sống tự do",
+  "titleHanzi": "花30万装修市区老破小：不买房也可以自由快乐",
+  "titlePinyin": "Huā sānshí wàn zhuāngxiū shìqū lǎopòxiǎo: bù mǎifáng yě kěyǐ zìyóu kuàilè",
+  "genre": "interview",
+  "genreLabelVi": "Phỏng vấn",
+  "level": "HSK 3–5",
+  "speechRate": "natural",
+  "speechRateLabelVi": "Tự nhiên",
+  "charsPerSec": 3.5,
+  "topicVi": "Thuê nhà & cải tạo căn hộ đô thị",
+  "situationTags": [
+    "đời sống đô thị",
+    "thuê nhà",
+    "thiết kế nội thất",
+    "Thượng Hải",
+    "quan điểm sống"
+  ],
+  "accentColor": "#1F6E58",
+  "thumbnail": null,
+  "source": {
+    "channel": "一条Yit",
+    "channelUrl": "https://www.youtube.com/@Yit",
+    "videoTitle": "我花30萬裝修市區老破小：不買房，也可以舒適、自由、快樂Spending 300,000 to Decorate an Old and Small Downtown Apartment",
+    "url": "https://www.youtube.com/watch?v=TZkY9mWs0uc",
+    "program": "一条 · 城市居住访谈",
+    "captionSource": "youtube-manual",
+    "captionLanguage": "zh-Hant",
+    "verifiedAt": "2027-01-01"
+  },
+  "media": {
+    "youtubeId": "TZkY9mWs0uc",
+    "fallbackYoutubeIds": [],
+    "durationSec": 142,
+    "offsetSec": 0,
+    "hasBurnedInSubtitles": true,
+    "allowCustomMedia": true
+  },
+  "context": {
+    "settingVi": "Phóng sự phỏng vấn đời sống của kênh «一条Yit» ngay tại một căn hộ cổ xây từ năm 1930 gần công viên Phục Hưng, trung tâm Thượng Hải.",
+    "summaryVi": "Phương Minh Duệ — nhà thiết kế nội thất quê Thẩm Dương sống nhiều năm ở Thượng Hải — dẫn người xem tham quan căn hộ cũ anh thuê và tự tay cải tạo, đồng thời chia sẻ góc nhìn chân thực về chuyện thuê nhà và chất lượng sống nơi đô thị lớn.",
+    "preListenTipsVi": [
+      "Người nói quê Thẩm Dương (Đông Bắc) nên giọng Phổ thông rất chuẩn, hay dùng khuôn khẩu ngữ «挺…的» (挺难得的、挺丰富的) và đọc «这个» thành «zhèige».",
+      "Để ý các từ đệm mở ý và nối chuyện như «然后», «就是», «其实» — chúng thường đọc lướt thanh nhẹ.",
+      "Video là phóng sự thực tế nên có phụ đề in sẵn; ở bước Nghe mù hãy nhìn xuống thanh caption hoặc nhắm mắt để rèn tai thật sự."
+    ],
+    "learningGoalsVi": [
+      "Nghe hiểu trọn vẹn bài phỏng vấn đời sống đô thị dài hơn 2 phút ở tốc độ nói tự nhiên",
+      "Nắm vững 12 từ đệm & khẩu ngữ thiết thực (挺…的, 一下子, 把…给…, 就是, 其实, 仪式感, 待在, 划算)",
+      "Phân biệt cách đọc khẩu ngữ (90㎡ → 九十平米, 待在 → dāi zài, 划算 → huásuàn) với thói quen hay đọc nhầm của người Việt"
+    ]
+  },
+  "speakers": [
+    {
+      "id": "fang",
+      "name": "方明锐",
+      "nameVi": "Phương Minh Duệ",
+      "roleVi": "Nhà thiết kế nội thất · 10 năm sống tại Thượng Hải",
+      "color": "jade"
+    }
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "index": 0,
+      "speakerId": "fang",
+      "startSec": 2.16,
+      "endSec": 10.36,
+      "hanzi": "Hello，请进！我叫方明锐，来自沈阳，是一名室内设计师。",
+      "pinyin": "Hello, qǐng jìn! Wǒ jiào Fāng Míngruì, láizì Shěnyáng, shì yì míng shìnèi shèjìshī.",
+      "vietnamese": "Chào mọi người, mời vào! Tôi tên là Phương Minh Duệ, đến từ Thẩm Dương, là một nhà thiết kế nội thất.",
+      "literalVi": "Hello, mời vào! Tôi tên Phương Minh Duệ, đến từ Thẩm Dương, là một vị nhà thiết kế trong nhà.",
+      "listeningNoteVi": "Người nói mở đầu tự nhiên bằng «Hello，请进» rồi giới thiệu nhanh quê quán và nghề nghiệp. Chú ý biến điệu của «一»: đứng trước thanh 2 «名 (míng)» đọc thành thanh 4 «yì míng». Giọng Thẩm Dương (Đông Bắc) rất gần tiếng Phổ thông chuẩn, âm cuối rõ ràng.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "一名",
+          "standardPinyin": "yī míng",
+          "heardAs": "yì míng",
+          "noteVi": "Biến điệu của «一»: trước thanh 2 (míng) biến thành thanh 4 (yì), nói nối rất nhanh."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "室内设计师",
+          "vocabId": "shi-nei-she-ji-shi"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s02",
+      "index": 1,
+      "speakerId": "fang",
+      "startSec": 11.72,
+      "endSec": 16.84,
+      "hanzi": "这个房子在复兴公园附近，三年前搬进来的。",
+      "pinyin": "Zhège fángzi zài Fùxīng Gōngyuán fùjìn, sān nián qián bān jìnlái de.",
+      "vietnamese": "Căn hộ này nằm gần công viên Phục Hưng, tôi chuyển đến đây từ ba năm trước.",
+      "literalVi": "Căn nhà này ở gần công viên Phục Hưng, ba năm trước dọn vào đấy.",
+      "listeningNoteVi": "Khẩu ngữ miền Bắc hay đọc «这个» thành «zhèige» thay vì «zhège». Cấu trúc «…搬进来的» tỉnh lược chủ ngữ «我» và chữ «是» (vốn là «我是三年前搬进来的») — cực kỳ phổ biến khi kể chuyện thực tế.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "这个",
+          "standardPinyin": "zhège",
+          "heardAs": "zhèige",
+          "noteVi": "Gộp âm khẩu ngữ rất phổ biến của «这一 + 个» trong tiếng Phổ thông."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "搬进来",
+          "vocabId": "ban-jin-lai"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": true
+    },
+    {
+      "id": "s03",
+      "index": 2,
+      "speakerId": "fang",
+      "startSec": 17.52,
+      "endSec": 23.36,
+      "hanzi": "当时一进这个房子的时候，看见很大的窗，采光也特别好。",
+      "pinyin": "Dāngshí yí jìn zhège fángzi de shíhou, kànjiàn hěn dà de chuāng, cǎiguāng yě tèbié hǎo.",
+      "vietnamese": "Lúc mới bước chân vào căn hộ này, tôi thấy cửa sổ rất lớn, ánh sáng tự nhiên cũng cực kỳ tốt.",
+      "literalVi": "Lúc bấy giờ vừa vào lúc căn nhà này, nhìn thấy cửa sổ rất lớn, lấy sáng cũng đặc biệt tốt.",
+      "listeningNoteVi": "«一进» có biến điệu thanh 2 «yí jìn» (vì «进» là thanh 4). Cụm «的时候» đọc rất nhẹ và nhanh, gần như chỉ nghe thoáng «de shíhou». Từ chuyên ngành nhà ở «采光» (cǎiguāng — ánh sáng tự nhiên) hay gặp khi thuê hoặc mua nhà tại Trung Quốc.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "一进",
+          "standardPinyin": "yī jìn",
+          "heardAs": "yí jìn",
+          "noteVi": "«一» đứng trước thanh 4 «jìn» bắt buộc biến thành thanh 2 «yí»."
+        },
+        {
+          "text": "的时候",
+          "standardPinyin": "de shíhòu",
+          "heardAs": "de shíhou",
+          "noteVi": "«候» đọc thanh nhẹ và cả cụm lướt nhanh làm nền thời gian."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "当时",
+          "vocabId": "dang-shi"
+        },
+        {
+          "text": "采光",
+          "vocabId": "cai-guang"
+        }
+      ],
+      "grammarIds": [
+        "yi-de-shihou"
+      ],
+      "dictation": true
+    },
+    {
+      "id": "s04",
+      "index": 3,
+      "speakerId": "fang",
+      "startSec": 24.4,
+      "endSec": 30.96,
+      "hanzi": "建在1930年的时候，属于柯布西耶派系的框架式的理念。",
+      "pinyin": "Jiàn zài yījiǔsānlíng nián de shíhou, shǔyú Kēbùxīyē pàixì de kuàngjiàshì de lǐniàn.",
+      "vietnamese": "Tòa nhà được xây từ năm 1930, theo triết lý kiến trúc khung kết cấu của trường phái Le Corbusier.",
+      "literalVi": "Xây vào lúc năm 1930, thuộc về lý niệm kiểu khung của phái hệ Le Corbusier.",
+      "listeningNoteVi": "Năm «1930年» đọc từng chữ số «yī-jiǔ-sān-líng nián» chứ không đọc «một nghìn chín trăm...». Tên kiến trúc sư Pháp Le Corbusier được phiên âm là «柯布西耶 (Kēbùxīyē)» — khi nghe thực chiến gặp tên riêng nước ngoài, đừng dừng lại dịch mà hãy nắm cụm danh từ theo sau («派系的…理念»).",
+      "speedTag": "natural",
+      "tokens": [
+        {
+          "text": "属于",
+          "vocabId": "shu-yu"
+        },
+        {
+          "text": "理念",
+          "vocabId": "li-nian"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s05",
+      "index": 4,
+      "speakerId": "fang",
+      "startSec": 30.96,
+      "endSec": 35.24,
+      "hanzi": "全世界的一个先锋派，挺难得的，就一下子租下来了。",
+      "pinyin": "Quán shìjiè de yígè xiānfēngpài, tǐng nándé de, jiù yíxiàzi zū xiàlái le.",
+      "vietnamese": "Đó là một trường phái tiên phong trên toàn thế giới, khá hiếm gặp, nên tôi chốt thuê ngay lập tức luôn.",
+      "literalVi": "Một phái tiên phong của toàn thế giới, khá khó có được, liền một cái thuê xuống luôn rồi.",
+      "listeningNoteVi": "Đoạn này giàu chất khẩu ngữ nhất nửa đầu clip: «挺难得的» (nhấn vào «难得», «挺» đọc nhẹ), «一下子» đọc lướt thanh nhẹ «zi» gần như «yíxiàz», và bổ ngữ «租下来了» đọc hạ giọng ở «下来了» để nhấn mạnh quyết định chốt thuê dứt khoát.",
+      "speedTag": "fast",
+      "reductions": [
+        {
+          "text": "一下子",
+          "standardPinyin": "yīxiàzi",
+          "heardAs": "yíxiàz",
+          "noteVi": "«一» biến thanh 2 trước thanh 4 «下»; «子» đọc cực ngắn."
+        },
+        {
+          "text": "租下来",
+          "standardPinyin": "zū xiàlái",
+          "heardAs": "zū xialai",
+          "noteVi": "Bổ ngữ xu hướng «下来» bị nhược hóa thanh nhẹ khi nói tự nhiên."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "先锋派",
+          "vocabId": "xian-feng-pai"
+        },
+        {
+          "text": "挺难得的",
+          "vocabId": "ting-nan-de-de"
+        },
+        {
+          "text": "一下子",
+          "vocabId": "yi-xia-zi"
+        },
+        {
+          "text": "租下来",
+          "vocabId": "zu-xia-lai"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": true
+    },
+    {
+      "id": "s06",
+      "index": 5,
+      "speakerId": "fang",
+      "startSec": 36.04,
+      "endSec": 40.52,
+      "hanzi": "刚进来的时候，非常破，大概90㎡。",
+      "pinyin": "Gāng jìnlái de shíhou, fēicháng pò, dàgài jiǔshí píngmǐ.",
+      "vietnamese": "Lúc mới dọn vào, căn nhà rất cũ nát, diện tích khoảng 90 mét vuông.",
+      "literalVi": "Lúc vừa mới vào, vô cùng rách nát, đại khái 90 mét vuông.",
+      "listeningNoteVi": "Ký hiệu «90㎡» trong khẩu ngữ tiếng Trung hầu như luôn được đọc gọn là «九十平米 (jiǔshí píngmǐ)» hoặc «九十平 (jiǔshí píng)» thay vì «平方米». Chữ «破 (pò)» kéo dài nhẹ để nhấn mạnh độ xuống cấp ban đầu của nhà cũ.",
+      "speedTag": "slow",
+      "reductions": [
+        {
+          "text": "90㎡",
+          "standardPinyin": "jiǔshí píngfāngmǐ",
+          "heardAs": "jiǔshí píngmǐ",
+          "noteVi": "Người bản xứ gần như luôn rút gọn «平方米» thành «平米» hoặc «平» khi nói diện tích nhà."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "破",
+          "vocabId": "po"
+        },
+        {
+          "text": "大概",
+          "vocabId": "da-gai"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s07",
+      "index": 6,
+      "speakerId": "fang",
+      "startSec": 41,
+      "endSec": 50.44,
+      "hanzi": "我一个人设计，然后花了6个月的时间来施工，花30万改造，金额相当于租金的20倍左右。",
+      "pinyin": "Wǒ yígè rén shèjì, ránhòu huā le liù gè yuè de shíjiān lái shīgōng, huā sānshí wàn gǎizào, jīn'é xiāngdāngyú zūjīn de èrshí bèi zuǒyòu.",
+      "vietnamese": "Tôi tự mình thiết kế, rồi mất 6 tháng để thi công, tốn 30 vạn tệ cải tạo — số tiền tương đương khoảng 20 lần tiền thuê nhà hàng tháng.",
+      "literalVi": "Tôi một người thiết kế, sau đó tiêu thời gian 6 tháng để thi công, tiêu 30 vạn cải tạo, kim ngạch tương đương khoảng 20 lần tiền thuê.",
+      "listeningNoteVi": "«然后» đóng vai trò từ đệm nối mạch kể (đọc lướt «ránhou»). Chú ý ba con số liên tiếp: «6个月», «30万» (300.000 nhân dân tệ), «20倍左右». Người nói lược chữ «每月» trước «租金» vì trong ngữ cảnh thuê nhà ở Trung Quốc ai cũng hiểu tiền thuê tính theo tháng.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "然后",
+          "standardPinyin": "ránhòu",
+          "heardAs": "ránhou",
+          "noteVi": "Khi dùng làm từ đệm nối ý, «后» hạ nhẹ không đọc nặng thanh 4."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "然后",
+          "vocabId": "ran-hou"
+        },
+        {
+          "text": "施工",
+          "vocabId": "shi-gong"
+        },
+        {
+          "text": "改造",
+          "vocabId": "gai-zao"
+        },
+        {
+          "text": "相当于",
+          "vocabId": "xiang-dang-yu"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s08",
+      "index": 7,
+      "speakerId": "fang",
+      "startSec": 53.32,
+      "endSec": 58.48,
+      "hanzi": "把这个门洞给扩大了，做了一个双开门，就是有一个仪式感。",
+      "pinyin": "Bǎ zhège méndòng gěi kuòdà le, zuò le yígè shuāngkāimén, jiùshì yǒu yígè yíshìgǎn.",
+      "vietnamese": "Tôi mở rộng ô cửa này ra, làm thành cửa mở hai cánh, kiểu tạo ra một cảm giác nghi thức trang trọng.",
+      "literalVi": "Đem cái lỗ cửa này cho mở rộng ra rồi, làm một cánh cửa mở đôi, tức là có một cảm giác nghi thức.",
+      "listeningNoteVi": "Đoạn mẫu chuẩn của khẩu ngữ hiện đại: cấu trúc «把…给…» thêm «给» thuần túy để câu nói tự nhiên và giàu cảm xúc hơn (không mang nghĩa 'cho'). Sau đó «就是» đọc lướt «jiùshi» để dẫn vào từ khóa rất thịnh hành «仪式感».",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "就是",
+          "standardPinyin": "jiùshì",
+          "heardAs": "jiùshi",
+          "noteVi": "Khi làm từ đệm giải thích, «是» đọc thanh nhẹ và rất nhanh."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "就是",
+          "vocabId": "jiu-shi"
+        },
+        {
+          "text": "仪式感",
+          "vocabId": "yi-shi-gan"
+        }
+      ],
+      "grammarIds": [
+        "ba-gei-pattern"
+      ],
+      "dictation": true
+    },
+    {
+      "id": "s09",
+      "index": 8,
+      "speakerId": "fang",
+      "startSec": 59.52,
+      "endSec": 63.2,
+      "hanzi": "让这个整体的空间，看上去更通透一些。",
+      "pinyin": "Ràng zhège zhěngtǐ de kōngjiān, kànshàngqù gèng tōngtòu yìxiē.",
+      "vietnamese": "Khiến cho tổng thể không gian trông thoáng đãng và sáng sủa hơn một chút.",
+      "literalVi": "Để cái không gian tổng thể này, nhìn lên đi càng thông thấu một chút.",
+      "listeningNoteVi": "Cụm «看上去» trong khẩu ngữ thường nhược hóa hai âm cuối thành «kànshangqu» — đừng chờ nghe rõ hai thanh 4 «shàngqù». Đuôi «一些» đi sau «更 + tính từ» giúp câu nhận xét nghe mềm mại, khiêm tốn hơn.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "看上去",
+          "standardPinyin": "kànshàngqù",
+          "heardAs": "kànshangqu",
+          "noteVi": "Hai chữ «上去» đọc nhẹ, lướt liền vào trọng âm «kàn»."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "看上去",
+          "vocabId": "kan-shang-qu"
+        },
+        {
+          "text": "通透",
+          "vocabId": "tong-tou"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": true
+    },
+    {
+      "id": "s10",
+      "index": 9,
+      "speakerId": "fang",
+      "startSec": 64.84,
+      "endSec": 70.52,
+      "hanzi": "木地板也重新都换过了，绿色的墙板都是比较复古风格的。",
+      "pinyin": "Mùdìbǎn yě chóngxīn dōu huànguò le, lǜsè de qiángbǎn dōu shì bǐjiào fùgǔ fēnggé de.",
+      "vietnamese": "Sàn gỗ cũng đã thay mới lại hết, còn các tấm ốp tường màu xanh lá đều mang phong cách khá hoài cổ.",
+      "literalVi": "Sàn gỗ cũng làm lại đều đổi qua rồi, tấm tường màu xanh lá đều là thuộc phong cách khá phục cổ.",
+      "listeningNoteVi": "Trật tự phó từ rất đời thường «也重新都换过了» (sách giáo khoa thường viết «也都重新换过了», nhưng khi nói thật người bản xứ hay đảo vị trí «都»). «换过了» có trợ từ «过» đọc thanh nhẹ «guo». Chú ý âm tròn môi «ü» trong «绿色 (lǜsè)».",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "换过了",
+          "standardPinyin": "huànguò le",
+          "heardAs": "huànguo le",
+          "noteVi": "Trợ từ động thái «过» luôn đọc thanh nhẹ, lướt liền sau động từ «换»."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "复古",
+          "vocabId": "fu-gu"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": true
+    },
+    {
+      "id": "s11",
+      "index": 10,
+      "speakerId": "fang",
+      "startSec": 71.4,
+      "endSec": 79.64,
+      "hanzi": "在一个老房子里面，放一些有年代感的家具，都是选择木制的，可能跟它的气质更符合。",
+      "pinyin": "Zài yígè lǎo fángzi lǐmiàn, fàng yìxiē yǒu niándàigǎn de jiājù, dōu shì xuǎnzé mùzhì de, kěnéng gēn tā de qìzhì gèng fúhé.",
+      "vietnamese": "Trong một căn nhà cũ mà đặt thêm vài món đồ nội thất mang dấu ấn thời gian, toàn bộ đều chọn đồ gỗ, thì có lẽ sẽ hợp với khí chất của nó hơn.",
+      "literalVi": "Ở bên trong một căn nhà cũ, đặt một ít đồ gia cụ có cảm giác niên đại, đều là chọn đồ làm bằng gỗ, có thể hợp với khí chất của nó hơn.",
+      "listeningNoteVi": "«里面» đọc thanh nhẹ «lǐmian». Đại từ «它» ở vế cuối quy chiếu trực tiếp về «老房子» ở đầu câu (người bản xứ nhân hóa căn nhà cũ như một thực thể có «气质» — khí chất). Cụm «可能…更…» là cách nói khiêm tốn đặc trưng của người Trung Quốc.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "里面",
+          "standardPinyin": "lǐmiàn",
+          "heardAs": "lǐmian",
+          "noteVi": "Phương vị từ «面» đọc thanh nhẹ khi ghép sau «里/外/上/下»."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "有年代感",
+          "vocabId": "you-nian-dai-gan"
+        },
+        {
+          "text": "气质",
+          "vocabId": "qi-zhi"
+        },
+        {
+          "text": "符合",
+          "vocabId": "fu-he"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s12",
+      "index": 11,
+      "speakerId": "fang",
+      "startSec": 81.8,
+      "endSec": 90.24,
+      "hanzi": "一半时间会待在房子里边。搬来这里之后，我步行10分钟就可以到公司。",
+      "pinyin": "Yíbàn shíjiān huì dāi zài fángzi lǐbian. Bān lái zhèlǐ zhīhòu, wǒ bùxíng shí fēnzhōng jiù kěyǐ dào gōngsī.",
+      "vietnamese": "Một nửa thời gian tôi sẽ ở trong nhà. Sau khi chuyển tới đây, tôi chỉ cần đi bộ 10 phút là có thể đến công ty rồi.",
+      "literalVi": "Một nửa thời gian sẽ ở trong nhà bên trong. Sau khi chuyển đến đây, tôi đi bộ 10 phút liền có thể đến công ty.",
+      "listeningNoteVi": "Rất dễ nghe nhầm chữ «待» trong «待在»: nghĩa 'ở lại' bắt buộc đọc thanh 1 «dāi» (khác với «等待 děngdài» thanh 4!). «里边» đọc thanh nhẹ «lǐbian» (mang màu sắc khẩu ngữ miền Bắc rõ rệt hơn «里面» ở đoạn trước). Chữ «就» nhấn mạnh quãng đường đi làm rất ngắn và tiện.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "里边",
+          "standardPinyin": "lǐbiān",
+          "heardAs": "lǐbian",
+          "noteVi": "«边» đọc thanh nhẹ; nhiều vùng miền Bắc còn nhi hóa thành «lǐbiār»."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "待在",
+          "vocabId": "dai-zai"
+        },
+        {
+          "text": "步行",
+          "vocabId": "bu-xing"
+        }
+      ],
+      "grammarIds": [
+        "jiu-early-easy"
+      ],
+      "dictation": false
+    },
+    {
+      "id": "s13",
+      "index": 12,
+      "speakerId": "fang",
+      "startSec": 90.96,
+      "endSec": 100.44,
+      "hanzi": "附近的街区挺丰富的，酒吧、小吃、饭店，旁边的思南书局原来是一个教堂。",
+      "pinyin": "Fùjìn de jiēqū tǐng fēngfù de, jiǔbā, xiǎochī, fàndiàn, pángbiān de Sīnán Shūjú yuánlái shì yígè jiàotáng.",
+      "vietnamese": "Khu phố xung quanh khá phong phú, có quán bar, đồ ăn vặt, nhà hàng; hiệu sách Tư Nam ngay bên cạnh vốn dĩ trước kia là một nhà thờ.",
+      "literalVi": "Khu phố gần đây khá phong phú, quán rượu, đồ ăn vặt, nhà hàng, Tư Nam Thư Cục bên cạnh nguyên lai là một nhà thờ.",
+      "listeningNoteVi": "Ba danh từ liệt kê «酒吧、小吃、饭店» đọc theo nhịp ngắt rõ ràng. «思南书局» (Hiệu sách Tư Nam — điểm văn hóa nổi tiếng ở Thượng Hải) được cải tạo từ nhà thờ Chính thống giáo cũ, nên «原来» ở đây mang nghĩa 'trước kia vốn là' chứ không chỉ là 'hóa ra'.",
+      "speedTag": "natural",
+      "tokens": [
+        {
+          "text": "挺丰富的",
+          "vocabId": "ting-feng-fu-de"
+        },
+        {
+          "text": "原来",
+          "vocabId": "yuan-lai"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s14",
+      "index": 13,
+      "speakerId": "fang",
+      "startSec": 104.36,
+      "endSec": 112.64,
+      "hanzi": "我曾在意大利学习室内设计，毕业就来上海了，大概10年，一直在租房子。",
+      "pinyin": "Wǒ céng zài Yìdàlì xuéxí shìnèi shèjì, bìyè jiù lái Shànghǎi le, dàgài shí nián, yìzhí zài zū fángzi.",
+      "vietnamese": "Tôi từng học thiết kế nội thất ở Ý, tốt nghiệp là tới Thượng Hải ngay, khoảng 10 năm nay vẫn luôn ở nhà thuê.",
+      "literalVi": "Tôi từng ở Ý học thiết kế nội thất, tốt nghiệp liền đến Thượng Hải rồi, đại khái 10 năm, vẫn luôn đang thuê nhà.",
+      "listeningNoteVi": "Chú ý sự pha trộn tinh tế giữa chữ hơi trang trọng «曾 (céng — từng)» mở đầu tiểu sử và cấu trúc khẩu ngữ gọn gàng «毕业就来上海了» (tỉnh lược «一» trong «一毕业就…»). Cụm «一直在租房子» dùng «一直 + 在 + V» nhấn mạnh trạng thái kéo dài liên tục suốt 10 năm.",
+      "speedTag": "natural",
+      "tokens": [
+        {
+          "text": "大概",
+          "vocabId": "da-gai"
+        }
+      ],
+      "grammarIds": [
+        "jiu-early-easy"
+      ],
+      "dictation": false
+    },
+    {
+      "id": "s15",
+      "index": 14,
+      "speakerId": "fang",
+      "startSec": 113.52,
+      "endSec": 121.16,
+      "hanzi": "房子其实它的构成就是砖头、水泥，我觉得租房可能划算一些。",
+      "pinyin": "Fángzi qíshí tā de gòuchéng jiùshì zhuāntou, shuǐní, wǒ juéde zūfáng kěnéng huásuàn yìxiē.",
+      "vietnamese": "Thật ra cấu tạo của ngôi nhà cũng chỉ là gạch với xi măng thôi, tôi thấy thuê nhà có lẽ kinh tế hơn một chút.",
+      "literalVi": "Nhà kỳ thực cấu thành của nó chính là gạch, xi măng, tôi thấy thuê nhà có thể hời hơn một chút.",
+      "listeningNoteVi": "Cấu trúc chủ đề–bình luận cực chuẩn khẩu ngữ thật: đưa chủ đề «房子» ra đầu, đệm «其实» (đọc nhẹ «qíshi»), rồi lặp lại bằng «它的构成»! Khi nói thật người bản xứ hay dừng tự sửa mạch như vậy. «砖头» đọc thanh nhẹ «zhuāntou», còn «划算» là từ khẩu ngữ đắt giá của cả đoạn.",
+      "speedTag": "natural",
+      "reductions": [
+        {
+          "text": "其实",
+          "standardPinyin": "qíshí",
+          "heardAs": "qíshi",
+          "noteVi": "Từ đệm mở quan điểm cá nhân, chữ «实» đọc nhẹ và lướt."
+        },
+        {
+          "text": "砖头",
+          "standardPinyin": "zhuāntóu",
+          "heardAs": "zhuāntou",
+          "noteVi": "Hậu tố danh từ «头» luôn đọc thanh nhẹ."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "其实",
+          "vocabId": "qi-shi"
+        },
+        {
+          "text": "就是",
+          "vocabId": "jiu-shi"
+        },
+        {
+          "text": "划算",
+          "vocabId": "hua-suan"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    },
+    {
+      "id": "s16",
+      "index": 15,
+      "speakerId": "fang",
+      "startSec": 121.16,
+      "endSec": 128.84,
+      "hanzi": "买房子这笔钱，如果投资在自己的学习和旅游上面，你能获得更多。",
+      "pinyin": "Mǎi fángzi zhè bǐ qián, rúguǒ tóuzī zài zìjǐ de xuéxí hé lǚyóu shàngmian, nǐ néng huòdé gèng duō.",
+      "vietnamese": "Khoản tiền mua nhà này, nếu đem đầu tư vào việc học và du lịch của bản thân, bạn sẽ nhận lại được nhiều hơn.",
+      "literalVi": "Khoản tiền mua nhà này, nếu đầu tư ở bên trên việc học và du lịch của chính mình, bạn có thể thu được nhiều hơn.",
+      "listeningNoteVi": "Câu kết chậm rãi, rõ trọng âm vào «这笔钱», «学习和旅游» và «更多». Chú ý «上面» đọc thanh nhẹ «shàngmian» với nghĩa trừu tượng 'vào khía cạnh/lĩnh vực…' chứ không phải 'ở bên trên' theo nghĩa vật lý. Đại từ «你» dùng phiếm chỉ ('bạn / bất kỳ ai') tạo cảm giác trò chuyện trực tiếp với người xem.",
+      "speedTag": "slow",
+      "reductions": [
+        {
+          "text": "上面",
+          "standardPinyin": "shàngmiàn",
+          "heardAs": "shàngmian",
+          "noteVi": "Phương vị từ «面» đọc thanh nhẹ, ở đây dùng theo nghĩa trừu tượng 'vào mặt/lĩnh vực...'."
+        }
+      ],
+      "tokens": [
+        {
+          "text": "这笔钱",
+          "vocabId": "zhe-bi-qian"
+        },
+        {
+          "text": "投资",
+          "vocabId": "tou-zi"
+        }
+      ],
+      "grammarIds": [],
+      "dictation": false
+    }
+  ],
+  "vocab": [
+    {
+      "id": "shi-nei-she-ji-shi",
+      "hanzi": "室内设计师",
+      "pinyin": "shìnèi shèjìshī",
+      "hanViet": "thất nội thiết kế sư",
+      "meaningVi": "nhà thiết kế nội thất",
+      "category": "word",
+      "pos": "Danh từ nghề nghiệp",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Nghề thiết kế không gian bên trong nhà ở, văn phòng, quán xá. Trong clip, Phương Minh Duệ giới thiệu nghề nghiệp ngay mở đầu để lý giải vì sao anh tự tay cải tạo căn hộ cổ 90m².",
+      "spokenNoteVi": "Khi nói chuyện thân mật có thể rút ngắn thành «做室内设计的» (làm thiết kế nội thất).",
+      "toneNoteVi": "Chú ý hai âm uốn lưỡi «shì» (thanh 4) và «shè» (thanh 4), giữ chắc thanh 1 cuối «shī».",
+      "example": {
+        "hanzi": "我朋友是一名室内设计师，专门改造老房子。",
+        "pinyin": "Wǒ péngyou shì yì míng shìnèi shèjìshī, zhuānmén gǎizào lǎo fángzi.",
+        "meaningVi": "Bạn tôi là một nhà thiết kế nội thất, chuyên cải tạo nhà cũ."
+      },
+      "segmentIds": [
+        "s01"
+      ],
+      "preListen": true,
+      "clozeEligible": true
+    },
+    {
+      "id": "ban-jin-lai",
+      "hanzi": "搬进来",
+      "pinyin": "bān jìnlái",
+      "hanViet": "ban tiến lai",
+      "meaningVi": "chuyển vào ở, dọn vào",
+      "category": "colloquial",
+      "pos": "Động từ + bổ ngữ xu hướng",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Chỉ hành động dọn đồ đạc chuyển vào sống ở một căn nhà mới, đứng từ góc nhìn người đang ở bên trong căn nhà đó (nên dùng «来» chứ không dùng «去»).",
+      "spokenNoteVi": "Đời thường nói thuê nhà hay đi cặp «搬进来» (dọn vào) và «搬出去» (dọn ra ngoài); văn viết hành chính dùng «入住».",
+      "toneNoteVi": "«进来» đọc nhẹ nhanh thành «jinlai» sau động từ «搬 (bān)».",
+      "example": {
+        "hanzi": "新邻居上个月刚搬进来，人特别热情。",
+        "pinyin": "Xīn línjū shàng gè yuè gāng bān jìnlái, rén tèbié rèqíng.",
+        "meaningVi": "Hàng xóm mới vừa dọn vào tháng trước, người cực kỳ nhiệt tình."
+      },
+      "segmentIds": [
+        "s02"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "dang-shi",
+      "hanzi": "当时",
+      "pinyin": "dāngshí",
+      "hanViet": "đương thời",
+      "meaningVi": "lúc bấy giờ, hồi đó",
+      "category": "word",
+      "pos": "Danh từ thời gian",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Nhắc lại chính xác thời điểm sự việc trong quá khứ đang được kể tới (ở đây là khoảnh khắc đầu tiên anh bước vào xem nhà 3 năm trước).",
+      "spokenNoteVi": "Rất hay đặt ngay đầu câu kể chuyện hồi tưởng để kéo người nghe quay về thời điểm cũ.",
+      "toneNoteVi": "«当» thanh 1 (dāng), «时» thanh 2 (shí), không nhầm sang «dàngshí».",
+      "example": {
+        "hanzi": "我当时没想那么多，直接就答应了。",
+        "pinyin": "Wǒ dāngshí méi xiǎng nàme duō, zhíjiē jiù dāying le.",
+        "meaningVi": "Lúc đó tôi chẳng nghĩ nhiều thế, đồng ý luôn."
+      },
+      "segmentIds": [
+        "s03"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "cai-guang",
+      "hanzi": "采光",
+      "pinyin": "cǎiguāng",
+      "hanViet": "thái quang",
+      "meaningVi": "ánh sáng tự nhiên, độ đón nắng (của căn nhà)",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 6",
+      "register": "neutral",
+      "explanationVi": "Thuật ngữ siêu phổ biến khi đi xem phòng/thuê nhà ở Trung Quốc, chỉ khả năng đón ánh nắng mặt trời vào phòng. «采光好» = phòng sáng, thoáng, có nắng.",
+      "spokenNoteVi": "Đi thuê phòng ở Trung Quốc câu đầu tiên ai cũng hỏi môi giới là «这间房采光怎么样？» (Phòng này ánh sáng tự nhiên thế nào?).",
+      "toneNoteVi": "«采 (cǎi)» thanh 3 bật hơi (không uốn lưỡi), đọc nửa thanh 3 trước thanh 1 «光 (guāng)».",
+      "example": {
+        "hanzi": "这套房子虽然小，但是朝南，采光特别好。",
+        "pinyin": "Zhè tào fángzi suīrán xiǎo, dànshì cháonán, cǎiguāng tèbié hǎo.",
+        "meaningVi": "Căn hộ này tuy nhỏ nhưng hướng nam, đón sáng cực kỳ tốt."
+      },
+      "segmentIds": [
+        "s03"
+      ],
+      "preListen": true,
+      "clozeEligible": true
+    },
+    {
+      "id": "yi-de-shihou",
+      "hanzi": "一…的时候",
+      "pinyin": "yī… de shíhou",
+      "hanViet": "nhất… đích thời hậu",
+      "meaningVi": "ngay lúc vừa mới…",
+      "category": "grammar",
+      "pos": "Mẫu câu thời gian",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Trong khẩu ngữ, người bản xứ hay gộp «一 + V» (vừa mới làm gì) với «…的时候» (lúc…) để nhấn mạnh ấn tượng xảy ra ngay khoảnh khắc đầu tiên (ở đoạn 3: «当时一进这个房子的时候»). Sách giáo khoa thường tách riêng «一…就…» và «…的时候», nhưng nói thật lại rất hay ghép chung.",
+      "spokenNoteVi": "Trong văn viết chuẩn nên rút gọn còn «一进这个房子，就看见…» để tránh hơi rườm; khi nói chuyện thì ghép cả hai hoàn toàn tự nhiên.",
+      "toneNoteVi": "«一» biến điệu theo thanh điệu của động từ ngay sau nó (trước thanh 4 đọc «yí», trước thanh 1/2/3 đọc «yì»).",
+      "example": {
+        "hanzi": "我一到上海的时候，觉得节奏快得有点不习惯。",
+        "pinyin": "Wǒ yí dào Shànghǎi de shíhou, juéde jiézòu kuài de yǒudiǎn bù xíguàn.",
+        "meaningVi": "Lúc vừa mới tới Thượng Hải, tôi thấy nhịp sống nhanh đến mức hơi chưa quen."
+      },
+      "segmentIds": [
+        "s03"
+      ],
+      "preListen": false,
+      "clozeEligible": false
+    },
+    {
+      "id": "shu-yu",
+      "hanzi": "属于",
+      "pinyin": "shǔyú",
+      "hanViet": "thuộc ư",
+      "meaningVi": "thuộc về, xếp vào nhóm",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Phân loại một sự vật/hiện tượng vào một nhóm, trường phái hoặc quyền sở hữu. Trong clip dùng để định vị phong cách kiến trúc của tòa nhà năm 1930.",
+      "spokenNoteVi": "Trong hội thoại đời sống còn hay dùng để đánh giá tính cách: «我属于比较慢热的那种人» (Tôi thuộc kiểu người khá chậm làm quen).",
+      "toneNoteVi": "«属 (shǔ)» uốn lưỡi thanh 3 + «于 (yú)» tròn môi thanh 2.",
+      "example": {
+        "hanzi": "在市区步行十分钟就能上班，真的属于很难得的条件。",
+        "pinyin": "Zài shìqū bùxíng shí fēnzhōng jiù néng shàngbān, zhēnde shǔyú hěn nándé de tiáojiàn.",
+        "meaningVi": "Ở nội đô mà đi bộ 10 phút tới chỗ làm thì đúng là thuộc dạng điều kiện rất hiếm có."
+      },
+      "segmentIds": [
+        "s04"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "li-nian",
+      "hanzi": "理念",
+      "pinyin": "lǐniàn",
+      "hanViet": "lý niệm",
+      "meaningVi": "triết lý, tư tưởng thiết kế / quan niệm cốt lõi",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Tư tưởng, nguyên lý dẫn dắt trong thiết kế, kinh doanh hoặc giáo dục («设计理念», «生活理念»). Mạnh và có hệ thống hơn «想法» (ý nghĩ thông thường).",
+      "spokenNoteVi": "Gặp cực nhiều trong phỏng vấn giới sáng tạo, startup và công sở Trung Quốc.",
+      "toneNoteVi": "«理 (lǐ)» nửa thanh 3 chuyển nhanh sang «念 (niàn)» thanh 4.",
+      "example": {
+        "hanzi": "这家咖啡馆的环保理念很受年轻人欢迎。",
+        "pinyin": "Zhè jiā kāfēiguǎn de huánbǎo lǐniàn hěn shòu niánqīngrén huānyíng.",
+        "meaningVi": "Triết lý sống xanh của quán cà phê này rất được giới trẻ yêu thích."
+      },
+      "segmentIds": [
+        "s04"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "xian-feng-pai",
+      "hanzi": "先锋派",
+      "pinyin": "xiānfēngpài",
+      "hanViet": "tiên phong phái",
+      "meaningVi": "trường phái tiên phong (avant-garde)",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "Ngoài HSK",
+      "register": "neutral",
+      "explanationVi": "Chỉ những trào lưu nghệ thuật, kiến trúc, thời trang đi trước thời đại, phá vỡ khuôn mẫu cũ. Trong clip dùng để ca ngợi tòa chung cư khung bê tông năm 1930.",
+      "spokenNoteVi": "Cũng có thể dùng làm tính từ khẩu ngữ rút gọn «挺先锋的» (khá táo bạo / đi trước thời đại).",
+      "toneNoteVi": "Hai thanh 1 nối tiếp «xiān-fēng» cao đều rồi rơi xuống thanh 4 «pài».",
+      "example": {
+        "hanzi": "那位导演的作品风格一直很先锋派。",
+        "pinyin": "Nà wèi dǎoyǎn de zuòpǐn fēnggé yìzhí hěn xiānfēngpài.",
+        "meaningVi": "Phong cách tác phẩm của vị đạo diễn đó luôn rất tiên phong."
+      },
+      "segmentIds": [
+        "s05"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "ting-nan-de-de",
+      "hanzi": "挺难得的",
+      "pinyin": "tǐng nándé de",
+      "hanViet": "đĩnh nan đắc đích",
+      "meaningVi": "khá là hiếm có / đáng quý lắm",
+      "category": "colloquial",
+      "pos": "Cụm tính từ khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Khung «挺 + tính từ + 的» là mẫu khen ngợi tự nhiên nhất trong khẩu ngữ (nhẹ hơn «非常» nhưng chân thật hơn «很»). «难得» nghĩa là khó có dịp gặp được.",
+      "spokenNoteVi": "Văn viết trang trọng viết «十分难得» hoặc «实属不易»; khi nói chuyện hàng ngày dùng «挺难得的» nghe tự nhiên như người bản xứ.",
+      "toneNoteVi": "«挺» đọc nửa thanh 3 lướt nhanh, trọng âm rơi vào «难 (nán)», chữ «的» thanh nhẹ.",
+      "example": {
+        "hanzi": "大家平时都这么忙，能凑在一起吃顿饭挺难得的。",
+        "pinyin": "Dàjiā píngshí dōu zhème máng, néng còu zài yìqǐ chī dùn fàn tǐng nándé de.",
+        "meaningVi": "Bình thường ai cũng bận thế, tụ họp ăn với nhau một bữa được là khá hiếm có đấy."
+      },
+      "segmentIds": [
+        "s05"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "yi-xia-zi",
+      "hanzi": "一下子",
+      "pinyin": "yíxiàzi",
+      "hanViet": "nhất hạ tử",
+      "meaningVi": "ngay lập tức, một phát luôn, thoắt cái",
+      "category": "colloquial",
+      "pos": "Phó từ khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Diễn tả hành động hoặc biến đổi diễn ra cực nhanh, dứt khoát không chần chừ. Ở đoạn 5, «就一下子租下来了» truyền cảm giác thấy ưng quá nên chốt thuê liền tay.",
+      "spokenNoteVi": "Khác với «一下» (một chút, làm mềm câu cầu khiến như «看一下»), «一下子» nhấn mạnh tốc độ đột ngột hoặc quyết đoán.",
+      "toneNoteVi": "«一» biến thành thanh 2 «yí» trước thanh 4 «下»; chữ «子» đọc cực nhẹ, gần như nuốt nguyên âm.",
+      "example": {
+        "hanzi": "雨一下子就下大了，我连伞都没来得及撑。",
+        "pinyin": "Yǔ yíxiàzi jiù xià dà le, wǒ lián sǎn dōu méi láidejí chēng.",
+        "meaningVi": "Mưa thoắt cái đã đổ ầm xuống, tôi còn chưa kịp bật ô."
+      },
+      "segmentIds": [
+        "s05"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "zu-xia-lai",
+      "hanzi": "租下来",
+      "pinyin": "zū xiàlái",
+      "hanViet": "tô hạ lai",
+      "meaningVi": "thuê được / chốt thuê thành công",
+      "category": "grammar",
+      "pos": "Động từ + bổ ngữ xu hướng mở rộng",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Bổ ngữ «下来» đi sau động từ «租» (thuê), «买» (mua), «签» (ký), «记» (ghi) không mang nghĩa 'đi xuống' mà biểu thị **kết quả chốt giữ được chắc chắn**. «租下来» = thuê gọn/chốt thuê xong căn nhà đó.",
+      "spokenNoteVi": "Nói «租了» chỉ báo sự việc đã thuê; thêm «下来» cho thấy căn nhà rất hot/khó tìm và mình đã giành được/chốt thành công.",
+      "toneNoteVi": "«下来» đọc nhẹ thành «xialai», trọng âm nằm ở «租 (zū)».",
+      "example": {
+        "hanzi": "那间街角的小店位置太好了，我决定把它租下来。",
+        "pinyin": "Nà jiān jiējiǎo de xiǎodiàn wèizhi tài hǎo le, wǒ juédìng bǎ tā zū xiàlái.",
+        "meaningVi": "Cửa tiệm nhỏ ở góc phố đó vị trí đẹp quá, tôi quyết định chốt thuê nó luôn."
+      },
+      "segmentIds": [
+        "s05"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "po",
+      "hanzi": "破",
+      "pinyin": "pò",
+      "hanViet": "phá",
+      "meaningVi": "cũ nát, tồi tàn, xuống cấp",
+      "category": "colloquial",
+      "pos": "Tính từ",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Trong sách thường học «破» nghĩa là 'rách, vỡ' (quần áo rách, cốc vỡ). Trong khẩu ngữ đời sống đô thị Trung Quốc, «破» còn chỉ nhà cửa, xe cộ cũ kỹ xuống cấp — điển hình là cụm từ mạng «老破小» (nhà cũ, nát, nhỏ ở trung tâm).",
+      "spokenNoteVi": "Cực kỳ thông dụng khi chê đồ cũ hoặc nhà trọ chưa sửa; văn viết lịch sự hơn sẽ dùng «陈旧» hoặc «破旧».",
+      "toneNoteVi": "Âm bật hơi «p» mạnh, thanh 4 dứt khoát (pò).",
+      "example": {
+        "hanzi": "这栋楼外表看着有点破，其实里面装修得特别舒服。",
+        "pinyin": "Zhè dòng lóu wàibiǎo kànzhe yǒudiǎn pò, qíshí lǐmiàn zhuāngxiū de tèbié shūfu.",
+        "meaningVi": "Tòa nhà này nhìn bề ngoài hơi cũ kỹ, thật ra bên trong sửa sang cực kỳ thoải mái."
+      },
+      "segmentIds": [
+        "s06"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "da-gai",
+      "hanzi": "大概",
+      "pinyin": "dàgài",
+      "hanViet": "đại khái",
+      "meaningVi": "khoảng chừng, ước chừng",
+      "category": "word",
+      "pos": "Phó từ",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Đặt trước con số hoặc thời gian để ước lượng không tuyệt đối («大概90㎡», «大概10年»). Xuất hiện tới hai lần trong clip này.",
+      "spokenNoteVi": "Khẩu ngữ còn hay dùng «差不多» thay thế; «大概» đứng trước số lượng gọn và rõ ràng hơn.",
+      "toneNoteVi": "Hai thanh 4 liên tiếp «dà-gài», nhấn rõ cả hai nhưng không kéo dài.",
+      "example": {
+        "hanzi": "从我家坐地铁去机场大概要四十分钟。",
+        "pinyin": "Cóng wǒ jiā zuò dìtiě qù jīchǎng dàgài yào sìshí fēnzhōng.",
+        "meaningVi": "Từ nhà tôi đi tàu điện ngầm ra sân bay mất khoảng chừng 40 phút."
+      },
+      "segmentIds": [
+        "s06",
+        "s14"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "ran-hou",
+      "hanzi": "然后",
+      "pinyin": "ránhòu",
+      "hanViet": "nhiên hậu",
+      "meaningVi": "rồi, sau đó (từ đệm nối mạch kể)",
+      "category": "filler",
+      "pos": "Liên từ / từ đệm",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Trong sách: 'sau đó' (chỉ trình tự thời gian). Trong khẩu ngữ thật: là **từ đệm nối mạch phổ biến số 1** của người Trung Quốc, dùng để giữ nhịp nói và nối ý tiếp theo mà không nhất thiết nhấn mạnh mốc thời gian chặt chẽ.",
+      "spokenNoteVi": "Khi nghe người bản xứ kể chuyện, hãy xem «然后» như dấu phẩy biết nói để não tập trung vào động từ ngay phía sau nó.",
+      "toneNoteVi": "Âm uốn lưỡi «r» (rán) + «hòu» thường đọc lướt nhẹ thành «ránhou».",
+      "example": {
+        "hanzi": "周末我先去逛了书店，然后跟朋友喝了杯咖啡。",
+        "pinyin": "Zhōumò wǒ xiān qù guàng le shūdiàn, ránhòu gēn péngyou hē le bēi kāfēi.",
+        "meaningVi": "Cuối tuần tôi đi dạo hiệu sách trước, rồi uống cà phê với bạn."
+      },
+      "segmentIds": [
+        "s07"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "shi-gong",
+      "hanzi": "施工",
+      "pinyin": "shīgōng",
+      "hanViet": "thi công",
+      "meaningVi": "thi công, xây dựng sửa chữa",
+      "category": "word",
+      "pos": "Động từ / Danh từ",
+      "hsk": "HSK 6",
+      "register": "neutral",
+      "explanationVi": "Chỉ giai đoạn thợ trực tiếp đập sửa, lắp đặt công trình sau bước thiết kế («设计»). Cũng rất hay gặp trên biển báo đường phố Trung Quốc («前方施工» — phía trước đang thi công).",
+      "spokenNoteVi": "Phân biệt: «装修» là trang trí/sửa nhà nói chung; «施工» nhấn vào quá trình thợ thi công kỹ thuật.",
+      "toneNoteVi": "Hai thanh 1 «shī-gōng» cao và ngang, giữ rõ âm uốn lưỡi «sh».",
+      "example": {
+        "hanzi": "楼下最近在施工，白天稍微有点吵。",
+        "pinyin": "Lóuxià zuìjìn zài shīgōng, báitiān shāowēi yǒudiǎn chǎo.",
+        "meaningVi": "Tầng dưới dạo này đang thi công, ban ngày hơi ồn một chút."
+      },
+      "segmentIds": [
+        "s07"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "gai-zao",
+      "hanzi": "改造",
+      "pinyin": "gǎizào",
+      "hanViet": "cải tạo",
+      "meaningVi": "cải tạo, biến đổi lại cho đẹp/tốt hơn",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Sửa đổi kết cấu hoặc diện mạo của nhà cũ, không gian cũ để khoác lên diện mạo mới hoàn toàn («老房改造», «出租房改造» — chủ đề cực hot trên mạng xã hội Trung Quốc).",
+      "spokenNoteVi": "Khác với «修理» (chỉ sửa cái bị hỏng), «改造» là nâng cấp, lột xác sang phong cách mới.",
+      "toneNoteVi": "«改 (gǎi)» nửa thanh 3 + «造 (zào)» thanh 4 không bật hơi.",
+      "example": {
+        "hanzi": "她把阳台改造成了一个小小的读书角。",
+        "pinyin": "Tā bǎ yángtái gǎizào chéng le yígè xiǎoxiǎo de dúshūjiǎo.",
+        "meaningVi": "Cô ấy đã cải tạo ban công thành một góc đọc sách nhỏ xinh."
+      },
+      "segmentIds": [
+        "s07"
+      ],
+      "preListen": true,
+      "clozeEligible": true
+    },
+    {
+      "id": "xiang-dang-yu",
+      "hanzi": "相当于",
+      "pinyin": "xiāngdāngyú",
+      "hanViet": "tương đương ư",
+      "meaningVi": "tương đương với, ngang bằng với",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Dùng để quy đổi giá trị, số tiền hoặc mức độ nhằm giúp người nghe dễ hình dung (ở đoạn 7: chi phí cải tạo 30 vạn ≈ 20 tháng tiền thuê nhà).",
+      "spokenNoteVi": "Khẩu ngữ nói nhanh còn hay dùng «等于» (bằng với), nhưng «相当于» chính xác hơn khi so sánh ước lượng.",
+      "toneNoteVi": "Hai thanh 1 «xiāng-dāng» nối mượt lên thanh 2 «yú» (tròn môi).",
+      "example": {
+        "hanzi": "这趟高铁只需要四个小时，相当于省了一半时间。",
+        "pinyin": "Zhè tàng gāotiě zhǐ xūyào sì gè xiǎoshí, xiāngdāngyú shěng le yíbàn shíjiān.",
+        "meaningVi": "Chuyến tàu cao tốc này chỉ mất 4 tiếng, tương đương tiết kiệm được một nửa thời gian."
+      },
+      "segmentIds": [
+        "s07"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "ba-gei-pattern",
+      "hanzi": "把…给…",
+      "pinyin": "bǎ… gěi…",
+      "hanViet": "bả… cấp…",
+      "meaningVi": "đem… làm cho… (câu chữ 把 nhấn mạnh khẩu ngữ)",
+      "category": "grammar",
+      "pos": "Mẫu câu khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Trong lời nói thật ở Trung Quốc (đặc biệt miền Bắc), người ta rất hay chèn thêm chữ «给» ngay trước động từ trong câu chữ «把» («把这个门洞给扩大了»). Chữ «给» ở đây KHÔNG có nghĩa là 'đưa cho', mà đóng vai trò **tăng sắc thái khẩu ngữ và nhấn mạnh tác động lên tân ngữ**.",
+      "spokenNoteVi": "Bỏ «给» đi câu vẫn đúng ngữ pháp («把这个门洞扩大了»), nhưng có «给» nghe tự nhiên, giàu ngữ khí trò chuyện hơn hẳn. Không dùng kiểu này trong văn bản hành chính trang trọng.",
+      "toneNoteVi": "«给» trong mẫu này đọc rất nhẹ và nhanh, không nhấn trọng âm.",
+      "example": {
+        "hanzi": "我差点儿把这件重要的事给忘了。",
+        "pinyin": "Wǒ chàdiǎnr bǎ zhè jiàn zhòngyào de shì gěi wàng le.",
+        "meaningVi": "Tôi suýt chút nữa thì quên béng chuyện quan trọng này."
+      },
+      "segmentIds": [
+        "s08"
+      ],
+      "preListen": false,
+      "clozeEligible": false
+    },
+    {
+      "id": "jiu-shi",
+      "hanzi": "就是",
+      "pinyin": "jiùshì",
+      "hanViet": "tựu thị",
+      "meaningVi": "tức là, kiểu như là, chính là (từ đệm giải thích)",
+      "category": "filler",
+      "pos": "Phó từ / từ đệm",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Một trong những từ đệm gặp nhiều nhất trong tiếng Trung đời thực! Ở đoạn 8 («就是有一个仪式感») nó làm từ đệm giải thích nhẹ 'kiểu như là'; ở đoạn 15 («它的构成就是砖头、水泥») nó mang nghĩa nhấn mạnh 'chẳng qua chỉ là / chính là'.",
+      "spokenNoteVi": "Người học Việt hay dịch cứng «就是» là 'chính là', nhưng trong khẩu ngữ 70% trường hợp nó chỉ có chức năng kéo dài nhịp nghĩ hoặc giải thích mềm.",
+      "toneNoteVi": "Khi làm từ đệm, «是» mất thanh 4, đọc nhẹ thành «jiùshi».",
+      "example": {
+        "hanzi": "我也不是不想去，就是最近加班太累了。",
+        "pinyin": "Wǒ yě búshì bù xiǎng qù, jiùshì zuìjìn jiābān tài lèi le.",
+        "meaningVi": "Tôi cũng không phải không muốn đi, chỉ là dạo này tăng ca mệt quá thôi."
+      },
+      "segmentIds": [
+        "s08",
+        "s15"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "yi-shi-gan",
+      "hanzi": "仪式感",
+      "pinyin": "yíshìgǎn",
+      "hanViet": "nghi thức cảm",
+      "meaningVi": "cảm giác nghi thức, sự chăm chút trân trọng cuộc sống",
+      "category": "colloquial",
+      "pos": "Danh từ đời sống hiện đại",
+      "hsk": "Ngoài HSK",
+      "register": "spoken",
+      "explanationVi": "Từ khóa văn hóa siêu phổ biến của giới trẻ đô thị Trung Quốc: không phải nghi lễ trang nghiêm, mà là **những chi tiết nhỏ giúp đời sống hàng ngày trở nên trang trọng, có gu và đáng tận hưởng hơn** (như làm cửa mở hai cánh bước vào phòng, hay tự pha ly cà phê đẹp mỗi sáng).",
+      "spokenNoteVi": "Hay đi với cụm «生活需要仪式感» (Cuộc sống cần có cảm giác nghi thức/chăm chút).",
+      "toneNoteVi": "«仪 (yí)» thanh 2 + «式 (shì)» uốn lưỡi thanh 4 + «感 (gǎn)» thanh 3 rõ.",
+      "example": {
+        "hanzi": "哪怕一个人吃饭，摆好餐具也挺有仪式感的。",
+        "pinyin": "Nǎpà yígè rén chīfàn, bǎihǎo cānjù yě tǐng yǒu yíshìgǎn de.",
+        "meaningVi": "Dù ăn cơm một mình, bày biện bát đũa gọn đẹp cũng tạo cảm giác rất trân trọng cuộc sống."
+      },
+      "segmentIds": [
+        "s08"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "kan-shang-qu",
+      "hanzi": "看上去",
+      "pinyin": "kànshàngqù",
+      "hanViet": "khán thượng khứ",
+      "meaningVi": "trông có vẻ, nhìn vào thấy",
+      "category": "colloquial",
+      "pos": "Động từ khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Đưa ra nhận xét cảm quan dựa trên vẻ bề ngoài. Trong đoạn 9, mở rộng cửa đôi làm tổng thể không gian «看上去更通透一些» (nhìn có vẻ thoáng sáng hơn).",
+      "spokenNoteVi": "Gần như đồng nghĩa với «看起来» trong hội thoại hàng ngày; người nói hay chọn luân phiên cả hai.",
+      "toneNoteVi": "Trọng âm ở «看 (kàn)», hai chữ «上去» đọc lướt thanh nhẹ «shangqu».",
+      "example": {
+        "hanzi": "你今天气色不错，看上去精神多了。",
+        "pinyin": "Nǐ jīntiān qìsè búcuò, kànshàngqù jīngshen duō le.",
+        "meaningVi": "Hôm nay sắc mặt bạn tốt đấy, trông có vẻ có tinh thần hơn nhiều."
+      },
+      "segmentIds": [
+        "s09"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "tong-tou",
+      "hanzi": "通透",
+      "pinyin": "tōngtòu",
+      "hanViet": "thông thấu",
+      "meaningVi": "thoáng đãng sáng sủa (không gian); thấu suốt (tâm thế)",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 6",
+      "register": "neutral",
+      "explanationVi": "Nghĩa gốc trong kiến trúc/nhà cửa (như ở đoạn 9): không gian đón sáng tốt, lưu thông khí và tầm nhìn mở rộng, không bị bí bách. Nghĩa bóng rất hot gần đây: «活得很通透» (sống tỉnh táo, thấu suốt, không tự làm khổ mình).",
+      "spokenNoteVi": "Học một từ dùng được cả khi khen căn hộ đẹp lẫn khen người sống khôn ngoan, phóng khoáng!",
+      "toneNoteVi": "«通 (tōng)» thanh 1 + «透 (tòu)» bật hơi «t» thanh 4.",
+      "example": {
+        "hanzi": "打通客厅和阳台以后，整个家立刻变得通透了。",
+        "pinyin": "Dǎtōng kètīng hé yángtái yǐhòu, zhěnggè jiā lìkè biànde tōngtòu le.",
+        "meaningVi": "Sau khi thông phòng khách với ban công, cả căn nhà lập tức trở nên thoáng sáng hẳn."
+      },
+      "segmentIds": [
+        "s09"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "fu-gu",
+      "hanzi": "复古",
+      "pinyin": "fùgǔ",
+      "hanViet": "phục cổ",
+      "meaningVi": "hoài cổ, phong cách vintage / retro",
+      "category": "word",
+      "pos": "Tính từ",
+      "hsk": "HSK 6",
+      "register": "neutral",
+      "explanationVi": "Chỉ phong cách thiết kế, thời trang, màu sắc lấy cảm hứng từ các thập niên trước (vintage/retro). Ở đoạn 10 là tấm ốp tường xanh đậm cổ điển hợp với tòa nhà năm 1930.",
+      "spokenNoteVi": "Rất phổ biến trên Tiểu Hồng Thư (Xiaohongshu) và trong thời trang/nội thất: «复古风» (style vintage).",
+      "toneNoteVi": "«复 (fù)» thanh 4 rơi gọn + «古 (gǔ)» thanh 3 rõ.",
+      "example": {
+        "hanzi": "她特别喜欢逛复古集市，淘一些老相机。",
+        "pinyin": "Tā tèbié xǐhuan guàng fùgǔ jíshì, táo yìxiē lǎo xiàngjī.",
+        "meaningVi": "Cô ấy cực kỳ thích đi chợ đồ vintage để săn vài chiếc máy ảnh cũ."
+      },
+      "segmentIds": [
+        "s10"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "you-nian-dai-gan",
+      "hanzi": "有年代感",
+      "pinyin": "yǒu niándàigǎn",
+      "hanViet": "hữu niên đại cảm",
+      "meaningVi": "mang đậm dấu ấn thời gian, có nét cổ điển hoài niệm",
+      "category": "idiom",
+      "pos": "Cụm cố định",
+      "hsk": "Ngoài HSK",
+      "register": "spoken",
+      "explanationVi": "Cụm miêu tả đồ vật, kiến trúc, bức ảnh hay giai điệu gợi nhớ về một thời kỳ đã qua theo hướng thẩm mỹ, hoài niệm (khác với «过时» nghĩa tiêu cực là lỗi thời).",
+      "spokenNoteVi": "Rất hay dùng để khen quán cà phê, nội thất gỗ hoặc phim ảnh có màu sắc xưa cũ tinh tế.",
+      "toneNoteVi": "«有 (yǒu)» nửa thanh 3 + «年代 (niándài)» thanh 2–4 + «感 (gǎn)» thanh 3.",
+      "example": {
+        "hanzi": "这条老街的红砖墙很有年代感，拍照特别出片。",
+        "pinyin": "Zhè tiáo lǎojiē de hóngzhuānqiáng hěn yǒu niándàigǎn, pāizhào tèbié chūpiàn.",
+        "meaningVi": "Bức tường gạch đỏ ở con phố cổ này rất có dấu ấn thời gian, chụp ảnh lên hình cực đẹp."
+      },
+      "segmentIds": [
+        "s11"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "qi-zhi",
+      "hanzi": "气质",
+      "pinyin": "qìzhì",
+      "hanViet": "khí chất",
+      "meaningVi": "khí chất, thần thái, phong thái riêng",
+      "category": "word",
+      "pos": "Danh từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Vốn dùng để khen phong thái thanh lịch của con người, nhưng trong tiếng Trung hiện đại còn hay dùng để chỉ **chất riêng, cá tính thẩm mỹ** của một căn nhà, khu phố hay thành phố (đoạn 11: «跟它的气质更符合»).",
+      "spokenNoteVi": "Khi khen ai đó có gu và phong thái cuốn hút nói «很有气质» sẽ tinh tế hơn chỉ nói «好看».",
+      "toneNoteVi": "«气 (qì)» bật hơi thanh 4 + «质 (zhì)» uốn lưỡi thanh 4 (tiếng Phổ thông Đại lục đọc thanh 4, không đọc thanh 2).",
+      "example": {
+        "hanzi": "每座城市都有自己独特的气质。",
+        "pinyin": "Měi zuò chéngshì dōu yǒu zìjǐ dútè de qìzhì.",
+        "meaningVi": "Mỗi thành phố đều có một khí chất độc đáo của riêng mình."
+      },
+      "segmentIds": [
+        "s11"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "fu-he",
+      "hanzi": "符合",
+      "pinyin": "fúhé",
+      "hanViet": "phù hợp",
+      "meaningVi": "phù hợp với, ăn khớp với",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Khớp với tiêu chuẩn, điều kiện hoặc phong cách nào đó. Thường đi với cấu trúc «跟/与…符合» hoặc «符合 + tiêu chuẩn/khí chất».",
+      "spokenNoteVi": "Đời thường nói gọn có thể dùng «搭» (hợp gu/tone-sur-tone), còn «符合» trang trọng và chuẩn xác hơn khi giải thích thẩm mỹ.",
+      "toneNoteVi": "Hai thanh 2 nối liền «fú-hé», giữ rõ cao độ đi lên ở cả hai âm.",
+      "example": {
+        "hanzi": "这份工作的弹性时间很符合我的生活节奏。",
+        "pinyin": "Zhè fèn gōngzuò de tánxìng shíjiān hěn fúhé wǒ de shēnghuó jiézòu.",
+        "meaningVi": "Giờ làm linh hoạt của công việc này rất phù hợp với nhịp sống của tôi."
+      },
+      "segmentIds": [
+        "s11"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "dai-zai",
+      "hanzi": "待在",
+      "pinyin": "dāi zài",
+      "hanViet": "đãi tại",
+      "meaningVi": "ở lại, ở lì tại (một nơi)",
+      "category": "colloquial",
+      "pos": "Động từ khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Rất hay dùng khi nói về việc dành thời gian ở nhà, ở quán cà phê hay sống tạm ở một thành phố («待在家里», «待在房子里边»). Khẩu ngữ tự nhiên hơn nhiều so với chỉ dùng «在».",
+      "spokenNoteVi": "Cảnh báo phát âm kinh điển: chữ «待» có 2 âm đọc — nghĩa 'ở lại' đọc thanh 1 «dāi»; nghĩa 'chờ đợi / đối đãi' («等待», «招待») mới đọc thanh 4 «dài»!",
+      "toneNoteVi": "Nhất định đọc thanh 1 «dāi», đừng đọc nhầm thành «dài».",
+      "example": {
+        "hanzi": "下雨天我就喜欢待在家里看书、听音乐。",
+        "pinyin": "Xiàyǔtiān wǒ jiù xǐhuan dāi zài jiālǐ kànshū, tīng yīnyuè.",
+        "meaningVi": "Ngày mưa tôi cứ thích ở lì trong nhà đọc sách, nghe nhạc."
+      },
+      "segmentIds": [
+        "s12"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "bu-xing",
+      "hanzi": "步行",
+      "pinyin": "bùxíng",
+      "hanViet": "bộ hành",
+      "meaningVi": "đi bộ",
+      "category": "word",
+      "pos": "Động từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Chỉ việc di chuyển bằng đi bộ, đặc biệt hay dùng khi nói khoảng cách đi lại đến công ty, ga tàu điện ngầm («步行10分钟» — đi bộ 10 phút).",
+      "spokenNoteVi": "Trong đời sống nói chuyện thân mật hay dùng «走路»; dùng «步行» khi mô tả tiện ích vị trí địa lý nghe gọn và chuẩn kiểu bản đồ/bất động sản.",
+      "toneNoteVi": "«步 (bù)» thanh 4 + «行 (xíng)» thanh 2.",
+      "example": {
+        "hanzi": "酒店离地铁站很近，步行五分钟就到了。",
+        "pinyin": "Jiǔdiàn lí dìtiězhàn hěn jìn, bùxíng wǔ fēnzhōng jiù dào le.",
+        "meaningVi": "Khách sạn rất gần ga tàu điện ngầm, đi bộ 5 phút là tới rồi."
+      },
+      "segmentIds": [
+        "s12"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "jiu-early-easy",
+      "hanzi": "…就…",
+      "pinyin": "…jiù…",
+      "hanViet": "…tựu…",
+      "meaningVi": "…là đã… / …liền… (nhấn mạnh sự nhanh, sớm, tiện lợi)",
+      "category": "grammar",
+      "pos": "Phó từ ngữ pháp",
+      "hsk": "HSK 2",
+      "register": "spoken",
+      "explanationVi": "Phó từ «就» trong hội thoại thật mang sắc thái chủ quan của người nói: ở đoạn 12 («步行10分钟就可以到公司») nhấn mạnh đi làm **rất gần, dễ dàng**; ở đoạn 14 («毕业就来上海了») nhấn mạnh hành động xảy ra **ngay liền mạch** không ngắt quãng (tỉnh lược «一» phía trước).",
+      "spokenNoteVi": "Đối lập hoàn toàn với «才» (chậm, muộn, khó khăn: «走了一个小时才到» — đi bộ cả tiếng mới tới).",
+      "toneNoteVi": "«就» đọc gọn thanh 4, thường nối dính sát vào động từ theo sau.",
+      "example": {
+        "hanzi": "她大学一毕业就进了一家科技公司。",
+        "pinyin": "Tā dàxué yí bìyè jiù jìn le yì jiā kējì gōngsī.",
+        "meaningVi": "Cô ấy vừa tốt nghiệp đại học là vào ngay một công ty công nghệ."
+      },
+      "segmentIds": [
+        "s12",
+        "s14"
+      ],
+      "preListen": false,
+      "clozeEligible": false
+    },
+    {
+      "id": "ting-feng-fu-de",
+      "hanzi": "挺丰富的",
+      "pinyin": "tǐng fēngfù de",
+      "hanViet": "đĩnh phong phú đích",
+      "meaningVi": "khá phong phú, rất đa dạng tiện ích",
+      "category": "colloquial",
+      "pos": "Cụm tính từ khẩu ngữ",
+      "hsk": "HSK 4",
+      "register": "spoken",
+      "explanationVi": "Tương tự «挺难得的» ở đoạn 5, người nói tiếp tục dùng khuôn khẩu ngữ quen thuộc «挺…的» để khen khu phố quanh nhà có đủ quán bar, đồ ăn vặt, nhà hàng, hiệu sách.",
+      "spokenNoteVi": "Trong lời nói tự nhiên, một người bản xứ thường lặp lại cùng vài khuôn ưa thích như «挺…的» — nghe ra thói quen này giúp bạn bắt ý cực nhanh.",
+      "toneNoteVi": "«挺» đọc nửa thanh 3 nhẹ; «丰富 (fēngfù)» thanh 1–4 rõ; «的» thanh nhẹ.",
+      "example": {
+        "hanzi": "这门课的内容挺丰富的，一点都不枯燥。",
+        "pinyin": "Zhè mén kè de nèiróng tǐng fēngfù de, yìdiǎnr dōu bù kūzào.",
+        "meaningVi": "Nội dung môn học này khá phong phú, chẳng khô khan chút nào."
+      },
+      "segmentIds": [
+        "s13"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "yuan-lai",
+      "hanzi": "原来",
+      "pinyin": "yuánlái",
+      "hanViet": "nguyên lai",
+      "meaningVi": "vốn dĩ trước kia; hóa ra",
+      "category": "word",
+      "pos": "Tính từ / Phó từ",
+      "hsk": "HSK 4",
+      "register": "neutral",
+      "explanationVi": "Có 2 nghĩa rất dễ nhầm: (1) chỉ trạng thái ban đầu trước khi thay đổi — như đoạn 13 «原来是一个教堂» (trước kia vốn là một nhà thờ); (2) biểu thị sự chợt ngộ ra («原来是你啊!» — Hóa ra là cậu à!).",
+      "spokenNoteVi": "Khi kể lịch sử một địa điểm hoặc thói quen cũ, «原来» đồng nghĩa với «以前 / 原本».",
+      "toneNoteVi": "Hai thanh 2 «yuán-lái» đi lên đều, giữ tròn môi âm «yuán».",
+      "example": {
+        "hanzi": "这里原来是一家老工厂，现在改成了艺术区。",
+        "pinyin": "Zhèlǐ yuánlái shì yì jiā lǎo gōngchǎng, xiànzài gǎichéng le yìshùqū.",
+        "meaningVi": "Chỗ này trước kia vốn là một nhà máy cũ, giờ cải tạo thành khu nghệ thuật rồi."
+      },
+      "segmentIds": [
+        "s13"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "qi-shi",
+      "hanzi": "其实",
+      "pinyin": "qíshí",
+      "hanViet": "kỳ thực",
+      "meaningVi": "thật ra, thực chất thì",
+      "category": "filler",
+      "pos": "Phó từ / từ đệm",
+      "hsk": "HSK 3",
+      "register": "spoken",
+      "explanationVi": "Trong sách thường nhấn nghĩa đính chính sự thật. Trong khẩu ngữ như đoạn 15 («房子其实它的构成就是砖头、水泥»), «其实» dùng để **làm mềm khi nêu một quan điểm cá nhân hơi ngược số đông** (ở Trung Quốc đa số vẫn chuộng mua nhà).",
+      "spokenNoteVi": "Đặt «其实» ngay sau chủ đề câu giúp người nghe cảm thấy bạn đang tâm sự thật lòng chứ không lên lớp hay áp đặt.",
+      "toneNoteVi": "«其 (qí)» bật hơi thanh 2, «实 (shí)» thường đọc nhẹ lướt thành «qíshi».",
+      "example": {
+        "hanzi": "其实每天抽出十五分钟练习，进步就会很明显。",
+        "pinyin": "Qíshí měitiān chōuchū shíwǔ fēnzhōng liànxí, jìnbù jiù huì hěn míngxiǎn.",
+        "meaningVi": "Thật ra mỗi ngày tranh thủ 15 phút luyện tập thì tiến bộ sẽ rất rõ rệt."
+      },
+      "segmentIds": [
+        "s15"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "hua-suan",
+      "hanzi": "划算",
+      "pinyin": "huásuàn",
+      "hanViet": "hoạch toán",
+      "meaningVi": "hời, kinh tế, đáng tiền, có lợi",
+      "category": "colloquial",
+      "pos": "Tính từ khẩu ngữ",
+      "hsk": "HSK 5",
+      "register": "spoken",
+      "explanationVi": "Từ khẩu ngữ cực thiết thực khi bàn chuyện chi tiêu, mua sắm, thuê nhà hay so sánh giá trị bỏ ra và nhận lại («租房可能划算一些» — thuê nhà có lẽ kinh tế hơn).",
+      "spokenNoteVi": "Đi chợ, mua hàng online hay bàn tài chính cá nhân đều dùng cực nhiều: «这么买太划算了!» (Mua thế này hời quá đi!). Văn viết trang trọng hơn dùng «合算» hoặc «性价比高».",
+      "toneNoteVi": "«划» trong từ này đọc thanh 2 «huá» (không đọc thanh 4 «huà» như trong «计划 jìhuà»!).",
+      "example": {
+        "hanzi": "买年卡比单次付钱划算多了。",
+        "pinyin": "Mǎi niánkǎ bǐ dāncì fùqián huásuàn duō le.",
+        "meaningVi": "Mua thẻ năm tính ra kinh tế hơn trả tiền lẻ từng lần nhiều."
+      },
+      "segmentIds": [
+        "s15"
+      ],
+      "preListen": true,
+      "clozeEligible": true
+    },
+    {
+      "id": "zhe-bi-qian",
+      "hanzi": "这笔钱",
+      "pinyin": "zhè bǐ qián",
+      "hanViet": "giá bút tiền",
+      "meaningVi": "khoản tiền này",
+      "category": "idiom",
+      "pos": "Cụm lượng từ cố định",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Lượng từ «笔 (bǐ)» (gốc nghĩa là cây bút — gắn với sổ sách kế toán xưa) là **lượng từ chuẩn chuyên dùng cho một khoản tiền, khoản chi phí, khoản giao dịch hoặc khoản đầu tư** («一笔钱», «这笔费用»).",
+      "spokenNoteVi": "Người Việt mới học hay nói nhầm «这个钱» khi nói về một khoản ngân sách lớn; dùng «这笔钱» lập tức nâng độ tự nhiên và chuẩn xác lên mức HSK 5–6!",
+      "toneNoteVi": "«笔 (bǐ)» đọc nửa thanh 3 chuyển sang thanh 2 «钱 (qián)»; khẩu ngữ hay đọc «这» thành «zhèi».",
+      "example": {
+        "hanzi": "我打算把这笔钱存起来，明年出国进修。",
+        "pinyin": "Wǒ dǎsuàn bǎ zhè bǐ qián cún qǐlái, míngnián chūguó jìnxiū.",
+        "meaningVi": "Tôi dự định gửi tiết kiệm khoản tiền này để sang năm ra nước ngoài tu nghiệp."
+      },
+      "segmentIds": [
+        "s16"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    },
+    {
+      "id": "tou-zi",
+      "hanzi": "投资",
+      "pinyin": "tóuzī",
+      "hanViet": "đầu tư",
+      "meaningVi": "đầu tư (tiền bạc, thời gian, công sức)",
+      "category": "word",
+      "pos": "Động từ / Danh từ",
+      "hsk": "HSK 5",
+      "register": "neutral",
+      "explanationVi": "Không chỉ dùng trong tài chính chứng khoán, tiếng Trung hiện đại rất hay dùng cấu trúc «投资在…上面» để nói về việc **đầu tư cho bản thân** (học tập, trải nghiệm, sức khỏe).",
+      "spokenNoteVi": "Cấu trúc «投资在自己身上 / 投资在学习上面» rất hay gặp trong talkshow và podcast phát triển bản thân.",
+      "toneNoteVi": "«投 (tóu)» bật hơi thanh 2 + «资 (zī)» thanh 1 không uốn lưỡi.",
+      "example": {
+        "hanzi": "年轻的时候投资在自己的技能上，永远不会亏。",
+        "pinyin": "Niánqīng de shíhou tóuzī zài zìjǐ de jìnéng shàng, yǒngyuǎn bú huì kuī.",
+        "meaningVi": "Lúc trẻ đầu tư vào kỹ năng của bản thân thì chẳng bao giờ lỗ."
+      },
+      "segmentIds": [
+        "s16"
+      ],
+      "preListen": false,
+      "clozeEligible": true
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q01",
+      "type": "single-choice",
+      "skill": "gist",
+      "promptVi": "Quan điểm cốt lõi mà anh Phương Minh Duệ muốn gửi gắm ở phần kết video là gì?",
+      "promptHanzi": null,
+      "options": [
+        {
+          "id": "a",
+          "textVi": "Thuê nhà có thể kinh tế hơn; dùng khoản tiền mua nhà đầu tư vào học tập và du lịch sẽ thu lại nhiều hơn.",
+          "textHanzi": "租房更划算，把钱投资在学习和旅游上"
+        },
+        {
+          "id": "b",
+          "textVi": "Nên mua một căn hộ cũ ở trung tâm rồi cải tạo lại để bán kiếm lời.",
+          "textHanzi": "买老房子改造后再卖出去"
+        },
+        {
+          "id": "c",
+          "textVi": "Chi phí sống ở Thượng Hải quá cao nên người trẻ nên quay về quê.",
+          "textHanzi": "上海生活成本太高，不如回老家"
+        },
+        {
+          "id": "d",
+          "textVi": "Sống một mình thì không cần tốn tiền trang trí nhà cửa.",
+          "textHanzi": "一个人住没必要花钱装修"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Ở đoạn 15–16, anh nói «我觉得租房可能划算一些。买房子这笔钱，如果投资在自己的学习和旅游上面，你能获得更多。» (Thuê nhà có lẽ kinh tế hơn; khoản tiền mua nhà nếu đầu tư vào học tập và du lịch của bản thân thì sẽ nhận lại nhiều hơn).",
+      "segmentIds": [
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "single-choice",
+      "skill": "detail",
+      "promptVi": "Anh Phương Minh Duệ đã mất bao lâu thi công và chi bao nhiêu tiền để cải tạo căn hộ khoảng 90m² này?",
+      "promptHanzi": null,
+      "options": [
+        {
+          "id": "a",
+          "textVi": "3 tháng thi công và tốn 20 vạn tệ",
+          "textHanzi": "3个月，20万"
+        },
+        {
+          "id": "b",
+          "textVi": "6 tháng thi công và tốn 30 vạn tệ (khoảng 20 lần tiền thuê tháng)",
+          "textHanzi": "6个月，30万"
+        },
+        {
+          "id": "c",
+          "textVi": "1 năm thi công và tốn 30 vạn tệ",
+          "textHanzi": "1年，30万"
+        },
+        {
+          "id": "d",
+          "textVi": "6 tháng thi công và tốn 90 vạn tệ",
+          "textHanzi": "6个月，90万"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Đoạn 6–7 nêu rõ căn hộ «大概90㎡» và «花了6个月的时间来施工，花30万改造，金额相当于租金的20倍左右».",
+      "segmentIds": [
+        "s06",
+        "s07"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "single-choice",
+      "skill": "colloquial",
+      "promptVi": "Trong câu dưới đây, cụm khẩu ngữ «一下子租下来了» diễn tả sắc thái gì?",
+      "promptHanzi": "挺难得的，就一下子租下来了。",
+      "options": [
+        {
+          "id": "a",
+          "textVi": "Suy nghĩ rất lâu rồi mới quyết định thuê tạm ngắn hạn",
+          "textHanzi": null
+        },
+        {
+          "id": "b",
+          "textVi": "Thấy quá hiếm có nên quyết đoán chốt thuê ngay lập tức không chần chừ",
+          "textHanzi": null
+        },
+        {
+          "id": "c",
+          "textVi": "Thương lượng được chủ nhà giảm mạnh tiền thuê xuống một nửa",
+          "textHanzi": null
+        },
+        {
+          "id": "d",
+          "textVi": "Chuyển từ tầng trên xuống thuê căn hộ ở tầng dưới",
+          "textHanzi": null
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Ở đoạn 5, «一下子» (thoắt cái / ngay lập tức) kết hợp bổ ngữ kết quả chốt giữ «租下来» diễn tả quyết định chốt thuê cực kỳ nhanh gọn vì căn nhà quá hiếm có («挺难得的»).",
+      "segmentIds": [
+        "s05"
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "true-false",
+      "skill": "detail",
+      "promptVi": "Sau khi chuyển đến căn hộ gần công viên Phục Hưng, anh chỉ cần đi bộ 10 phút tới công ty, và hiệu sách Tư Nam bên cạnh trước kia vốn là một nhà thờ.",
+      "promptHanzi": null,
+      "options": [
+        {
+          "id": "true",
+          "textVi": "Đúng"
+        },
+        {
+          "id": "false",
+          "textVi": "Sai"
+        }
+      ],
+      "answerId": "true",
+      "explanationVi": "Đoạn 12 anh nói «搬来这里之后，我步行10分钟就可以到公司» và đoạn 13 bổ sung «旁边的思南书局原来是一个教堂» — cả hai chi tiết đều hoàn toàn chính xác.",
+      "segmentIds": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "single-choice",
+      "skill": "colloquial",
+      "promptVi": "Trong đoạn mô tả việc mở rộng cửa thành cửa hai cánh, từ đệm «就是» và cụm «仪式感» mang ý nghĩa nào sát nhất?",
+      "promptHanzi": "把这个门洞给扩大了，做了一个双开门，就是有一个仪式感。",
+      "options": [
+        {
+          "id": "a",
+          "textVi": "«就是» dùng để phản bác; «仪式感» nghĩa là phải tổ chức nghi lễ long trọng",
+          "textHanzi": null
+        },
+        {
+          "id": "b",
+          "textVi": "«就是» là từ đệm giải thích nhẹ («kiểu như là»); «仪式感» là sự chăm chút, cảm giác trân trọng không gian sống",
+          "textHanzi": null
+        },
+        {
+          "id": "c",
+          "textVi": "«就是» nghĩa là «ngay lập tức»; «仪式感» nghĩa là phong cách tối giản hiện đại",
+          "textHanzi": null
+        },
+        {
+          "id": "d",
+          "textVi": "«就是» nghĩa là «cho dù»; «仪式感» nghĩa là tiết kiệm chi phí",
+          "textHanzi": null
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Ở đoạn 8–9, «就是» đọc lướt thanh nhẹ làm từ đệm giải thích lý do làm cửa đôi, còn «仪式感» là từ đời sống hiện đại chỉ cảm giác trang trọng, giàu trải nghiệm tinh thần trong sinh hoạt hằng ngày.",
+      "segmentIds": [
+        "s08",
+        "s09"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "single-choice",
+      "skill": "attitude",
+      "promptVi": "Việc anh ở nhà thuê suốt 10 năm tại Thượng Hải và nhận xét ngôi nhà «其实它的构成就是砖头、水泥» cho thấy thái độ sống nào?",
+      "promptHanzi": "房子其实它的构成就是砖头、水泥，我觉得租房可能划算一些。",
+      "options": [
+        {
+          "id": "a",
+          "textVi": "Nuối tiếc vì sau 10 năm làm việc vẫn chưa mua được nhà riêng",
+          "textHanzi": null
+        },
+        {
+          "id": "b",
+          "textVi": "Chê bai chất lượng xây dựng của các tòa nhà hiện đại ở Thượng Hải",
+          "textHanzi": null
+        },
+        {
+          "id": "c",
+          "textVi": "Thực tế, phóng khoáng — coi trọng tự do, trải nghiệm sống và phát triển bản thân hơn việc sở hữu bất động sản",
+          "textHanzi": null
+        },
+        {
+          "id": "d",
+          "textVi": "Lo lắng sẽ sớm phải dọn khỏi căn hộ cổ này trong thời gian tới",
+          "textHanzi": null
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Từ đoạn 14–16 («大概10年，一直在租房子» → «房子其实它的构成就是砖头、水泥» → «投资在自己的学习和旅游上面，你能获得更多»), anh thể hiện tâm thế rất thản nhiên, tự do và coi trọng giá trị trải nghiệm sống hơn chuyện sở hữu gạch ngói.",
+      "segmentIds": [
+        "s14",
+        "s15",
+        "s16"
+      ]
+    }
+  ]
+}

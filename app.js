@@ -70,6 +70,9 @@ const dom = {
     tabSing: document.querySelector("#tab-sing"),
     singTabBadge: document.querySelector("#sing-tab-badge"),
     singPanel: document.querySelector("#sing-panel"),
+    tabRealListen: document.querySelector("#tab-real-listen"),
+    realListenTabBadge: document.querySelector("#real-listen-tab-badge"),
+    realListenPanel: document.querySelector("#real-listen-panel"),
     status: document.querySelector("#load-status"),
     fileFallback: document.querySelector("#file-fallback"),
     fileInput: document.querySelector("#room-file"),
@@ -273,10 +276,14 @@ const appState = {
     currentSlug: null,
     currentImageBase: "data/images",
     currentRoom: null,
-    currentMode: "learn", // "learn" | "listen" | "quiz" | "ask" | "sing"
+    currentMode: "learn", // "learn" | "listen" | "quiz" | "ask" | "sing" | "real-listen"
     currentSongSlug: null,
     pendingSongSlug: null,
     singHeaderMeta: null,
+    currentClipSlug: null,
+    pendingClipSlug: null,
+    pendingSegmentId: null,
+    realListenHeaderMeta: null,
     selectedItemIndex: 0,
     sceneButtons: [],
     vocabChips: [],
@@ -617,6 +624,10 @@ function createSpeakerSvg() {
 
 /* ---------- URL Routing ---------- */
 
+function isStandaloneMode(mode = appState.currentMode) {
+    return mode === "sing" || mode === "real-listen";
+}
+
 function readRouteFromUrl() {
     const params = new URLSearchParams(location.search);
     let lesson = params.get("lesson");
@@ -634,6 +645,8 @@ function readRouteFromUrl() {
     return {
         lesson: lesson || null,
         song: params.get("song") || null,
+        clip: params.get("clip") || null,
+        seg: params.get("seg") || null,
         mode:
             mode === "quiz"
                 ? "quiz"
@@ -643,7 +656,9 @@ function readRouteFromUrl() {
                         ? "ask"
                         : mode === "sing"
                             ? "sing"
-                            : "learn",
+                            : mode === "real-listen"
+                                ? "real-listen"
+                                : "learn",
     };
 }
 
@@ -652,7 +667,13 @@ function syncUrl(slug, mode, replace = false, extra = {}) {
     try {
         const url = new URL(location.href);
         url.searchParams.set("lesson", slug);
-        if (mode === "quiz" || mode === "listen" || mode === "ask" || mode === "sing") {
+        if (
+            mode === "quiz" ||
+            mode === "listen" ||
+            mode === "ask" ||
+            mode === "sing" ||
+            mode === "real-listen"
+        ) {
             url.searchParams.set("mode", mode);
         } else {
             url.searchParams.delete("mode");
@@ -663,10 +684,22 @@ function syncUrl(slug, mode, replace = false, extra = {}) {
         } else {
             url.searchParams.delete("song");
         }
+        const clipSlug = extra.clipSlug ?? appState.currentClipSlug;
+        if (mode === "real-listen" && clipSlug) {
+            url.searchParams.set("clip", clipSlug);
+        } else {
+            url.searchParams.delete("clip");
+        }
+        url.searchParams.delete("seg");
         url.hash = "";
         const method = replace ? "replaceState" : "pushState";
         history[method](
-            { lesson: slug, mode, song: mode === "sing" ? songSlug : null },
+            {
+                lesson: slug,
+                mode,
+                song: mode === "sing" ? songSlug : null,
+                clip: mode === "real-listen" ? clipSlug : null,
+            },
             "",
             url.toString()
         );
@@ -754,7 +787,7 @@ function renderLessonMenu() {
         const isCurrent = meta.slug === appState.currentSlug;
         const pigment = getTopicColor(meta.slug, idx);
 
-        if (isCurrent && appState.currentMode !== "sing") {
+        if (isCurrent && !isStandaloneMode()) {
             document.documentElement.style.setProperty("--topic-accent", pigment);
             dom.topicIndexSeal.textContent = getHanziNumeral(idx);
         }
@@ -826,8 +859,8 @@ function renderLessonMenu() {
         button.append(thumb, body, bar);
 
         button.addEventListener("click", () => {
-            const targetMode = appState.currentMode === "sing" ? "learn" : appState.currentMode;
-            if (meta.slug !== appState.currentSlug || appState.currentMode === "sing") {
+            const targetMode = isStandaloneMode() ? "learn" : appState.currentMode;
+            if (meta.slug !== appState.currentSlug || isStandaloneMode()) {
                 selectLesson(meta.slug, targetMode, { updateUrl: true });
             }
         });
@@ -836,7 +869,7 @@ function renderLessonMenu() {
     });
 
     dom.lessonMenu.replaceChildren(fragment);
-    dom.lessonMenuSection.hidden = appState.currentMode === "sing";
+    dom.lessonMenuSection.hidden = isStandaloneMode();
     updateOverallProgress();
     renderHandbookGrid();
     requestAnimationFrame(updateRibbonArrowStates);
@@ -959,10 +992,10 @@ function renderHandbookGrid() {
 
         card.addEventListener("click", () => {
             closeHandbookModal({ restoreFocus: false });
-            const targetMode = appState.currentMode === "sing" ? "learn" : appState.currentMode;
+            const targetMode = isStandaloneMode() ? "learn" : appState.currentMode;
             if (meta.slug !== appState.currentSlug) {
                 selectLesson(meta.slug, targetMode, { updateUrl: true });
-            } else if (appState.currentMode === "sing") {
+            } else if (isStandaloneMode()) {
                 setMode("learn", { updateUrl: true });
             }
         });
@@ -1052,7 +1085,35 @@ function applySingHeader(meta = null) {
     }
 }
 
-function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, songSlug = null } = {}) {
+function applyRealListenHeader(meta = null) {
+    dom.topicIndexSeal.textContent = "实";
+    dom.modeEyebrow.textContent = "Luyện nghe thực chiến · Tiếng Trung đời thực";
+    dom.roomTitle.textContent = "Nghe thực chiến";
+    dom.introText.textContent =
+        "Nghe video thật 1–2 phút theo từng đoạn: nghe mù → soát chữ → hiểu khẩu ngữ → nhại giọng & chép chính tả.";
+
+    const headerMeta = meta || appState.realListenHeaderMeta;
+    if (headerMeta) {
+        const hanzi = headerMeta.titleHanzi || "";
+        dom.roomTitleHanzi.textContent = hanzi;
+        dom.roomTitlePinyin.textContent = headerMeta.titlePinyin || "";
+        dom.roomTitleReading.hidden = !hanzi;
+        document.documentElement.style.setProperty(
+            "--topic-accent",
+            headerMeta.accentColor || "#1F6E58"
+        );
+    } else {
+        dom.roomTitleHanzi.textContent = "";
+        dom.roomTitlePinyin.textContent = "";
+        dom.roomTitleReading.hidden = true;
+        document.documentElement.style.setProperty("--topic-accent", "#1F6E58");
+    }
+}
+
+function setMode(
+    mode,
+    { updateUrl = true, resetQuiz = false, resetAsk = false, songSlug = null, clipSlug = null, segId = null } = {}
+) {
     const normalized =
         mode === "quiz"
             ? "quiz"
@@ -1062,7 +1123,9 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
                     ? "ask"
                     : mode === "sing" && dom.singPanel
                         ? "sing"
-                        : "learn";
+                        : mode === "real-listen" && dom.realListenPanel
+                            ? "real-listen"
+                            : "learn";
     const prevMode = appState.currentMode;
     appState.currentMode = normalized;
 
@@ -1071,12 +1134,17 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
     const isQuiz = normalized === "quiz";
     const isAsk = normalized === "ask";
     const isSing = normalized === "sing";
+    const isRealListen = normalized === "real-listen";
 
+    // Strict teardown order BEFORE hiding old panel (§5.1 C #6)
     if (prevMode === "listen" && !isListen) {
         stopListeningPlayback({ resetIndex: false });
     }
     if (prevMode === "sing" && !isSing) {
         window.GocTiengTrungSing?.onLeave?.();
+    }
+    if (prevMode === "real-listen" && !isRealListen) {
+        window.GocTiengTrungRealListen?.onLeave?.();
     }
     if (prevMode !== normalized && speechSupported) {
         try {
@@ -1087,11 +1155,12 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
     }
 
     document.body.classList.toggle("is-sing-mode", isSing);
+    document.body.classList.toggle("is-real-listen-mode", isRealListen);
     if (dom.lessonMenuSection) {
-        dom.lessonMenuSection.hidden = isSing || !(appState.catalog?.lessons?.length);
+        dom.lessonMenuSection.hidden = isSing || isRealListen || !(appState.catalog?.lessons?.length);
     }
 
-    if (prevMode === "sing" && !isSing) {
+    if (isStandaloneMode(prevMode) && !isSing && !isRealListen) {
         restoreTopicHeader();
     }
 
@@ -1100,12 +1169,16 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
     dom.tabQuiz.setAttribute("aria-selected", String(isQuiz));
     dom.tabAsk.setAttribute("aria-selected", String(isAsk));
     dom.tabSing?.setAttribute("aria-selected", String(isSing));
+    dom.tabRealListen?.setAttribute("aria-selected", String(isRealListen));
     dom.lessonPanel.hidden = !isLearn;
     dom.listenPanel.hidden = !isListen;
     dom.quizPanel.hidden = !isQuiz;
     dom.askPanel.hidden = !isAsk;
     if (dom.singPanel) {
         dom.singPanel.hidden = !isSing;
+    }
+    if (dom.realListenPanel) {
+        dom.realListenPanel.hidden = !isRealListen;
     }
 
     if (isSing) {
@@ -1118,10 +1191,31 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
         if (updateUrl && appState.currentSlug) {
             syncUrl(appState.currentSlug, normalized, false, {
                 songSlug: appState.currentSongSlug || songSlug,
+                clipSlug: null,
             });
         }
         window.GocTiengTrungSing?.onEnter?.({
             songSlug: songSlug || appState.currentSongSlug || undefined,
+        });
+    } else if (isRealListen) {
+        stopQuizTimer();
+        stopListeningPlayback({ resetIndex: false });
+        if (clipSlug) {
+            appState.pendingClipSlug = clipSlug;
+        }
+        if (segId) {
+            appState.pendingSegmentId = segId;
+        }
+        applyRealListenHeader();
+        if (updateUrl && appState.currentSlug) {
+            syncUrl(appState.currentSlug, normalized, false, {
+                songSlug: null,
+                clipSlug: appState.currentClipSlug || clipSlug,
+            });
+        }
+        window.GocTiengTrungRealListen?.onEnter?.({
+            clipSlug: clipSlug || appState.currentClipSlug || undefined,
+            segId: segId || undefined,
         });
     } else if (isQuiz) {
         dom.modeEyebrow.textContent = "Kiểm tra ghép cặp từ";
@@ -1158,8 +1252,8 @@ function setMode(mode, { updateUrl = true, resetQuiz = false, resetAsk = false, 
             "Bấm trực tiếp vào từng vật trong tranh để xem số lượng, lượng từ, chữ Hán, Pinyin và nghe phát âm.";
     }
 
-    if (!isSing && updateUrl && appState.currentSlug) {
-        syncUrl(appState.currentSlug, normalized, false, { songSlug: null });
+    if (!isSing && !isRealListen && updateUrl && appState.currentSlug) {
+        syncUrl(appState.currentSlug, normalized, false, { songSlug: null, clipSlug: null });
     }
     updateDocumentTitle();
 }
@@ -1173,6 +1267,11 @@ function updateDocumentTitle() {
                 : `《${songHanzi}》`
             : "Luyện hát tiếng Trung";
         document.title = `Luyện hát: ${formatted} · Góc tiếng Trung`;
+        return;
+    }
+    if (appState.currentMode === "real-listen") {
+        const clipHanzi = appState.realListenHeaderMeta?.titleHanzi || "Nghe thực chiến";
+        document.title = `Nghe thực chiến: ${clipHanzi} · Góc tiếng Trung`;
         return;
     }
     if (!appState.currentRoom) return;
@@ -3762,7 +3861,11 @@ async function fetchLessonData(meta) {
     return data;
 }
 
-async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl = false, songSlug = null } = {}) {
+async function selectLesson(
+    slug,
+    mode = "learn",
+    { updateUrl = true, replaceUrl = false, songSlug = null, clipSlug = null, segId = null } = {}
+) {
     const meta = appState.catalog?.lessons?.find((l) => l.slug === slug);
     if (!meta) return;
 
@@ -3775,6 +3878,9 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
         if (appState.currentMode === "sing" && mode !== "sing") {
             window.GocTiengTrungSing?.onLeave?.();
         }
+        if (appState.currentMode === "real-listen" && mode !== "real-listen") {
+            window.GocTiengTrungRealListen?.onLeave?.();
+        }
         listenState.slug = null;
         listenState.data = null;
 
@@ -3786,11 +3892,12 @@ async function selectLesson(slug, mode = "learn", { updateUrl = true, replaceUrl
         updateListenTabBadge();
         updateAskTabBadge();
         renderLessonMenu();
-        setMode(mode, { updateUrl: false, resetQuiz: true, resetAsk: true, songSlug });
+        setMode(mode, { updateUrl: false, resetQuiz: true, resetAsk: true, songSlug, clipSlug, segId });
 
         if (updateUrl) {
             syncUrl(meta.slug, appState.currentMode, replaceUrl, {
                 songSlug: appState.currentMode === "sing" ? (appState.currentSongSlug || songSlug) : null,
+                clipSlug: appState.currentMode === "real-listen" ? (appState.currentClipSlug || clipSlug) : null,
             });
         }
 
@@ -3835,6 +3942,8 @@ async function initApp() {
             updateUrl: true,
             replaceUrl: true,
             songSlug: route.song,
+            clipSlug: route.clip,
+            segId: route.seg,
         });
         return;
     } catch {
@@ -3844,7 +3953,13 @@ async function initApp() {
             if (!legacyRes.ok) throw new Error(`HTTP ${legacyRes.status}`);
             const room = await legacyRes.json();
             renderRoom(room, { slug: "default", imageBase: "data/images" });
-            setMode(route.mode, { updateUrl: false, resetQuiz: true, songSlug: route.song });
+            setMode(route.mode, {
+                updateUrl: false,
+                resetQuiz: true,
+                songSlug: route.song,
+                clipSlug: route.clip,
+                segId: route.seg,
+            });
         } catch {
             dom.status.textContent = "Chưa tải được dữ liệu bài học. Hãy mở bằng mo-web.cmd hoặc chọn tệp data.json bên dưới.";
             dom.status.hidden = false;
@@ -3907,6 +4022,12 @@ dom.tabAsk.addEventListener("click", () => {
 dom.tabSing?.addEventListener("click", () => {
     if (appState.currentMode !== "sing") {
         setMode("sing", { updateUrl: true });
+    }
+});
+
+dom.tabRealListen?.addEventListener("click", () => {
+    if (appState.currentMode !== "real-listen") {
+        setMode("real-listen", { updateUrl: true });
     }
 });
 
@@ -4025,6 +4146,7 @@ dom.listenBlindBtn.addEventListener("click", () => {
 window.addEventListener("pagehide", () => {
     stopListeningPlayback({ resetIndex: false, silentStatus: true });
     window.GocTiengTrungSing?.onLeave?.();
+    window.GocTiengTrungRealListen?.onLeave?.();
 });
 
 // Learn controls
@@ -4285,11 +4407,23 @@ window.addEventListener("popstate", () => {
     const hasSlug = route.lesson && appState.catalog.lessons.some((l) => l.slug === route.lesson);
     const targetSlug = hasSlug ? route.lesson : appState.currentSlug;
     if (targetSlug && targetSlug !== appState.currentSlug) {
-        selectLesson(targetSlug, route.mode, { updateUrl: false, songSlug: route.song });
+        selectLesson(targetSlug, route.mode, {
+            updateUrl: false,
+            songSlug: route.song,
+            clipSlug: route.clip,
+            segId: route.seg,
+        });
     } else if (route.mode !== appState.currentMode) {
-        setMode(route.mode, { updateUrl: false, songSlug: route.song });
+        setMode(route.mode, {
+            updateUrl: false,
+            songSlug: route.song,
+            clipSlug: route.clip,
+            segId: route.seg,
+        });
     } else if (route.mode === "sing" && route.song && route.song !== appState.currentSongSlug) {
         window.GocTiengTrungSing?.loadSong?.(route.song, { updateUrl: false });
+    } else if (route.mode === "real-listen" && route.clip && route.clip !== appState.currentClipSlug) {
+        window.GocTiengTrungRealListen?.loadClip?.(route.clip, { updateUrl: false, segId: route.seg });
     }
 });
 
@@ -4301,7 +4435,123 @@ new ResizeObserver(() => {
         : "Bấm trực tiếp vào vật trong hình để mở thẻ từ.";
 }).observe(dom.roomScroll);
 
-// Public bridge for modular singing.js
+/* ---------- Shared YouTube IFrame API Loader & Media Exclusivity (§5.2) ---------- */
+
+const YT_API_URL = "https://www.youtube.com/iframe_api";
+let ytApiSharedPromise = null;
+let ytApiHookInstalled = false;
+const ytApiWaiters = [];
+
+function resolveYtWaiters(yt) {
+    while (ytApiWaiters.length) {
+        const { resolve } = ytApiWaiters.shift();
+        resolve(yt);
+    }
+}
+
+function rejectYtWaiters(err) {
+    ytApiSharedPromise = null;
+    while (ytApiWaiters.length) {
+        const { reject } = ytApiWaiters.shift();
+        reject(err);
+    }
+}
+
+function loadYouTubeIframeAPI(timeoutMs = 10000) {
+    if (typeof window === "undefined") {
+        return Promise.reject(new Error("Trình duyệt không khả dụng."));
+    }
+    if (window.YT && typeof window.YT.Player === "function") {
+        return Promise.resolve(window.YT);
+    }
+
+    if (!ytApiSharedPromise) {
+        ytApiSharedPromise = new Promise((resolve, reject) => {
+            ytApiWaiters.push({ resolve, reject });
+
+            if (!ytApiHookInstalled) {
+                ytApiHookInstalled = true;
+                const prev = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = () => {
+                    try {
+                        if (typeof prev === "function") prev();
+                    } catch {
+                        // Ignore external handler error.
+                    }
+                    if (window.YT && typeof window.YT.Player === "function") {
+                        resolveYtWaiters(window.YT);
+                    }
+                };
+            }
+
+            let script = document.querySelector(`script[src^="${YT_API_URL}"]`);
+            if (!script) {
+                script = document.createElement("script");
+                script.src = YT_API_URL;
+                script.async = true;
+                script.onerror = () => {
+                    script.remove();
+                    rejectYtWaiters(new Error("Không tải được script YouTube (kiểm tra kết nối mạng)."));
+                };
+                document.head.append(script);
+            }
+
+            const poll = setInterval(() => {
+                if (window.YT && typeof window.YT.Player === "function") {
+                    clearInterval(poll);
+                    resolveYtWaiters(window.YT);
+                } else if (!ytApiSharedPromise) {
+                    clearInterval(poll);
+                }
+            }, 150);
+        });
+    }
+
+    const currentPromise = ytApiSharedPromise;
+    return new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            if (ytApiSharedPromise === currentPromise && !(window.YT && typeof window.YT.Player === "function")) {
+                ytApiSharedPromise = null;
+                document.querySelector(`script[src^="${YT_API_URL}"]`)?.remove();
+            }
+            reject(new Error("Không kết nối được YouTube IFrame API (hết 10 giây)."));
+        }, timeoutMs);
+
+        currentPromise.then(
+            (yt) => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    resolve(yt);
+                }
+            },
+            (err) => {
+                if (!settled) {
+                    settled = true;
+                    clearTimeout(timer);
+                    reject(err);
+                }
+            }
+        );
+    });
+}
+
+function pauseOtherMedia(activeMode) {
+    if (activeMode !== "listen") {
+        stopListeningPlayback({ resetIndex: false });
+    }
+    if (activeMode !== "sing") {
+        (window.GocTiengTrungSing?.pauseMedia || window.GocTiengTrungSing?.onLeave)?.();
+    }
+    if (activeMode !== "real-listen") {
+        (window.GocTiengTrungRealListen?.pauseMedia || window.GocTiengTrungRealListen?.onLeave)?.();
+    }
+}
+
+// Public bridge for modular singing.js and real-listening.js
 window.GocTiengTrungApp = {
     speechSupported,
     getChineseVoice() {
@@ -4310,6 +4560,8 @@ window.GocTiengTrungApp = {
         return cachedZhVoice;
     },
     speakChinese,
+    loadYouTubeIframeAPI,
+    pauseOtherMedia,
     isSingMode() {
         return appState.currentMode === "sing";
     },
@@ -4338,7 +4590,47 @@ window.GocTiengTrungApp = {
             applySingHeader(appState.singHeaderMeta);
             updateDocumentTitle();
             if (updateUrl && appState.currentSlug && appState.currentSongSlug) {
-                syncUrl(appState.currentSlug, "sing", replaceUrl, { songSlug: appState.currentSongSlug });
+                syncUrl(appState.currentSlug, "sing", replaceUrl, { songSlug: appState.currentSongSlug, clipSlug: null });
+            }
+        }
+    },
+    isRealListenMode() {
+        return appState.currentMode === "real-listen";
+    },
+    getRequestedClipSlug() {
+        return appState.pendingClipSlug || appState.currentClipSlug || readRouteFromUrl().clip || null;
+    },
+    getRequestedSegmentId() {
+        const seg = appState.pendingSegmentId || readRouteFromUrl().seg || null;
+        appState.pendingSegmentId = null;
+        return seg;
+    },
+    setRealListenTabBadge(text) {
+        if (!dom.realListenTabBadge) return;
+        const val = typeof text === "string" ? text.trim() : "";
+        dom.realListenTabBadge.textContent = val;
+        dom.realListenTabBadge.hidden = !val;
+    },
+    updateRealListenHeader({ titleVi, titleHanzi, titlePinyin, accentColor, clipSlug, updateUrl = false, replaceUrl = false } = {}) {
+        if (clipSlug) {
+            appState.currentClipSlug = clipSlug;
+            appState.pendingClipSlug = null;
+        }
+        appState.realListenHeaderMeta = {
+            titleVi: titleVi || "",
+            titleHanzi: titleHanzi || "",
+            titlePinyin: titlePinyin || "",
+            accentColor: accentColor || "",
+            clipSlug: clipSlug || appState.currentClipSlug || "",
+        };
+        if (appState.currentMode === "real-listen") {
+            applyRealListenHeader(appState.realListenHeaderMeta);
+            updateDocumentTitle();
+            if (updateUrl && appState.currentSlug && appState.currentClipSlug) {
+                syncUrl(appState.currentSlug, "real-listen", replaceUrl, {
+                    songSlug: null,
+                    clipSlug: appState.currentClipSlug,
+                });
             }
         }
     },

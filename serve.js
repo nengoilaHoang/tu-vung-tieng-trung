@@ -10,11 +10,14 @@ const pages = new Map([
     ["/index.html", "index.html"],
     ["/style.css", "style.css"],
     ["/singing.css", "singing.css"],
+    ["/real-listening.css", "real-listening.css"],
     ["/app.js", "app.js"],
     ["/singing.js", "singing.js"],
+    ["/real-listening.js", "real-listening.js"],
     ["/data/data.json", "data/data.json"],
     ["/datas/index.json", "datas/index.json"],
     ["/datas/songs/index.json", "datas/songs/index.json"],
+    ["/datas/real-listening/index.json", "datas/real-listening/index.json"],
 ]);
 const contentTypes = {
     ".html": "text/html; charset=utf-8",
@@ -31,7 +34,11 @@ const contentTypes = {
     ".m4a": "audio/mp4",
     ".wav": "audio/wav",
     ".ogg": "audio/ogg",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
     ".lrc": "text/plain; charset=utf-8",
+    ".srt": "text/plain; charset=utf-8",
+    ".vtt": "text/vtt; charset=utf-8",
 };
 
 const safeSegment = "[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?";
@@ -41,6 +48,10 @@ const songJsonPattern = new RegExp(`^/datas/songs/(${safeSegment})\\.json$`, "iu
 const songImagePattern = new RegExp(`^/datas/songs/images/(${safeFile}\\.(?:svg|png|jpg|jpeg|webp))$`, "iu");
 const songAudioPattern = new RegExp(`^/datas/songs/audio/(${safeFile}\\.(?:mp3|m4a|wav|ogg))$`, "iu");
 const songLrcPattern = new RegExp(`^/datas/songs/lrc/(${safeFile}\\.lrc)$`, "iu");
+const realListenJsonPattern = new RegExp(`^/datas/real-listening/(${safeSegment})\\.json$`, "iu");
+const realListenImagePattern = new RegExp(`^/datas/real-listening/images/(${safeFile}\\.(?:svg|png|jpg|jpeg|webp))$`, "iu");
+const realListenAudioPattern = new RegExp(`^/datas/real-listening/audio/(${safeFile}\\.(?:mp3|m4a|wav|ogg|mp4|webm))$`, "iu");
+const realListenSubPattern = new RegExp(`^/datas/real-listening/subtitles/(${safeFile}\\.(?:srt|vtt))$`, "iu");
 const lessonJsonPattern = new RegExp(`^/datas/(${safeSegment})/(data|listening)\\.json$`, "iu");
 const lessonImagePattern = new RegExp(`^/datas/(${safeSegment})/images/(${safeFile}\\.(?:svg|png|jpg|webp))$`, "iu");
 
@@ -76,6 +87,32 @@ function resolveSafeFile(urlPath) {
         const fileName = songLrcMatch[1];
         if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
         return `datas/songs/lrc/${fileName}`;
+    }
+
+    const realListenJsonMatch = urlPath.match(realListenJsonPattern);
+    if (realListenJsonMatch) {
+        return `datas/real-listening/${realListenJsonMatch[1]}.json`;
+    }
+
+    const realListenImageMatch = urlPath.match(realListenImagePattern);
+    if (realListenImageMatch) {
+        const fileName = realListenImageMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/real-listening/images/${fileName}`;
+    }
+
+    const realListenAudioMatch = urlPath.match(realListenAudioPattern);
+    if (realListenAudioMatch) {
+        const fileName = realListenAudioMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/real-listening/audio/${fileName}`;
+    }
+
+    const realListenSubMatch = urlPath.match(realListenSubPattern);
+    if (realListenSubMatch) {
+        const fileName = realListenSubMatch[1];
+        if (fileName === "." || fileName === ".." || fileName.includes("..")) return null;
+        return `datas/real-listening/subtitles/${fileName}`;
     }
 
     const lessonJsonMatch = urlPath.match(lessonJsonPattern);

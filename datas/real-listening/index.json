@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "defaultClip": "shanghai-zufang-gaizao",
+  "clips": [
+    {
+      "slug": "shanghai-zufang-gaizao",
+      "title": "Cải tạo căn hộ cũ Thượng Hải: Không mua nhà vẫn sống tự do",
+      "titleHanzi": "花30万装修市区老破小：不买房也可以自由快乐",
+      "titlePinyin": "Huā sānshí wàn zhuāngxiū shìqū lǎopòxiǎo: bù mǎifáng yě kěyǐ zìyóu kuàilè",
+      "genre": "interview",
+      "genreLabelVi": "Phỏng vấn",
+      "level": "HSK 3–5",
+      "durationSec": 142,
+      "speechRate": "natural",
+      "topicVi": "Thuê nhà & cải tạo căn hộ đô thị",
+      "thumbnail": null,
+      "youtubeId": "TZkY9mWs0uc",
+      "accentColor": "#1F6E58",
+      "segmentCount": 16,
+      "vocabCount": 35,
+      "quizCount": 6,
+      "file": "datas/real-listening/shanghai-zufang-gaizao.json",
+      "addedAt": "2027-01-01"
+    }
+  ]
+}
